@@ -9,6 +9,8 @@ import { showAmalToast } from '../Toast';
 import { triggerHaptic } from '../../lib/haptics';
 import { LibraryQuranReaderView } from './LibraryQuranReaderView';
 import { LibraryClassicalBookReaderView } from './LibraryClassicalBookReaderView';
+import { FullTextReader } from './FullTextReader';
+import { getFullTextBook } from '../../lib/fulltext-manifest';
 import { useLanguage } from '../../context/LanguageContext';
 import { useWakeLock } from '../../hooks/useWakeLock';
 
@@ -61,10 +63,18 @@ export function LibraryReaderModal({
   const [touchStartY, setTouchStartY] = React.useState<number | null>(null);
   const [dragOffsetY, setDragOffsetY] = React.useState<number>(0);
   const [isDragging, setIsDragging] = React.useState<boolean>(false);
+  // Full-text (Mukammal/Juzwi Matn) books open on the full-text tab;
+  // curated lessons stay available as a separate, honestly labelled tab.
+  const [readerTab, setReaderTab] = React.useState<'FULLTEXT' | 'CURATED'>('FULLTEXT');
 
   const isQuran = Boolean(
     selectedWork && (selectedWork.discipline === 'QURAN' || selectedWork.work_id === 'CANON-QUR-001')
   );
+  const fullTextBook = selectedWork && !isQuran ? getFullTextBook(selectedWork.work_id) : undefined;
+
+  useEffect(() => {
+    if (isOpen) setReaderTab('FULLTEXT');
+  }, [isOpen, selectedWork?.work_id]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -415,8 +425,28 @@ export function LibraryReaderModal({
           </div>
         </div>
 
+        {/* Full-text vs curated lessons tabs (only for Mukammal/Juzwi books) */}
+        {fullTextBook && (
+          <div role="tablist" aria-label={t('Reader type', 'قاری کی قسم', 'نوع القارئ', 'Reader ki qism')} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" role="tab" aria-selected={readerTab === 'FULLTEXT'} onClick={() => setReaderTab('FULLTEXT')}
+              style={{ padding: '8px 14px', borderRadius: 999, border: '1px solid #0F766E', cursor: 'pointer', fontWeight: 700, fontSize: 13,
+                backgroundColor: readerTab === 'FULLTEXT' ? '#0F766E' : '#FFFFFF', color: readerTab === 'FULLTEXT' ? '#FFFFFF' : '#0F766E' }}>
+              {fullTextBook.badge === 'MUKAMMAL_MATN'
+                ? t('Mukammal Matn Reader', 'مکمل متن', 'قارئ النص الكامل', 'Mukammal Matn Reader')
+                : t(`Juzwi Matn Reader (${fullTextBook.coverageLabel}, ${fullTextBook.coveragePct}%)`, 'جزوی متن (جلد ۱ مکمل)', 'قارئ النص الجزئي (المجلد الأول كامل)', `Juzwi Matn Reader (${fullTextBook.coverageLabel}, ${fullTextBook.coveragePct}%)`)}
+            </button>
+            <button type="button" role="tab" aria-selected={readerTab === 'CURATED'} onClick={() => setReaderTab('CURATED')}
+              style={{ padding: '8px 14px', borderRadius: 999, border: '1px solid #CBD5E1', cursor: 'pointer', fontWeight: 700, fontSize: 13,
+                backgroundColor: readerTab === 'CURATED' ? '#1B4332' : '#FFFFFF', color: readerTab === 'CURATED' ? '#FFFFFF' : '#334155' }}>
+              {t('Muntakhab Asbaaq (selected lessons)', 'منتخب اسباق', 'دروس مختارة', 'Muntakhab Asbaaq (muntakhab sabak)')}
+            </button>
+          </div>
+        )}
+
         {/* Reader Content Body */}
-        {isQuran ? (
+        {fullTextBook && readerTab === 'FULLTEXT' ? (
+          <FullTextReader workId={selectedWork.work_id} title={selectedWork.title_transliterated} />
+        ) : isQuran ? (
           <LibraryQuranReaderView
             readerTheme={readerTheme}
             fontSize={fontSize}

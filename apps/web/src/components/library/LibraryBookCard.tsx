@@ -5,6 +5,7 @@ import { getBookChapters, getExternalSourceUrl, getLocalPdfForWork, getBookConte
 import { IslamicStarRosette } from '../ui/IslamicArabesqueFrame';
 import { useLanguage } from '../../context/LanguageContext';
 import { externalLinkLabels } from '../../lib/external-link-label';
+import { getFullTextBook } from '../../lib/fulltext-manifest';
 
 interface LibraryBookCardProps {
   work: CanonicalEditionRecord;
@@ -27,6 +28,7 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
   const localPdf = getLocalPdfForWork(work.work_id);
   const source = getExternalSourceUrl(work.work_id, work.discipline);
   const contentState = getBookContentState(work.work_id);
+  const fullTextBook = !isQuran ? getFullTextBook(work.work_id) : undefined;
 
   const getDisciplineColor = (disc: string) => {
     switch (disc) {
@@ -106,6 +108,8 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
               {BOOK_CONTENT_STATE_LABEL[contentState]}
               {isQuran
                 ? ' · 114 Surahs'
+                : fullTextBook
+                ? ` · ${fullTextBook.coverageLabel} · ${fullTextBook.coveragePct}%`
                 : chapterCount > 0
                 ? ` · ${chapterCount} ${t('asbaaq in-app', 'اسباق ایپ میں', 'دروس في التطبيق', 'asbaaq app mein')}`
                 : ` · ${t('no in-app text', 'ایپ میں متن نہیں', 'لا نص في التطبيق', 'app mein matn nahi')}`}
@@ -173,8 +177,15 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
             </span>
           )}
           {!isQuran && (
-            <span style={{ fontWeight: 600, color: chapterCount > 0 ? '#92400E' : '#64748B' }}>
-              {chapterCount > 0
+            <span style={{ fontWeight: 600, color: fullTextBook ? '#0F766E' : chapterCount > 0 ? '#92400E' : '#64748B' }}>
+              {fullTextBook
+                ? t(
+                    `${fullTextBook.badge === 'MUKAMMAL_MATN' ? 'Complete text' : 'Partial text'} in-app (${fullTextBook.coverageLabel}, ${fullTextBook.coveragePct}%) + ${chapterCount} selected lesson(s)`,
+                    `متن ایپ میں موجود ہے (${fullTextBook.coveragePct}٪) + ${chapterCount} منتخب اسباق`,
+                    `النص في التطبيق (${fullTextBook.coveragePct}٪) + ${chapterCount} دروس مختارة`,
+                    `Matn app mein hai (${fullTextBook.coverageLabel}, ${fullTextBook.coveragePct}%) + ${chapterCount} muntakhab asbaaq`
+                  )
+                : chapterCount > 0
                 ? t(
                     `${chapterCount} selected lesson(s) in-app — not the complete book`,
                     `${chapterCount} منتخب اسباق ایپ میں — مکمل کتاب نہیں`,
@@ -199,7 +210,7 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
 
       {/* Action Footer */}
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', paddingTop: 10, borderTop: '1px solid #F1F5F9' }}>
-        {(isQuran || hasInAppChapters) ? (
+        {(isQuran || hasInAppChapters || fullTextBook) ? (
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -223,7 +234,11 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
             }}
           >
             <span>📖</span>
-            <span>{t('Open Reader', 'مطالعہ کریں', 'فتح القارئ', 'Mutala\'ah Karein')}</span>
+            <span>{fullTextBook
+              ? fullTextBook.badge === 'MUKAMMAL_MATN'
+                ? t('Mukammal Matn Reader', 'مکمل متن پڑھیں', 'قارئ النص الكامل', 'Mukammal Matn Reader')
+                : t('Juzwi Matn Reader', 'جزوی متن پڑھیں', 'قارئ النص الجزئي', 'Juzwi Matn Reader')
+              : t('Open Reader', 'مطالعہ کریں', 'فتح القارئ', 'Mutala\'ah Karein')}</span>
           </button>
         ) : localPdf ? (
           <a

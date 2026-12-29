@@ -9,7 +9,7 @@ import { WOMEN_CLASSICAL_CANON } from '../lib/women-sanctuary-data';
 import { QURAN_SURAHS_COLLECTION, QuranSurahData } from '../lib/quran-surahs-data';
 import { ALL_114_SURAHS, QuranSurahMeta } from '../lib/quran-114-directory';
 import { getBookChapters, getBookContentState, ClassicalBookWithChapters } from '../lib/classical-chapters-data';
-import { SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC } from '../lib/content-counts';
+import { SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC, MUKAMMAL_MATN_COUNT, JUZWI_MATN_COUNT, MUNTAKHAB_ASBAAQ_COUNT, SIRF_TAARUF_COUNT } from '../lib/content-counts';
 
 const WOMEN_CANONICAL_EDITIONS: CanonicalEditionRecord[] = WOMEN_CLASSICAL_CANON.map((b) => ({
   work_id: b.id,
@@ -51,18 +51,18 @@ export const ALL_CANONICAL_WORKS: CanonicalEditionRecord[] = [
   ),
   ...WOMEN_CANONICAL_EDITIONS,
 ];
-// Badge counts derived from the actual data (single source: each
-// entry's content state), not hardcoded — 1 Mukammal / 1 Juzwi /
-// 98 Muntakhab / 67 Sirf Taaruf = 167 at 2026-12-30. Lightweight surfaces use the matching constants in
-// lib/content-counts.ts.
-export const LIBRARY_BADGE_COUNTS = ALL_CANONICAL_WORKS.reduce(
-  (acc, w) => {
-    const state = getBookContentState(w.work_id);
-    acc[state] = (acc[state] ?? 0) + 1;
-    return acc;
-  },
-  { MUKAMMAL_MATN: 0, JUZWI_MATN: 0, MUNTAKHAB_ASBAAQ: 0, SIRF_TAARUF: 0 } as Record<string, number>
-);
+// Badge counts: single-source constants from lib/content-counts.ts,
+// identical on server and client. (Previously derived here by reducing
+// over the chapter map; a stale dev-server SSR bundle could render the
+// pre-pilot split 99 Muntakhab while the client hydrated 98, causing a
+// hydration mismatch. Constants verified against data 2026-12-30:
+// 1 Mukammal / 1 Juzwi / 98 Muntakhab / 67 Sirf Taaruf = 167.)
+export const LIBRARY_BADGE_COUNTS = {
+  MUKAMMAL_MATN: MUKAMMAL_MATN_COUNT,
+  JUZWI_MATN: JUZWI_MATN_COUNT,
+  MUNTAKHAB_ASBAAQ: MUNTAKHAB_ASBAAQ_COUNT,
+  SIRF_TAARUF: SIRF_TAARUF_COUNT,
+};
 import { AyahWisdomModal } from '../components/AyahWisdomModal';
 import { showAmalToast } from '../components/Toast';
 import { UniversalContentShareModal, UniversalCardPayload } from '../components/cards/UniversalContentShareModal';

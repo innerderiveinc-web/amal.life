@@ -50,3 +50,21 @@ Desktop AMAL-Web-Restart.command chalayein, phir localhost:3005 par:
    (maslan "Sacred Hair"), bookmark, font size.
 3. /pricing — koi plan card/price/Activate nahi, sadaqah note + jald.
 4. Homepage/footer — muft sadaqah note, nav mein "Sadaqah Jariyah — Bilkul Muft".
+
+## Reader wiring fix (2026-12-30, live-check follow-up)
+Live check found Madarij card button opened the old curated-lessons
+modal; FullTextReader was only reachable inline from the detail panel.
+Fixed: LibraryReaderModal now shows tabs for Mukammal/Juzwi books —
+"Juzwi Matn Reader (Jild 1 mukammal, 99%)" default (FullTextReader:
+chapter tree, in-book search, coverage/source/rights line, bookmark,
+font size) and "Muntakhab Asbaaq (selected lessons)" for the curated
+view. Card button/badge/metadata now say Juzwi Matn Reader + coverage
+instead of generic Open Reader / lesson count. Detail panel button was
+already wired and remains. Manifest/toc/chunks verified present under
+apps/web/public/data/library/v1/ (Next serves /data/...; only rewrite
+is /api/v1/*, no conflict); fetch is lazy on reader mount, error state
+honest with retry. Badge counts on library page now read single-source
+constants from lib/content-counts.ts (identical server/client) instead
+of a chapter-map reduce that could hydrate stale 99 vs 98.
+Files: LibraryReaderModal.tsx, LibraryBookCard.tsx, pages/library.tsx.
+Bun transpile pass; read-back confirm. Restart + live check baqi.
