@@ -59,7 +59,7 @@ export const allApps: NavigationItem[] = [
   ...ahkamItems,
   { title: 'Canonical Evidence Explorer', titleUrdu: 'کتبِ معتبرہ سے تلاش و رہنمائی', titleArabic: 'البحث في الأدلة المعتمدة', titleRoman: 'Ask Scholar / Kitabon se Khoj', href: '/ask', icon: '✎' },
   { title: 'Security & Trust Vault', titleUrdu: 'پرائیویسی و امانت سینٹر', titleArabic: 'خزانة الأمان والخصوصية', titleRoman: 'Privacy & Security Center', href: '/privacy', icon: '⬡' },
-  { title: 'Plans, Billing & Workspaces', titleUrdu: 'پلانز، بلنگ اور ورک اسپیس', titleArabic: 'الباقات والفوترة ومساحات العمل', titleRoman: 'Plans, Billing & Workspaces', href: '/pricing', icon: '▭' },
+  { title: 'Free as Sadaqah Jariyah', titleUrdu: 'صدقہ جاریہ — بالکل مفت', titleArabic: 'صدقة جارية — مجاناً بالكامل', titleRoman: 'Sadaqah Jariyah — Bilkul Muft', href: '/pricing', icon: '▭' },
   { title: 'System Settings Control Center', titleUrdu: 'مرکزی ترتیبات', titleArabic: 'مركز الإعدادات الشامل', titleRoman: 'Settings & Preferences', href: '/settings', icon: '⚙' },
   { title: 'About & Methodology', titleUrdu: 'تعارف و منہج عمل', titleArabic: 'عن المنظومة والمنهج الشرعي', titleRoman: 'About AMAL OS (Hamara Maqsad)', href: '/about', icon: '☾' },
 ];

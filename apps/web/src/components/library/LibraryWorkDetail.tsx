@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { CanonicalEditionRecord } from '@amal/evidence';
 import { AmalTheme } from '@amal/ui';
 import { getBookChapters, getExternalSourceUrl, getLocalPdfForWork, getBookContentState, BOOK_CONTENT_STATE_LABEL } from '../../lib/classical-chapters-data';
@@ -6,6 +6,8 @@ import { getCanonicalBookProfile } from '../../data/canonical-book-introductions
 import { getBookIntroduction } from '../../data/book-introductions';
 import { useLanguage } from '../../context/LanguageContext';
 import { externalLinkLabels } from '../../lib/external-link-label';
+import { getFullTextBook } from '../../lib/fulltext-manifest';
+import { FullTextReader } from './FullTextReader';
 
 interface LibraryWorkDetailProps {
   selectedWork: CanonicalEditionRecord | null;
@@ -34,6 +36,10 @@ export function LibraryWorkDetail({
   onOpenReader,
 }: LibraryWorkDetailProps) {
   const { t, isUrdu, isArabic, language } = useLanguage();
+  const [showFullText, setShowFullText] = useState(false);
+  useEffect(() => {
+    setShowFullText(false);
+  }, [selectedWork?.work_id]);
 
   if (!selectedWork) {
     return (
@@ -80,6 +86,7 @@ export function LibraryWorkDetail({
   const externalSource = getExternalSourceUrl(selectedWork.work_id);
   const localPdf = getLocalPdfForWork(selectedWork.work_id);
   const contentState = getBookContentState(selectedWork.work_id);
+  const fullTextBook = getFullTextBook(selectedWork.work_id);
   const bookProfile = getCanonicalBookProfile(selectedWork.work_id);
 
   return (
@@ -143,6 +150,43 @@ export function LibraryWorkDetail({
 
       {/* PRIMARY ACTION BUTTONS: READ IN-APP */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {fullTextBook && (
+          <>
+            <button
+              onClick={() => setShowFullText((v) => !v)}
+              style={{
+                width: '100%',
+                padding: '14px 20px',
+                borderRadius: 10,
+                backgroundColor: '#0F766E',
+                color: '#FFFFFF',
+                border: 'none',
+                fontWeight: 700,
+                fontSize: 15,
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 10,
+                boxShadow: '0 4px 6px -1px rgba(15, 118, 110, 0.25)',
+              }}
+            >
+              <span>📚</span>
+              <span>
+                {fullTextBook.badge === 'MUKAMMAL_MATN'
+                  ? t(`Read Mukammal Matn — ${selectedWork.title_transliterated}`, `مکمل متن پڑھیں — ${selectedWork.title_arabic}`, `اقرأ النص الكامل — ${selectedWork.title_arabic}`, `Mukammal Matn parhein — ${selectedWork.title_transliterated}`)
+                  : t(`Read Juzwi Matn (${fullTextBook.coverageLabel}, ${fullTextBook.coveragePct}%) — ${selectedWork.title_transliterated}`, `جزوی متن پڑھیں (جلد ۱ مکمل) — ${selectedWork.title_arabic}`, `اقرأ النص الجزئي (المجلد الأول كامل) — ${selectedWork.title_arabic}`, `Juzwi Matn parhein (${fullTextBook.coverageLabel}, ${fullTextBook.coveragePct}%) — ${selectedWork.title_transliterated}`)}
+              </span>
+            </button>
+            {showFullText && (
+              <FullTextReader
+                workId={selectedWork.work_id}
+                title={selectedWork.title_transliterated}
+                onClose={() => setShowFullText(false)}
+              />
+            )}
+          </>
+        )}
         <button
           onClick={onOpenReader}
           style={{
@@ -169,7 +213,7 @@ export function LibraryWorkDetail({
               : localPdf
               ? t(`Read Muntakhab Asbaaq & Bundled PDF — ${selectedWork.title_transliterated}`, `مطالعہ شروع کریں: منتخب اسباق و شامل PDF — ${selectedWork.title_arabic}`, `بدء القراءة: دروس مختارة ونسخة PDF مرفقة — ${selectedWork.title_arabic}`, `Mutala shuru karein: Muntakhab asbaaq o bundled PDF — ${selectedWork.title_transliterated}`)
               : hasSelectedInAppChapters
-              ? t(`Read Curated Lessons — ${selectedWork.title_transliterated}`, `مطالعہ شروع کریں: منتخب اسباق و ماخذ — ${selectedWork.title_arabic}`, `قراءة الفصول المختارة — ${selectedWork.title_arabic}`, `Mutala shuru karein: Muntakhab asbaaq — ${selectedWork.title_transliterated}`)
+              ? t(`Read Muntakhab Asbaaq (selected lessons) — ${selectedWork.title_transliterated}`, `مطالعہ شروع کریں: منتخب اسباق و ماخذ — ${selectedWork.title_arabic}`, `قراءة الفصول المختارة — ${selectedWork.title_arabic}`, `Mutala shuru karein: Muntakhab asbaaq — ${selectedWork.title_transliterated}`)
               : t(`Sirf Taaruf — muntakhab asbaaq jald — ${selectedWork.title_transliterated}`, `صرف تعارف — منتخب اسباق جلد — ${selectedWork.title_arabic}`, `تعريف فقط — دروس مختارة قريباً — ${selectedWork.title_arabic}`, `Sirf Taaruf — muntakhab asbaaq jald — ${selectedWork.title_transliterated}`)}
           </span>
         </button>

@@ -99,8 +99,8 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
             <span
               style={{
                 fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 6,
-                backgroundColor: contentState === 'MUKAMMAL_MATN' ? '#DCFCE7' : contentState === 'MUNTAKHAB_ASBAAQ' ? '#FEF3C7' : '#F1F5F9',
-                color: contentState === 'MUKAMMAL_MATN' ? '#166534' : contentState === 'MUNTAKHAB_ASBAAQ' ? '#92400E' : '#475569',
+                backgroundColor: contentState === 'MUKAMMAL_MATN' ? '#DCFCE7' : contentState === 'JUZWI_MATN' ? '#CCFBF1' : contentState === 'MUNTAKHAB_ASBAAQ' ? '#FEF3C7' : '#F1F5F9',
+                color: contentState === 'MUKAMMAL_MATN' ? '#166534' : contentState === 'JUZWI_MATN' ? '#115E59' : contentState === 'MUNTAKHAB_ASBAAQ' ? '#92400E' : '#475569',
               }}
             >
               {BOOK_CONTENT_STATE_LABEL[contentState]}

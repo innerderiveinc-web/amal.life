@@ -43,7 +43,12 @@ export const FooterBottomBar: React.FC<FooterBottomBarProps> = () => {
           </span>
         </div>
         <div style={{ fontSize: 11, color: '#CBD5E1', marginTop: 2, lineHeight: 1.6, overflowWrap: 'break-word', maxWidth: 720 }}>
-          Crafted &amp; Stewarded by Qsura India Pvt Ltd · Founder &amp; Chief Architect: Dr. Irfan Ashraf · Sadaqah Jariyah Lil-Ummah · Core features free and ad-free; optional paid plans available
+          {t(
+            'Crafted & Stewarded by Qsura India Pvt Ltd · Founder & Chief Architect: Dr. Irfan Ashraf · Sadaqah Jariyah Lil-Ummah · Completely free as sadaqah jariyah — no paid plans, no paywall',
+            'قصورہ انڈیا پرائیویٹ لمیٹڈ کی نگرانی میں · بانی و چیف آرکیٹیکٹ: ڈاکٹر عرفان اشرف · صدقہ جاریہ برائے امت · صدقہ جاریہ کے طور پر بالکل مفت — کوئی ادا شدہ پلان نہیں',
+            'بإشراف قصورة إنديا · المؤسس والمهندس الرئيسي: د. عرفان أشرف · صدقة جارية للأمة · مجاني بالكامل صدقةً جارية — لا خطط مدفوعة',
+            'Qsura India Pvt Ltd ki nigrani mein · Bani wa Chief Architect: Dr. Irfan Ashraf · Sadaqah Jariyah Lil-Ummah · Sadaqah jariyah ke tor par bilkul muft — koi paid plan nahi'
+          )}
         </div>
       </div>
 

@@ -216,3 +216,11 @@ jawab sirah matn se aayega, khaali nahi.
 - OCR text baghair proofread sample ke "mukammal" nahi kahlayega.
 - Roman Urdu tarjuma machine se bhar kar curated nahi kahlayega.
 - Mobile app is plan se bahar hai (alag codebase, baad mein).
+
+## 10. Pilot status (2026-12-30)
+Faisla: apna material + public domain, app/library sadaqah jariyah muft
+(paid plans UI se hataye). Pilot report: docs/PILOT_REPORT_2026-12-30.md.
+Madarij Vol.1 Juzwi Matn ship (105 chapters, 406 segments, 71,750 alfaaz,
+verify PASS). Baqi 6 pilot kitabein scanned/garbled OCR ki wajah se
+Muntakhab Asbaaq hi raheen — Urdu nastaliq OCR quality naqabil-e-qabool
+thi, garbled matn ship nahi kiya. Arba'in ka PDF folder mein nahi tha.

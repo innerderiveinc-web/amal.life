@@ -58,10 +58,10 @@ export const AboutStewardshipSection: React.FC = () => {
         </div>
         <p style={{ fontSize: 14, color: '#4B5563', lineHeight: 1.7, margin: 0 }}>
           {t(
-            'Qsura India Pvt Ltd aims to keep AMAL OS ad-free and free of data selling, grounded in the consensus of Sawad al-A\'zam. Core features are free to use; optional paid plans may be offered for extra services such as workspaces, and any change to pricing will be shown on the pricing page before you pay anything.',
-            'قصورہ انڈیا پرائیویٹ لمیٹڈ عہد کرتا ہے کہ امل او ایس ہمیشہ کمرشل اشتہارات اور ٹریکنگ سے پاک رہے گا، سوادِ اعظم کے متفقہ اصولوں پر قائم رہے گا، اور اس کے حسابی انجن بارگاہِ الٰہی میں خدمت کے لیے وقف رہیں گے۔',
-            'تلتزم شركة قصورة بأن يظل نظام أمل خالياً تماماً من الإعلانات والتتبع التجاري، مؤصلاً على منهج السواد الأعظم، ومحفوظاً من التشويه الآلي، وقفاً في خدمة عبادة الله تعالى.',
-            'Qsura India Pvt Ltd ki koshish hai ke AMAL OS ad-free rahe aur data na becha jaye. Bunyadi sahulatein free hain; kuch extra services ke liye optional paid plans ho sakte hain, aur qeemat mein koi tabdeeli pricing page par pehle dikhai jayegi.'
+            'Qsura India Pvt Ltd keeps AMAL OS ad-free and free of data selling, grounded in the consensus of Sawad al-A\'zam. The whole app and its library are completely free as sadaqah jariyah — there are no paid plans and no paywall, and it is not run to earn money. A voluntary sadaqah may support its upkeep, but it is never a condition for use.',
+            'قصورہ انڈیا پرائیویٹ لمیٹڈ امل او ایس کو اشتہارات اور ڈیٹا فروخت سے پاک رکھتا ہے، سوادِ اعظم کے متفقہ اصولوں پر قائم۔ پوری ایپ اور اس کا کتب خانہ صدقہ جاریہ کے طور پر بالکل مفت ہے — کوئی ادا شدہ پلان نہیں، اور یہ کمائی کے لیے نہیں چلایا جاتا۔ رضاکارانہ صدقہ اس کی دیکھ بھال میں مدد کر سکتا ہے، مگر استعمال کی شرط کبھی نہیں۔',
+            'تحافظ قصورة إنديا على أمل خالياً من الإعلانات وبيع البيانات، مؤصلاً على منهج السواد الأعظم. التطبيق كاملاً ومكتبته مجانيان بالكامل صدقةً جارية — لا خطط مدفوعة ولا حاجز دفع، ولا يُدار لكسب المال. قد تدعم الصدقة الطوعية صيانته، لكنها ليست شرطاً للاستخدام أبداً.',
+            'Qsura India Pvt Ltd AMAL OS ko ad-free rakhta hai aur data nahi bechta. Poori app aur is ki library sadaqah jariyah ke tor par bilkul muft hai — koi paid plan nahi, koi paywall nahi, aur yeh kamai ke liye nahi chalaya jata. Razakarana sadaqah is ki dekh-bhal mein madad kar sakta hai, magar istemal ki shart kabhi nahi.'
           )}
         </p>
       </section>

@@ -26,8 +26,8 @@ export const CATALOGUE_WORK_IDS: string[] = [
 /**
  * Badge counts derived from data (catalogue IDs intersected with the
  * chapter map, so the non-catalogue CANON-FIQ-002 duplicate file
- * never inflates them): 1 Mukammal / 99 Muntakhab / 67 Sirf Taaruf
- * at 2026-12-29 (after 23 candidate additions). Lightweight surfaces
+ * never inflates them): 1 Mukammal / 1 Juzwi (Madarij Jild 1 pilot)
+ * / 98 Muntakhab / 67 Sirf Taaruf = 167 at 2026-12-30. Lightweight surfaces
  * use the matching constants in './content-counts'.
  */
 export const LIBRARY_CONTENT_STATE_COUNTS =

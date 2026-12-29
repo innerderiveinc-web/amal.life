@@ -5,7 +5,7 @@ import { Navigation } from '../components/Navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { AmalTheme } from '@amal/ui';
 
-type TermsSection = 'OVERVIEW' | 'DISCLAIMER' | 'ADAB' | 'IP' | 'PRICING' | 'LIABILITY';
+type TermsSection = 'OVERVIEW' | 'DISCLAIMER' | 'ADAB' | 'IP' | 'FREE' | 'LIABILITY';
 
 export default function TermsPage() {
   const { t } = useLanguage();
@@ -15,7 +15,7 @@ export default function TermsPage() {
     <div style={{ backgroundColor: '#F8F9FA', minHeight: '100vh', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <Head>
         <title>Terms of Service & Spiritual Adab | AMAL OS</title>
-        <meta name="description" content="AMAL OS Terms of Service: educational use, non-fatwa disclaimer, acceptable use, pricing and accounts, and limitation of liability." />
+        <meta name="description" content="AMAL OS Terms of Service: educational use, non-fatwa disclaimer, acceptable use, free service and accounts, and limitation of liability." />
       </Head>
 
       <Navigation />
@@ -28,7 +28,7 @@ export default function TermsPage() {
               {t('TERMS OF SERVICE', 'شرائطِ استعمال', 'شروط الخدمة', 'TERMS OF SERVICE')}
             </span>
             <span style={{ fontSize: 11, backgroundColor: '#D1FAE5', color: '#065F46', padding: '2px 8px', borderRadius: 12, fontWeight: 700 }}>
-              {t('Last updated: 29 December 2026', 'آخری تازہ کاری: 29 دسمبر 2026', 'آخر تحديث: 29 ديسمبر 2026', 'Last updated: 29 December 2026')}
+              {t('Last updated: 30 December 2026', 'آخری تازہ کاری: 30 دسمبر 2026', 'آخر تحديث: 30 ديسمبر 2026', 'Last updated: 30 December 2026')}
             </span>
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 800, color: '#1B4332', margin: '0 0 10px' }}>
@@ -53,7 +53,7 @@ export default function TermsPage() {
             { id: 'DISCLAIMER', label: t('2. Non-Fatwa & Shar\'i Disclaimer', '۲. شرعی تنبیہ و عدمِ فتویٰ', '٢. إخلاء المسؤولية الفقهية', '2. Shar\'i Tanbeeh o Adam-e-Fatwa') },
             { id: 'ADAB', label: t('3. Sacred Decorum (Adab)', '۳. ادب و احترامِ شعائر', '٣. الآداب الشرعية', '3. Adab o Ehtiram') },
             { id: 'IP', label: t('4. Copyright & Waqf Charter', '۴. حقوقِ ملکیت و وقف', '٤. ميثاق حقوق الملكية والوقف', '4. Huqooq o Waqf Charter') },
-            { id: 'PRICING', label: t('5. Pricing & Accounts', '۵. قیمتیں اور اکاؤنٹ', '٥. الأسعار والحسابات', '5. Qeematein aur Account') },
+            { id: 'FREE', label: t('5. Free Service & Accounts', '۵. مفت خدمت اور اکاؤنٹ', '٥. الخدمة المجانية والحسابات', '5. Muft Khidmat aur Account') },
             { id: 'LIABILITY', label: t('6. Limitation of Liability', '۶. تحدیدِ ذمہ داری', '٦. حدود المسؤولية القانونية', '6. Limitation of Liability') },
           ].map((tab) => (
             <button
@@ -161,21 +161,20 @@ export default function TermsPage() {
           {/* Section 5 */}
           <section style={{ marginBottom: 40 }}>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: '#111827', marginBottom: 14 }}>
-              5. Pricing, accounts and changes
+              5. Free service, accounts and changes
             </h2>
             <ul style={{ fontSize: 14, color: '#374151', lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
               <li>
-                <strong>Free core, optional paid plans.</strong> Core features such as
-                Quran reading, prayer times, Qibla and tasbih are free to use today.
-                AMAL OS is <strong>not</strong> promised free of charge forever for
-                every feature: optional paid plans may be offered for extra services
-                such as cloud sync, family circles and mosque or madrasah workspaces.
-                Current prices, if any, are shown on the{' '}
+                <strong>Completely free as sadaqah jariyah.</strong> The whole
+                AMAL OS app and its library are free for everyone. There are no
+                paid plans, no subscription and no paywall, and AMAL OS is not
+                run to earn money. A voluntary sadaqah may support its upkeep,
+                but it is never a condition for using the app or the library;
+                sadaqah details, when ready, will be shown on the{' '}
                 <Link href="/pricing" style={{ color: '#1B4332', fontWeight: 700 }}>
-                  pricing page
-                </Link>{' '}
-                before you subscribe, and you will not be charged without choosing a
-                paid plan.
+                  free service page
+                </Link>
+                . Until then, no payment is collected there.
               </li>
               <li>
                 <strong>Accounts.</strong> If you create an account, keep your
@@ -188,11 +187,10 @@ export default function TermsPage() {
                 .
               </li>
               <li>
-                <strong>Changes.</strong> Features, prices and these terms may change.
-                Material changes will be shown here with a new “Last updated” date,
-                and price changes will apply only from the next billing period for
-                existing subscribers. Continuing to use AMAL OS after a change means
-                you accept the updated terms.
+                <strong>Changes.</strong> Features and these terms may change.
+                Material changes will be shown here with a new “Last updated” date.
+                Continuing to use AMAL OS after a change means you accept the
+                updated terms.
               </li>
             </ul>
           </section>

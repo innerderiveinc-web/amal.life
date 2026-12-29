@@ -13,6 +13,7 @@ import { ClassicalBookWithChapters, ClassicalChapter, LocalPdfRecord } from './c
 export { CLASSICAL_BOOKS_CHAPTERS } from './chapters';
 import { CLASSICAL_BOOKS_CHAPTERS } from './chapters';
 import { sanitizeBookChapters } from './chapter-sanitize';
+import { FULLTEXT_BOOKS } from '../lib/fulltext-manifest';
 
 /**
  * Exact-ID chapter lookup only (2026-12-29 trust fix).
@@ -33,13 +34,24 @@ export function getBookChapters(
 }
 
 /** Honest per-book content state for badges. */
-export type BookContentState = 'MUKAMMAL_MATN' | 'MUNTAKHAB_ASBAAQ' | 'SIRF_TAARUF';
+export type BookContentState =
+  | 'MUKAMMAL_MATN'
+  | 'JUZWI_MATN'
+  | 'MUNTAKHAB_ASBAAQ'
+  | 'SIRF_TAARUF';
 export function getBookContentState(workId: string): BookContentState {
   if (workId === 'CANON-QUR-001') return 'MUKAMMAL_MATN'; // 114 surahs in Quran reader
+  // Real full text placed as lazy JSON (lib/fulltext-manifest.ts);
+  // pilot: CANON-SIR-MADARIJ, Juzwi Matn, Jild 1 ~99%.
+  const fullText = FULLTEXT_BOOKS[workId];
+  if (fullText) return fullText.badge;
   return CLASSICAL_BOOKS_CHAPTERS[workId] ? 'MUNTAKHAB_ASBAAQ' : 'SIRF_TAARUF';
 }
 export const BOOK_CONTENT_STATE_LABEL: Record<BookContentState, string> = {
   MUKAMMAL_MATN: 'Mukammal Matn',
+  // Pilot-specific scope label; generalise when a second Juzwi book lands
+  // (per-book scope lives in FULLTEXT_BOOKS[].coverageLabel).
+  JUZWI_MATN: 'Juzwi Matn (Jild 1 mukammal)',
   MUNTAKHAB_ASBAAQ: 'Muntakhab Asbaaq',
   SIRF_TAARUF: 'Sirf Taaruf — muntakhab asbaaq jald',
 };
@@ -67,26 +79,30 @@ export const BOOK_CHAPTER_COUNTS: Record<string, number> = Object.fromEntries(
 
 /**
  * Badge counts derived from data for a given catalogue ID list.
- * Measured 2026-12-29; after 23 candidate additions the catalogue is 167 entries (1/99/67):
- * 1 Mukammal / 99 Muntakhab / 67 Sirf Taaruf (44 + 23 candidates).
+ * Catalogue is 167 entries; with the Madarij Vol. 1 full-text pilot
+ * (2026-12-30) the split is 1 Mukammal / 1 Juzwi / 98 Muntakhab /
+ * 67 Sirf Taaruf (44 + 23 candidates) = 167.
  * (The former 100/43 claim counted CANON-FIQ-002, not in catalogue.)
  */
 export function getBookContentStateCounts(catalogueIds: string[]): {
   mukammal: number;
+  juzwi: number;
   muntakhab: number;
   sirfTaaruf: number;
   total: number;
 } {
   let mukammal = 0;
+  let juzwi = 0;
   let muntakhab = 0;
   let sirfTaaruf = 0;
   for (const id of catalogueIds) {
     const state = getBookContentState(id);
     if (state === 'MUKAMMAL_MATN') mukammal += 1;
+    else if (state === 'JUZWI_MATN') juzwi += 1;
     else if (state === 'MUNTAKHAB_ASBAAQ') muntakhab += 1;
     else sirfTaaruf += 1;
   }
-  return { mukammal, muntakhab, sirfTaaruf, total: catalogueIds.length };
+  return { mukammal, juzwi, muntakhab, sirfTaaruf, total: catalogueIds.length };
 }
 
 const runtimeChaptersCache = new Map<string, ClassicalBookWithChapters>();

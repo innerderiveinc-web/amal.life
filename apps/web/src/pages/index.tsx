@@ -121,7 +121,7 @@ export default function Home() {
       <Head>
         <title>{t('AMAL OS by Qsura India Pvt Ltd — From Niyyah to Amal', 'امل آپریٹنگ سسٹم — نیت سے عمل تک', 'نظام أمل — من النية إلى العمل', 'Amal OS — Niyyah se Amal tak')}</title>
         <meta name="author" content="Qsura India Pvt Ltd" />
-        <meta name="description" content="AMAL OS by Qsura India Pvt Ltd: Prayer times, Quran, adhkar and a classical library with named sources. Core features are free and ad-free; optional paid plans are available. Educational only — not a fatwa service." />
+        <meta name="description" content="AMAL OS by Qsura India Pvt Ltd: Prayer times, Quran, adhkar and a classical library with named sources. The whole app and library are completely free as sadaqah jariyah, with no paid plans and no paywall. Educational only — not a fatwa service." />
       </Head>
       <Navigation />
 
@@ -150,6 +150,17 @@ export default function Home() {
               {t('Classical Library', 'کلاسیکی کتب خانہ', 'المكتبة التراثية', 'Classical Kutub Khana')}
             </Link>
           </div>
+          <p style={{ margin: '14px 0 0', fontSize: 13.5, color: '#065F46', fontWeight: 700, lineHeight: 1.6 }}>
+            {t(
+              'AMAL OS and its library are completely free as sadaqah jariyah — no paid plans, no paywall. Readers are requested to remember it in their duas.',
+              'امل او ایس اور اس کا کتب خانہ صدقہ جاریہ کے طور پر بالکل مفت ہے — کوئی ادا شدہ پلان نہیں، کوئی پے وال نہیں۔ پڑھنے والوں سے دعا کی درخواست ہے۔',
+              'أمل ومكتبته مجانيان بالكامل صدقةً جارية — لا خطط مدفوعة ولا حاجز دفع. نرجو من القرّاء الدعاء.',
+              'AMAL OS aur is ki library sadaqah jariyah ke tor par bilkul muft hai — koi paid plan nahi, koi paywall nahi. Parhne walon se dua ki darkhwast hai.'
+            )}{' '}
+            <Link href="/pricing" style={{ color: '#065F46', textDecoration: 'underline' }}>
+              {t('Learn more', 'مزید جانیں', 'اعرف المزيد', 'Mazeed janein')}
+            </Link>
+          </p>
         </section>
 
         {isNight && (

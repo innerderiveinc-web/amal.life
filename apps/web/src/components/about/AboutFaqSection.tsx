@@ -52,8 +52,8 @@ export const AMAL_FAQS: FaqItem[] = [
     q: 'Why are there no advertisements, and what data leaves my device?',
     qUrdu: 'اس ایپ میں اشتہارات اور ٹریکنگ کیوں نہیں ہے؟',
     qRoman: 'Is app mein ishtiharat aur tracking kyun nahi hai?',
-    a: 'Worship and private reflections are a trust (Amanah), so AMAL OS carries no advertising and does not sell your data. Most personal data stays in your browser on this device. A few features do contact a server: live gold/silver rates for the Zakat calculator, downloading a Surah, and — if you sign in — account, sync and billing. The Privacy Policy lists each case and what is sent.',
-    aRoman: 'Ibadat aur niji muhasabah ek amanat hai, is liye AMAL OS mein koi ishtihar nahi aur aap ka data becha nahi jata. Zyada tar zaati data isi device ke browser mein rehta hai. Kuch features server se rabta karte hain: Zakat calculator ke liye sone-chandi ke live rate, Surah download karna, aur — agar aap sign in karein — account, sync aur billing. Privacy Policy mein har soorat aur bheji jane wali maloomat darj hai.',
+    a: 'Worship and private reflections are a trust (Amanah), so AMAL OS carries no advertising and does not sell your data. Most personal data stays in your browser on this device. A few features do contact a server: live gold/silver rates for the Zakat calculator, downloading a Surah, and — if you sign in — account and sync. The Privacy Policy lists each case and what is sent.',
+    aRoman: 'Ibadat aur niji muhasabah ek amanat hai, is liye AMAL OS mein koi ishtihar nahi aur aap ka data becha nahi jata. Zyada tar zaati data isi device ke browser mein rehta hai. Kuch features server se rabta karte hain: Zakat calculator ke liye sone-chandi ke live rate, Surah download karna, aur — agar aap sign in karein — account aur sync. Privacy Policy mein har soorat aur bheji jane wali maloomat darj hai.',
   },
   {
     q: 'Can people outside India use this globally?',

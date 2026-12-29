@@ -1,0 +1,52 @@
+# AMAL Full-Text Pilot — Report (2026-12-30)
+
+Faisla: apna material + public domain, library/app sadaqah jariyah muft.
+Paid plans UI se hataye gaye (pricing page ab free/sadaqah page hai,
+donation details "jald", koi fake payment nahi). Backend billing code
+code mein baqi hai, UI se unpublished hai.
+
+## Per-book natija (measured)
+| Kitab | Source file | Safhaat | Method | Coverage | Segments | Badge |
+|---|---|---|---|---|---|---|
+| Madarij Vol.1 (English) | MADARIJUN NUBUWWAT VOLUME ONE.pdf | 333 | born-digital text | 99% (Vol.1; baqi jildain nahi) | 406, 71,750 alfaaz, 105 chapters | Juzwi Matn |
+| Arba'in Nawawi | PDF folder mein nahi; maujooda excerpt 8 chapters | — | existing excerpt | muntakhab | — | Muntakhab Asbaaq |
+| Hisn al-Muslim | fortress_of_the_muslim.pdf | 57 | garbled layer + OCR sample | OCR Arabic mein ghaltiyan | — | Muntakhab Asbaaq (full text nahi ship) |
+| Hamare Huzoor | Hamare Huzoor...pdf | 86 | scanned, text layer 0 | Urdu OCR naqabil-e-qabool | — | Muntakhab Asbaaq |
+| 350 Sawal o Jawab | Seerat 350 PDF | 55 | scanned/visual-order layer | Urdu OCR kamzor | — | Muntakhab Asbaaq |
+| Sahaba ki Misali Biwiyan | Sahabah-Kiraam...pdf | 412 | scanned/visual-order | Urdu OCR kamzor | — | Muntakhab Asbaaq |
+| Muwatta jild 1 | Muwatta-1 PDF | 609 | scanned | Arabic OCR darmiyana, Urdu garbled | — | Muntakhab Asbaaq |
+
+OCR quality (Tesseract ara/urd, 300dpi sample pages): Urdu nastaliq
+output mein har satar mein ghaltiyan — garbled matn ship nahi kiya gaya.
+Agla qadam in kitabon ke liye behtar OCR (nastaliq model) ya manual
+proofreading hai; tab tak badge imaandar rahega.
+
+## Architecture ship hua
+- public/data/library/v1/manifest.json + CANON-SIR-MADARIJ/toc.json +
+  3 chunk JSON (≤180KB har ek, lazy fetch sirf khulne par).
+- FullTextReader: chapter tree, in-book search, bookmark/last-read,
+  font size, coverage/source/rights line, wrong-book guard.
+- Badge derived: 1 Mukammal / 1 Juzwi / 98 Muntakhab / 67 Sirf Taaruf = 167.
+- scripts/library-verify.mjs: Madarij data par PASS (406 segments,
+  hash match, 0 failures). Duplicate-hash fixture par FAIL test bhi pass.
+- Rights note: Madarij English tarjuma modern hai, manifest mein
+  RIGHTS_CONFIRMATION_PENDING darj hai; library muft sadaqah hai lekin
+  publisher permission ki tasdeeq baqi hai — ye Irfan ka faisla hai.
+
+## Sadaqah wording (exact)
+- Library (Roman): "Yeh library sadaqah jariyah ke tor par bilkul muft
+  hai — parhne walon se dua ki darkhwast hai." (EN/Urdu/Arabic bhi)
+- Pricing hero (Roman): "AMAL OS bilkul muft hai — sadaqah jariyah ke
+  tor par"; donation: "Sadaqah ki tafseelat jald yahin darj ki
+  jayengi, in shaa Allah. Tab tak is page par koi payment wasool nahi
+  ki ja rahi — barah-e-karam AMAL OS ke naam par mangne wale kisi
+  account ko raqam na bhejein."
+- Homepage/footer/nav/Terms/About/Privacy paid copy free wording se badli.
+
+## Restart + live check
+Desktop AMAL-Web-Restart.command chalayein, phir localhost:3005 par:
+1. /library — sadaqah note upar, counts 1/1/98/67, Madarij card Juzwi badge.
+2. Madarij kholein — "Juzwi Matn parhein" button, chapter tree, search
+   (maslan "Sacred Hair"), bookmark, font size.
+3. /pricing — koi plan card/price/Activate nahi, sadaqah note + jald.
+4. Homepage/footer — muft sadaqah note, nav mein "Sadaqah Jariyah — Bilkul Muft".

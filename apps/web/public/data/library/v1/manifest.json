@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "generated": "2026-12-30",
+ "books": [
+  {
+   "workId": "CANON-SIR-MADARIJ",
+   "badge": "JUZWI_MATN",
+   "coveragePct": 99,
+   "coverageNote": "Volume 1 mukammal (333 safhaat mein se 332 par matn); baqi jildain shamil nahi",
+   "sourceFile": "MADARIJUN NUBUWWAT VOLUME ONE.pdf",
+   "sourceSha256": "c224e505000fad6dfb0d9a526bf0f18bebb9d5f1f8f629ab761bd34044c0921e",
+   "edition": "English translation, Vol.1 (publisher details title page par; rights tasdeeq baqi — library sadaqah jariyah muft hai)",
+   "rights": "RIGHTS_CONFIRMATION_PENDING",
+   "method": "born-digital text extraction",
+   "segments": 406,
+   "words": 71750,
+   "textHash": "63430dd9d7f32611fd416126f7bfb6a70a0688286cab9337eaed4e374e27b8ec",
+   "tocUrl": "/data/library/v1/CANON-SIR-MADARIJ/toc.json"
+  }
+ ]
+}

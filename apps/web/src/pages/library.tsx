@@ -52,8 +52,8 @@ export const ALL_CANONICAL_WORKS: CanonicalEditionRecord[] = [
   ...WOMEN_CANONICAL_EDITIONS,
 ];
 // Badge counts derived from the actual data (single source: each
-// entry's content state), not hardcoded — measured 1 / 99 / 44 on
-// 2026-12-29. Lightweight surfaces use the matching constants in
+// entry's content state), not hardcoded — 1 Mukammal / 1 Juzwi /
+// 98 Muntakhab / 67 Sirf Taaruf = 167 at 2026-12-30. Lightweight surfaces use the matching constants in
 // lib/content-counts.ts.
 export const LIBRARY_BADGE_COUNTS = ALL_CANONICAL_WORKS.reduce(
   (acc, w) => {
@@ -61,7 +61,7 @@ export const LIBRARY_BADGE_COUNTS = ALL_CANONICAL_WORKS.reduce(
     acc[state] = (acc[state] ?? 0) + 1;
     return acc;
   },
-  { MUKAMMAL_MATN: 0, MUNTAKHAB_ASBAAQ: 0, SIRF_TAARUF: 0 } as Record<string, number>
+  { MUKAMMAL_MATN: 0, JUZWI_MATN: 0, MUNTAKHAB_ASBAAQ: 0, SIRF_TAARUF: 0 } as Record<string, number>
 );
 import { AyahWisdomModal } from '../components/AyahWisdomModal';
 import { showAmalToast } from '../components/Toast';
@@ -478,6 +478,16 @@ export default function LibraryPage() {
           </div>
         </div>
 
+        {/* Sadaqah jariyah note */}
+        <div style={{ backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 14, padding: '14px 18px', marginBottom: 16, color: '#92400E', fontSize: 14, fontWeight: 600, lineHeight: 1.65 }}>
+          {t(
+            'This library is completely free as sadaqah jariyah — readers are requested to remember it in their duas.',
+            'یہ کتب خانہ صدقہ جاریہ کے طور پر بالکل مفت ہے — پڑھنے والوں سے دعا کی درخواست ہے۔',
+            'هذه المكتبة مجانية بالكامل صدقةً جارية — نرجو من القرّاء الدعاء.',
+            'Yeh library sadaqah jariyah ke tor par bilkul muft hai — parhne walon se dua ki darkhwast hai.'
+          )}
+        </div>
+
         {/* Header Hero */}
         <header style={{
           backgroundColor: '#FFFFFF',
@@ -520,10 +530,10 @@ export default function LibraryPage() {
               </div>
               <p style={{ fontSize: 14, color: '#475569', maxWidth: 740, lineHeight: 1.6, margin: 0 }}>
                 {t(
-                  `Catalogue of ${ALL_CANONICAL_WORKS.length} entries across the sacred disciplines, each listed with its author and source. This is not ${ALL_CANONICAL_WORKS.length} complete books in-app: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (the Quran), ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq (selected lessons/summaries) and ${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (introduction only, no in-app text) — each card shows its badge and lesson count before you open it. External links are not AMAL-verified editions; search links are labelled as search. Profiles: ${SAHABIYYAT_COUNT_LABEL_EN}.`,
-                  `شرعی علوم پر ${ALL_CANONICAL_WORKS.length} کیٹلاگ اندراجات، ہر ایک مصنف و ماخذ کے ساتھ۔ یہ ${ALL_CANONICAL_WORKS.length} مکمل کتب ایپ میں نہیں ہیں: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (قرآن)، ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq اور ${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (ایپ میں متن نہیں) — ہر کارڈ پر بیج اور اسباق کی تعداد کھولنے سے پہلے درج ہے۔ بیرونی لنک AMAL سے تصدیق شدہ نسخے نہیں؛ تلاش کے لنک تلاش ہی لکھے ہیں۔ نقوش: ${SAHABIYYAT_COUNT_LABEL_URDU}۔`,
-                  `فهرس من ${ALL_CANONICAL_WORKS.length} إدراجاً عبر العلوم الشرعية، كل إدراج مع مؤلفه ومصدره. ليست ${ALL_CANONICAL_WORKS.length} كتاباً كاملاً في التطبيق: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (القرآن)، ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq و${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (تعريف فقط، لا نص في التطبيق). الروابط الخارجية ليست طبعات موثقة؛ روابط البحث مبيّنة كبحث. السير: ${SAHABIYYAT_COUNT_LABEL_ARABIC}.`,
-                  `Sharai uloom par ${ALL_CANONICAL_WORKS.length} catalogue entries, har ek musannif o makhaz ke sath. Yeh ${ALL_CANONICAL_WORKS.length} mukammal kitabein app mein nahi hain: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (Quran), ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq aur ${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (app mein matn nahi) — har card par badge aur asbaaq ki tadaad kholne se pehle darj hai. External links AMAL-verified editions nahi hain; search links par talash hi likha hai. Profiles: ${SAHABIYYAT_COUNT_LABEL_EN}.`
+                  `Catalogue of ${ALL_CANONICAL_WORKS.length} entries across the sacred disciplines, each listed with its author and source. This is not ${ALL_CANONICAL_WORKS.length} complete books in-app: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (the Quran), ${LIBRARY_BADGE_COUNTS.JUZWI_MATN} Juzwi Matn (Madarij an-Nubuwwah, Volume 1), ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq (selected lessons/summaries) and ${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (introduction only, no in-app text) — each card shows its badge and lesson count before you open it. External links are not AMAL-verified editions; search links are labelled as search. Profiles: ${SAHABIYYAT_COUNT_LABEL_EN}.`,
+                  `شرعی علوم پر ${ALL_CANONICAL_WORKS.length} کیٹلاگ اندراجات، ہر ایک مصنف و ماخذ کے ساتھ۔ یہ ${ALL_CANONICAL_WORKS.length} مکمل کتب ایپ میں نہیں ہیں: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (قرآن)، ${LIBRARY_BADGE_COUNTS.JUZWI_MATN} Juzwi Matn (مدارج النبوۃ جلد ۱)، ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq اور ${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (ایپ میں متن نہیں) — ہر کارڈ پر بیج اور اسباق کی تعداد کھولنے سے پہلے درج ہے۔ بیرونی لنک AMAL سے تصدیق شدہ نسخے نہیں؛ تلاش کے لنک تلاش ہی لکھے ہیں۔ نقوش: ${SAHABIYYAT_COUNT_LABEL_URDU}۔`,
+                  `فهرس من ${ALL_CANONICAL_WORKS.length} إدراجاً عبر العلوم الشرعية، كل إدراج مع مؤلفه ومصدره. ليست ${ALL_CANONICAL_WORKS.length} كتاباً كاملاً في التطبيق: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (القرآن)، ${LIBRARY_BADGE_COUNTS.JUZWI_MATN} Juzwi Matn (مدارج النبوة، المجلد الأول)، ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq و${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (تعريف فقط، لا نص في التطبيق). الروابط الخارجية ليست طبعات موثقة؛ روابط البحث مبيّنة كبحث. السير: ${SAHABIYYAT_COUNT_LABEL_ARABIC}.`,
+                  `Sharai uloom par ${ALL_CANONICAL_WORKS.length} catalogue entries, har ek musannif o makhaz ke sath. Yeh ${ALL_CANONICAL_WORKS.length} mukammal kitabein app mein nahi hain: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (Quran), ${LIBRARY_BADGE_COUNTS.JUZWI_MATN} Juzwi Matn (Madarij an-Nubuwwah, Jild 1), ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq aur ${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (app mein matn nahi) — har card par badge aur asbaaq ki tadaad kholne se pehle darj hai. External links AMAL-verified editions nahi hain; search links par talash hi likha hai. Profiles: ${SAHABIYYAT_COUNT_LABEL_EN}.`
                 )}
               </p>
             </div>

@@ -73,7 +73,7 @@ export default function PrivacyPage() {
     <div style={{ backgroundColor: '#F8F9FA', minHeight: '100vh', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <Head>
         <title>Privacy Policy | AMAL OS</title>
-        <meta name="description" content="AMAL OS Privacy Policy: what stays on your device, what contacts a server (live Zakat rates, Surah downloads, account and billing), and how to export or delete your data." />
+        <meta name="description" content="AMAL OS Privacy Policy: what stays on your device, what contacts a server (live Zakat rates, Surah downloads, account and sync), and how to export or delete your data." />
       </Head>
 
       <Navigation />
@@ -224,13 +224,12 @@ export default function PrivacyPage() {
                   or highly sensitive personal details into a search box.
                 </li>
                 <li>
-                  <strong>Account, sync, billing and workspaces (only if you sign in).</strong>{' '}
+                  <strong>Account, sync and workspaces (only if you sign in).</strong>{' '}
                   Registration and sign-in send your name, email and password to the
-                  AMAL OS backend; sync, subscription, invoice and workspace features
-                  send the related records to the same backend. Paid checkout, when
-                  enabled, redirects you to the payment provider shown at checkout
-                  (the current code supports Stripe); card details are entered with
-                  that provider, not stored in AMAL OS web.
+                  AMAL OS backend; sync and workspace features send the related
+                  records to the same backend. AMAL OS is completely free as
+                  sadaqah jariyah, with no paid plans and no checkout, so no
+                  payment or card details are collected in AMAL OS web.
                 </li>
                 <li>
                   <strong>Sharing.</strong> If you tap a share button, the text is
@@ -266,8 +265,8 @@ export default function PrivacyPage() {
               <p style={{ margin: 0 }}>
                 Data stored on your device is kept until you delete it or clear
                 browser storage — there is no automatic expiry. If you create an
-                account, account and billing records are kept while the account is
-                active and as needed for invoices and legal obligations. Exported
+                account, account records are kept while the account is active
+                and as needed for legal obligations. Exported
                 files and anything you share outside AMAL OS are under your control
                 and cannot be deleted by us.
               </p>

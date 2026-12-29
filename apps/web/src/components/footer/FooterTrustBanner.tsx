@@ -104,10 +104,10 @@ export const FooterTrustBanner: React.FC<FooterTrustBannerProps> = () => {
             />
             <span>
               {t(
-                'Sadaqah Jariyah Lil-Ummah · Sacred Public Trust',
+                'Sadaqah Jariyah Lil-Ummah · Completely free, no paid plans',
                 'وقف لوجہ اللہ تعالیٰ · صدقہ جاریہ برائے امت',
                 'وقف لوجه الله تعالى · صدقة جارية للأمة',
-                'Ummat ke liye Sadaqah Jariyah · Bunyadi sahulatein free, ads ke baghair'
+                'Ummat ke liye Sadaqah Jariyah · Poori app bilkul muft, ads ke baghair'
               )}
             </span>
           </div>

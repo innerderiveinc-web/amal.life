@@ -24,9 +24,11 @@
  *   (CANON-NIS-01 … CANON-NIS-21).
  * - Library total = 146 + 21 = 167 catalogue entries. This is NOT 167
  *   complete books in-app: 1 entry is Mukammal Matn (the Quran, 114
- *   Surahs), 99 are Muntakhab Asbaaq (selected lessons/summaries) and
- *   67 are Sirf Taaruf (introduction/metadata only; 44 + 23 candidates)
- *   — measured 2026-12-29. 1 + 99 + 67 = 167.
+ *   Surahs), 1 is Juzwi Matn (Madarij an-Nubuwwah Jild 1, ~99% of
+ *   Vol. 1, full-text pilot 2026-12-30), 98 are Muntakhab Asbaaq
+ *   (selected lessons/summaries) and 67 are Sirf Taaruf
+ *   (introduction/metadata only; 44 + 23 candidates).
+ *   1 + 1 + 98 + 67 = 167.
  *   Screens that import the data derive these from
  *   getBookContentState() per entry and must agree. Every book shows
  *   its content-state badge; never label the total "167 Kitabein"
@@ -53,11 +55,12 @@ export const LIBRARY_ENTRY_COUNT =
   MASTER_LIBRARY_ENTRY_COUNT + WOMEN_BOOK_COUNT; // 167 catalogue entries
 export const SISTERS_SHELF_ENTRY_COUNT = WOMEN_BOOK_COUNT; // 21
 export const MUKAMMAL_MATN_COUNT = 1;
-export const MUNTAKHAB_ASBAAQ_COUNT = 99;
+export const JUZWI_MATN_COUNT = 1;
+export const MUNTAKHAB_ASBAAQ_COUNT = 98;
 export const SIRF_TAARUF_COUNT = 67;
-/** e.g. "1 Mukammal Matn · 99 Muntakhab Asbaaq · 67 Sirf Taaruf" */
+/** e.g. "1 Mukammal Matn · 1 Juzwi Matn · 98 Muntakhab Asbaaq · 67 Sirf Taaruf" */
 export const LIBRARY_BADGE_BREAKDOWN_LABEL =
-  `${MUKAMMAL_MATN_COUNT} Mukammal Matn · ${MUNTAKHAB_ASBAAQ_COUNT} Muntakhab Asbaaq · ${SIRF_TAARUF_COUNT} Sirf Taaruf`;
+  `${MUKAMMAL_MATN_COUNT} Mukammal Matn · ${JUZWI_MATN_COUNT} Juzwi Matn · ${MUNTAKHAB_ASBAAQ_COUNT} Muntakhab Asbaaq · ${SIRF_TAARUF_COUNT} Sirf Taaruf`;
 export const SAHABIYYAT_ONLY_COUNT = 13;
 export const QURANI_MISAL_COUNT = 2;
 /** Total profiles (13 Sahabiyyat + 2 Qur'ani misalein). Do not label
