@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SanctuaryBook, SanctuaryBookChapter } from '../../lib/women-sanctuary-data';
 import { useLanguage } from '../../context/LanguageContext';
+import { externalLinkLabels } from '../../lib/external-link-label';
 
 export interface SistersBookIndexViewProps {
   isUrdu?: boolean;
@@ -25,6 +26,15 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
   onOpenSanad,
 }) => {
   const { language, t } = useLanguage();
+  const chapterCount = (((readingBook as any).coreChapters?.length ?? (readingBook as any).chapters?.length) ?? 0) as number;
+  const externalLabels = externalLinkLabels({
+    url: readingBook.onlineArchiveUrl,
+    name: (readingBook as any).onlineArchiveName,
+    verified: (readingBook as any).linkVerified ?? (readingBook as any).verified,
+    isSearch: (readingBook as any).isSearch,
+    kind: (readingBook as any).linkKind,
+  } as any);
+  const hasBundledPdf = !!readingBook.pdfUrl;
   const [activeTab, setActiveTab] = useState<'CHAPTERS' | 'FULL_PDF'>('CHAPTERS');
 
   return (
@@ -87,7 +97,7 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
                 transition: 'all 0.15s ease',
               }}
             >
-              📜 {t('Curated Chapters', 'منتخب ابواب', 'الأبواب المختارة', 'Muntakhab Abwaab')}
+              📜 {t(`Selected lessons (${chapterCount} asbaaq in-app)`, `منتخب اسباق (${chapterCount} اسباق ایپ میں)`, `دروس مختارة (${chapterCount} في التطبيق)`, `Muntakhab Abwaab (${chapterCount} asbaaq app mein)`)}
             </button>
             <button
               onClick={() => setActiveTab('FULL_PDF')}
@@ -103,7 +113,7 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
                 transition: 'all 0.15s ease',
               }}
             >
-              📑 {t('Full Book Edition', 'مکمل اصل کتاب', 'الكتاب الأصلي كاملاً', 'Mukammal Asal Kitab')}
+              📑 {hasBundledPdf ? t('Bundled PDF (check edition)', 'شامل PDF (نسخہ دیکھیں)', 'نسخة PDF مرفقة (تحقق من الطبعة)', 'Bundled PDF (nuskha dekhein)') : t(externalLabels.en, externalLabels.urdu, externalLabels.arabic, externalLabels.roman)}
             </button>
           </div>
 
@@ -127,7 +137,7 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
               }}
             >
               <span>↗</span>
-              <span>{t('Open Full Edition', 'نئی ونڈو میں مکمل نسخہ', 'فتح النسخة الكاملة', 'Nayi window mein mukammal nuskha')}</span>
+              <span>{hasBundledPdf ? t('Open bundled PDF', 'شامل PDF کھولیں', 'فتح نسخة PDF المرفقة', 'Bundled PDF kholein') : t(externalLabels.en, externalLabels.urdu, externalLabels.arabic, externalLabels.roman)}</span>
             </a>
           )}
 
@@ -217,10 +227,10 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
           </div>
           <div style={{ fontSize: 12.5, color: '#166534', lineHeight: 1.5 }}>
             {t(
-              'These chapters represent foundational instructional selections from this masterwork. For the complete unabridged original edition, tap the "Full Book Edition" tab above.',
-              'یہ ابواب اس شاہکار کتاب کے کلیدی تربیتی و فقہی مسائل کے جامع خلاصے ہیں۔ مکمل غیر محذوف کتاب مع تمام ابواب کے اصل نسخے کے لیے اوپر "مکمل اصل کتاب" کے ٹیب سے استفادہ فرمائیں۔',
-              'تمثل هذه الأبواب خلاصات تربوية وفقهية جوهرية من هذا المصنف الأصيل. للاطلاع على النسخة الكاملة، استخدم علامة التبويب أعلاه.',
-              'Yeh abwaab is shahkaar kitab ke kaleedi tarbiyati o fiqhi masail ke jaame khulasey hain. Mukammal kitab ke liye ooper Full Book tab dekhein.'
+              `These are ${chapterCount} selected lesson(s)/khulasa in-app — not the complete book. The tab above is a bundled PDF or an external link labelled honestly (search/unverified where applicable); check the edition yourself.`,
+              `یہ ${chapterCount} منتخب اسباق/خلاصہ ایپ میں ہیں — مکمل کتاب نہیں۔ اوپر کا ٹیب شامل PDF یا بیرونی لنک ہے جس پر تلاش/غیر تصدیق شدہ واضح لکھا ہے؛ نسخہ خود دیکھیں۔`,
+              `هذه ${chapterCount} دروس/خلاصات مختارة في التطبيق — ليست الكتاب الكامل. التبويب أعلاه نسخة PDF مرفقة أو رابط خارجي مبيّن كبحث/غير موثق؛ تحقق من الطبعة بنفسك.`,
+              `Yeh ${chapterCount} muntakhab asbaaq/khulasa app mein hain — mukammal kitab nahi. Ooper wala tab bundled PDF ya external link hai jis par talash/ghair-tasdeeq-shuda wazeh likha hai; nuskha khud dekhein.`
             )}
           </div>
         </div>
@@ -248,10 +258,10 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
               >
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 15, color: '#0F172A' }}>
-                    {((language === 'ur' || language === 'ar') ? readingBook.titleUrdu : readingBook.titleEnglish)} — {t('Complete Printed Edition', 'مکمل مطبوعہ نسخہ', 'النسخة المطبوعة الكاملة', 'Mukammal Matboo\'ah Nuskha')}
+                    {((language === 'ur' || language === 'ar') ? readingBook.titleUrdu : readingBook.titleEnglish)} — {t('Bundled PDF — check title page for edition/volume', 'شامل PDF — نسخہ/جلد سرورق سے دیکھیں', 'نسخة PDF مرفقة — تحقق من الطبعة/المجلد', 'Bundled PDF — nuskha/jild title page se dekhein')}
                   </div>
                   <div style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>
-                    {t('Author: ', 'مصنف: ', 'المؤلف: ', 'Musannif: ')}<strong>{(language === 'ur' || language === 'ar') ? readingBook.authorUrdu : readingBook.authorEnglish}</strong> • {t('Complete unabridged original book', 'مکمل غیر محذوف اصل کتاب', 'الكتاب الأصلي الكامل دون حذف', 'Mukammal ghair mahzoof asal kitab')}
+                    {t('Author: ', 'مصنف: ', 'المؤلف: ', 'Musannif: ')}<strong>{(language === 'ur' || language === 'ar') ? readingBook.authorUrdu : readingBook.authorEnglish}</strong> • {t('Bundled PDF — edition/volume as on its title page', 'شامل PDF — نسخہ/جلد اس کے سرورق کے مطابق', 'نسخة PDF مرفقة — الطبعة/المجلد حسب صفحة العنوان', 'Bundled PDF — nuskha/jild title page ke mutabiq')}
                   </div>
                 </div>
 
@@ -348,7 +358,7 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
               >
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 16, color: '#064E3B' }}>
-                    🏛️ {t('External Source Link (not AMAL-verified)', 'بیرونی ماخذ لنک (AMAL سے تصدیق شدہ نہیں)', 'رابط مصدر خارجي (غير موثق)', 'External Source Link (AMAL-verified nahi)')}
+                    🏛️ {t(externalLabels.en, externalLabels.urdu, externalLabels.arabic, externalLabels.roman)}
                   </div>
                   <div style={{ fontSize: 12.5, color: '#64748B', marginTop: 2 }}>
                     {t('Source: ', 'ماخذ: ', 'المصدر: ', 'Maakhaz: ')}<strong>{readingBook.onlineArchiveName || t('External site — specific edition not recorded', 'بیرونی سائٹ — مخصوص نسخہ درج نہیں', 'موقع خارجي — طبعة محددة غير مسجلة', 'External site — makhsoos nuskha darj nahi')}</strong>
@@ -374,7 +384,7 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
                     }}
                   >
                     <span>↗</span>
-                    <span>{t('Open External Link (new window)', 'بیرونی لنک کھولیں (نئی ونڈو)', 'فتح الرابط الخارجي', 'External Link Kholain')}</span>
+                    <span>{t(externalLabels.en, externalLabels.urdu, externalLabels.arabic, externalLabels.roman)} ↗</span>
                   </a>
                 </div>
               </div>
@@ -407,7 +417,7 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
             </div>
           ) : (
             <div style={{ padding: 20, textAlign: 'center', color: '#64748B' }}>
-              {t('Loading full edition...', 'مکمل نسخہ لوڈ ہو رہا ہے...', 'جاري تحميل النسخة الكاملة...', 'Mukammal nuskha load ho raha hai...')}
+              {t('Loading bundled PDF...', 'شامل PDF لوڈ ہو رہا ہے...', 'جاري تحميل نسخة PDF المرفقة...', 'Bundled PDF load ho raha hai...')}
             </div>
           )}
         </div>

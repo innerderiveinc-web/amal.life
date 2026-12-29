@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
 import { CLASSICAL_LIBRARY_BOOK_COUNT } from '../../lib/classical-library-count';
-import { WOMEN_BOOK_COUNT, SAHABIYYAT_COUNT } from '../../lib/content-counts';
+import { WOMEN_BOOK_COUNT, SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC, LIBRARY_BADGE_BREAKDOWN_LABEL } from '../../lib/content-counts';
 
 export const SacredPillarsMatrix: React.FC = () => {
   const { t, isUrdu, isArabic, isRomanUrdu } = useLanguage();
@@ -41,10 +41,10 @@ export const SacredPillarsMatrix: React.FC = () => {
       titleEnglish: 'Al-Quran & Sacred Knowledge',
       titleArabic: 'القرآن الكريم وعلوم السلف',
       titleRoman: 'Quran wa Uloom-e-Salaf',
-      subtitleUrdu: `۱۱۴ سورتیں، کنز الایمان، ۴ قراء آڈیو، تجوید و مخارج، اور ${CLASSICAL_LIBRARY_BOOK_COUNT} کیٹلاگ اندراجات (منتخب اسباق/صرف تعارف)`,
-      subtitleEnglish: `114 Surahs with Kanz-ul-Iman, 4 master reciters, word-by-word tajweed & a ${CLASSICAL_LIBRARY_BOOK_COUNT}-entry classical catalogue (muntakhab asbaaq / sirf taaruf).`,
-      subtitleArabic: `١١٤ سورة مع كنز الإيمان، ٤ قراء، أحكام التجويد، وفهرس تراثي (${CLASSICAL_LIBRARY_BOOK_COUNT} إدراجاً — دروس مختارة/تعريف فقط).`,
-      subtitleRoman: `114 Suratein, Kanz-ul-Iman, 4 Qurra audio, tajweed wa makharij, aur ${CLASSICAL_LIBRARY_BOOK_COUNT} catalogue entries (muntakhab asbaaq / sirf taaruf).`,
+      subtitleUrdu: `۱۱۴ سورتیں، کنز الایمان، ۴ قراء آڈیو، تجوید و مخارج، اور ${CLASSICAL_LIBRARY_BOOK_COUNT} کیٹلاگ اندراجات (${LIBRARY_BADGE_BREAKDOWN_LABEL})`,
+      subtitleEnglish: `114 Surahs with Kanz-ul-Iman, 4 master reciters, word-by-word tajweed & a ${CLASSICAL_LIBRARY_BOOK_COUNT}-entry classical catalogue (${LIBRARY_BADGE_BREAKDOWN_LABEL}).`,
+      subtitleArabic: `١١٤ سورة مع كنز الإيمان، ٤ قراء، أحكام التجويد، وفهرس تراثي (${CLASSICAL_LIBRARY_BOOK_COUNT} إدراجاً — ${LIBRARY_BADGE_BREAKDOWN_LABEL}).`,
+      subtitleRoman: `114 Suratein, Kanz-ul-Iman, 4 Qurra audio, tajweed wa makharij, aur ${CLASSICAL_LIBRARY_BOOK_COUNT} catalogue entries (${LIBRARY_BADGE_BREAKDOWN_LABEL}).`,
       color: '#1E40AF',
       bgLight: '#EFF6FF',
       borderLight: '#BFDBFE',
@@ -54,7 +54,7 @@ export const SacredPillarsMatrix: React.FC = () => {
         { labelUrdu: 'قرآنِ کریم', labelEn: 'Read Quran', labelAr: 'تلاوة القرآن', labelRoman: 'Quran Kareem', href: '/quran' },
         { labelUrdu: 'تجوید و مخارج', labelEn: 'Tajweed', labelAr: 'التجويد والمخارج', labelRoman: 'Tajweed wa Makharij', href: '/quran?tab=tajweed' },
         { labelUrdu: 'حکمت کارڈز', labelEn: 'Wisdom Cards', labelAr: 'بطاقات الحكمة', labelRoman: 'Hikmat Cards', href: '/wisdom' },
-        { labelUrdu: 'کتب خانہ', labelEn: 'Classical Canon', labelAr: 'المكتبة المعتمدة', labelRoman: 'Kutub Khana', href: '/library' },
+        { labelUrdu: 'کتب خانہ', labelEn: 'Classical Library', labelAr: 'المكتبة التراثية', labelRoman: 'Kutub Khana', href: '/library' },
         { labelUrdu: 'سیرت النبی ﷺ', labelEn: 'Living Sirah', labelAr: 'السيرة النبوية', labelRoman: 'Sirat-un-Nabi ﷺ', href: '/sirah' },
         { labelUrdu: 'درس نوٹس', labelEn: 'Dars Vault', labelAr: 'خزانة الدروس', labelRoman: 'Dars Notes Vault', href: '/vault' },
       ],
@@ -67,10 +67,10 @@ export const SacredPillarsMatrix: React.FC = () => {
       titleEnglish: 'Family & Sisters Sanctuary',
       titleArabic: 'الأسرة وواحة المرأة المسلمة',
       titleRoman: 'Khandan wa Gosha-e-Niswan',
-      subtitleUrdu: `${WOMEN_BOOK_COUNT} کتبِ نسواں، ${SAHABIYYAT_COUNT} جلیل القدر صحابیات، احکامِ طہارت، اور خاندانی معمولات`,
-      subtitleEnglish: `${WOMEN_BOOK_COUNT} women's books (muntakhab asbaaq / khulasa), ${SAHABIYYAT_COUNT} Sahabiyyat profiles, purity fiqh & family OS.`,
-      subtitleArabic: `${WOMEN_BOOK_COUNT} كتاباً، ${SAHABIYYAT_COUNT} صحابية جليلة، أحكام الطهارة والحيض، والتربية الأسرية.`,
-      subtitleRoman: `${WOMEN_BOOK_COUNT} kutub-e-niswan, ${SAHABIYYAT_COUNT} jaleel-ul-qadr sahabiyyat, ahkam-e-taharah, aur family tarbiyat.`,
+      subtitleUrdu: `${WOMEN_BOOK_COUNT} کتبِ نسواں، ${SAHABIYYAT_COUNT_LABEL_URDU}، احکامِ طہارت، اور خاندانی معمولات`,
+      subtitleEnglish: `${WOMEN_BOOK_COUNT} women's books (muntakhab asbaaq / khulasa), ${SAHABIYYAT_COUNT_LABEL_EN} profiles, purity fiqh & family OS.`,
+      subtitleArabic: `${WOMEN_BOOK_COUNT} كتاباً، ${SAHABIYYAT_COUNT_LABEL_ARABIC}، أحكام الطهارة والحيض، والتربية الأسرية.`,
+      subtitleRoman: `${WOMEN_BOOK_COUNT} kutub-e-niswan, ${SAHABIYYAT_COUNT_LABEL_EN}, ahkam-e-taharah, aur family tarbiyat.`,
       color: '#831843',
       bgLight: '#FFF1F2',
       borderLight: '#FECDD3',
@@ -79,7 +79,7 @@ export const SacredPillarsMatrix: React.FC = () => {
       links: [
         { labelUrdu: 'گوشۂ خواتین', labelEn: 'Sisters Sanctuary', labelAr: 'واحة المرأة', labelRoman: 'Gosha-e-Khawateen', href: '/sisters' },
         { labelUrdu: `${WOMEN_BOOK_COUNT} کتبِ نسواں`, labelEn: `${WOMEN_BOOK_COUNT} Books`, labelAr: `${WOMEN_BOOK_COUNT} كتاباً`, labelRoman: `${WOMEN_BOOK_COUNT} Kutub-e-Niswan`, href: '/sisters?tab=library' },
-        { labelUrdu: `${SAHABIYYAT_COUNT} صحابیات`, labelEn: `${SAHABIYYAT_COUNT} Sahabiyyat`, labelAr: `${SAHABIYYAT_COUNT} صحابية`, labelRoman: `${SAHABIYYAT_COUNT} Sahabiyyat`, href: '/sisters?tab=sahabiyyat' },
+        { labelUrdu: SAHABIYYAT_COUNT_LABEL_URDU, labelEn: SAHABIYYAT_COUNT_LABEL_EN, labelAr: SAHABIYYAT_COUNT_LABEL_ARABIC, labelRoman: SAHABIYYAT_COUNT_LABEL_EN, href: '/sisters?tab=sahabiyyat' },
         { labelUrdu: 'احکامِ طہارت', labelEn: 'Purity Fiqh', labelAr: 'أحكام الطهارة', labelRoman: 'Ahkam-e-Taharah', href: '/sisters?tab=fiqh' },
         { labelUrdu: 'ماؤں کی دعائیں', labelEn: 'Family Duas', labelAr: 'أدعية الأمهات', labelRoman: 'Maaon ki Duayein', href: '/sisters?tab=duas' },
         { labelUrdu: 'فیملی سرکل', labelEn: 'Family Circle', labelAr: 'دائرة الأسرة', labelRoman: 'Family Circle', href: '/family' },

@@ -8,6 +8,7 @@ import {
 import { getCanonicalBookProfile } from '../../data/canonical-book-introductions';
 import { UniversalCardPayload } from '../cards/UniversalContentShareModal';
 import { useLanguage } from '../../context/LanguageContext';
+import { externalLinkLabels, arabicEvidenceLabels } from '../../lib/external-link-label';
 
 export interface LibraryClassicalBookReaderViewProps {
   selectedWork: CanonicalEditionRecord;
@@ -34,6 +35,12 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
 }) => {
   const { language, t } = useLanguage();
   const localPdf = getLocalPdfForWork(selectedWork.work_id);
+  const chapterCount = bookChaptersData?.chapters?.length ?? 0;
+  const externalLabels = externalLinkLabels(externalSource as any);
+  const arabicLabels = arabicEvidenceLabels(
+    currentChapter?.arabicMatn,
+    selectedWork.work_id
+  );
   const bookProfile = getCanonicalBookProfile(selectedWork.work_id);
   // Default: curated lessons if present; bundled PDF if that is all there is; otherwise Sirf Taaruf introduction view
   const [readerMode, setReaderMode] = useState<'CURATED' | 'FULL_PDF'>(
@@ -91,7 +98,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
               >
                 <span>«مُنتَخَبَات دِرَاسِيَّة تَعْلِيمِيَّة»</span>
                 <span style={{ fontSize: 12.5, fontWeight: 700, opacity: 0.9 }}>
-                  • {t('Selected Pedagogical Chapters', 'منتخب کلیدی اسباق و خلاصہ', 'منتخبات دراسية تعليمية', 'Muntakhab Asbaaq o Khulasa (Curated)')}
+                  • {t(`Selected lessons (${chapterCount} asbaaq in-app — not the complete book)`, `منتخب اسباق (${chapterCount} اسباق ایپ میں — مکمل کتاب نہیں)`, `دروس مختارة (${chapterCount} في التطبيق — ليس الكتاب الكامل)`, `Muntakhab Asbaaq (${chapterCount} asbaaq app mein — mukammal kitab nahi)`)}
                 </span>
               </div>
               <div
@@ -189,7 +196,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                 transition: 'all 0.15s ease',
               }}
             >
-              📑 {localPdf ? t('Bundled PDF', 'شامل PDF', 'نسخة PDF المرفقة', 'Bundled PDF') : t('External Source', 'بیرونی ماخذ', 'المصدر الخارجي', 'External Source')}
+              📑 {localPdf ? t('Bundled PDF', 'شامل PDF', 'نسخة PDF المرفقة', 'Bundled PDF') : t(externalLabels.en, externalLabels.urdu, externalLabels.arabic, externalLabels.roman)}
             </button>
           </div>
         </div>
@@ -317,7 +324,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                         category: 'HADITH',
                         titleUrdu: currentChapter.chapterTitleUrdu,
                         badgeContext: selectedWork.title_transliterated,
-                        arabicText: firstArabicLine.slice(0, 320),
+                        arabicText: arabicLabels.isCitation ? '' : firstArabicLine.slice(0, 320),
                         primaryTextUrdu: firstUrduLine.slice(0, 360),
                         secondaryTextEnglish: currentChapter.englishSynopsis?.slice(0, 240),
                         sourceCitation: `${selectedWork.title_arabic} · ${currentChapter.chapterTitleUrdu}`,
@@ -339,7 +346,12 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                 </div>
               </div>
 
-              {/* Arabic Matn Box */}
+              {/* Arabic string: Hawala (citation) for NIS/citation-like
+                  strings, otherwise selected Arabic excerpt. Never call
+                  a citation string "Arabic matn". */}
+              <div style={{ fontSize: 12, fontWeight: 800, color: arabicLabels.isCitation ? '#92400E' : '#166534' }}>
+                {t(arabicLabels.en, arabicLabels.urdu, arabicLabels.arabic, arabicLabels.roman)}
+              </div>
               <div
                 style={{
                   padding: 20,
@@ -562,10 +574,10 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
               >
                 <div style={{ fontSize: 14, fontWeight: 700, color: '#92400E', marginBottom: 8 }}>
                   {t(
-                    `Sirf Taaruf — muntakhab asbaaq jald. The complete book (${selectedWork.volume_count} catalogued volume(s)) is not in-app; see the external source.`,
+                    `Sirf Taaruf — no in-app text for this book yet (introduction/metadata only). The complete book (${selectedWork.volume_count} catalogued volume(s)) is not in-app; the external link below is unverified/search as labelled.`,
                     `صرف تعارف — منتخب اسباق جلد۔ مکمل کتاب (${selectedWork.volume_count} درج جلدیں) ایپ میں نہیں ہے؛ بیرونی ماخذ دیکھیں۔`,
                     `تعريف فقط — دروس مختارة قريباً. الكتاب الكامل (${selectedWork.volume_count} مجلدات مدرجة) ليس في التطبيق؛ انظر المصدر الخارجي.`,
-                    `Sirf Taaruf — muntakhab asbaaq jald. Mukammal kitab (${selectedWork.volume_count} catalogued jildein) app mein nahi hai; external source dekhein.`
+                    `Sirf Taaruf — is kitab ka matn app mein nahi hai (sirf taaruf o maloomat). Mukammal kitab (${selectedWork.volume_count} catalogued jildein) app mein nahi hai; neeche external link ghair-tasdeeq-shuda/search hai jaisa label par likha hai.`
                   )}
                 </div>
                 <button
@@ -722,7 +734,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
               >
                 <div style={{ fontSize: 34, marginBottom: 8 }}>🏛️</div>
                 <h3 style={{ fontSize: 17, fontWeight: 800, margin: '0 0 6px', color: readerTheme === 'DARK' ? '#F8FAFC' : '#0F172A' }}>
-                  {t('External Source (not AMAL-verified)', 'بیرونی ماخذ (AMAL سے تصدیق شدہ نہیں)', 'مصدر خارجي (غير موثق من التطبيق)', 'External Source (AMAL-verified nahi)')} — {selectedWork.title_transliterated} ({selectedWork.title_arabic})
+                  {t('External link (not AMAL-verified)', 'بیرونی لنک (AMAL سے تصدیق شدہ نہیں)', 'رابط خارجي (غير موثق من التطبيق)', 'External link (AMAL-verified nahi)')} — {selectedWork.title_transliterated} ({selectedWork.title_arabic})
                 </h3>
                 <p
                   style={{
@@ -768,7 +780,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                   }}
                 >
                   <span>🏛️</span>
-                  <span>{t('Open External Source', 'بیرونی ماخذ کھولیں', 'فتح المصدر الخارجي', 'External Source Kholein')} ({externalSource.name}) ↗</span>
+                  <span>{t(externalLabels.en, externalLabels.urdu, externalLabels.arabic, externalLabels.roman)} ↗</span>
                 </a>
               </div>
               </div>

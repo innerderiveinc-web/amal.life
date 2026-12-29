@@ -123,8 +123,8 @@ export default function SistersSanctuaryPage() {
   const handleGenerateSahabiyyahCard = (sah: SahabiyyatProfile) => {
     const payload: UniversalCardPayload = {
       category: 'SAHABIYYAT',
-      categoryLabelUrdu: 'اسوۂ صحابیات و امہات المؤمنین',
-      categoryLabelEnglish: 'Noble Sahabiyyat & Mothers of Believers',
+      categoryLabelUrdu: sah.profileCategory === 'quranic_exemplar' ? 'قرآنی مثال (صحابیہ نہیں)' : 'اسوۂ صحابیات و امہات المؤمنین',
+      categoryLabelEnglish: sah.profileCategory === 'quranic_exemplar' ? "Qur'anic Exemplar (not a Sahabiyyah)" : "13 Sahabiyyat + 2 Qur'ani Misalein",
       titleUrdu: sah.nameUrdu,
       titleEnglish: sah.nameEnglish,
       titleArabic: sah.nameArabic,
@@ -191,7 +191,7 @@ export default function SistersSanctuaryPage() {
         <title>{t('The Sacred Sisters Sanctuary — Amal OS', 'گوشۂ خواتین و صحابیات — امل آپریٹنگ سسٹم', 'روضة النساء والصحابيات — نظام أمل', 'Gosha-e-Khawateen wa Sahabiyyat — Amal OS')}</title>
         <meta
           name="description"
-          content={`Sisters Sanctuary for Muslim Women: ${WOMEN_CLASSICAL_CANON.length} classical books with named sources, ${SAHABIYYAT_PROFILES.length} Sahabiyyat profiles, Taharah & Fiqh guide, and a private vault.`}
+          content={`Sisters Sanctuary for Muslim Women: ${WOMEN_CLASSICAL_CANON.length} women's books (muntakhab asbaaq / khulasa) with named sources, 13 Sahabiyyat + 2 Qur'ani Misalein profiles, Taharah & Fiqh guide, and a private vault.`}
         />
       </Head>
 

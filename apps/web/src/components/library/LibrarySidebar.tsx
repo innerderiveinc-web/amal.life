@@ -111,7 +111,7 @@ export function LibrarySidebar({
           }}
         >
           <span style={{ fontSize: 13, fontWeight: 700, color: '#444' }}>
-            {t(`Showing ${filteredWorks.length} books`, `${filteredWorks.length} کتب دکھائی جا رہی ہیں`, `عرض ${filteredWorks.length} كتاباً`, `${filteredWorks.length} Kitabein dikhai ja rahi hain`)}
+            {t(`Showing ${filteredWorks.length} catalogue entries`, `${filteredWorks.length} کیٹلاگ اندراجات دکھائی جا رہے ہیں`, `عرض ${filteredWorks.length} إدراجاً في الفهرس`, `${filteredWorks.length} catalogue entries dikhai ja rahe hain`)}
           </span>
         </div>
 
@@ -119,7 +119,9 @@ export function LibrarySidebar({
           const isSelected = selectedWork?.work_id === work.work_id;
           const isWorkQuran =
             work.discipline === 'QURAN' || work.work_id === 'CANON-QUR-001';
-          const hasInApp = isWorkQuran || !!getBookChapters(work.work_id);
+          const sidebarChapters = isWorkQuran ? null : getBookChapters(work.work_id);
+          const sidebarChapterCount = sidebarChapters?.chapters?.length ?? 0;
+          const hasInApp = isWorkQuran || !!sidebarChapters;
 
           return (
             <div
@@ -177,8 +179,8 @@ export function LibrarySidebar({
                     {isWorkQuran
                       ? t('114 SURAHS IN-APP', 'مکمل ۱۱۴ سورتیں', '١١٤ سورة داخل التطبيق', '114 SURAHS IN-APP')
                       : hasInApp
-                      ? t('Muntakhab Asbaaq (in-app)', 'منتخب اسباق (ایپ میں)', 'دروس مختارة', 'Muntakhab Asbaaq')
-                      : t('Sirf Taaruf — muntakhab asbaaq jald', 'صرف تعارف — منتخب اسباق جلد', 'تعريف فقط — دروس مختارة قريباً', 'Sirf Taaruf — muntakhab asbaaq jald')}
+                      ? t(`Muntakhab Asbaaq · ${sidebarChapterCount} asbaaq in-app`, `منتخب اسباق · ${sidebarChapterCount} اسباق ایپ میں`, `دروس مختارة · ${sidebarChapterCount} في التطبيق`, `Muntakhab Asbaaq · ${sidebarChapterCount} asbaaq app mein`)
+                      : t('Sirf Taaruf — no in-app text', 'صرف تعارف — ایپ میں متن نہیں', 'تعريف فقط — لا نص في التطبيق', 'Sirf Taaruf — app mein matn nahi')}
                   </span>
                 </div>
                 <span style={{ fontSize: 12, color: '#64748B', fontWeight: 600 }}>

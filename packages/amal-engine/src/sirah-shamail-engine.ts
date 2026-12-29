@@ -93,7 +93,7 @@ export class SirahShamailKnowledgeEngine {
         genre: 'SIRAH',
         subgenre: 'HADITH_MAGHAZI',
         source_type: 'HADITH_SOURCE',
-        source_tier: 'TIER_A_PRIMARY_REVELATION',
+        source_tier: 'TIER_A_PRIMARY_HADITH',
         edition_title: 'Al-Sultaniyyah Edition',
         publisher: 'Bulaq, Cairo',
         rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
@@ -114,7 +114,7 @@ export class SirahShamailKnowledgeEngine {
         genre: 'SHAMAIL',
         subgenre: 'PROPHETIC_CHARACTER_AND_DESCRIPTION',
         source_type: 'SHAMAIL',
-        source_tier: 'TIER_A_PRIMARY_REVELATION',
+        source_tier: 'TIER_B_CLASSICAL_HADITH',
         edition_title: 'Tahqiq Muhammad Awamah',
         publisher: 'Dar al-Yusr, Medina',
         editor: 'Muhammad Awamah',
@@ -314,7 +314,7 @@ export class SirahShamailKnowledgeEngine {
           {
             evidence_id: 'EVD-HIRA-02',
             source_id: 'SIR-SRC-0000002',
-            source_tier: 'TIER_A_PRIMARY_REVELATION',
+            source_tier: 'TIER_A_PRIMARY_HADITH',
             evidence_type: 'HADITH_NARRATION',
             reference: 'Sahih al-Bukhari, Kitab Bad al-Wahy, Hadith #3',
             passage_text_arabic: 'حَتَّى جَاءَهُ الْحَقُّ وَهُوَ فِي غَارِ حِرَاءٍ...',
@@ -348,9 +348,9 @@ export class SirahShamailKnowledgeEngine {
         start_hijri_year: 1,
         start_hijri_month: 3, // Rabi' al-Awwal
         start_gregorian_year: 622,
-        date_precision: 'EXACT',
-        chronology_status: 'CANONICAL_CONSENSUS',
-        chronology_notes: 'Arrival at Quba historically dated to Monday, 8 or 12 Rabi al-Awwal (September 622 CE).',
+        date_precision: 'DISPUTED',
+        chronology_status: 'DISPUTED_MONTH',
+        chronology_notes: 'Arrival at Quba is dated to a Monday in Rabi al-Awwal 1 AH (September 622 CE); the exact day is reported variously as the 8th or 12th — see variant record SIR-VAR-0000001. The day is not settled (not EXACT).',
         location_name: 'From Makkah through Cave Thawr to Quba/Madinah',
         location_certainty: 'ESTABLISHED',
         key_participants: ['Prophet Muhammad ﷺ', 'Abu Bakr al-Siddiq', 'Ali ibn Abi Talib', 'Abdullah ibn Urayqit', 'Asma bint Abi Bakr'],
@@ -369,7 +369,7 @@ export class SirahShamailKnowledgeEngine {
           {
             evidence_id: 'EVD-HIJRA-02',
             source_id: 'SIR-SRC-0000002',
-            source_tier: 'TIER_A_PRIMARY_REVELATION',
+            source_tier: 'TIER_A_PRIMARY_HADITH',
             evidence_type: 'HADITH_NARRATION',
             reference: 'Sahih al-Bukhari, Kitab Manaqib al-Ansar, Hadith #3905',
             passage_text_arabic: 'قُلْتُ لِلنَّبِيِّ صلى الله عليه وسلم وَأَنَا فِي الْغَارِ...',
@@ -435,7 +435,7 @@ export class SirahShamailKnowledgeEngine {
           {
             evidence_id: 'EVD-BADR-03',
             source_id: 'SIR-SRC-0000002',
-            source_tier: 'TIER_A_PRIMARY_REVELATION',
+            source_tier: 'TIER_A_PRIMARY_HADITH',
             evidence_type: 'HADITH_NARRATION',
             reference: 'Sahih al-Bukhari, Kitab al-Maghazi, Hadith #3953',
             passage_text_arabic: 'كَانَ عِدَّةُ أَصْحَابِ بَدْرٍ بضْعَةَ عَشَرَ وَثَلاَثَمِائَةٍ...',
@@ -490,7 +490,7 @@ export class SirahShamailKnowledgeEngine {
           {
             evidence_id: 'EVD-HUD-02',
             source_id: 'SIR-SRC-0000002',
-            source_tier: 'TIER_A_PRIMARY_REVELATION',
+            source_tier: 'TIER_A_PRIMARY_HADITH',
             evidence_type: 'HADITH_NARRATION',
             reference: 'Sahih al-Bukhari, Kitab al-Shurut, Hadith #2731',
             passage_text_arabic: 'هَذَا مَا قَاضَى عَلَيْهِ مُحَمَّدُ بْنُ عَبْدِ اللَّهِ...',
@@ -545,7 +545,7 @@ export class SirahShamailKnowledgeEngine {
           {
             evidence_id: 'EVD-FATH-02',
             source_id: 'SIR-SRC-0000002',
-            source_tier: 'TIER_A_PRIMARY_REVELATION',
+            source_tier: 'TIER_A_PRIMARY_HADITH',
             evidence_type: 'HADITH_NARRATION',
             reference: 'Sahih al-Bukhari, Kitab al-Maghazi, Hadith #4288',
             passage_text_arabic: 'دَخَلَ النَّبِيُّ صلى الله عليه وسلم مَكَّةَ يَوْمَ الْفَتْحِ وَحَوْلَ الْبَيْتِ سِتُّونَ وَثَلاَثُمِائَةِ نُصُبٍ...',
@@ -598,7 +598,7 @@ export class SirahShamailKnowledgeEngine {
           {
             evidence_id: 'EVD-ISRA-02',
             source_id: 'SIR-SRC-0000002',
-            source_tier: 'TIER_A_PRIMARY_REVELATION',
+            source_tier: 'TIER_A_PRIMARY_HADITH',
             evidence_type: 'HADITH_NARRATION',
             reference: 'Sahih al-Bukhari #3887; Sahih Muslim #164',
             passage_text_arabic: 'أُتِيتُ بِالْبُرَاقِ وَهُوَ دَابَّةٌ أَبْيَضُ طَوِيلٌ...',
@@ -652,7 +652,7 @@ export class SirahShamailKnowledgeEngine {
           {
             evidence_id: 'EVD-UHUD-02',
             source_id: 'SIR-SRC-0000002',
-            source_tier: 'TIER_A_PRIMARY_REVELATION',
+            source_tier: 'TIER_A_PRIMARY_HADITH',
             evidence_type: 'HADITH_NARRATION',
             reference: 'Sahih al-Bukhari, Kitab al-Maghazi, Hadith #4043',
             passage_text_arabic: 'أَنَّ النَّبِيَّ صلى الله عليه وسلم كُسِرَتْ رَبَاعِيَتُهُ يَوْمَ أُحُدٍ وَشُجَّ فِي رَأْسِهِ...',
@@ -748,7 +748,7 @@ export class SirahShamailKnowledgeEngine {
           {
             evidence_id: 'EVD-WADA-02',
             source_id: 'SIR-SRC-0000002',
-            source_tier: 'TIER_A_PRIMARY_REVELATION',
+            source_tier: 'TIER_A_PRIMARY_HADITH',
             evidence_type: 'HADITH_NARRATION',
             reference: 'Sahih Muslim #1218 (Hadith of Jabir)',
             passage_text_arabic: 'إِنَّ دِمَاءَكُمْ وَأَمْوَالَكُمْ حَرَامٌ عَلَيْكُمْ كَحُرْمَةِ يَوْمِكُمْ هَذَا...',
@@ -802,7 +802,7 @@ export class SirahShamailKnowledgeEngine {
           {
             evidence_id: 'EVD-WAFAT-02',
             source_id: 'SIR-SRC-0000002',
-            source_tier: 'TIER_A_PRIMARY_REVELATION',
+            source_tier: 'TIER_A_PRIMARY_HADITH',
             evidence_type: 'HADITH_NARRATION',
             reference: 'Sahih al-Bukhari #4437',
             passage_text_arabic: 'فَقَالَ: «بَلِ الرَّفِيقَ الأَعْلَى مِنَ الْجَنَّةِ»...',
@@ -1245,8 +1245,8 @@ export class SirahShamailKnowledgeEngine {
       citations: ['Surah Al-Fath 48:1', 'Sahih al-Bukhari #2731'],
       confidence_state: 'ESTABLISHED',
       scholarly_status: 'ACCEPTED_CANON',
-      review_status: 'APPROVED',
-      reviewer: 'AMAL Scholarly Review Committee',
+      review_status: 'PENDING',
+      reviewer: 'Scholar review pending — no named reviewer has approved this claim ledger entry',
       created_at: '2026-10-08',
       version: '1.0.0',
     };
@@ -1585,7 +1585,7 @@ export class SirahShamailKnowledgeEngine {
         ],
         sources: [
           { title: 'Al-Quran al-Karim', author: 'Divine Revelation', tier: 'TIER_A_PRIMARY_REVELATION' },
-          { title: 'Sahih al-Bukhari', author: 'Imam al-Bukhari', tier: 'TIER_A_PRIMARY_REVELATION' },
+          { title: 'Sahih al-Bukhari', author: 'Imam al-Bukhari', tier: 'TIER_A_PRIMARY_HADITH' },
           { title: 'Sirat Ibn Hisham', author: 'Ibn Hisham', tier: 'TIER_B_EARLY_SIRAH' },
         ],
         uncertainties: [],
@@ -1634,7 +1634,7 @@ export class SirahShamailKnowledgeEngine {
         ],
         sources: [
           { title: 'Al-Quran al-Karim', author: 'Divine Revelation', tier: 'TIER_A_PRIMARY_REVELATION' },
-          { title: 'Sahih al-Bukhari', author: 'Imam al-Bukhari', tier: 'TIER_A_PRIMARY_REVELATION' },
+          { title: 'Sahih al-Bukhari', author: 'Imam al-Bukhari', tier: 'TIER_A_PRIMARY_HADITH' },
         ],
         uncertainties: [
           'Exact day of arrival in Quba is historically recorded as either the 8th or 12th of Rabi al-Awwal.',
@@ -1687,7 +1687,7 @@ export class SirahShamailKnowledgeEngine {
         {
           title: "Al-Shamail al-Muhammadiyyah",
           author: 'Imam al-Tirmidhi (d. 279 AH)',
-          tier: 'TIER_A_PRIMARY_REVELATION',
+          tier: 'TIER_B_CLASSICAL_HADITH',
         },
       ],
       uncertainties: [],

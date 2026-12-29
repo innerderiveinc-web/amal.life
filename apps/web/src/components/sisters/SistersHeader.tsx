@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { WOMEN_BOOK_COUNT, SAHABIYYAT_COUNT } from '../../lib/content-counts';
+import { WOMEN_BOOK_COUNT, SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC } from '../../lib/content-counts';
 
 export type SanctuaryTab = 'library' | 'sahabiyyat' | 'fiqh' | 'duas' | 'vault';
 
@@ -80,7 +80,7 @@ export function SistersHeader({
                     'Ahl al-Sunnah Classical References',
                     'اہل سنت و جماعت کی مستند کتب و اسوہ',
                     'المكتبة التراثية المعتمدة لأهل السنة',
-                    'Ahl al-Sunnah ki Mustanad Kutub wa Uswah'
+                    'Ahl al-Sunnah ki Kutub wa Uswah (hawala-jaat ke sath)'
                   )}
                 </span>
                 <h1
@@ -169,10 +169,10 @@ export function SistersHeader({
             }}
           >
             {t(
-              `A referenced collection for Muslim women: ${WOMEN_BOOK_COUNT} women's books (muntakhab asbaaq / khulasa — not complete texts), ${SAHABIYYAT_COUNT} Sahabiyyat profiles, a Hanafi purity & fiqh guide, and family prayers — with sources named for each text.`,
-              `خواتینِ اسلام کے لیے ${WOMEN_BOOK_COUNT} کتب (منتخب اسباق/خلاصہ — مکمل متن نہیں)، ${SAHABIYYAT_COUNT} صحابیات کے نقوشِ حیات، احکامِ طہارت اور مسنون دعائیں — ہر متن کے ماخذ کے ذکر کے ساتھ۔`,
-              `مجموعة مرجعية للمرأة المسلمة: ${WOMEN_BOOK_COUNT} كتاباً (دروس مختارة/خلاصة — ليست نصوصاً كاملة)، وسير ${SAHABIYYAT_COUNT} صحابية، وأحكام الطهارة، والأدعية الأسرية — مع ذكر مصادر كل نص.`,
-              `Khawateen-e-Islam ke liye ${WOMEN_BOOK_COUNT} kitabein (muntakhab asbaaq/khulasa — mukammal matn nahi), ${SAHABIYYAT_COUNT} Sahabiyyat ke nuqoosh-e-hayat, ahkam-e-taharah aur masnoon duayein — har matn ke makhaz ke zikr ke sath.`
+              `A referenced collection for Muslim women: ${WOMEN_BOOK_COUNT} women's books (muntakhab asbaaq / khulasa — not complete texts), ${SAHABIYYAT_COUNT_LABEL_EN} profiles, a Hanafi purity & fiqh guide, and family prayers — with sources named for each text.`,
+              `خواتینِ اسلام کے لیے ${WOMEN_BOOK_COUNT} کتب (منتخب اسباق/خلاصہ — مکمل متن نہیں)، ${SAHABIYYAT_COUNT_LABEL_URDU} کے نقوشِ حیات، احکامِ طہارت اور مسنون دعائیں — ہر متن کے ماخذ کے ذکر کے ساتھ۔`,
+              `مجموعة مرجعية للمرأة المسلمة: ${WOMEN_BOOK_COUNT} كتاباً (دروس مختارة/خلاصة — ليست نصوصاً كاملة)، وسير ${SAHABIYYAT_COUNT_LABEL_ARABIC}، وأحكام الطهارة، والأدعية الأسرية — مع ذكر مصادر كل نص.`,
+              `Khawateen-e-Islam ke liye ${WOMEN_BOOK_COUNT} kitabein (muntakhab asbaaq/khulasa — mukammal matn nahi), ${SAHABIYYAT_COUNT_LABEL_EN} ke nuqoosh-e-hayat, ahkam-e-taharah aur masnoon duayein — har matn ke makhaz ke zikr ke sath.`
             )}
           </p>
 
@@ -249,7 +249,7 @@ export function SistersHeader({
             {
               id: 'sahabiyyat',
               icon: '✿',
-              label: t(`Noble Sahabiyyat (${SAHABIYYAT_COUNT} Figures)`, `اسوۂ صحابیات (${SAHABIYYAT_COUNT} ہستیاں)`, `أسوة الصحابيات (${SAHABIYYAT_COUNT} شخصية)`, `Uswah-e-Sahabiyyat (${SAHABIYYAT_COUNT} Hastiyan)`),
+              label: t(SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC, SAHABIYYAT_COUNT_LABEL_EN),
             },
             {
               id: 'fiqh',

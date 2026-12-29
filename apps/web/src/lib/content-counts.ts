@@ -10,7 +10,10 @@
  *
  * Verified against the actual data on 2026-12-29 (trust fixes):
  * - MASTER_CANONICAL_CORPUS (packages/evidence corpus waves):
- *   wave1 31 + wave2 22 + wave3 23 + treasures 47 = 123 entries.
+ *   wave1 31 + wave2 22 + wave3 23 + treasures 47 = 123 entries,
+ *   plus 23 candidate additions (2026-12-29, CANON-ADD-001..023,
+ *   books verified in Irfan's islamic book folder / Downloads;
+ *   metadata + introduction only, Sirf Taaruf) = 146 entries.
  *   Seven duplicate entries for the same book were merged into one
  *   entry each (Radd al-Muhtar, Zad al-Mustaqni', Risalah
  *   al-Qayrawaniyyah, Madarij al-Nubuwwah, Sahaba-e-Kiram Ki Misali
@@ -19,11 +22,14 @@
  *   counts add up to more than the catalogue total.
  * - WOMEN_CLASSICAL_CANON in src/data/women-sanctuary-data.ts has 21 books
  *   (CANON-NIS-01 … CANON-NIS-21).
- * - Library total = 123 + 21 = 144 catalogue entries. This is NOT 144
+ * - Library total = 146 + 21 = 167 catalogue entries. This is NOT 167
  *   complete books in-app: 1 entry is Mukammal Matn (the Quran, 114
- *   Surahs), 100 are Muntakhab Asbaaq (selected lessons/summaries) and
- *   43 are Sirf Taaruf (introduction/metadata only). Every book shows
- *   its content-state badge; never label the total "144 Kitabein"
+ *   Surahs), 99 are Muntakhab Asbaaq (selected lessons/summaries) and
+ *   67 are Sirf Taaruf (introduction/metadata only; 44 + 23 candidates)
+ *   — measured 2026-12-29. 1 + 99 + 67 = 167.
+ *   Screens that import the data derive these from
+ *   getBookContentState() per entry and must agree. Every book shows
+ *   its content-state badge; never label the total "167 Kitabein"
  *   without that qualification.
  * - The Library "Sisters" shelf/filter shows the 21 women's books
  *   (the former extra master-corpus duplicate was merged into
@@ -31,19 +37,39 @@
  *   khulasa, not complete texts.
  * - DETAILED_SAHABIYYAT_PROFILES in
  *   src/data/sahabiyyat-detailed-biographies.ts has 15 profiles
- *   (sah-01 … sah-15).
+ *   (sah-01 … sah-15), of which 13 are Sahabiyyat and 2 (Maryam and
+ *   Asiyah) are Qur'ani misalein (Quranic examples), not Sahabiyyat.
+ *   Never label the 15 simply "15 Sahabiyyat"; use
+ *   "13 Sahabiyyat + 2 Qur'ani Misalein".
  * - JOURNEY_TEMPLATES in src/data/journey-templates-data.ts has 9
  *   journeys with durationDays 7, 10, 14, 14, 14, 14, 21, 21 and 30.
  *   There is no 40-day journey; never label journeys "40-Day".
  * If books/profiles/journeys are added or removed, update the numbers
  * here only; every header/menu/footer label reads from this file.
  */
-export const MASTER_LIBRARY_ENTRY_COUNT = 123;
+export const MASTER_LIBRARY_ENTRY_COUNT = 146;
 export const WOMEN_BOOK_COUNT = 21;
 export const LIBRARY_ENTRY_COUNT =
-  MASTER_LIBRARY_ENTRY_COUNT + WOMEN_BOOK_COUNT; // 144 catalogue entries
+  MASTER_LIBRARY_ENTRY_COUNT + WOMEN_BOOK_COUNT; // 167 catalogue entries
 export const SISTERS_SHELF_ENTRY_COUNT = WOMEN_BOOK_COUNT; // 21
-export const SAHABIYYAT_COUNT = 15;
+export const MUKAMMAL_MATN_COUNT = 1;
+export const MUNTAKHAB_ASBAAQ_COUNT = 99;
+export const SIRF_TAARUF_COUNT = 67;
+/** e.g. "1 Mukammal Matn · 99 Muntakhab Asbaaq · 67 Sirf Taaruf" */
+export const LIBRARY_BADGE_BREAKDOWN_LABEL =
+  `${MUKAMMAL_MATN_COUNT} Mukammal Matn · ${MUNTAKHAB_ASBAAQ_COUNT} Muntakhab Asbaaq · ${SIRF_TAARUF_COUNT} Sirf Taaruf`;
+export const SAHABIYYAT_ONLY_COUNT = 13;
+export const QURANI_MISAL_COUNT = 2;
+/** Total profiles (13 Sahabiyyat + 2 Qur'ani misalein). Do not label
+ *  this total "Sahabiyyat" without the qualification below. */
+export const SAHABIYYAT_COUNT = SAHABIYYAT_ONLY_COUNT + QURANI_MISAL_COUNT; // 15 profiles
+export const SAHABIYYAT_COUNT_LABEL_EN =
+  `${SAHABIYYAT_ONLY_COUNT} Sahabiyyat + ${QURANI_MISAL_COUNT} Qur'ani Misalein`;
+export const SAHABIYYAT_COUNT_LABEL_ROMAN = SAHABIYYAT_COUNT_LABEL_EN;
+export const SAHABIYYAT_COUNT_LABEL_URDU =
+  `${SAHABIYYAT_ONLY_COUNT} صحابیات + ${QURANI_MISAL_COUNT} قرآنی مثالیں`;
+export const SAHABIYYAT_COUNT_LABEL_ARABIC =
+  `${SAHABIYYAT_ONLY_COUNT} صحابية + مثالان قرآنيان`;
 export const JOURNEY_COUNT = 9;
 export const JOURNEY_MIN_DAYS = 7;
 export const JOURNEY_MAX_DAYS = 30;

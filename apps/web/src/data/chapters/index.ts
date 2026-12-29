@@ -1,4 +1,5 @@
 import { ClassicalBookWithChapters } from '../classical-chapters-types';
+import { sanitizeBookChapters } from '../chapter-sanitize';
 
 import CANON_AQD_001 from './CANON-AQD-001.json';
 import CANON_AQD_002 from './CANON-AQD-002.json';
@@ -102,7 +103,7 @@ import CANON_NIS_19 from './CANON-NIS-19.json';
 import CANON_NIS_20 from './CANON-NIS-20.json';
 import CANON_NIS_21 from './CANON-NIS-21.json';
 
-export const CLASSICAL_BOOKS_CHAPTERS: Record<string, ClassicalBookWithChapters> = {
+const RAW_CLASSICAL_BOOKS_CHAPTERS: Record<string, ClassicalBookWithChapters> = {
   'CANON-AQD-001': CANON_AQD_001 as unknown as ClassicalBookWithChapters,
   'CANON-AQD-002': CANON_AQD_002 as unknown as ClassicalBookWithChapters,
   'CANON-AQD-003': CANON_AQD_003 as unknown as ClassicalBookWithChapters,
@@ -214,3 +215,19 @@ export const CLASSICAL_BOOKS_CHAPTERS: Record<string, ClassicalBookWithChapters>
 // al-Qayrawaniyyah/Muwatta) are intentionally NOT mapped here, so they show
 // the honest "Sirf Taaruf" state instead of another book's text. The genuine
 // owners keep their own files. Merged duplicate entries are likewise unmapped.
+
+/**
+ * Sanitised chapter map (2026-12-29): legacy verifiedExternal* keys
+ * stripped, women's citation-only arabicMatn flagged as hawala,
+ * repeated invented chapter titles replaced, script artifacts fixed.
+ * See ../chapter-sanitize.ts. Note CANON-FIQ-002 below is a Quduri
+ * duplicate file that is NOT a catalogue entry; badge/count helpers
+ * intersect with catalogue IDs so it never inflates counts.
+ */
+export const CLASSICAL_BOOKS_CHAPTERS: Record<string, ClassicalBookWithChapters> =
+  Object.fromEntries(
+    Object.entries(RAW_CLASSICAL_BOOKS_CHAPTERS).map(([id, book]) => [
+      id,
+      sanitizeBookChapters(book),
+    ])
+  );

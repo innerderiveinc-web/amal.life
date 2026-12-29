@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { SAHABIYYAT_PROFILES, SahabiyyatProfile } from '../../lib/women-sanctuary-data';
+import { SAHABIYYAT_ROMAN_URDU } from '../../data/sahabiyyat-roman-urdu';
 import { SistersSahabiyyahDetailModal } from './SistersSahabiyyahDetailModal';
 
 interface SistersSahabiyyatTabProps {
@@ -51,11 +52,14 @@ export function SistersSahabiyyatTab({
       const inArName = (sah.nameArabic || '').includes(normQ) || (sah.nameArabic || '').includes(q);
       const inEnName = (sah.nameEnglish || '').toLowerCase().includes(q);
       const inTitle = (sah.titleUrdu || '').includes(normQ) || (sah.titleEnglish || '').toLowerCase().includes(q);
-      const inBio = (sah.biographyUrdu || '').includes(normQ) || (sah.biographyEnglish || '').toLowerCase().includes(q);
+      const roman = SAHABIYYAT_ROMAN_URDU[sah.id];
+      const inBio = (sah.biographyUrdu || '').includes(normQ) || (sah.biographyEnglish || '').toLowerCase().includes(q) || (sah.biographyRomanUrdu || '').toLowerCase().includes(q) || (roman?.biographyRomanUrdu || '').toLowerCase().includes(q) || (roman?.titleRomanUrdu || '').toLowerCase().includes(q);
 
       return inUrduName || inArName || inEnName || inTitle || inBio;
     });
   }, [selectedCategory, searchQuery]);
+
+  const romanOf = (sah: SahabiyyatProfile) => SAHABIYYAT_ROMAN_URDU[sah.id];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -80,18 +84,18 @@ export function SistersSahabiyyatTab({
               }}
             >
               {t(
-                'Noble Role Models: The Sahabiyyat (Fazail & Biographies)',
-                'اسوۂ صحابیات، امہات المؤمنین و بناتِ مصطفیٰ ﷺ (تفصیلی فضائل و مناقب)',
-                'قدوة النساء: الصحابيات وأمهات المؤمنين (الفضائل والسير)',
-                'Uswah-e-Sahabiyyat, Ummahat-ul-Momineen wa Banat-e-Rasool ﷺ'
+                '13 Sahabiyyat + 2 Qur\'anic Exemplars: Noble Role Models (Fazail & Biographies)',
+                '۱۳ صحابیات + ۲ قرآنی مثالیں: اسوۂ صحابیات، امہات المؤمنین و بناتِ مصطفیٰ ﷺ (تفصیلی فضائل و مناقب)',
+                '١٣ صحابية + مثالان قرآنيان: قدوة النساء والصحابيات وأمهات المؤمنين (الفضائل والسير)',
+                '13 Sahabiyyat + 2 Qur\'ani Misalein: Uswah-e-Sahabiyyat, Ummahat-ul-Momineen wa Banat-e-Rasool ﷺ'
               )}
             </h2>
             <p style={{ margin: 0, fontSize: 14, color: '#4B5563', maxWidth: 880, lineHeight: 1.6 }}>
               {t(
-                '15 towering female role models (Mothers of the Believers, all 4 Daughters of the Prophet ﷺ, noble Sahabiyyat, and Quranic paragons) with authentic Prophetic Hadiths in their praise, daily life Sunnah lessons, and classical scholarly citations.',
-                'تاریخِ اسلام کی ۱۵ درخشندہ و برگزیدہ خواتین (امہات المؤمنین، بناتِ اربعہ، جلیل القدر صحابیات و قرآنی نمونے) جن کے تفصیلی فضائل، فرامینِ مصطفیٰ ﷺ، روزمرہ زندگی کے سنہری اسباق اور ائمۂ اہل سنت کے اقوال یہاں مدلل و مستند درج ہیں۔',
-                '١٥ نموذجاً نسائياً رائداً في تاريخ الإسلام من أمهات المؤمنين وبنات النبي ﷺ والصحابيات الجليلات مع الأحاديث النبوية الصحيحة في مناقبهن.',
-                'Tareekh-e-Islam ki 15 darakhshandah khawateen (Ummahat-ul-Momineen, Banat-e-Mustafa, Sahabiyyat) jinke fazail, Farameen-e-Mustafa ﷺ aur sunheri asbaaq yahan darj hain.'
+                '15 profiles in total: 13 Sahabiyyat (4 Mothers of the Believers, all 4 Daughters of the Prophet ﷺ, and 5 noble Sahabiyyat) plus 2 Qur\'anic exemplars — Sayyidatuna Maryam and Sayyidatuna Asiyah (peace be upon them), who are not Sahabiyyat — with Prophetic Hadiths in their praise, daily life Sunnah lessons, and classical citations as recorded (scholar review pending).',
+                'کل ۱۵ نقوشِ حیات: ۱۳ صحابیات (۴ امہات المؤمنین، بناتِ اربعہ اور ۵ جلیل القدر صحابیات) اور ۲ قرآنی مثالیں — سیدتنا مریم اور سیدتنا آسیہ علیہما السلام، جو صحابیات نہیں ہیں — جن کے فضائل، فرامینِ مصطفیٰ ﷺ، روزمرہ زندگی کے سنہری اسباق اور کلاسیکی حوالے درج ہیں (علمی جائزہ زیرِ التوا ہے)۔',
+                '١٥ سيرة في المجموع: ١٣ صحابية (٤ من أمهات المؤمنين وبنات النبي ﷺ الأربع و٥ من الصحابيات الجليلات) ومثالان قرآنيان — مريم وآسية عليهما السلام، وهما ليستا من الصحابيات — مع الأحاديث في مناقبهن ومراجع كلاسيكية (المراجعة العلمية قيد الانتظار).',
+                'Kul 15 nuqoosh-e-hayat: 13 Sahabiyyat (4 Ummahat-ul-Momineen, Banat-e-Arba\'a aur 5 Jaleel-ul-Qadr Sahabiyyat) aur 2 Qur\'ani misalein — Sayyidatuna Maryam aur Sayyidatuna Asiyah (Alaihimas Salam), jo Sahabiyyat nahi hain — jinke fazail, Farameen-e-Mustafa ﷺ, sunheri asbaaq aur classical hawale darj hain (scholar review pending hai).'
               )}
             </p>
           </div>
@@ -101,11 +105,11 @@ export function SistersSahabiyyatTab({
         <div style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {[
-              { id: 'all', label: t('All 15 Figures', 'تمام ۱۵ برگزیدہ ہستیاں', 'جميع الشخصيات (١٥)', 'All 15 Personalities') },
+              { id: 'all', label: t('All 15 (13 Sahabiyyat + 2 Qur\'anic Exemplars)', 'تمام ۱۵ (۱۳ صحابیات + ۲ قرآنی مثالیں)', 'الكل ١٥ (١٣ صحابية + مثالان قرآنيان)', 'All 15 (13 Sahabiyyat + 2 Qur\'ani Misalein)') },
               { id: 'ummahat', label: t('Mothers of Believers (4)', 'امہات المؤمنین (۴)', 'أمهات المؤمنين (٤)', 'Ummahat-ul-Momineen (4)') },
               { id: 'banat', label: t('Holy Daughters (4)', 'بناتِ مصطفیٰ ﷺ (۴)', 'بنات النبي ﷺ (٤)', 'Banat-e-Mustafa ﷺ (4)') },
               { id: 'sahabiyyat', label: t('Noble Sahabiyyat (5)', 'جلیل القدر صحابیات (۵)', 'الصحابيات الجليلات (٥)', 'Jaleel-ul-Qadr Sahabiyyat (5)') },
-              { id: 'quranic', label: t('Qur\'anic Exemplars (2)', 'قرآنی برگزیدہ شخصیات (۲)', 'القدوات القرآنية (٢)', 'Qurani Paragons (2)') },
+              { id: 'quranic', label: t('Qur\'anic Exemplars (2) — not Sahabiyyat', 'قرآنی مثالیں (۲) — صحابیات نہیں', 'المثالان القرآنيان (٢) — ليستا صحابيتين', 'Qur\'ani Misalein (2) — Sahabiyyat nahi') },
             ].map((cat) => (
               <button
                 key={cat.id}
@@ -193,9 +197,9 @@ export function SistersSahabiyyatTab({
                     fontWeight: 700,
                   }}
                 >
-                  {t(sah.titleEnglish, sah.titleUrdu, sah.titleUrdu, sah.titleEnglish)}
+                  {t(sah.titleEnglish, sah.titleUrdu, sah.titleUrdu, romanOf(sah)?.titleRomanUrdu || sah.titleEnglish)}
                 </span>
-                <span style={{ fontSize: 12, color: '#64748B', fontWeight: 600 }}>{sah.era}</span>
+                <span style={{ fontSize: 12, color: '#64748B', fontWeight: 600 }}>{isRomanUrdu ? (romanOf(sah)?.eraRomanUrdu || sah.era) : (isUrdu || isArabic) ? sah.era : (sah.eraEnglish || sah.era)}</span>
               </div>
 
               {/* Name & Revered Title */}
@@ -223,6 +227,11 @@ export function SistersSahabiyyatTab({
                   {sah.nameArabic}
                 </div>
               )}
+              {sah.profileCategory === 'quranic_exemplar' && (
+                <div style={{ fontSize: 11.5, fontWeight: 800, color: '#92400E', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 6, padding: '3px 8px', marginBottom: 8, display: 'inline-block' }}>
+                  {t('Qur\'anic exemplar — not a Sahabiyyah', 'قرآنی مثال — صحابیہ نہیں', 'مثال قرآني — ليست صحابية', 'Qur\'ani misal — Sahabiyyah nahi')}
+                </div>
+              )}
               <div
                 style={{
                   fontSize: 12,
@@ -231,13 +240,13 @@ export function SistersSahabiyyatTab({
                   marginBottom: 10,
                 }}
               >
-                {isRtl ? sah.kinshipToProphet : (sah.kinshipToProphetEnglish || sah.kinshipToProphet)}
+                {isRomanUrdu ? (romanOf(sah)?.kinshipRomanUrdu || sah.kinshipToProphetEnglish || sah.kinshipToProphet) : isRtl ? sah.kinshipToProphet : (sah.kinshipToProphetEnglish || sah.kinshipToProphet)}
               </div>
 
               {/* Heroic Attributes Pills */}
               {sah.heroicAttributes && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 12 }}>
-                  {((isRtl ? sah.heroicAttributes : (sah.heroicAttributesEnglish || sah.heroicAttributes)) || []).map((attr, idx) => (
+                  {((isRomanUrdu ? (romanOf(sah)?.heroicAttributesRomanUrdu || sah.heroicAttributesEnglish || sah.heroicAttributes) : isRtl ? sah.heroicAttributes : (sah.heroicAttributesEnglish || sah.heroicAttributes)) || []).map((attr, idx) => (
                     <span
                       key={idx}
                       style={{
@@ -267,7 +276,7 @@ export function SistersSahabiyyatTab({
                   direction: isRtl ? 'rtl' : 'ltr',
                 }}
               >
-                {(isUrdu || isArabic) ? sah.biographyUrdu : sah.biographyEnglish}
+                {(isUrdu || isArabic) ? sah.biographyUrdu : isRomanUrdu ? (romanOf(sah)?.biographyRomanUrdu || sah.biographyRomanUrdu || sah.biographyEnglish) : sah.biographyEnglish}
               </p>
 
               {/* PROMINENT FAZAIL: PROPHETIC HADITH BOX */}
@@ -330,7 +339,7 @@ export function SistersSahabiyyatTab({
                     }}
                   >
                     <strong>{t('Tarjuma: ', 'ترجمہ: ', 'الترجمة: ', 'Tarjuma: ')}</strong>
-                    {(isUrdu || isArabic) ? sah.propheticPraiseHadithUrdu : sah.propheticPraiseHadithEnglish}
+                    {(isUrdu || isArabic) ? sah.propheticPraiseHadithUrdu : isRomanUrdu ? (romanOf(sah)?.propheticPraiseRomanUrdu || sah.propheticPraiseHadithRomanUrdu || sah.propheticPraiseHadithEnglish) : sah.propheticPraiseHadithEnglish}
                   </div>
 
                   {sah.propheticPraiseSource && (
@@ -343,13 +352,13 @@ export function SistersSahabiyyatTab({
                         textAlign: isRtl ? 'left' : 'right',
                       }}
                     >
-                      {sah.propheticPraiseSource}
+                      {isRomanUrdu ? (romanOf(sah)?.propheticPraiseSourceRomanUrdu || sah.propheticPraiseSource) : (isUrdu || isArabic) ? sah.propheticPraiseSource : (sah.propheticPraiseSourceEnglish || sah.propheticPraiseSource)}
                     </div>
                   )}
                 </div>
               )}
 
-              {/* 3 Practical Daily Sunnah Lessons */}
+              {/* Practical Daily Sunnah Lessons (actual count per profile) */}
               <div
                 style={{
                   backgroundColor: '#F9FAFB',
@@ -368,10 +377,10 @@ export function SistersSahabiyyatTab({
                   }}
                 >
                   {t(
-                    '3 Daily Life Sunnah Lessons:',
-                    'روزمرہ زندگی کے لیے ۳ سنہری اسباق:',
-                    '٣ دروس سنية للحياة اليومية:',
-                    'Rozmarrah Zindagi ke liye 3 Sunheri Asbaaq:'
+                    `${sah.dailySunnahLessons.length} Daily Life Sunnah Lessons:`,
+                    `روزمرہ زندگی کے لیے ${sah.dailySunnahLessons.length} سنہری اسباق:`,
+                    `${sah.dailySunnahLessons.length} دروس سنية للحياة اليومية:`,
+                    `Rozmarrah Zindagi ke liye ${sah.dailySunnahLessons.length} Sunheri Asbaaq:`
                   )}
                 </div>
                 <ul
@@ -387,7 +396,7 @@ export function SistersSahabiyyatTab({
                 >
                   {sah.dailySunnahLessons.map((lesson, idx) => (
                     <li key={idx} style={{ marginBottom: 4 }}>
-                      {(isUrdu || isArabic) ? lesson.ur : lesson.en}
+                      {(isUrdu || isArabic) ? lesson.ur : isRomanUrdu ? (romanOf(sah)?.lessonsRomanUrdu?.[idx] || lesson.en) : lesson.en}
                     </li>
                   ))}
                 </ul>
@@ -440,7 +449,7 @@ export function SistersSahabiyyatTab({
               }}
             >
               <span style={{ fontSize: 11, color: '#6B7280' }}>
-                {sah.classicalCitation}
+                {isRomanUrdu ? (romanOf(sah)?.classicalCitationRomanUrdu || sah.classicalCitation) : (isUrdu || isArabic) ? sah.classicalCitation : (sah.classicalCitationEnglish || sah.classicalCitation)}
               </span>
               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                 <button
@@ -472,7 +481,7 @@ export function SistersSahabiyyatTab({
                       sah.classicalCitation,
                       sah.biographyUrdu,
                       sah.biographyEnglish,
-                      'صحیح بخاری، مسلم اور ابن سعد کی مستند اسناد سے تصدیق شدہ'
+                      'ماخذ کلاسیکی حوالے میں درج ہے؛ اصل کتابوں سے تصدیق کریں — علمی جائزہ زیرِ التوا ہے'
                     )
                   }
                   style={{

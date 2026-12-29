@@ -218,7 +218,12 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
                     fontWeight: 700,
                   }}
                 >
-                  {t('Muntakhab Asbaaq · Khulasa', 'منتخب اسباق · خلاصہ', 'دروس مختارة · خلاصة', 'Muntakhab Asbaaq · Khulasa')}
+                  {(() => {
+                    const n = (((book as any).coreChapters?.length ?? (book as any).chapters?.length) ?? 0) as number;
+                    return n > 0
+                      ? t(`Muntakhab Asbaaq · ${n} asbaaq in-app`, `منتخب اسباق · ${n} اسباق ایپ میں`, `دروس مختارة · ${n} في التطبيق`, `Muntakhab Asbaaq · ${n} asbaaq app mein`)
+                      : t('Sirf Taaruf · no in-app text', 'صرف تعارف · ایپ میں متن نہیں', 'تعريف فقط · لا نص في التطبيق', 'Sirf Taaruf · app mein matn nahi');
+                  })()}
                 </span>
               </div>
 
@@ -299,7 +304,7 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
                 }}
               >
                 <span>✓</span>
-                <span>{t('Sanad', 'مستند سند', 'السند المعتمد', 'Mustanad Sanad')}</span>
+                <span>{t('Source Note', 'ماخذ نوٹ', 'ملاحظة المصدر', 'Makhaz Note')}</span>
               </button>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -323,10 +328,10 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
                       gap: 4,
                     }}
                     title={t(
-                      'Download Complete PDF',
-                      'مکمل پی ڈی ایف ڈاؤن لوڈ کریں',
-                      'تحميل الكتاب بصيغة PDF',
-                      'Mukammal PDF Download Karein'
+                      'Bundled PDF (check title page for edition/volume)',
+                      'شامل PDF (نسخہ/جلد سرورق سے دیکھیں)',
+                      'نسخة PDF مرفقة (تحقق من الطبعة/المجلد)',
+                      'Bundled PDF (nuskha/jild title page se dekhein)'
                     )}
                   >
                     <span>📥</span>

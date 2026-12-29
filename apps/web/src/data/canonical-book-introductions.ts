@@ -4,7 +4,10 @@
  * Traditional theological appraisals, author biographies, historical significance,
  * and canonical chapter indexes for foundational works in the Islamic sciences.
  * 
- * Governed according to the scholarly consensus of Ahl al-Sunnah wal-Jama'ah (Sawad al-A'zam).
+ * Eight enriched profiles, each mapped to its correct catalogue ID
+ * (remapped 2026-12-29: Hidayah/Radd/Ibn Kathir/Shifa were on wrong or
+ * non-catalogue IDs). Every other catalogue entry has a per-book
+ * introduction in book-introductions.ts. Scholar review pending.
  */
 
 export interface CanonicalBookScholarlyProfile {
@@ -92,8 +95,8 @@ export const CANONICAL_BOOK_PROFILES: Record<string, CanonicalBookScholarlyProfi
   // ==========================================
   // 3. AL-HIDAYAH (الہدایہ شرح بدایۃ المبتدی)
   // ==========================================
-  'CANON-FIQ-001': {
-    workId: 'CANON-FIQ-001',
+  'CANON-FIQ-HAN-001': {
+    workId: 'CANON-FIQ-HAN-001',
     titleArabic: 'الهداية في شرح بداية المبتدي',
     titleTransliterated: 'Al-Hidayah fi Sharh Bidayat al-Mubtadi',
     authorNameUrdu: 'شیخ الاسلام برہان الدین علی بن ابی بکر المرغینانی الحنفی (رحمة الله عليه)',
@@ -120,8 +123,8 @@ export const CANONICAL_BOOK_PROFILES: Record<string, CanonicalBookScholarlyProfi
   // ==========================================
   // 4. RADD AL-MUHTAR / FATAWA SHAMI (رد المحتار علی الدر المختار)
   // ==========================================
-  'CANON-FIQ-002': {
-    workId: 'CANON-FIQ-002',
+  'CANON-FIQ-HAN-003': {
+    workId: 'CANON-FIQ-HAN-003',
     titleArabic: 'رد المحتار على الدر المختار شرح تنوير الأبصار (فتاوى الشامي)',
     titleTransliterated: 'Radd al-Muhtar \'ala al-Durr al-Mukhtar (Fatawa Shami)',
     authorNameUrdu: 'خاتمۃ المحققین علامہ سید محمد امین ابن عابدین شامی (رحمة الله عليه)',
@@ -146,17 +149,17 @@ export const CANONICAL_BOOK_PROFILES: Record<string, CanonicalBookScholarlyProfi
   // ==========================================
   // 5. TAFSIR IBN KATHIR (تفسیر ابن کثیر)
   // ==========================================
-  'CANON-TAF-001': {
-    workId: 'CANON-TAF-001',
+  'CANON-TAF-002': {
+    workId: 'CANON-TAF-002',
     titleArabic: 'تفسير القرآن العظيم (تفسير ابن كثير)',
     titleTransliterated: 'Tafsir al-Qur\'an al-Azim (Tafsir Ibn Kathir)',
     authorNameUrdu: 'عماد الدین ابو الفداء اسماعیل بن عمر ابن کثیر القرشی الدمشقی (رحمة الله عليه)',
     authorNameEnglish: 'Hafidh Imad al-Din Ismail Ibn Kathir (701–774 AH)',
-    authorEra: '774ھ / دمشق و بصرہ',
+    authorEra: '774ھ / دمشق و بصرىٰ (شام)',
     madhhabOrOrientation: 'تفسیر بالماثور کا سرخیل شاہکار',
     significanceUrdu: 'تفسیر بالماثور (روایت و حدیث کے ذریعے قرآن کی تفسیر) میں سب سے جامع اور مستند ترین کتاب۔ قرآن کی تفسیر قرآن سے، پھر احادیثِ صحیحہ سے، اور پھر آثارِ صحابہ سے کرنے کا بہترین منہج پیش کرتی ہے۔',
     significanceEnglish: 'The undisputed masterwork of Tafsir bi\'l-Ma\'thur (traditional narration-based exegesis). Interprets the Quran first by the Quran itself, then by verified Sunnah, and then by consensus of the Sahabah.',
-    authorBioUrdu: '۷۰۱ھ میں بصرہ کے قریب پیدا ہوئے۔ دمشق میں تعلیم پائی۔ علامہ ابن تیمیہ، علامہ مزی اور علامہ ذہبی کے معاصر اور شاگرد تھے۔ ۷۷۴ھ میں دمشق میں وصال فرمایا۔',
+    authorBioUrdu: '۷۰۱ھ میں شام کے شہر بصرىٰ کے قریب پیدا ہوئے۔ دمشق میں تعلیم پائی۔ علامہ ابن تیمیہ، علامہ مزی اور علامہ ذہبی کے معاصر اور شاگرد تھے۔ ۷۷۴ھ میں دمشق میں وصال فرمایا۔',
     authorBioEnglish: 'Born in 701 AH. Renowned historian, traditionist, and Quran commentator of Damascus. Author of Al-Bidayah wa al-Nihayah. Passed away in Damascus in 774 AH.',
     studyMethodologyUrdu: 'اسرائیلیات (غیر معتبر تاریخی کہانیوں) کو پرکھتے ہیں اور ان پر سخت تنقید فرما کر قرآن و حدیث کے صحیح ذخیرے پر قاری کا اعتماد قائم کرتے ہیں۔',
     studyMethodologyEnglish: 'Carefully critiques and purges fabricated Judeo-Christian legendary lore (Isra\'iliyyat), restricting deductions strictly to authentic Prophetic transmissions.',
@@ -171,8 +174,8 @@ export const CANONICAL_BOOK_PROFILES: Record<string, CanonicalBookScholarlyProfi
   // ==========================================
   // 6. AL-SHIFA (الشفاء بتعریف حقوق المصطفیٰ)
   // ==========================================
-  'CANON-SIR-001': {
-    workId: 'CANON-SIR-001',
+  'CANON-SIR-003': {
+    workId: 'CANON-SIR-003',
     titleArabic: 'الشفا بتعريف حقوق المصطفى ﷺ',
     titleTransliterated: 'Al-Shifa bi-Ta\'rif Huquq al-Mustafa ﷺ',
     authorNameUrdu: 'قاضی ابو الفضل عیاض بن موسیٰ الیحصبی السبتی المالکی (رحمة الله عليه)',

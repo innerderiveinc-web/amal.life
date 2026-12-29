@@ -1,9 +1,11 @@
 /**
  * AMAL OS — Classical Heritage Library Reader Data
  * 
- * Provides authenticated excerpts, opening texts (Mutun & Muqaddimat),
- * Urdu translations, English synopses, and direct links to verified
- * open Islamic digital archives (Al-Maktaba al-Shamela, Waqfeya, Sunnah.com, Quran.com).
+ * Opening excerpts (Mutun & Muqaddimat) for seven catalogue entries,
+ * each mapped to its correct catalogue ID (remapped 2026-12-29:
+ * Quduri excerpt was on CANON-FIQ-002, Shifa excerpt on CANON-SIR-002).
+ * Unverified Shamela/Waqfeya deep links were removed; only known
+ * Sunnah.com/Quran.com links remain. Scholar review pending.
  */
 
 export interface ClassicalBookExcerpt {
@@ -14,10 +16,8 @@ export interface ClassicalBookExcerpt {
   scholarlyCommentaryUrdu: string;
   scholarlyCommentaryEnglish: string;
   externalLinks: {
-    shamelaUrl?: string;
     sunnahUrl?: string;
     quranUrl?: string;
-    waqfeyaPdfUrl?: string;
   };
 }
 
@@ -32,7 +32,6 @@ export const CLASSICAL_EXCERPTS: Record<string, ClassicalBookExcerpt> = {
     scholarlyCommentaryEnglish: `Imam Ibn Kathir notes that Al-Fatihah contains praise of Allah with all His majestic attributes, an affirmation of monotheism in worship and seeking aid, and supplication for the straight path of the Prophets and righteous.`,
     externalLinks: {
       quranUrl: 'https://quran.com/1',
-      shamelaUrl: 'https://shamela.ws/book/38072',
     },
   },
 
@@ -50,8 +49,6 @@ export const CLASSICAL_EXCERPTS: Record<string, ClassicalBookExcerpt> = {
     scholarlyCommentaryEnglish: `Ibn Hajar al-Asqalani in Fath al-Bari explains that Imam al-Bukhari deliberately placed this Hadith first to serve as an admonition for sincerity in compiling and seeking sacred knowledge.`,
     externalLinks: {
       sunnahUrl: 'https://sunnah.com/bukhari:1',
-      shamelaUrl: 'https://shamela.ws/book/1681',
-      waqfeyaPdfUrl: 'https://waqfeya.net/book.php?bid=109',
     },
   },
 
@@ -69,14 +66,12 @@ export const CLASSICAL_EXCERPTS: Record<string, ClassicalBookExcerpt> = {
     scholarlyCommentaryEnglish: `Imam an-Nawawi highlights in his Sharh Sahih Muslim that this Hadith encapsulates the entirety of the religion, establishing both the outward legal obligations and the inner spiritual vigilance.`,
     externalLinks: {
       sunnahUrl: 'https://sunnah.com/muslim:8',
-      shamelaUrl: 'https://shamela.ws/book/1727',
-      waqfeyaPdfUrl: 'https://waqfeya.net/book.php?bid=110',
     },
   },
 
   // 4. Mukhtasar al-Quduri (Hanafi Fiqh)
-  'CANON-FIQ-002': {
-    workId: 'CANON-FIQ-002',
+  'CANON-FIQ-HAN-002': {
+    workId: 'CANON-FIQ-HAN-002',
     arabicMatn: `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ. قَالَ الشَّيْخُ أَبُو الْحَسَنِ أَحْمَدُ بْنُ مُحَمَّدِ بْنِ أَحْمَدَ الْقُدُورِيُّ رَحِمَهُ اللَّهُ:
 
 «كِتَابُ الطَّهَارَةِ: قَالَ اللَّهُ تَعَالَى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ وَامْسَحُوا بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ﴾. 
@@ -88,8 +83,6 @@ export const CLASSICAL_EXCERPTS: Record<string, ClassicalBookExcerpt> = {
     scholarlyCommentaryUrdu: `قدوری احناف کا معتمد ترین متن ہے جسے فقہ کی الف ب کہا جاتا ہے۔ برصغیر اور عثمانی سلطنت میں قضاۃ و مفتیان کے لیے اس کا حفظ بنیادی نصاب رہا ہے۔`,
     scholarlyCommentaryEnglish: `Known among classical jurists as 'The Book' (Al-Kitab) of Hanafi Fiqh. It concisely provides the authoritative rulings of Imam Abu Hanifah, Abu Yusuf, and Muhammad al-Shaybani.`,
     externalLinks: {
-      shamelaUrl: 'https://shamela.ws/book/11993',
-      waqfeyaPdfUrl: 'https://waqfeya.net/book.php?bid=1424',
     },
   },
 
@@ -106,14 +99,12 @@ export const CLASSICAL_EXCERPTS: Record<string, ClassicalBookExcerpt> = {
     scholarlyCommentaryUrdu: `امام غزالی کی احیاء علوم الدین امتِ مسلمہ کے دلوں کی جلا اور تصوف و فقہ کے امتزاج کا عظیم ترین شاہکار ہے۔ اس میں ظاہر و باطن کی اصلاح کے لازوال اصول بیان کیے گئے ہیں۔`,
     scholarlyCommentaryEnglish: `Imam al-Nawawi famously stated: 'Were all the books of Islam to perish save the Quran and the Ihya, they would suffice the seekers.' It balances jurisprudence with heart purification.`,
     externalLinks: {
-      shamelaUrl: 'https://shamela.ws/book/21644',
-      waqfeyaPdfUrl: 'https://waqfeya.net/book.php?bid=882',
     },
   },
 
   // 6. Al-Shifa bi-Ta'rif Huquq al-Mustafa (Qadi Iyad)
-  'CANON-SIR-002': {
-    workId: 'CANON-SIR-002',
+  'CANON-SIR-003': {
+    workId: 'CANON-SIR-003',
     arabicMatn: `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ. صَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ تَسْلِيمًا.
 
 قَالَ الْقَاضِي أَبُو الْفَضْلِ عِيَاضُ بْنُ مُوسَى الْيَحْصُبِيُّ رَحِمَهُ اللَّهُ:
@@ -125,8 +116,6 @@ export const CLASSICAL_EXCERPTS: Record<string, ClassicalBookExcerpt> = {
     scholarlyCommentaryUrdu: `علماء فرماتے ہیں: "الشفاء لما قرئ له" (کتاب الشفا برکت، محبتِ رسول ﷺ اور مشکلات کے حل کے لیے پڑھی جاتی ہے)۔ یہ اندلس و مغرب سے لے کر برصغیر تک اہل سنت کی آنکھوں کا تارا رہی ہے۔`,
     scholarlyCommentaryEnglish: `Qadi Iyad meticulously compiles Quranic verses, Sahih Hadiths, and scholarly consensus establishing love, obedience, reverence, and defense of the Prophet ﷺ as obligations of faith.`,
     externalLinks: {
-      shamelaUrl: 'https://shamela.ws/book/11956',
-      waqfeyaPdfUrl: 'https://waqfeya.net/book.php?bid=1520',
     },
   },
 
@@ -145,16 +134,14 @@ export const CLASSICAL_EXCERPTS: Record<string, ClassicalBookExcerpt> = {
     scholarlyCommentaryUrdu: `عقیدہ طحاویہ سلف صالحین اور ائمہ اربعہ کے متفقہ عقائد کا پروقار مرقع ہے۔ اس میں افراط و تفریط (تجسیم و تعطیل) دونوں سے بچتے ہوئے خالص قرآنی عقیدہ پیش کیا گیا ہے۔`,
     scholarlyCommentaryEnglish: `Imam al-Tahawi articulated the mainstream creed of the Sunni majority, steering clear of both anthropomorphism (Tashbih) and rationalist negation (Ta'til).`,
     externalLinks: {
-      shamelaUrl: 'https://shamela.ws/book/11995',
-      waqfeyaPdfUrl: 'https://waqfeya.net/book.php?bid=1420',
     },
   },
 };
 
 /**
- * Retrieve verified classical book excerpt.
- * STRICT ZERO-FABRICATION POLICY: Strictly returns null if not ingested.
- * Never generates synthetic or interpolated Arabic or Urdu text.
+ * Retrieve a classical book excerpt by exact catalogue ID.
+ * Returns null if no excerpt is catalogued for that ID; never
+ * generates synthetic or interpolated Arabic or Urdu text.
  */
 export function getBookExcerpt(workId: string): ClassicalBookExcerpt | null {
   if (CLASSICAL_EXCERPTS[workId]) {

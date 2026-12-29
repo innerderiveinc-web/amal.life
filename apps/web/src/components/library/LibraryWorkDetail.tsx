@@ -3,7 +3,9 @@ import { CanonicalEditionRecord } from '@amal/evidence';
 import { AmalTheme } from '@amal/ui';
 import { getBookChapters, getExternalSourceUrl, getLocalPdfForWork, getBookContentState, BOOK_CONTENT_STATE_LABEL } from '../../lib/classical-chapters-data';
 import { getCanonicalBookProfile } from '../../data/canonical-book-introductions';
+import { getBookIntroduction } from '../../data/book-introductions';
 import { useLanguage } from '../../context/LanguageContext';
+import { externalLinkLabels } from '../../lib/external-link-label';
 
 interface LibraryWorkDetailProps {
   selectedWork: CanonicalEditionRecord | null;
@@ -31,7 +33,33 @@ export function LibraryWorkDetail({
 
   const isQuran =
     selectedWork.discipline === 'QURAN' || selectedWork.work_id === 'CANON-QUR-001';
-  const hasSelectedInAppChapters = isQuran || !!getBookChapters(selectedWork.work_id);
+  const selectedBookChapters = isQuran ? null : getBookChapters(selectedWork.work_id);
+  const chapterCount = selectedBookChapters?.chapters?.length ?? 0;
+  const hasSelectedInAppChapters = isQuran || !!selectedBookChapters;
+  const externalLabels = externalLinkLabels(
+    getExternalSourceUrl(selectedWork.work_id) as any
+  );
+  // Per-book description if the data carries one (defensive field names;
+  // the books data may add/rename these). Only when absent do we fall
+  // back to the generic discipline paragraph, labelled as generic.
+  const workAny = selectedWork as any;
+  // Per-book taaruf for all 144 catalogue entries (data/book-introductions.ts:
+  // descriptionEnglish / descriptionRomanUrdu). Roman Urdu also serves
+  // Urdu/Arabic modes until script translations are reviewed.
+  const bookIntroduction = getBookIntroduction(selectedWork.work_id);
+  const perBookDescription: string =
+    (language === 'roman' || isUrdu || isArabic
+      ? bookIntroduction?.descriptionRomanUrdu ||
+        workAny.description_urdu ||
+        workAny.descriptionUrdu ||
+        workAny.description
+      : bookIntroduction?.descriptionEnglish ||
+        workAny.description ||
+        workAny.description_english ||
+        workAny.descriptionEnglish ||
+        workAny.description_urdu ||
+        workAny.descriptionUrdu) || '';
+  const hasPerBookDescription = perBookDescription.trim().length >= 40;
   const externalSource = getExternalSourceUrl(selectedWork.work_id);
   const localPdf = getLocalPdfForWork(selectedWork.work_id);
   const contentState = getBookContentState(selectedWork.work_id);
@@ -69,7 +97,7 @@ export function LibraryWorkDetail({
               : '#0369A1',
           }}
         >
-          {BOOK_CONTENT_STATE_LABEL[contentState]}{isQuran ? ' · 114 Surahs' : ` · ${selectedWork.volume_count} catalogued volume(s)`}
+          {BOOK_CONTENT_STATE_LABEL[contentState]}{isQuran ? ' · 114 Surahs' : chapterCount > 0 ? ` · ${chapterCount} asbaaq in-app · ${selectedWork.volume_count} catalogued volume(s)` : ` · no in-app text · ${selectedWork.volume_count} catalogued volume(s)`}
         </span>
         <h2
           style={{
@@ -206,7 +234,7 @@ export function LibraryWorkDetail({
               }}
               title={externalSource.name}
             >
-              🏛️ {externalSource.name} ↗
+              🏛️ {t(externalLabels.en, externalLabels.urdu, externalLabels.arabic, externalLabels.roman)} ↗
             </a>
           )}
 
@@ -250,7 +278,7 @@ export function LibraryWorkDetail({
             {t('VOLUMES / EXTENT', 'مجلدات و ضخامت', 'عدد المجلدات', 'VOLUMES / EXTENT')}
           </span>
           <span style={{ fontWeight: 600, color: '#0F172A' }}>
-            {BOOK_CONTENT_STATE_LABEL[contentState]} · {selectedWork.volume_count} {t('catalogued volume(s)', 'درج جلدیں', 'مجلدات مدرجة', 'catalogued jildein')}
+            {BOOK_CONTENT_STATE_LABEL[contentState]}{isQuran ? '' : chapterCount > 0 ? ` · ${chapterCount} asbaaq in-app` : ' · no in-app text'} · {selectedWork.volume_count} {t('catalogued volume(s)', 'درج جلدیں', 'مجلدات مدرجة', 'catalogued jildein')}
           </span>
         </div>
         <div>
@@ -282,19 +310,35 @@ export function LibraryWorkDetail({
           <span>⚖️</span>
           <span>{t('Classical Status & Scholarly Role:', 'علمی مقام و فقہی منہج:', 'المكانة العلمية والمنهج:', 'Ilmi Maqaam o Manhaj:')}</span>
         </div>
+        {hasPerBookDescription ? (
+          <div style={{ color: '#1E293B', textAlign: isUrdu || isArabic ? 'right' : 'left', direction: isUrdu || isArabic ? 'rtl' : 'ltr', marginBottom: 6 }}>
+            <div style={{ fontSize: 11, fontWeight: 800, color: '#166534', marginBottom: 4 }}>
+              {t('About this book:', 'اس کتاب کے بارے میں:', 'عن هذا الكتاب:', 'Is kitab ke baare mein:')}
+            </div>
+            {perBookDescription}
+          </div>
+        ) : (
         <div style={{ color: '#1E293B', textAlign: isUrdu || isArabic ? 'right' : 'left', direction: isUrdu || isArabic ? 'rtl' : 'ltr', marginBottom: 6 }}>
+          <div style={{ fontSize: 11, fontWeight: 800, color: '#92400E', marginBottom: 4 }}>
+            {t(
+              'Generic discipline note (per-book introduction not yet recorded — this paragraph is about the discipline, not this specific book):',
+              'عمومی فنی نوٹ (اس کتاب کا مخصوص تعارف ابھی درج نہیں — یہ پیرا فن کے بارے میں ہے، اس مخصوص کتاب کے بارے میں نہیں):',
+              'ملاحظة عامة عن العلم (مقدمة هذا الكتاب غير مسجلة بعد — هذه الفقرة عن العلم لا عن هذا الكتاب تحديداً):',
+              'Generic discipline note (is kitab ka makhsoos taaruf abhi darj nahi — yeh paragraph discipline ke baare mein hai, is makhsoos kitab ke baare mein nahi):'
+            )}
+          </div>
           {selectedWork.discipline === 'QURAN' &&
             (isUrdu || isArabic
               ? 'علومِ قرآن و وحی الٰہی — کلام اللہ کا متنِ متواتر، نزول، کتابتِ عثمانی، تجوید اور تفسیر۔ قرآن مجید تمام احکامِ شریعت کی اصلِ الاصول ہے۔'
               : 'Quranic Sciences & Divine Revelation — The mass-transmitted primordial Word of Allah, Uthmanic codex, Tajweed, and Tafsir; foundational source of all Shari\'ah rulings.')}
           {selectedWork.discipline === 'HADITH' &&
             (isUrdu || isArabic
-              ? 'حدیث و سننِ نبویہ ﷺ — رسول اللہ ﷺ کے اقوال، افعال، تقریرات اور شمائل۔ ائمۂ حدیث کی اسانیدِ متصلہ سے تصدیق شدہ متون۔'
-              : 'Prophetic Hadith & Sunnah — Authenticated statements, actions, and tacit approvals of the Messenger of Allah ﷺ with connected chains of transmission.')}
+              ? 'حدیث و سننِ نبویہ ﷺ — رسول اللہ ﷺ کے اقوال، افعال، تقریرات اور شمائل۔ ائمۂ حدیث کی اسانید کے ساتھ مروی متون۔'
+              : 'Prophetic Hadith & Sunnah — Statements, actions, and tacit approvals of the Messenger of Allah ﷺ with connected chains of transmission.')}
           {selectedWork.discipline === 'TAFSIR' &&
             (isUrdu || isArabic
               ? 'علمِ تفسیر و تاویل — آیاتِ قرآنیہ کی مراد، شانِ نزول، ناسخ و منسوخ اور کبار صحابہ و تابعین کے اقوال کی روشنی میں فہمِ کلامِ الٰہی۔'
-              : 'Quranic Exegesis (Tafsir) — Canonical exegesis unveiling divine intent, occasions of revelation, abrogations, and classical interpretive consensus.')}
+              : 'Quranic Exegesis (Tafsir) — Exegesis unveiling divine intent, occasions of revelation, abrogations, and classical interpretive consensus.')}
           {selectedWork.discipline === 'HANAFI_FIQH' &&
             (isUrdu || isArabic
               ? 'فقہِ حنفی (السواد الاعظم) — امام اعظم ابو حنیفہ، امام ابو یوسف اور امام محمد شیبانی کا مدوّن کردہ فقہی نظام، جو ظاہر الروایہ، متونِ اربعہ اور کتبِ فتاویٰ پر مبنی ہے۔'
@@ -310,19 +354,19 @@ export function LibraryWorkDetail({
           {selectedWork.discipline === 'HANBALI_FIQH' &&
             (isUrdu || isArabic
               ? 'فقہِ حنبلی — امام اہل السنہ احمد بن حنبل کا فقہی منہج، جو کثرتِ آثار اور نصوص پر قائم ہے۔'
-              : 'Hanbali Jurisprudence — Pristine reliance on textual evidence and traditions codified under Imam Ahmad ibn Hanbal.')}
+              : 'Hanbali Jurisprudence — Reliance on textual evidence and traditions codified under Imam Ahmad ibn Hanbal.')}
           {selectedWork.discipline === 'AQEEDAH' &&
             (isUrdu || isArabic
               ? 'عقائدِ اہل السنت والجماعت — ما انا علیہ واصحابی کا منہج، صفاتِ الٰہیہ میں تنزیہ، ختمِ نبوت، عصمتِ انبیاء، اور تعظیمِ صحابہ و اہلِ بیت۔'
               : 'Orthodox Sunni Creed (Aqeedah) — Absolute divine transcendence, the Finality of Prophethood, and reverence for the Sahabah and Ahl al-Bayt.')}
           {selectedWork.discipline === 'SIRAH' &&
             (isUrdu || isArabic
-              ? 'سیرتِ مصطفیٰ ﷺ — تاریخِ انسانی کی مقدس ترین زندگی، ولادت، مکی دور، ہجرت، مدنی ریاست اور فتحِ مبین کی مستند روایات۔'
-              : 'Prophetic Biography (Sirah) — Exhaustive and authenticated historical chronicle of the sacred life of the Messenger of Allah ﷺ.')}
+              ? 'سیرتِ مصطفیٰ ﷺ — تاریخِ انسانی کی مقدس ترین زندگی، ولادت، مکی دور، ہجرت، مدنی ریاست اور فتحِ مبین کی روایات۔'
+              : 'Prophetic Biography (Sirah) — Historical chronicle of the sacred life of the Messenger of Allah ﷺ.')}
           {selectedWork.discipline === 'SHAMAIL' &&
             (isUrdu || isArabic
               ? 'شمائل و خصائصِ نبویہ ﷺ — آقائے دو جہاں ﷺ کے حسن و جمال، عاداتِ مبارکہ، عبادات اور رحمتِ عامہ کے خصائص۔'
-              : 'Prophetic Attributes & Shama\'il — Pristine descriptions of the physical beauty, noble character, and sublime virtues of the Prophet ﷺ.')}
+              : 'Prophetic Attributes & Shama\'il — Descriptions of the physical beauty, noble character, and sublime virtues of the Prophet ﷺ.')}
           {(selectedWork.discipline === 'TAZKIYAH' || selectedWork.discipline === 'SPIRITUAL_HERITAGE') &&
             (isUrdu || isArabic
               ? 'تزکیۂ نفس و احسان — دل کو کبر، حسد اور ریاکاری سے پاک کر کے اخلاص، شکر، صبر اور محبتِ الٰہی سے آراستہ کرنے کا قرآنی منہج۔'
@@ -337,9 +381,10 @@ export function LibraryWorkDetail({
               : 'Hadith Methodology (Mustalah al-Hadith) — Rigorous criteria for evaluating transmission chains and narrator reliability.')}
           {selectedWork.discipline === 'ISLAMIC_HISTORY' &&
             (isUrdu || isArabic
-              ? 'تاریخِ اسلام — خلافتِ راشدہ، قرونِ اولیٰ اور مجاہدین و ائمۂ اسلام کی دینی خدمات کا مستند ریکارڈ۔'
-              : 'Islamic History & Biographical Annals — Canonical documentation of the Rightly-Guided Caliphate, early generations, and luminaries.')}
+              ? 'تاریخِ اسلام — خلافتِ راشدہ، قرونِ اولیٰ اور مجاہدین و ائمۂ اسلام کی دینی خدمات کا ریکارڈ۔'
+              : 'Islamic History & Biographical Annals — documentation of the Rightly-Guided Caliphate, early generations, and luminaries.')}
         </div>
+        )}
         <div style={{ fontSize: 12, color: '#475569' }}>
           <strong>{t('Academic Methodology: ', 'علمی منہج و اسناد: ', 'المنهجية العلمية المعتمدة: ', 'Ilmi Manhaj o Asnaad: ')}</strong>
           {t(

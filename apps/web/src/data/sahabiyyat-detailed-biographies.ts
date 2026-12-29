@@ -11,6 +11,13 @@
  * 4. Siyar A'lam al-Nubala — Imam Shams al-Din al-Dhahabi
  * 5. Madarij-un-Nubuwwah — Shaykh Abd al-Haqq Muhaddith Dehlawi
  * 6. Thughur al-Basim & Al-Khasa'is al-Kubra — Imam Jalal al-Din al-Suyuti
+ *
+ * Scope note: 13 profiles are Sahabiyyat; Sayyidatuna Maryam and
+ * Sayyidatuna Asiyah (peace be upon them) are Qur'anic exemplars, not
+ * Sahabiyyat, and are labelled `quranic_exemplar` (13 + 2 = 15 profiles).
+ * Scholar endorsements below are khulasa (paraphrase) of the named
+ * scholar's position, not word-for-word quotations; no page number or
+ * Arabic original is recorded for them. Scholar review is pending.
  */
 
 import { SahabiyyatProfile } from './women-sanctuary-data';
@@ -21,6 +28,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-01',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away in Makkah 3 years before the Hijrah (Aam al-Huzn)',
+    classicalCitationEnglish: 'Sahih al-Bukhari, Hadith 3, 3431 / Sahih Muslim, Hadith 2432, 2435',
+    propheticPraiseSourceEnglish: 'Sahih al-Bukhari, Kitab al-Anbiya, Hadith 3431 / Sahih Muslim, Hadith 2435',
     nameUrdu: 'ام المؤمنین سیدتنا خدیجہ الکبریٰ',
     nameArabic: 'خديجة بنت خويلد القرشية الأسدية (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Khadijah al-Kubra (رضي الله عنها)',
@@ -34,7 +45,7 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     biographyEnglish: 'The first human being to embrace Islam and the premier emotional and spiritual fortress of the Prophet ﷺ. She recognized his Prophethood at Cave Hira, sacrificed her entire trading empire for the Da\'wah, and received greetings directly from Allah Almighty via Angel Jibril.',
     biographyRomanUrdu: "Islam qubool karne wali sab se pehli insaan aur Nabi ﷺ ke liye jazbati aur roohani mazbooti ka sab se bara sahara. Unhon ne Ghar-e-Hira mein Aap ﷺ ki Nabuwwat ko pehchana, Da'wah ke liye apni poori tijarati saltanat qurban kar di, aur Angel Jibril ke zariye barah-e-raast Allah Almighty ki taraf se salaam hasil kiya.",
     lineageAndBackgroundRomanUrdu: "Khadijah bint Khuwaylid ibn Asad ibn Abd al-Uzza ibn Qusayy al-Qurashiyyah al-Asadiyyah. Un ka nasab Qusayy ibn Kilab par Nabi ﷺ ke nasab se milta hai. Islam se pehle Jahiliyyah ke daur mein bhi, un ki be-misaal pakdamni aur akhlaqi waqar ki wajah se unhen har taraf \"At-Tahirah\" (Paak) ka laqab mila.",
-    propheticPraiseHadithRomanUrdu: "Allah ke Rasool ﷺ ne farmaya: \"Jahanon ki auraton mein sab se behtareen Maryam bint Imran hain, aur is duniya ki auraton mein sab se behtareen Khadijah hain.\" (Sahih al-Bukhari) Aur Aap ﷺ ne farmaya: \"Beshak, mujhe un ki mohabbat se ilahi rizq ke taur par nawaza gaya.\" (Sahih Muslim)",
+    propheticPraiseHadithRomanUrdu: "Allah ke Rasool ﷺ ne farmaya: \"Jahanon ki auraton mein sab se behtareen Maryam bint Imran hain, aur is duniya ki auraton mein sab se behtareen Khadijah hain.\" (Sahih al-Bukhari, Hadith 3431) Aur Aap ﷺ ne farmaya: \"Beshak, mujhe un ki mohabbat se ilahi rizq ke taur par nawaza gaya.\" (Sahih Muslim, Hadith 2435)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Khadijah al-Kubra (رضي الله عنها) Islami tareekh ki sab se azeem buzurg khatoon aur Muhammad ﷺ ki Nabuwwat ki gawahi dene wali sab se pehli insaan thin. Islam se pehle, woh Syria aur Yemen tak phaili hui ek wasee tijarat chalati thin, aur be-misaal akhlaq ke saath karobar karti thin jis ki wajah se unhen Makkah mein At-Tahirah (Paak) ka laqab mila.", "Nabi ﷺ ki mukammal sachchai aur ilahi noor ko pehchan kar, unhon ne apni saheli Nafisah ke zariye nikah ki peshkash ki. Un ki 25 saal ki shaadi insani tareekh ka sab se pur-sukoon gharana thi; Nabi ﷺ ne un ki poori zindagi mein kisi aur aurat se nikah nahi kiya.", "Jab pehli wahi ne Ghar-e-Hira ko hila diya aur Nabi ﷺ kaanpte hue wapas aaye aur farmaya \"Zammiluni, Zammiluni\" (Mujhe chadar urha do!), to Khadijah ne sab se aala ilahi tasalli di: \"Hargiz nahi, Allah ki qasam! Allah Aap ko kabhi ruswa nahi karega, kyunke Aap rishtedaron se talluq jodte hain, kamzoron ka bojh uthate hain, mohtajon par kharch karte hain, mehmaan ki izzat karte hain, aur haq ki wajah se musibat mein mubtala logon ki madad karte hain.\"", "Shi'b Abi Talib ki waadi mein zalimana 3 saal ke muhasre ke dauran, jab Musalmanon ko maashi boycott ke zariye bhooka rakha gaya, Khadijah ne nau-zayeda Muslim jamaat ko sahara dene ke liye apni poori tijarati daulat kharch kar di, aur roshan sabr ke saath bhook bardasht ki.", "Archangel Jibril Nabi ﷺ par nazil hue aur farmaya: \"Aye Allah ke Rasool! Yeh Khadijah khane ka bartan liye aa rahi hain. Jab woh Aap ke paas pahunchen, to unhen un ke Rab ki taraf se aur meri taraf se salaam (Salam) pahuncha dijiye, aur unhen Jannat mein tarashe hue motiyon ke mehal ki khushkhabri dijiye jahan na shor hoga aur na thakan.\"", "Woh Nabuwwat ke 10th saal Makkah mein wafat pa gayin. Nabi ﷺ ne khud unhen Jannat al-Mu'alla mein un ki aaram-gah mein utara aur us saal ko \"Aam al-Huzn\" (Gham ka Saal) qarar diya. Dahaiyon baad Madinah mein bhi, Aap ﷺ un ki yaad ki izzat karte hue un ki zinda saheliyon ko tohfay bhejte thay."],
     heroicAttributes: ['بے پناہ استقامت', 'کامل مالی ایثار', 'شوہر کی بہترین ڈھارس', 'رسول اللہ ﷺ کا بے مثال دفاع'],
     heroicAttributesEnglish: ['Unflinching Resilience', 'Complete Financial Devotion', 'Emotional Pillar of the Prophet ﷺ', 'Fierce Defense of Revelation'],
@@ -58,7 +69,7 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«خَيْرُ نِسَائِهَا مَرْيَمُ ابْنَتُ عِمْرَانَ، وَخَيْرُ نِسَائِهَا خَدِيجَةُ» [صحيح البخاري: ۳۴۳۱] — وَقَالَ ﷺ: «إِنِّي قَدْ رُزِقْتُ حُبَّهَا» [صحيح مسلم: ۲۴۳۵]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے ارشاد فرمایا: "اس کائنات کی تمام عورتوں میں سب سے افضل مریم بنت عمران ہیں اور اس دنیا کی عورتوں میں سب سے افضل خدیجہ ہیں"۔ اور فرمایا: "بے شک مجھے خدیجہ کی محبت اللہ کی طرف سے رزق بنا کر عطا کی گئی ہے"۔',
-    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ stated: "The best of the women of the worlds is Maryam bint Imran, and the best of the women of this world is Khadijah." (Sahih al-Bukhari) And he proclaimed: "Verily, I was nourished with her love as divine sustenance." (Sahih Muslim)',
+    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ stated: "The best of the women of the worlds is Maryam bint Imran, and the best of the women of this world is Khadijah." (Sahih al-Bukhari, Hadith 3431) And he proclaimed: "Verily, I was nourished with her love as divine sustenance." (Sahih Muslim, Hadith 2435)',
     propheticPraiseSource: 'صحیح البخاری، کتاب الانبیاء، حدیث رقم ۳۴۳۱ / صحیح مسلم، حدیث رقم ۲۴۳۵',
 
     exhaustiveBiographyUrdu: [
@@ -115,15 +126,15 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'امام ابن حجر عسقلانی (رحمہ اللہ)',
         scholarNameEnglish: 'Hafidh Ibn Hajar al-Asqalani',
         bookTitle: 'الإصابة في تمييز الصحابة (جلد ۸)',
-        verbatimQuoteUrdu: 'خدیجہ رضی اللہ عنہا نے اپنی پوری زندگی میں کبھی حضور ﷺ کی دل شکنی نہیں کی اور نہ ہی کسی کلمے سے ناگواری ظاہر کی۔ ان کی فضیلتیں اتنی کثیر ہیں جن کا احاطہ ممکن نہیں۔',
-        verbatimQuoteEnglish: 'Khadijah never once distressed the Prophet ﷺ in word or deed throughout their 25 years together.'
+        paraphraseQuoteUrdu: 'خدیجہ رضی اللہ عنہا نے اپنی پوری زندگی میں کبھی حضور ﷺ کی دل شکنی نہیں کی اور نہ ہی کسی کلمے سے ناگواری ظاہر کی۔ ان کی فضیلتیں اتنی کثیر ہیں جن کا احاطہ ممکن نہیں۔',
+        paraphraseQuoteEnglish: 'Khadijah never once distressed the Prophet ﷺ in word or deed throughout their 25 years together.'
       },
       {
         scholarNameUrdu: 'امام شمس الدین الذہبی (رحمہ اللہ)',
         scholarNameEnglish: 'Imam al-Dhahabi',
         bookTitle: 'سير أعلام النبلاء',
-        verbatimQuoteUrdu: 'ام المؤمنین خدیجہ رضی اللہ عنہا عقل، دین، مروت، سخاوت اور کمال میں قریش کی تمام خواتین کی سردار تھیں۔',
-        verbatimQuoteEnglish: 'She was the supreme matriarch of Quraysh in intellect, religious devotion, generosity, and nobility.'
+        paraphraseQuoteUrdu: 'ام المؤمنین خدیجہ رضی اللہ عنہا عقل، دین، مروت، سخاوت اور کمال میں قریش کی تمام خواتین کی سردار تھیں۔',
+        paraphraseQuoteEnglish: 'She was the supreme matriarch of Quraysh in intellect, religious devotion, generosity, and nobility.'
       }
     ]
   },
@@ -133,6 +144,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-02',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away 58 AH in Madinah (buried in Jannat al-Baqi)',
+    classicalCitationEnglish: 'Sahih al-Bukhari, Hadith 3768, 4750 / Jami al-Tirmidhi, Hadith 3883',
+    propheticPraiseSourceEnglish: 'Sahih al-Bukhari, Hadith 3768 / Jami al-Tirmidhi, Hadith 3883 (grading: sahih gharib, per Imam al-Tirmidhi)',
     nameUrdu: 'ام المؤمنین سیدتنا عائشہ صدیقہ',
     nameArabic: 'عائشة بنت أبي بكر الصدیق التيمية (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Aisha Siddiqah (رضي الله عنها)',
@@ -146,7 +161,7 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     biographyEnglish: 'The supreme female scholar of Islam. Transmitter of 2,210+ Hadiths, master of jurisprudence, medicine, and Arabic poetry. Senior companions consulted her for legal decrees. Her innocence was enshrined forever in Surah An-Nur, and her sacred chamber became the resting place of the Prophet ﷺ.',
     biographyRomanUrdu: "Islam ki sab se azeem khaatun aalima. 2,210+ Hadiths ki raawiya, fiqh, tib aur Arabi shayari ki maahir. Buzurg sahaba qanooni fatwon ke liye un se mashwara karte thay. Un ki be-gunahi Surah An-Nur mein hamesha ke liye mehfooz kar di gayi, aur un ka muqaddas hujra Nabi ﷺ ki aaram-gah ban gaya.",
     lineageAndBackgroundRomanUrdu: "Aisha bint Abi Bakr as-Siddiq Abd Allah ibn Uthman al-Taymiyyah al-Qurashiyyah. Un ki walida Umm Ruman bint Amir thin. Islam ke sab se pehle gharanay mein paida hone ki wajah se, unhon ne kabhi butt-parasti ki hawa mein saans nahi liya.",
-    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne farmaya: \"Aisha ki doosri auraton par fazeelat aisi hai jaise Tharid ki fazeelat tamam doosre khanon par hai.\" (Sahih al-Bukhari) Abu Musa al-Ash'ari ne riwayat kiya: \"Nabi ﷺ ke sahaba ko kabhi koi mushkil masla pesh nahi aaya magar hum ne Aisha se poocha aur un ke paas us ke baare mein ilm paya.\" (Jami al-Tirmidhi)",
+    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne farmaya: \"Aisha ki doosri auraton par fazeelat aisi hai jaise Tharid ki fazeelat tamam doosre khanon par hai.\" (Sahih al-Bukhari, Hadith 3768) Abu Musa al-Ash'ari ne riwayat kiya: \"Nabi ﷺ ke sahaba ko kabhi koi mushkil masla pesh nahi aaya magar hum ne Aisha se poocha aur un ke paas us ke baare mein ilm paya.\" (Jami al-Tirmidhi, Hadith 3883)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Aisha Siddiqah (رضي الله عنها) insani tareekh ki sab se azeem khaatun aalima aur faqeeha hain. 2,210 mustanad riwayaat bayan karne wali, woh na sirf Hadith aur Fiqh ki, balke tib, wirasat ke qanoon, aur classici Arabi adab ki bhi maahir thin.", "Jab munafiqon ne Ifk ki bohtaan tarashi ki, to Aisha ne Allah par mukammal bharosa kiya: \"Allah ki qasam, main is ke siwa kuch kehna nahi jaanti jo Yusuf ke walid ne kaha tha: Sabr-e-Jameel hi mera raasta hai, aur jo kuch tum bayan karte ho us ke muqable mein Allah hi se madad mangi jati hai.\" Is ke jawab mein, Allah ne Surah An-Nur ki 10 aayaat nazil farmayin jin mein unhen hamesha ke liye be-gunah qarar diya gaya.", "Un ki sakhawat mashhoor thi. Un ke bhanjay Urwah ibn al-Zubayr ne gawahi di ke unhon ne unhen ek hi dopahar mein 70,000 dirhams sadqa karte hue dekha, jabke woh paiwand laga libaas pehne hue thin, aur apne rozay ke liye khana kharidne ko ek sikka bhi nahi rakha.", "Nabi ﷺ ne apne aakhri duniyavi din un ke hujray mein guzare, aur un ki god mein apni muqaddas aakhri saans li. Aap ﷺ ki mubarak aaram-gah seedha un ke kamray ke andar khodi gayi, jis se un ka ghar zameen par sab se muqaddas maqam ban gaya.", "Woh 17th Ramadan, 58 AH ko 67 saal ki umar mein wafat pa gayin. Abu Hurayrah ne un ki namaz-e-janaza parhai, aur un ki aajzi bhari khwahish ke mutabiq, unhen raat ko Jannat al-Baqi mein un ki saathi Mothers of the Believers ke saath supurd-e-khaak kiya gaya."],
     heroicAttributes: ['بے مثال علمی و اجتہادی عبقریت', 'سخاوت اور فیاضی کا سمندر', 'شب بیداری، زہد اور کثرتِ روزے', 'حدیث و فقہ کی حفاظت'],
     heroicAttributesEnglish: ['Scholarly Preeminence', 'Deep Legal Insight', 'Premier Hadith Transmitter', 'Eloquence and Oratory'],
@@ -170,8 +185,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«فَضْلُ عَائِشَةَ عَلَى النِّسَاءِ كَفَضْلِ الثَّرِيدِ عَلَى سَائِرِ الطَّعَامِ» [صحيح البخاري: ۳۷۶۸] — وَقَالَ أَبُو مُوسَى: «مَا أَشْكَلَ عَلَيْنَا أَصْحَابَ رَسُولِ اللَّهِ ﷺ حَدِيثٌ قَطُّ فَسَأَلْنَا عَائِشَةَ إِلَّا وَجَدْنَا عِنْدَهَا مِنْهُ عِلْمًا» [جامع الترمذي: ۳۸۸۳]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے فرمایا: "عائشہ کی فضیلت تمام عورتوں پر ایسی ہے جیسے ثرید (عمدہ ترین کھانے) کی فضیلت باقی تمام کھانوں پر ہے"۔ اور حضرت ابو موسیٰ اشعری نے فرمایا: "ہم صحابہ کو جب بھی کسی حدیث یا مسئلے میں اشکال پیش آیا، ہم نے عائشہ سے پوچھا تو ان کے پاس اس کا یقینی علم موجود پایا"۔',
-    propheticPraiseHadithEnglish: 'The Prophet ﷺ stated: "The superiority of Aisha over other women is like the superiority of Tharid over all other food." (Sahih al-Bukhari) Abu Musa al-Ash\'ari reported: "Never did a difficult matter confront the companions of the Prophet ﷺ except that we asked Aisha and found knowledge regarding it with her." (Jami al-Tirmidhi)',
-    propheticPraiseSource: 'صحیح البخاری، حدیث ۳۷۶۸ / جامع الترمذی، حدیث ۳۸۸۳ (حدیث صحیح غریب)',
+    propheticPraiseHadithEnglish: 'The Prophet ﷺ stated: "The superiority of Aisha over other women is like the superiority of Tharid over all other food." (Sahih al-Bukhari, Hadith 3768) Abu Musa al-Ash\'ari reported: "Never did a difficult matter confront the companions of the Prophet ﷺ except that we asked Aisha and found knowledge regarding it with her." (Jami al-Tirmidhi, Hadith 3883)',
+    propheticPraiseSource: 'صحیح البخاری، حدیث ۳۷۶۸ / جامع الترمذی، حدیث ۳۸۸۳ (درجہ: امام ترمذی کے نزدیک صحیح غریب)',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا عائشہ صدیقہ رضی اللہ عنہا امتِ مسلمہ کی وہ مایہ ناز علمی اور روحانی عبقری تھیں جن کے ذریعے شریعتِ اسلامیہ کا نصف سے زیادہ حصہ امت تک پہنچا۔ آپ کا حافظہ، فصاحت و بلاغت اور فہمِ دین اس قدر بے مثل تھا کہ امام زہری فرماتے ہیں: "اگر تمام مردوں اور ازواجِ مطہرات کا علم ایک پلڑے میں رکھا جائے اور عائشہ کا علم دوسرے پلڑے میں، تو عائشہ کا پلڑا بھاری رہے گا"۔',
@@ -226,15 +241,15 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'امام ابن شہاب الزہری (رحمہ اللہ)',
         scholarNameEnglish: 'Imam Ibn Shihab al-Zuhri',
         bookTitle: 'تہذیب التہذیب',
-        verbatimQuoteUrdu: 'اگر تمام لوگوں کا علم اور تمام ازواج کا علم جمع کیا جائے تو عائشہ کا علم ان سب سے وسیع تر نکلے گا۔',
-        verbatimQuoteEnglish: 'If the knowledge of all people and all wives of the Prophet were gathered, Aisha\'s knowledge would surpass them all.'
+        paraphraseQuoteUrdu: 'اگر تمام لوگوں کا علم اور تمام ازواج کا علم جمع کیا جائے تو عائشہ کا علم ان سب سے وسیع تر نکلے گا۔',
+        paraphraseQuoteEnglish: 'If the knowledge of all people and all wives of the Prophet were gathered, Aisha\'s knowledge would surpass them all.'
       },
       {
         scholarNameUrdu: 'امام بدر الدین الزرکشی (رحمہ اللہ)',
         scholarNameEnglish: 'Imam Badr al-Din al-Zarkashi',
         bookTitle: 'الإجابة لإيراد ما استدركته عائشة على الصحابة',
-        verbatimQuoteUrdu: 'سیدتنا عائشہ نے نہ صرف احادیث روایت کیں بلکہ فہم، قیاس اور استدلال میں کبار صحابہ کی علمی تصحیح فرمائی۔',
-        verbatimQuoteEnglish: 'Aisha not only transmitted Hadith, but audited and corrected senior companions through profound juristic critique.'
+        paraphraseQuoteUrdu: 'سیدتنا عائشہ نے نہ صرف احادیث روایت کیں بلکہ فہم، قیاس اور استدلال میں کبار صحابہ کی علمی تصحیح فرمائی۔',
+        paraphraseQuoteEnglish: 'Aisha not only transmitted Hadith, but audited and corrected senior companions through profound juristic critique.'
       }
     ]
   },
@@ -244,6 +259,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-03',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away 11 AH in Madinah, 6 months after the Prophet ﷺ',
+    classicalCitationEnglish: 'Sahih al-Bukhari, Hadith 3714, 3767 / Sahih Muslim, Hadith 2449',
+    propheticPraiseSourceEnglish: 'Sahih al-Bukhari, Kitab Fada’il Ashab an-Nabi, Hadith 3714, 3624 / Sahih Muslim, Hadith 2449',
     nameUrdu: 'سیدۂ کائنات حضرت فاطمۃ الزہراء',
     nameArabic: 'فاطمة بنت رسول الله الزهراء البتول (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Fatimah az-Zahra (رضي الله عنها)',
@@ -257,7 +276,7 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     biographyEnglish: 'The flesh and blood of the Prophet ﷺ, his mirror image in noble carriage and character, and the Leader of the Women of Paradise. Stood fearlessly in childhood defending the Prophet at the Ka\'bah, personified absolute contentment in poverty, and mothered the sacred Hasani-Husayni lineage.',
     biographyRomanUrdu: "Nabi ﷺ ka gosht aur khoon, azeem chal-dhaal aur kirdaar mein Aap ﷺ ki aks, aur Jannat ki Auraton ki Sardar. Bachpan mein Ka'bah ke paas Nabi ﷺ ka be-khauf difa kiya, ghurbat mein mukammal qana'at ki misaal qayam ki, aur muqaddas Hasani-Husayni nasab ki walida baneen.",
     lineageAndBackgroundRomanUrdu: "Fatimah bint Muhammad ﷺ, Seal of Prophets aur Khadijah al-Kubra ki beti. Wahi ke aaghaz ke qareeb Makkah mein paida huin. Un ke laqab Az-Zahra (Roshan) aur Al-Batul (Woh zaahida ibadat-guzar jo sirf Allah ke liye waqf ho) thay.",
-    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne farmaya: \"Fatimah mera hissa hai; jo use naraaz karta hai woh mujhe naraaz karta hai.\" (Sahih al-Bukhari) Aur Aap ﷺ ne un se sargoshi mein farmaya: \"Aye Fatimah, kya tum is par khush nahi ho ke tum Jannat ki Auraton ki Sardar ho?\" (Sahih al-Bukhari)",
+    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne farmaya: \"Fatimah mera hissa hai; jo use naraaz karta hai woh mujhe naraaz karta hai.\" (Sahih al-Bukhari, Hadith 3714) Aur Aap ﷺ ne un se sargoshi mein farmaya: \"Aye Fatimah, kya tum is par khush nahi ho ke tum Jannat ki Auraton ki Sardar ho?\" (Sahih al-Bukhari, Hadith 3624)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Fatimah az-Zahra (رضي الله عنها) tamam makhlooq ki auraton mein sab se buland maqam rakhti hain. Sayyidatuna Aisha ne gawahi di: \"Main ne kabhi kisi ko guftagu, akhlaq aur andaaz mein Nabi ﷺ se Fatimah se zyada mushabeh nahi dekha. Jab bhi woh aatin, Nabi ﷺ un ke isteqbaal ke liye khade ho jate, un ka haath choomte, aur unhen apni jagah bithate.\"", "Makkah mein ibtidai bachpan mein, jab Quraysh ke zaalimon ne Nabi ﷺ par gandagi daal di jabke Aap ﷺ Ka'bah ke samne sajday mein thay, to kam-sin Fatimah be-khauf aage barheen, apne haathon se apne walid ko saaf kiya, aur butt-parast sardaron ko daanta, jis se unhen \"Umm Abiha\" (Apne Walid ki Maa) ka laqab mila.", "Ali ibn Abi Talib se un ki shaadi aasmani saadgi ke saath hui. Un ke jahez mein bher ki khaal ka bistar, khajoor ke reshe se bhara chamre ka takiya, paani ki mashk, aur chakki shaamil thi. Woh tamam mushkil gharelu kaam khud karti thin yahan tak ke un ke haathon par chhalay par gaye, aur aala darje ki zuhd ki misaal qayam ki.", "Battle of Uhud mein, jab Nabi ﷺ ka khod toot gaya aur Aap ﷺ ke mubarak chehre se shadeed khoon beh raha tha, to Fatimah ne chatai ka ek tukra jalaya aur khoon rokne ke liye us ki raakh lagayi.", "Nabi ﷺ ki wafat ke baad, woh gehri roohani ghaur-o-fikr mein zindagi guzarti raheen, aur sirf chhe mahine baad 3rd Ramadan, 11 AH ko 29 saal ki kam umar mein wafat pa gayin. Un ki aala haya ke mutabiq, un ka janaza raat ko khamoshi se Jannat al-Baqi mein kiya gaya."],
     heroicAttributes: ['اعلیٰ ترین حیا اور عفت', 'بے مثل زہد، قناعت اور صبر', 'حضور ﷺ سے بے پناہ عشق اور شبیہِ نبوی', 'اہلِ بیتِ اطہار کی سرداری'],
     heroicAttributesEnglish: ['Supreme Piety', 'Patience in Poverty', 'Devotion to Parents', 'Dignity of Labor'],
@@ -276,12 +295,12 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
       }
     ],
 
-    lineageAndBackgroundUrdu: 'سیدہ فاطمہ بنت سید الاولین والآخرین محمد بن عبد اللہ ﷺ۔ آپ کی والدہ ماجدہ ام المؤمنین سیدتنا خدیجہ الکبریٰ رضی اللہ عنہا ہیں۔ آپ مکہ مکرمہ میں بعثت کے وقت پیدا ہوئیں اور نورِ نبوت کے سایۂ عاطفت میں پرورش پائی۔ آپ کا لقب "زہراء" (روشن و چمکدار چہرے والی) اور "بتول" (دنیا کی آلائشوں سے کٹ کر خالص اللہ کی عبادت میں مگن رہنے والی) تھا۔',
-    lineageAndBackgroundEnglish: 'Fatimah bint Muhammad ﷺ, daughter of the Seal of Prophets and Khadijah al-Kubra. Born in Makkah around the commencement of revelation. Titled Az-Zahra (The Radiant) and Al-Batul (The Ascetic Devotee devoted solely to Allah).',
+    lineageAndBackgroundUrdu: 'سیدہ فاطمہ بنت سید الاولین والآخرین محمد بن عبد اللہ ﷺ۔ آپ کی والدہ ماجدہ ام المؤمنین سیدتنا خدیجہ الکبریٰ رضی اللہ عنہا ہیں۔ آپ کی ولادت مکہ مکرمہ میں ہوئی؛ سالِ ولادت کی روایات مختلف ہیں (بعض کے نزدیک بعثت کے آس پاس، بعض کے نزدیک اس سے پہلے)، اسی لیے وصال کے وقت عمر بھی روایت کے حساب سے مختلف بیان ہوتی ہے۔ آپ نے نورِ نبوت کے سایۂ عاطفت میں پرورش پائی۔ آپ کا لقب "زہراء" (روشن و چمکدار چہرے والی) اور "بتول" (دنیا کی آلائشوں سے کٹ کر خالص اللہ کی عبادت میں مگن رہنے والی) تھا۔',
+    lineageAndBackgroundEnglish: 'Fatimah bint Muhammad ﷺ, daughter of the Seal of Prophets and Khadijah al-Kubra. Born in Makkah; reports differ on the year of her birth (around the commencement of revelation according to some, earlier according to others), so her age at passing is likewise reported differently. Titled Az-Zahra (The Radiant) and Al-Batul (The Ascetic Devotee devoted solely to Allah).',
 
     propheticPraiseHadithArabic: '«فَاطِمَةُ بَضْعَةٌ مِنِّي، فَمَنْ أَغْضَبَهَا أَغْضَبَنِي» [صحيح البخاري: ۳۷۱۴] — وَقَالَ ﷺ: «يَا فَاطِمَةُ، أَمَا تَرْضَيْنَ أَنْ تَكُونِي سَيِّدَةَ نِسَاءِ أَهْلِ الجَنَّةِ؟» [صحيح البخاري: ۳۶۲۴]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے ارشاد فرمایا: "فاطمہ میرے جگر کا ٹکڑا ہے، جس نے اسے ناراض کیا اس نے مجھے ناراض کیا"۔ اور سرگوشی میں فرمایا: "اے فاطمہ! کیا تم اس بات پر راضی نہیں ہو کہ تم جنت کی تمام عورتوں کی سردار ہو؟"۔',
-    propheticPraiseHadithEnglish: 'The Prophet ﷺ proclaimed: "Fatimah is a part of me; whoever angers her angers me." (Sahih al-Bukhari) And he whispered to her: "O Fatimah, are you not pleased to be the Leader of the Women of Paradise?" (Sahih al-Bukhari)',
+    propheticPraiseHadithEnglish: 'The Prophet ﷺ proclaimed: "Fatimah is a part of me; whoever angers her angers me." (Sahih al-Bukhari, Hadith 3714) And he whispered to her: "O Fatimah, are you not pleased to be the Leader of the Women of Paradise?" (Sahih al-Bukhari, Hadith 3624)',
     propheticPraiseSource: 'صحیح البخاری، کتاب فضائل اصحاب النبی، حدیث رقم ۳۷۱۴، ۳۶۲۴ / صحیح مسلم، حدیث رقم ۲۴۴۹',
 
     exhaustiveBiographyUrdu: [
@@ -289,14 +308,14 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
       'بچپن ہی میں جب کفارِ مکہ نے کعبہ میں حالتِ سجدہ میں حضور ﷺ کی پشتِ مبارک پر اونٹ کی اوجھڑی ڈالی، تو یہ ننھی شہزادی تن تنہا دوڑتی ہوئی آئیں، اپنے ہاتھوں سے نجاست کو ہٹایا اور قریش کے سرداروں کو جھنجھوڑ دیا۔ اسی جاں نثاری کی بنا پر حضور ﷺ انہیں "ام ابیہا" (اپنے باپ کی ماں) کا پیارا لقب دیتے تھے۔',
       'حضرت علی المرتضیٰ رضی اللہ عنہ کے ساتھ نکاحِ مبارک انتہائی سادگی کے ساتھ عمل میں آیا۔ جہیز میں صرف ایک بستر، چمڑے کا تکیہ، مشکیزہ اور چکی تھی۔ آپ گھر کا تمام کام خود کرتیں، چکی پیستے پیستے مبارک ہاتھوں میں چھالے پڑ جاتے اور مشک اٹھاتے اٹھاتے سینے پر نشانات پڑ جاتے مگر زبان پر کبھی شکوہ نہیں آیا۔ جب حضور ﷺ سے خادم مانگنے گئیں تو حضور ﷺ نے خادم کے بدلے تسبیحِ فاطمہ کا تحفہ عطا فرمایا۔',
       'غزوۂ احد میں جب حضور ﷺ کا چہرۂ انور زخمی ہوا اور خون رک نہیں رہا تھا، تو سیدہ فاطمہ نے چٹائی جلا کر اس کی راکھ زخم پر لگائی جس سے خون تھم گیا۔',
-      'حضور اقدس ﷺ کے وصال پر آپ پر غم کے وہ پہاڑ ٹوٹے جنہیں بیان کرتے ہوئے آپ نے فرمایا: "صُبَّتْ عَلَيَّ مَصَائِبُ لَوْ أَنَّهَا، صُبَّتْ عَلَى الْأَيَّامِ صِرْنَ لَيَالِيَا" (مجھ پر ایسی مصیبتیں انڈیل دی گئیں کہ اگر وہ روشن دنوں پر پڑتیں تو وہ سیاہ راتوں میں بدل جاتیں)۔ حضور ﷺ کے وصال کے محض ۶ ماہ بعد ۳ رمضان ۱۱ ہجری کو مدینہ منورہ میں وصال فرمایا۔'
+      'حضور اقدس ﷺ کے وصال پر آپ پر غم کے وہ پہاڑ ٹوٹے جنہیں بیان کرتے ہوئے آپ نے فرمایا: "صُبَّتْ عَلَيَّ مَصَائِبُ لَوْ أَنَّهَا، صُبَّتْ عَلَى الْأَيَّامِ صِرْنَ لَيَالِيَا" (مجھ پر ایسی مصیبتیں انڈیل دی گئیں کہ اگر وہ روشن دنوں پر پڑتیں تو وہ سیاہ راتوں میں بدل جاتیں)۔ حضور ﷺ کے وصال کے محض ۶ ماہ بعد رمضان ۱۱ ہجری کو مدینہ منورہ میں وصال فرمایا (تاریخِ وصال، جو اکثر ۳ رمضان بیان ہوتی ہے، کی روایات میں بھی اختلاف ہے؛ عمر بھی سالِ ولادت کی روایت کے حساب سے مختلف بیان ہوتی ہے)۔'
     ],
     exhaustiveBiographyEnglish: [
       'Sayyidatuna Fatimah az-Zahra (رضي الله عنها) holds the supreme station among the women of all creation. Sayyidatuna Aisha testified: "I never saw anyone who resembled the Prophet ﷺ more in speech, manners, and demeanor than Fatimah. Whenever she entered, the Prophet ﷺ would stand up to welcome her, kiss her hand, and seat her in his own place."',
       'In early childhood in Makkah, when Quraysh tyrants dumped filth upon the Prophet ﷺ while he was prostrating before the Ka\'bah, young Fatimah ran forward fearlessly, cleansed her father with her own hands, and rebuked the pagan chiefs, earning the title "Umm Abiha" (Mother of her Father).',
       'Her marriage to Ali ibn Abi Talib was celebrated with celestial simplicity. Her dowry comprised a sheepskin bed, a leather pillow stuffed with palm fiber, a water-skin, and a hand-mill. She performed all arduous household chores herself until blisters formed on her hands, personifying sublime asceticism.',
       'At the Battle of Uhud, when the Prophet\'s helmet was broken and his blessed face was bleeding profusely, Fatimah burned a piece of straw matting and applied its ashes to stem the flow of blood.',
-      'Following the passing of the Prophet ﷺ, she lived in profound spiritual contemplation, passing away just six months later on the 3rd of Ramadan, 11 AH, at the young age of 29. In accordance with her supreme modesty, her funeral was carried out quietly at night in Jannat al-Baqi.'
+      'Following the passing of the Prophet ﷺ, she lived in profound spiritual contemplation, passing away just six months later in Ramadan, 11 AH (the exact day, often given as 3 Ramadan, is also reported with variation). Her age at passing is reported differently depending on the report of her birth year. In accordance with her supreme modesty, her funeral was carried out quietly at night in Jannat al-Baqi.'
     ],
 
     majorHistoricalMilestones: [
@@ -337,15 +356,15 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'امام جلال الدین السیوطی (رحمہ اللہ)',
         scholarNameEnglish: 'Imam Jalal al-Din al-Suyuti',
         bookTitle: 'ثغور الباسم في مناقب سيدتنا فاطمة',
-        verbatimQuoteUrdu: 'سیدہ فاطمہ الزہراء بضعۃ منی کا وہ پاکیزہ نور ہیں جن کی تعظیم و محبت ہر مومن پر فرض ہے۔',
-        verbatimQuoteEnglish: 'Fatimah az-Zahra is the immaculate light of the Prophetic essence whose love and reverence is obligatory upon every believer.'
+        paraphraseQuoteUrdu: 'سیدہ فاطمہ الزہراء بضعۃ منی کا وہ پاکیزہ نور ہیں جن کی تعظیم و محبت ہر مومن پر فرض ہے۔',
+        paraphraseQuoteEnglish: 'Fatimah az-Zahra is the immaculate light of the Prophetic essence whose love and reverence is obligatory upon every believer.'
       },
       {
         scholarNameUrdu: 'شیخ عبد الحق محدث دہلوی (رحمہ اللہ)',
         scholarNameEnglish: 'Shaykh Abd al-Haqq Muhaddith Dehlawi',
         bookTitle: 'مدارج النبوۃ (قسم پنجم)',
-        verbatimQuoteUrdu: 'سیدہ بتول کا زہد اور حیا کائنات کی تمام خواتین کے لیے قیامت تک کا معیار ہے۔',
-        verbatimQuoteEnglish: 'The asceticism and modesty of Sayyidah al-Batul remains the eternal benchmark for all women until the Day of Judgment.'
+        paraphraseQuoteUrdu: 'سیدہ بتول کا زہد اور حیا کائنات کی تمام خواتین کے لیے قیامت تک کا معیار ہے۔',
+        paraphraseQuoteEnglish: 'The asceticism and modesty of Sayyidah al-Batul remains the eternal benchmark for all women until the Day of Judgment.'
       }
     ]
   },
@@ -355,6 +374,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-04',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away in Madinah; year reported variously as 59, 61 or 62 AH (last of the Mothers of the Believers to pass away)',
+    classicalCitationEnglish: 'Sahih al-Bukhari, Hadith 2731, 2732 / Sahih Muslim, Hadith 918',
+    propheticPraiseSourceEnglish: 'Sahih Muslim, Kitab al-Jana’iz, Hadith 918',
     nameUrdu: 'ام المؤمنین سیدتنا ام سلمہ',
     nameArabic: 'هند بنت أبي أمية بن المغيرة المخزومية (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Umm Salamah (رضي الله عنها)',
@@ -363,13 +386,13 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     kinshipToProphet: 'رسول اللہ ﷺ کی زوجۂ مطہرہ، قریش کے مخزوم قبیلے کی معزز ترین خاتون',
     kinshipToProphetEnglish: 'Noble Spouse of the Prophet ﷺ, Renowned Jurist and Wise Counselor at the Truce of Hudaybiyyah',
     classicalCitation: 'صحیح البخاری، حدیث ۲۷۳۱، ۲۷۳۲ / صحیح مسلم، حدیث ۹۱۸',
-    era: 'متوفی ۶۲ ہجری مدینہ منورہ (سب سے آخر میں وصال پانے والی زوجۂ مطہرہ)',
+    era: 'متوفی مدینہ منورہ — سالِ وصال میں روایات مختلف ہیں: ۵۹، ۶۱ یا ۶۲ ہجری (سب سے آخر میں وصال پانے والی زوجۂ مطہرہ)',
     biographyUrdu: 'حبشہ اور مدینہ دونوں طرف ہجرت کرنے والی جلیل القدر خاتون۔ صلحِ حدیبیہ کے موقع پر آپ کی بے مثل حکمت اور دانشمندانہ مشورے نے امت کو بحران سے نکالا۔ مصیبت کے وقت ان کی سکھائی ہوئی دعا "اللهم أجرني في مصيبتي" ہر مسلمان کے لیے مشعلِ راہ ہے۔',
     biographyEnglish: 'Migrant of both Abyssinia and Madinah. Celebrated for her consummate political intellect and wisdom. At the Treaty of Hudaybiyyah, her strategic counsel saved the Muslim army from spiritual crisis. She was the last of the Mothers of the Believers to pass away.',
     biographyRomanUrdu: "Abyssinia aur Madinah dono ki muhajira. Apni mukammal siyasi zehanat aur hikmat ke liye mashhoor. Treaty of Hudaybiyyah ke mauqe par, un ke hikmat bhare mashware ne Muslim lashkar ko roohani buhran se bacha liya. Woh Mothers of the Believers mein sab se aakhir mein wafat pane wali thin.",
     lineageAndBackgroundRomanUrdu: "Hind bint Abi Umayyah ibn al-Mughirah al-Makhzumiyyah. Un ke walid itne mashhoor sakhi thay ke unhen Zad al-Rakib (Qaafilon ko Zarooriyat Faraham Karne Wala) ka laqab diya gaya. Un ke pehle shohar Abu Salamah thay, jo Islam ke sab se pehle sar-bakaf mujahidon mein se ek thay.",
-    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne taleem di: \"Jab kisi Musalman ko koi musibat pahunche aur woh parhe: {Inna Lillahi wa Inna Ilayhi Raji'un} Aye Allah, meri musibat mein mujhe ajar de aur is ke badle mujhe is se behtar ata farma, to Allah zaroor use is ke badle behtar ata farmata hai.\" (Sahih Muslim)",
-    exhaustiveBiographyRomanUrdu: ["Sayyidatuna Umm Salamah (رضي الله عنها) ghair-mamooli zehanat, sabr aur siyasi samajh-boojh ka roshan minaar thin. Jab unhon ne pehli baar Madinah hijrat karne ki koshish ki, to butt-parast qabeelon ne un ke kam-sin bete ko pakar liya aur un ke safar ko rok diya. Poora ek saal, woh Makkah ke mazafaat mein roti raheen yahan tak ke qabeelay ke buzurg narm par gaye, aur unhen Madinah ka khatarnaak safar karne ki ijazat de di.", "Uhud mein lagne wale zakhmon ki wajah se Abu Salamah ki wafat ke baad, unhon ne waisi hi dua ki jaisi Nabi ﷺ ne sikhayi thi. Jab Nabi ﷺ ne nikah ki peshkash ki, to unhon ne aajzi se apni ghairat aur bare khandan ka zikr kiya; Nabi ﷺ ne be-misaal rehmat se unhen tasalli di: \"Tumhare bachay mere bachay hain, aur main dua karunga ke Allah tumhari ghairat ko door kar de.\"", "Un ki tareekhi siyasi hikmat ka lamha 6 AH mein Treaty of Hudaybiyyah ke mauqe par aaya. Muahide ki sharaait se sadme mein, sahaba us waqt ruk gaye jab unhen sar mundwane aur janwar qurban karne ka hukm diya gaya. Nabi ﷺ ki pareshani dekh kar, Umm Salamah ne mashwara diya: \"Aye Allah ke Rasool, unhen zabani hukm na dijiye. Bahar jayen, apna oont zibah karen, aur un ki nazron ke samne apna sar mundwayen.\" Jis lamhe sahaba ne Aap ﷺ ka amal dekha, woh us ki pairwi ke liye daur pare, aur is tarah tabah-kun nafarmani tal gayi.", "378 riwayaat bayan karne wali, woh tamam doosri Mothers of the Believers se zyada zinda raheen, aur Karbala ke almiye ke baad 62 AH mein 84 saal ki umar mein wafat pa gayin. Unhen Jannat al-Baqi mein supurd-e-khaak kiya gaya."],
+    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne taleem di: \"Jab kisi Musalman ko koi musibat pahunche aur woh parhe: {Inna Lillahi wa Inna Ilayhi Raji'un} Aye Allah, meri musibat mein mujhe ajar de aur is ke badle mujhe is se behtar ata farma, to Allah zaroor use is ke badle behtar ata farmata hai.\" (Sahih Muslim, Hadith 918)",
+    exhaustiveBiographyRomanUrdu: ["Sayyidatuna Umm Salamah (رضي الله عنها) ghair-mamooli zehanat, sabr aur siyasi samajh-boojh ka roshan minaar thin. Jab unhon ne pehli baar Madinah hijrat karne ki koshish ki, to butt-parast qabeelon ne un ke kam-sin bete ko pakar liya aur un ke safar ko rok diya. Poora ek saal, woh Makkah ke mazafaat mein roti raheen yahan tak ke qabeelay ke buzurg narm par gaye, aur unhen Madinah ka khatarnaak safar karne ki ijazat de di.", "Uhud mein lagne wale zakhmon ki wajah se Abu Salamah ki wafat ke baad, unhon ne waisi hi dua ki jaisi Nabi ﷺ ne sikhayi thi. Jab Nabi ﷺ ne nikah ki peshkash ki, to unhon ne aajzi se apni ghairat aur bare khandan ka zikr kiya; Nabi ﷺ ne be-misaal rehmat se unhen tasalli di: \"Tumhare bachay mere bachay hain, aur main dua karunga ke Allah tumhari ghairat ko door kar de.\"", "Un ki tareekhi siyasi hikmat ka lamha 6 AH mein Treaty of Hudaybiyyah ke mauqe par aaya. Muahide ki sharaait se sadme mein, sahaba us waqt ruk gaye jab unhen sar mundwane aur janwar qurban karne ka hukm diya gaya. Nabi ﷺ ki pareshani dekh kar, Umm Salamah ne mashwara diya: \"Aye Allah ke Rasool, unhen zabani hukm na dijiye. Bahar jayen, apna oont zibah karen, aur un ki nazron ke samne apna sar mundwayen.\" Jis lamhe sahaba ne Aap ﷺ ka amal dekha, woh us ki pairwi ke liye daur pare, aur is tarah tabah-kun nafarmani tal gayi.", "378 riwayaat bayan karne wali, woh tamam doosri Ummahat-ul-Momineen se zyada zinda raheen; un ke saal-e-wisal ki riwayaat 59, 61 aur 62 Hijri bayan hui hain, is liye kisi ek saal ko qatai na samjha jaye. Unhen Jannat al-Baqi mein supurd-e-khaak kiya gaya."],
     heroicAttributes: ['گہری سیاسی و معاشرتی بصیرت', 'مصیبت میں انا للہ کا مکمل یقین', 'فقہی و روایتی مہارت', 'یتیم بچوں کی مثالی تربیت'],
     heroicAttributesEnglish: ['Political Wisdom', 'Profound Patience', 'Sound Counsel', 'Legal Understanding'],
     dailySunnahLessons: [
@@ -388,20 +411,20 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«مَا مِنْ مُسْلِمٍ تُصِيبُهُ مُصِيبَةٌ فَيَقُولُ مَا أَمَرَهُ اللَّهُ: {إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ} اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا، إِلَّا أَخْلَفَ اللَّهُ لَهُ خَيْرًا مِنْهَا» [صحيح مسلم: ۹۱۸]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے فرمایا: "جس مسلمان کو بھی کوئی مصیبت پہنچے اور وہ یہ دعا پڑھے: {انا للہ وانا الیہ راجعون} اے اللہ مجھے میری مصیبت میں اجر عطا فرما اور اس کا بہترین نعم البدل عطا فرما، تو اللہ تعالیٰ اسے اس سے بہتر نعم البدل عطا فرماتا ہے"۔ سیدہ ام سلمہ فرماتی ہیں کہ جب ابو سلمہ کا وصال ہوا تو میں نے یہ دعا پڑھی اور اللہ نے مجھے رسول اللہ ﷺ کا رشتہ عطا فرمایا۔',
-    propheticPraiseHadithEnglish: 'The Prophet ﷺ taught: "Whenever a Muslim is afflicted by calamity and recites: {Inna Lillahi wa Inna Ilayhi Raji\'un} O Allah, reward me in my affliction and replace it with better, Allah surely grants them better in exchange." (Sahih Muslim)',
+    propheticPraiseHadithEnglish: 'The Prophet ﷺ taught: "Whenever a Muslim is afflicted by calamity and recites: {Inna Lillahi wa Inna Ilayhi Raji\'un} O Allah, reward me in my affliction and replace it with better, Allah surely grants them better in exchange." (Sahih Muslim, Hadith 918)',
     propheticPraiseSource: 'صحیح مسلم، کتاب الجنائز، حدیث رقم ۹۱۸',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا ام سلمہ رضی اللہ عنہا نہ صرف حیا اور تقویٰ کی پیکر تھیں بلکہ اسلام کی تاریخ میں اعلیٰ ترین بصیرت اور عقل و فہم کی حامل خاتون تھیں۔ جب آپ نے اپنے شوہر ابو سلمہ کے ساتھ ہجرت کا ارادہ کیا، تو بنو مخزوم نے آپ کو روک لیا اور آپ کے ننھے بچے سلمہ کو چھین لیا۔ آپ ایک سال تک روزانہ مکہ سے باہر آ کر روتی رہیں حتیٰ کہ قریش کے دل پسیج گئے اور آپ نے تن تنہا مکہ سے مدینہ کا خطرناک صحرائی سفر طے کر کے ہجرت مکمل فرمائی۔',
       'جب غزوۂ احد میں حضرت ابو سلمہ کے زخموں نے شدت اختیار کی اور ان کا وصال ہوا، تو رسول اللہ ﷺ نے سیدتنا ام سلمہ کو نکاح کا پیغام بھیجا۔ انہوں نے عاجزی سے عرض کیا: "یا رسول اللہ! مجھ میں تین باتیں ہیں: میں سخت غیرت مند ہوں، صاحبِ اولاد ہوں اور میری عمر ڈھل چکی ہے"۔ حضور ﷺ نے شفقت سے فرمایا: "اللہ تمہاری غیرت دور فرما دے گا، تمہارے بچے میرے بچے ہیں اور عمر میری بھی ڈھل چکی ہے"۔',
       'صلحِ حدیبیہ کے کڑے موقع پر جب معاہدہ لکھا گیا اور صحابہ کرام صدمے اور ملال کے باعث احرام کھولنے اور قربانی کرنے سے ٹھٹک رہے تھے، تو رسول اللہ ﷺ مغموم ہو کر ام سلمہ کے خیمے میں تشریف لائے۔ ام سلمہ نے وہ تاریخی مشورہ دیا جو سنہری حروف سے لکھا گیا: "یا رسول اللہ! آپ کسی سے کچھ نہ کہیے، باہر تشریف لے جائیے اور خود اپنا اونٹ ذبح کر کے سر منڈوا لیجیے"۔ چنانچہ جب صحابہ نے حضور ﷺ کو دیکھا تو سب نے فورا پیروی کی اور ایک بہت بڑا بحران ٹل گیا۔',
-      'آپ نے رسول اللہ ﷺ سے ۳۷۸ احادیث مبارکہ روایت فرمائیں۔ ازواجِ مطہرات میں سب سے طویل عمر پائی اور ۶۲ ہجری میں سانحۂ کربلا کے بعد مدینہ منورہ میں وصال فرمایا۔'
+      'آپ نے رسول اللہ ﷺ سے ۳۷۸ احادیث مبارکہ روایت فرمائیں۔ ازواجِ مطہرات میں سب سے آخر میں وصال پایا؛ سالِ وصال کی روایات ۵۹، ۶۱ اور ۶۲ ہجری بیان ہوئی ہیں، اس لیے کسی ایک سال کو قطعی نہ سمجھا جائے۔'
     ],
     exhaustiveBiographyEnglish: [
       'Sayyidatuna Umm Salamah (رضي الله عنها) was a beacon of extraordinary intelligence, patience, and political acumen. When she first attempted to migrate to Madinah, pagan clans seized her young son and barred her travel. For an entire year, she wept in the outskirts of Makkah until clan elders softened, allowing her to undertake the perilous journey to Madinah.',
       'Following the death of Abu Salamah from wounds sustained at Uhud, she supplicated as the Prophet ﷺ taught. When the Prophet proposed, she modestly noted her jealousy and large family; the Prophet ﷺ assured her with unmatched mercy: "Your children are my children, and I will pray that Allah removes your jealousy."',
       'Her moment of historic statesmanship occurred at the Treaty of Hudaybiyyah in 6 AH. Shocked by the treaty\'s terms, the companions froze when commanded to shave their heads and sacrifice their animals. Seeing the Prophet\'s distress, Umm Salamah counseled: "O Messenger of Allah, do not command them verbally. Go out, slaughter your camel, and have your head shaved in their sight." The moment the companions saw his action, they rushed to follow suit, averting catastrophic disobedience.',
-      'Transmitting 378 traditions, she outlived all other Mothers of the Believers, passing away in 62 AH at the age of 84 following the tragedy of Karbala. She was laid to rest in Jannat al-Baqi.'
+      'Transmitting 378 traditions, she outlived all other Mothers of the Believers; her year of passing is reported variously as 59, 61 or 62 AH, so no single year should be treated as certain. She was laid to rest in Jannat al-Baqi.'
     ],
 
     majorHistoricalMilestones: [
@@ -436,8 +459,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'امام ابن کثیر (رحمہ اللہ)',
         scholarNameEnglish: 'Hafidh Ibn Kathir',
         bookTitle: 'البداية والنهاية',
-        verbatimQuoteUrdu: 'ام سلمہ عقل، دیانت، پاکدامنی اور صائب الرائے ہونے میں تمام خواتین کے لیے ایک درخشندہ مثال تھیں۔',
-        verbatimQuoteEnglish: 'Umm Salamah was an illustrious paragon of intellect, piety, chastity, and infallible counsel.'
+        paraphraseQuoteUrdu: 'ام سلمہ عقل، دیانت، پاکدامنی اور صائب الرائے ہونے میں تمام خواتین کے لیے ایک درخشندہ مثال تھیں۔',
+        paraphraseQuoteEnglish: 'Umm Salamah was an illustrious paragon of intellect, piety, chastity, and infallible counsel.'
       }
     ]
   },
@@ -447,6 +470,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-05',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away 73 AH in Makkah, at about 100 years of age',
+    classicalCitationEnglish: 'Sahih al-Bukhari, Hadith 2979, 3116 / Sahih Muslim, Hadith 2505 (number to be verified — commonly cited as 2545; hawala tasdeeq talab)',
+    propheticPraiseSourceEnglish: 'Sahih al-Bukhari, Kitab al-Jihad, Hadith 2979',
     nameUrdu: 'سیدتنا اسماء بنت ابی بکر (ذات النطاقین)',
     nameArabic: 'أسماء بنت أبي بكر الصديق التيمية (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Asma bint Abi Bakr (رضي الله عنها)',
@@ -454,13 +481,13 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     titleEnglish: 'Dhat an-Nitaqayn (Possessor of the Two Belts)',
     kinshipToProphet: 'ام المؤمنین عائشہ کی بڑی ہمشیرہ، حضرت ابوبکر کی بیٹی، حواریِ رسول حضرت زبیر بن عوام کی زوجہ، عبداللہ بن زبیر کی والدہ',
     kinshipToProphetEnglish: 'Daughter of Sayyiduna Abu Bakr al-Siddiq, Elder Sister of Sayyidah Aisha, Mother of Abdullah ibn al-Zubayr',
-    classicalCitation: 'صحیح البخاری، حدیث ۲۹۷۹، ۳۱۱۶ / صحیح مسلم، حدیث ۲۵۰۵',
+    classicalCitation: 'صحیح البخاری، حدیث ۲۹۷۹، ۳۱۱۶ / صحیح مسلم، حدیث ۲۵۰۵ (حوالہ تصدیق طلب — عام طور پر ۲۵۴۵ بیان ہوتا ہے)',
     era: 'متوفی ۷۳ ہجری مکہ مکرمہ (۱۰۰ سال کی عمر مبارک)',
     biographyUrdu: 'ہجرتِ نبوی کی عظیم ہیروئن جنہوں نے غارِ ثور میں کھانا پہنچانے کے لیے اپنا کمر بند پھاڑ کر سامان باندھا، جس پر حضور ﷺ نے "ذات النطاقین" کا لقب عطا فرمایا۔ ابو جہل کے ظالمانہ تھپڑ کھا کر بھی راز فاش نہ کیا۔ سو سال کی عمر میں ظالم حجاج بن یوسف کے سامنے حق کا کلمہ بلند کیا۔',
     biographyEnglish: 'The fearless heroine of the Hijrah who tore her waist-belt in two to secure provisions for the Prophet ﷺ in Cave Thawr. Endured Abu Jahl\'s violent strike without breaking silence, lived to age 100 with pristine intellect, and fearlessly confronted the tyrant al-Hajjaj.',
     biographyRomanUrdu: "Hijrah ki be-khauf heroine jinhon ne Cave Thawr mein Nabi ﷺ ke liye saamaan bandhne ke liye apni kamar ka patta do hisson mein phaar diya. Abu Jahl ki tashaddud bhari chot bardasht ki magar khamoshi nahi tori, 100 saal ki umar tak saaf zehan ke saath zinda raheen, aur zaalim al-Hajjaj ka be-khauf muqabla kiya.",
     lineageAndBackgroundRomanUrdu: "Asma bint Abi Bakr as-Siddiq. Apni behen Aisha se das saal bari, woh Makkah mein Islam qubool karne wali 18th shakhs thin. Nabi ﷺ ke cousin aur shagird, Zubayr ibn al-Awwam se shaadi hui.",
-    propheticPraiseHadithRomanUrdu: "Allah ke Rasool ﷺ ne un se farmaya: \"Allah ne tumhare is pattay ke badle tumhen Jannat mein do pattay ata kiye hain.\" (Sahih al-Bukhari)",
+    propheticPraiseHadithRomanUrdu: "Allah ke Rasool ﷺ ne un se farmaya: \"Allah ne tumhare is pattay ke badle tumhen Jannat mein do pattay ata kiye hain.\" (Sahih al-Bukhari, Hadith 2979)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Asma (رضي الله عنها) himmat aur bardasht ki azeem misaal thin. Hijrah ke dauran, woh raat ko chupke se Mount Thawr ki oonchi chotiyon par charh kar Nabi ﷺ aur Abu Bakr ko saamaan pahunchaati thin. Khana bandhne ke liye rassi na hone par, unhon ne apni kamar ka patta do hisson mein phaar diya, jis se unhen Nabi ﷺ ka amar laqab Dhat an-Nitaqayn (Do Patton Wali) mila.", "Jab Abu Jahl ne un ke ghar par dhawa bola aur un ke walid ke thikanay ka mutalba kiya, to unhon ne khamoshi ikhtiyar ki; us ne unhen itni zor se maara ke un ki baali ur gayi, phir bhi unhon ne kuch nahi bataya.", "Un ke bete Abdullah ibn al-Zubayr Hijrah ke baad Madinah mein paida hone wale pehle Musalman thay, jis se butt-paraston ki un afwahon ka munh-tor jawab mil gaya ke Musalmanon ko baanjh-pan ki bad-dua lag gayi hai.", "73 AH mein, 100 saal ki azeem umar mein, agarche woh na-beena ho chuki thin, unhon ne Abdullah ibn al-Zubayr ko mashwara diya jab be-rehem zaalim al-Hajjaj ne Ka'bah ka muhasra kiya hua tha: \"Mere bete, agar tum haq par ho, to izzat ke saath is ke liye jaan de do! Talwaar ki ek chot zillat bhari zindagi se kahin zyada ba-izzat hai.\" Jab Hajjaj ne un ke shaheed bete ko sooli par latkaya, to unhon ne azeem waqar ke saath zaalim ka muqabla kiya."],
     heroicAttributes: ['بے پناہ جرات اور رازداری', 'محنت، مشقت اور خودداری', 'ظالم کے سامنے کلمۂ حق کہنا', 'اولاد میں غیرتِ ایمانی پیدا کرنا'],
     heroicAttributesEnglish: ['Courage at Cave Thawr', 'Steely Endurance', 'Truthfulness', 'Fearlessness before Tyrants'],
@@ -480,7 +507,7 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«أَبْدَلَكِ اللَّهُ بِنِطَاقِكِ هَذَا نِطَاقَيْنِ فِي الجَنَّةِ» [صحيح البخاري: ۲۹۷۹]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے فرمایا: "اللہ تعالیٰ نے تمہارے اس کمر بند کے بدلے جنت میں تمہیں دو نورانی کمر بند عطا فرمائے ہیں"۔',
-    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ said to her: "Allah has replaced this belt of yours with two belts in Paradise." (Sahih al-Bukhari)',
+    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ said to her: "Allah has replaced this belt of yours with two belts in Paradise." (Sahih al-Bukhari, Hadith 2979)',
     propheticPraiseSource: 'صحیح البخاری، کتاب الجہاد، حدیث رقم ۲۹۷۹',
 
     exhaustiveBiographyUrdu: [
@@ -528,8 +555,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'حافظ ابن کثیر (رحمہ اللہ)',
         scholarNameEnglish: 'Hafidh Ibn Kathir',
         bookTitle: 'البداية والنهاية',
-        verbatimQuoteUrdu: 'اسماء بنت ابی بکر دین، مروت، عقل اور شجاعت میں مردوں پر بھی سبقت لے جانے والی خاتون تھیں۔',
-        verbatimQuoteEnglish: 'Asma bint Abi Bakr surpassed even legendary men in courage, faith, and noble defiance.'
+        paraphraseQuoteUrdu: 'اسماء بنت ابی بکر دین، مروت، عقل اور شجاعت میں مردوں پر بھی سبقت لے جانے والی خاتون تھیں۔',
+        paraphraseQuoteEnglish: 'Asma bint Abi Bakr surpassed even legendary men in courage, faith, and noble defiance.'
       }
     ]
   },
@@ -539,6 +566,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-06',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away in Madinah after the Battle of Yamamah (11 AH, caliphate of Abu Bakr); exact year of death is reported with variation',
+    classicalCitationEnglish: 'Al-Tabaqat al-Kubra by Ibn Sa’d, vol. 8, p. 415 / Subul al-Huda wa ar-Rashad',
+    propheticPraiseSourceEnglish: 'Al-Tabaqat al-Kubra by Ibn Sa’d, vol. 8, p. 415 / Dala’il an-Nubuwwah by al-Bayhaqi',
     nameUrdu: 'سیدتنا نسیبہ بنت کعب (ام عمارہ)',
     nameArabic: 'نسيبة بنت كعب المازنية الأنصارية (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Nusaybah bint Ka\'b / Umm \'Umarah (رضي الله عنها)',
@@ -547,14 +578,14 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     kinshipToProphet: 'انصار کی بیعتِ عقبہ ثانیہ کی اولین خاتون، مجاہدۂ اسلام',
     kinshipToProphetEnglish: 'Noble Ansar Matron who took the Second Pledge of Aqabah, Steely Defender at the Battle of Uhud',
     classicalCitation: 'الطبقات الکبریٰ لابن سعد، ج ۸، ص ۴۱۵ / سبل الہدیٰ والرشاد',
-    era: 'متوفی ۱۳ ہجری (جنگِ یمامہ کے بعد مدینہ منورہ)',
-    biographyUrdu: 'غزوۂ احد کی وہ دلیر مجاہدہ جنہوں نے اس نازک وقت میں تلوار اور تیر چلا کر رسول اللہ ﷺ کے گرد ڈھال بن کر دفاع کیا جب بڑے بڑوں کے پاؤں اکھڑ رہے تھے۔ رسول اللہ ﷺ نے دعا فرمائی: "اے اللہ! انہیں جنت میں میرا رفیق بنا دے"۔ جنگِ یمامہ میں مسیلمہ کذاب کے خلاف لڑتے ہوئے ایک ہاتھ کٹوا بیٹھیں مگر کذاب کے خاتمے تک ڈٹی رہیں۔',
-    biographyEnglish: 'The legendary warrior companion at Uhud who drew her sword and bow to shield the Prophet ﷺ when others retreated. The Prophet ﷺ prayed that she and her family would be his companions in Paradise. Later lost an arm at the Battle of Yamamah fighting Musaylimah the Liar.',
-    biographyRomanUrdu: "Uhud mein afsanvi jangju Sahabiyyah jinhon ne us waqt apni talwar aur kaman utha kar Nabi ﷺ ki hifazat ki jab doosre peeche hat gaye. Nabi ﷺ ne dua farmayi ke woh aur un ka khandan Jannat mein Aap ﷺ ke saathi hon. Baad mein Musaylimah Kazzab se ladte hue Jang-e-Yamamah mein un ka ek baazu zaya ho gaya.",
+    era: 'جنگِ یمامہ (۱۱ ہجری، خلافتِ صدیقی) کے بعد مدینہ منورہ میں وصال — سالِ وصال کی روایات میں اختلاف ہے',
+    biographyUrdu: 'غزوۂ احد کی وہ دلیر مجاہدہ جنہوں نے اس نازک وقت میں تلوار اور تیر چلا کر رسول اللہ ﷺ کے گرد ڈھال بن کر دفاع کیا جب بڑے بڑوں کے پاؤں اکھڑ رہے تھے۔ رسول اللہ ﷺ نے دعا فرمائی: "اے اللہ! انہیں جنت میں میرا رفیق بنا دے"۔ خلافتِ صدیقی میں ۱۱ ہجری کی جنگِ یمامہ میں مسیلمہ کذاب کے خلاف لڑتے ہوئے متعدد زخم کھائے؛ بعض روایات میں بازو کے شدید زخمی ہونے کا ذکر ہے۔ فتح تک ڈٹی رہیں۔',
+    biographyEnglish: 'The legendary warrior companion at Uhud who drew her sword and bow to shield the Prophet ﷺ when others retreated. The Prophet ﷺ prayed that she and her family would be his companions in Paradise. Later, in 11 AH during the caliphate of Abu Bakr, she fought Musaylimah the Liar at Yamamah and sustained numerous wounds; some reports mention a severe injury to her arm.',
+    biographyRomanUrdu: "Uhud mein afsanvi jangju Sahabiyyah jinhon ne us waqt apni talwar aur kaman utha kar Nabi ﷺ ki hifazat ki jab doosre peeche hat gaye. Nabi ﷺ ne dua farmayi ke woh aur un ka khandan Jannat mein Aap ﷺ ke saathi hon. Baad mein Khalifa Abu Bakr ke daur mein 11 Hijri ki Jang-e-Yamamah mein Musaylimah Kazzab se ladte hue unhein muta’addid zakhm aaye; baaz riwayaat mein baazu ke shadeed zakhmi hone ka zikr hai.",
     lineageAndBackgroundRomanUrdu: "Nusaybah bint Ka'b al-Maziniyyah al-Ansariyyah. Madinah mein Khazraj ke Banu Mazin se thin. Unhon ne Doosri Bay'at-e-Aqabah ke dauran Nabi ﷺ se bay'at ki.",
-    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne Uhud ke baare mein gawahi di: \"Uhud ke din jab bhi main ne apni dahini ya baayein janib dekha, main ne use meri hifazat mein ladte hue paya.\" Aur Aap ﷺ ne dua farmayi: \"Aye Allah, inhein Jannat mein mere saathi bana de!\" (Ibn Sa'd)",
-    exhaustiveBiographyRomanUrdu: ["3 AH mein Jang-e-Uhud ke mauqe par Nusaybah bint Ka'b ibtada mein zakhmiyon ki dekh bhaal kar rahi thin. Lekin jab safain bikhar gayin aur mushrik ghud-sawaron ne Nabi ﷺ ko gher liya, to unhon ne apni mashk phenk di, apni talwar soont li aur kaman utha li, aur apne shohar aur do beton ke saath Rasoolullah ﷺ ke gird ek zinda insani qila ban gayin.", "Jab mushrik pehlwan Ibn Qami'ah Nabi ﷺ ko shaheed karne ke irade se hamla-awar hua, to Nusaybah us ke saamne aa gayin aur us par baar baar waar kiye, yahan tak ke un ke kandhe par gehra zakhm aaya. Nabi ﷺ ne un ke bete ko hukm diya: \"Apni walida ke zakhm par patti baandho! Allah tumhare gharane ko barkat de!\"", "Us din unhein 12 shadeed zakhm aaye. Jab Nabi ﷺ ne poocha ke woh kya chahti hain, to unhon ne duniya ki koi rahat nahi maangi, sirf iltija ki: \"Allah se dua farmayein ke hum Jannat mein Aap ﷺ ke saathi hon!\" Nabi ﷺ ne dua farmayi: \"Aye Allah, inhein Jannat mein mere saathi bana de!\" Yeh sun kar woh pukaar uthin: \"Ab mujhe is duniya mein jo bhi museebat pahunche, us ki koi parwah nahi!\"", "Baad mein, Khalifa Abu Bakr ke daur-e-khilafat mein, jab Musaylimah Kazzab ne un ke bete Habib ko shaheed kar diya, to yeh umr-rasida heroine Jang-e-Yamamah ki taraf rawana ho gayin. Unhon ne ladai mein 11 zakhm khaye aur un ka baazu kat gaya, yahan tak ke jhoota nabi qatl kar diya gaya."],
-    heroicAttributes: ['بے پناہ حربی شجاعت', 'حضور ﷺ سے والہانہ عشق اور جاں نثاری', 'مسیلمہ کذاب کے خلاف فیصلہ کن جہاد'],
+    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne Uhud ke baare mein gawahi di: \"Uhud ke din jab bhi main ne apni dahini ya baayein janib dekha, main ne use meri hifazat mein ladte hue paya.\" Aur Aap ﷺ ne dua farmayi: \"Aye Allah, inhein Jannat mein mere saathi bana de!\" (Ibn Sa'd, At-Tabaqat al-Kubra, jild 8, safha 415)",
+    exhaustiveBiographyRomanUrdu: ["3 AH mein Jang-e-Uhud ke mauqe par Nusaybah bint Ka'b ibtada mein zakhmiyon ki dekh bhaal kar rahi thin. Lekin jab safain bikhar gayin aur mushrik ghud-sawaron ne Nabi ﷺ ko gher liya, to unhon ne apni mashk phenk di, apni talwar soont li aur kaman utha li, aur apne shohar aur do beton ke saath Rasoolullah ﷺ ke gird ek zinda insani qila ban gayin.", "Jab mushrik pehlwan Ibn Qami'ah Nabi ﷺ ko shaheed karne ke irade se hamla-awar hua, to Nusaybah us ke saamne aa gayin aur us par baar baar waar kiye, yahan tak ke un ke kandhe par gehra zakhm aaya. Nabi ﷺ ne un ke bete ko hukm diya: \"Apni walida ke zakhm par patti baandho! Allah tumhare gharane ko barkat de!\"", "Us din unhein 12 shadeed zakhm aaye. Jab Nabi ﷺ ne poocha ke woh kya chahti hain, to unhon ne duniya ki koi rahat nahi maangi, sirf iltija ki: \"Allah se dua farmayein ke hum Jannat mein Aap ﷺ ke saathi hon!\" Nabi ﷺ ne dua farmayi: \"Aye Allah, inhein Jannat mein mere saathi bana de!\" Yeh sun kar woh pukaar uthin: \"Ab mujhe is duniya mein jo bhi museebat pahunche, us ki koi parwah nahi!\"", "Baad mein, Khalifa Abu Bakr ke daur-e-khilafat mein 11 Hijri mein, jab Musaylimah Kazzab ne un ke bete Habib ko shaheed kar diya, to yeh umr-rasida khatoon Jang-e-Yamamah ki taraf rawana ho gayin. Riwayaat ke mutabiq unhein ladai mein muta’addid zakhm aaye (baaz riwayaat mein 11 zakhm aur baazu ke shadeed zakhmi hone ka zikr hai), yahan tak ke Musaylimah qatl kar diya gaya."],
+    heroicAttributes: ['بے پناہ حربی شجاعت', 'حضور ﷺ سے والہانہ عشق اور جاں نثاری', 'مسیلمہ کذاب کے خلاف فیصلہ کن جہاد', 'ایمان پر ثابت قدمی'],
     heroicAttributesEnglish: ['Battlefield Valor', 'Direct Defense of the Prophet ﷺ', 'Steadfast Faith', 'Unmatched Heroism'],
     dailySunnahLessons: [
       {
@@ -572,20 +603,20 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«مَا الْتَفَتُّ يَوْمَ أُحُدٍ يَمِينًا وَلَا شِمَالًا إِلَّا وَأَنَا أَرَاهَا تُقَاتِلُ دُونِي» [الطبقات الكبرى لابن سعد: ۸/۴۱۵] — وَقَالَ ﷺ: «اللَّهُمَّ اجْعَلْهُمْ رُفَقَائِي فِي الجَنَّةِ»',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے احد کے دن ارشاد فرمایا: "میں احد کے دن دائیں مڑتا یا بائیں، میں نسیبہ (ام عمارہ) کو ہی اپنی حفاظت میں تلوار چلاتے پاتا تھا"۔ اور ان کے لیے دعا فرمائی: "اے اللہ! نسیبہ اور اس کے گھر والوں کو جنت میں میرا رفیق بنا دے"۔',
-    propheticPraiseHadithEnglish: 'The Prophet ﷺ testified regarding Uhud: "Whenever I looked to my right or to my left on the day of Uhud, I saw her fighting in my defense." And he prayed: "O Allah, make them my companions in Paradise!" (Ibn Sa\'d)',
+    propheticPraiseHadithEnglish: 'The Prophet ﷺ testified regarding Uhud: "Whenever I looked to my right or to my left on the day of Uhud, I saw her fighting in my defense." And he prayed: "O Allah, make them my companions in Paradise!" (Ibn Sa\'d, Al-Tabaqat al-Kubra, vol. 8, p. 415)',
     propheticPraiseSource: 'الطبقات الکبریٰ لابن سعد، ج ۸، ص ۴۱۵ / دلائل النبوۃ للبیہقی',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا ام عمارہ رضی اللہ عنہا نے غزوۂ احد میں مشکیزہ اٹھا کر زخمیوں کو پانی پلانے کا کام شروع کیا، لیکن جب تیر اندازوں کی غلطی سے لشکرِ اسلام میں افراتفری مچی اور مشرکین نے رسول اللہ ﷺ کو گھیرے میں لے لیا، تو ام عمارہ نے مشکیزہ پھینک کر تلوار سونت لی اور کمان اٹھا لی۔ آپ اپنے شوہر زید اور دونوں بیٹوں حبیب اور عبداللہ کے ساتھ حضور ﷺ کے گرد سیسہ پلائی دیوار بن گئیں۔',
       'جب ابن قمیئہ ملعون نے رسول اللہ ﷺ پر وار کرنے کا ارادہ کیا، تو ام عمارہ نے آگے بڑھ کر اس پر تلوار سے کاری وار کیا، اگرچہ اس نے دوہری زرہ پہن رکھی تھی اس لیے بچ گیا اور اس نے ام عمارہ کے کاندھے پر ایسا گہرا زخم لگایا جس سے فوارے کی طرح خون ابل پڑا۔ حضور ﷺ نے ان کے بیٹے سے فرمایا: "اپنی ماں کی پٹی باندھو! تمہاری ماں کا مقام فلاں فلاں سے بلند ہے"۔',
       'اس دن ام عمارہ کے جسم پر نیزوں اور تیروں کے ۱۲ کاری زخم آئے، لیکن انہوں نے زخموں کی پروا کیے بغیر قتال جاری رکھا۔ جب حضور ﷺ نے پوچھا کہ کچھ مانگو، تو انہوں نے صرف یہ عرض کیا: "یا رسول اللہ! دعا فرمائیے کہ اللہ ہمیں جنت میں آپ کی رفاقت نصیب فرمائے"۔ حضور ﷺ نے فورا دعا فرمائی، جس پر انہوں نے پکارا: "اب مجھے دنیا کی کسی مصیبت کی پروا نہیں!"',
-      'دورِ فاروقی میں جنگِ یمامہ میں جب مسیلمہ کذاب نے ان کے بیٹے حبیب کو ٹکڑے ٹکڑے کر کے شہید کر دیا، تو یہ بہادر ماں یمامہ کے میدان میں پہنچی اور ۱۱ زخم کھائے اور اپنا ایک ہاتھ کٹوا بیٹھی، یہاں تک کہ مسیلمہ کذاب واصلِ جہنم ہوا۔'
+      'خلافتِ صدیقی میں ۱۱ ہجری کی جنگِ یمامہ میں جب مسیلمہ کذاب نے ان کے بیٹے حبیب کو شہید کر دیا، تو یہ بہادر ماں یمامہ کے میدان میں پہنچی۔ روایات کے مطابق انہیں متعدد زخم آئے (بعض روایات میں ۱۱ زخموں اور بازو کے شدید زخمی ہونے کا ذکر ہے)، یہاں تک کہ مسیلمہ کذاب قتل ہوا۔'
     ],
     exhaustiveBiographyEnglish: [
       'At the Battle of Uhud in 3 AH, Nusaybah bint Ka\'b initially tended to the wounded. However, when the lines shattered and pagan cavalry surrounded the Prophet ﷺ, she cast aside her water-skin, unsheathed her sword, and took up a bow, forming a living human fortress around the Messenger of Allah alongside her husband and two sons.',
       'When the pagan champion Ibn Qami\'ah charged aiming to slay the Prophet ﷺ, Nusaybah intercepted him, striking him repeatedly before suffering a deep wound to her shoulder. The Prophet ﷺ ordered her son: "Bandage your mother\'s wound! May Allah bless your household!"',
       'She sustained 12 severe wounds that day. When the Prophet ﷺ asked what she desired, she requested no worldly comfort, only pleading: "Pray to Allah that we may be your companions in Paradise!" The Prophet ﷺ prayed: "O Allah, make them my companions in Paradise!" Upon hearing this, she cried: "Now I care not for whatever afflicts me in this world!"',
-      'Later, during the Caliphate of Abu Bakr, when Musaylimah the Liar murdered her son Habib, the aging heroine marched to the Battle of Yamamah. She sustained 11 wounds and severed her arm in combat until the false prophet was slain.'
+      'Later, in 11 AH during the caliphate of Abu Bakr, when Musaylimah the Liar killed her son Habib, she marched to the Battle of Yamamah. Reports describe numerous wounds (some reports mention 11 wounds and a severe injury to her arm) until Musaylimah was slain.'
     ],
 
     majorHistoricalMilestones: [
@@ -608,10 +639,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         descriptionEnglish: 'Earned the Prophet\'s prayer for eternal companionship in Jannat al-Firdaws.'
       },
       {
-        eventTitleUrdu: 'جنگِ یمامہ میں ہاتھ کٹوا کر مسیلمہ کذاب کا خاتمہ',
-        eventTitleEnglish: 'Battle of Yamamah and Severing of Her Arm',
-        descriptionUrdu: 'مسیلمہ کے خلاف قتال میں ایک ہاتھ شہید ہوا مگر فتح تک ڈٹی رہیں۔',
-        descriptionEnglish: 'Fought Musaylimah\'s army, lost an arm, and witnessed the victory of Islam.'
+        eventTitleUrdu: 'خلافتِ صدیقی میں جنگِ یمامہ (۱۱ ہجری) اور زخموں کے باوجود استقامت',
+        eventTitleEnglish: 'Battle of Yamamah (11 AH, caliphate of Abu Bakr) and Steadfastness Despite Wounds',
+        descriptionUrdu: 'مسیلمہ کے خلاف قتال میں متعدد زخم کھائے (بعض روایات میں بازو کے شدید زخم کا ذکر ہے) مگر فتح تک ڈٹی رہیں۔',
+        descriptionEnglish: 'Fought Musaylimah\'s army, sustained numerous wounds (some reports mention a severe arm injury), and remained steadfast until victory.'
       }
     ],
 
@@ -620,8 +651,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'امام ابن سعد (رحمہ اللہ)',
         scholarNameEnglish: 'Allama Ibn Sa\'d',
         bookTitle: 'الطبقات الکبریٰ (جلد ۸)',
-        verbatimQuoteUrdu: 'ام عمارہ شجاعت اور دلیری میں کائنات کی ان چند ہستیوں میں سے ہیں جن کی نظیر تاریخ پیش کرنے سے قاصر ہے۔',
-        verbatimQuoteEnglish: 'Umm \'Umarah demonstrated valor in combat that history has rarely witnessed in any woman.'
+        paraphraseQuoteUrdu: 'ام عمارہ شجاعت اور دلیری میں کائنات کی ان چند ہستیوں میں سے ہیں جن کی نظیر تاریخ پیش کرنے سے قاصر ہے۔',
+        paraphraseQuoteEnglish: 'Umm \'Umarah demonstrated valor in combat that history has rarely witnessed in any woman.'
       }
     ]
   },
@@ -631,6 +662,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-07',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Martyred in Makkah about 7 years before the Hijrah',
+    classicalCitationEnglish: 'Al-Tabaqat al-Kubra by Ibn Sa’d, vol. 8, p. 264 / Al-Isabah by Ibn Hajar, vol. 8',
+    propheticPraiseSourceEnglish: 'Al-Mustadrak ala as-Sahihayn, Hadith 5666 (grading: sahih ala shart Muslim, per al-Hakim)',
     nameUrdu: 'سیدتنا سمیہ بنت خیاط (اول شہیدہ)',
     nameArabic: 'سمية بنت خياط أم عمار بن ياسر (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Sumayyah bint Khayyat (رضي الله عنها)',
@@ -644,9 +679,9 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     biographyEnglish: 'The very first martyr in the history of Islam. An elderly woman who withstood horrific tortures under the scorching desert sun from Abu Jahl, refusing to recant Tawhid. Struck down by Abu Jahl\'s spear, her martyrdom became an eternal monument of unyielding faith.',
     biographyRomanUrdu: "Islam ki tareekh ki sab se pehli shaheed. Ek buzurg khatoon jinhon ne Abu Jahl ki janib se tapte hue sehra ki dhoop mein khaufnaak aziyaton ko bardasht kiya aur Tawhid se phirne se inkaar kar diya. Abu Jahl ke neze se shaheed hone ke baad un ki shahadat ghair-mutazalzal iman ki abadi yaadgaar ban gayi.",
     lineageAndBackgroundRomanUrdu: "Sumayyah bint Khayyat, Banu Makhzum qabile ki ek azaad-ki-gayi buzurg khatoon, jinhon ne Yasir ibn Amir se nikah kiya. Un ka pura gharana un pehle saat afraad mein shaamil tha jinhon ne elaaniya Islam ka iqraar kiya.",
-    propheticPraiseHadithRomanUrdu: "Jab bhi Nabi ﷺ tapti dhoop mein aziyat diye jaane wale Khandan-e-Yasir ke paas se guzarte, to Aap ﷺ elaan farmate: \"Sabr karo, aye Khandan-e-Yasir! Kyunki tumhari mulaqat ki muqarrar jagah Jannat hai!\" (Mustadrak al-Hakim)",
-    exhaustiveBiographyRomanUrdu: ["Sayyidatuna Sumayyah (رضي الله عنها) woh pehli shakhs thin jinhon ne Tawhid ke paigham ke liye apni jaan qurban ki. Jab mushrik sardaron ne be-bas iman walon ko khaufnaak zulm ka nishana banaya, to Sumayyah, un ke shohar Yasir aur un ke bete Ammar ko bhaari lohe ki zirah pehnayi gayi aur dopahar ke waqt jalti hui sehra ki rait par leta diya gaya.", "Abu Jahl ne mutalba kiya ke woh Nabi ﷺ se bara'at kar dein aur mushrikon ke buton ki tareef karein, lekin un ke khushk honthon se sirf yahi nikla: \"Ahad, Ahad! Allah ke siwa koi ibadat ke laiq nahi, aur Muhammad Allah ke Rasool hain.\"", "Is baat par ghazabnaak ho kar ke woh ek buzurg khatoon ke ruhani azm ko nahi tod saka, Abu Jahl ne un ke dil mein apna neza ghonp diya aur unhein shaheed kar diya. Woh Islam ki sab se pehli Shaheed ke taur par abadiyat mein daakhil ho gayin.", "Saalon baad, jab Abu Jahl Jang-e-Badr mein qatl ho kar pada tha, to Nabi ﷺ Ammar ki taraf mutawajjah hue aur farmaya: \"Allah ne tumhari walida ke qaatil se insaaf kar liya hai.\""],
-    heroicAttributes: ['عقیدۂ توحید پر چٹان جیسا ثبات', 'موت کے خوف پر ایمان کی برتری', 'ظالم کے سامنے بے خوفی'],
+    propheticPraiseHadithRomanUrdu: "Jab bhi Nabi ﷺ tapti dhoop mein aziyat diye jaane wale Khandan-e-Yasir ke paas se guzarte, to Aap ﷺ elaan farmate: \"Sabr karo, aye Khandan-e-Yasir! Kyunki tumhari mulaqat ki muqarrar jagah Jannat hai!\" (Al-Mustadrak lil-Hakim, Hadith 5666)",
+    exhaustiveBiographyRomanUrdu: ["Sayyidatuna Sumayyah (رضي الله عنها) woh pehli shakhs thin jinhon ne Tawhid ke paigham ke liye apni jaan qurban ki. Jab mushrik sardaron ne be-bas iman walon ko khaufnaak zulm ka nishana banaya, to Sumayyah, un ke shohar Yasir aur un ke bete Ammar ko bhaari lohe ki zirah pehnayi gayi aur dopahar ke waqt jalti hui sehra ki rait par leta diya gaya.", "Abu Jahl ne mutalba kiya ke woh Nabi ﷺ se bara'at kar dein aur mushrikon ke buton ki tareef karein, lekin unhon ne kufr ka ek lafz bhi zaban se na nikala aur Tauheed par sabit-qadam raheen. (\"Ahad, Ahad\" ke alfaaz Hazrat Bilal (Razi Allahu Anhu) ke hain, Sayyidah Sumayyah ke nahi.)", "Is baat par ghazabnaak ho kar ke woh ek buzurg khatoon ke ruhani azm ko nahi tod saka, Abu Jahl ne un ke dil mein apna neza ghonp diya aur unhein shaheed kar diya. Woh Islam ki sab se pehli Shaheed ke taur par abadiyat mein daakhil ho gayin.", "Saalon baad, jab Abu Jahl Jang-e-Badr mein qatl ho kar pada tha, to Nabi ﷺ Ammar ki taraf mutawajjah hue aur farmaya: \"Allah ne tumhari walida ke qaatil se insaaf kar liya hai.\""],
+    heroicAttributes: ['عقیدۂ توحید پر چٹان جیسا ثبات', 'موت کے خوف پر ایمان کی برتری', 'ظالم کے سامنے بے خوفی', 'اسلام کی پہلی شہیدہ'],
     heroicAttributesEnglish: ['First Martyr of Islam', 'Unshakable Creed', 'Triumph over Torture', 'Pinnacle of Steadfastness'],
     dailySunnahLessons: [
       {
@@ -664,18 +699,18 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«صَبْرًا يَا آلَ يَاسِرٍ، فَإِنَّ مَوْعِدَكُمُ الجَنَّةُ» [المستدرك على الصحيحين للحاكم: ۵۶۶۶ / مسند أحمد]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ کا جب مکہ کے صحرا سے گزر ہوتا اور آلِ یاسر کو تپتی ریت پر جلتے دیکھتے تو فرماتے: "صبر کرو اے آلِ یاسر! بے شک تمہارے لیے جنت کا قطعی وعدہ ہے"۔',
-    propheticPraiseHadithEnglish: 'Whenever the Prophet ﷺ passed by the family of Yasir being tortured under the scorching sun, he proclaimed: "Patience, O family of Yasir! For your appointed meeting place is Paradise!" (Mustadrak al-Hakim)',
-    propheticPraiseSource: 'المستدرک علی الصحیحین، حدیث ۵۶۶۶ (صحیح علی شرط مسلم)',
+    propheticPraiseHadithEnglish: 'Whenever the Prophet ﷺ passed by the family of Yasir being tortured under the scorching sun, he proclaimed: "Patience, O family of Yasir! For your appointed meeting place is Paradise!" (Al-Mustadrak by al-Hakim, Hadith 5666)',
+    propheticPraiseSource: 'المستدرک علی الصحیحین، حدیث ۵۶۶۶ (درجہ: حاکم کے نزدیک صحیح علی شرط مسلم)',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا سمیہ رضی اللہ عنہا تاریخِ انسانیت کی وہ عظیم خاتون ہیں جنہوں نے اپنے خون سے اسلام کی پہلی شہادت کی بنیاد رکھی۔ جب مکہ میں قریش نے غریب اور بے سہارا مسلمانوں پر ظلم کے پہاڑ توڑے، تو سیدتنا سمیہ، ان کے شوہر حضرت یاسر اور بیٹے حضرت عمار کو لوہے کی زرہیں پہنا کر دوپہر کی چلچلاتی دھوپ میں تپتے ہوئے انگاروں اور ریت پر لٹایا جاتا۔',
-      'ابو جہل ملعون ان کے سر پر کھڑا ہو کر کلمۂ کفر اور بتوں کی تعریف کا مطالبہ کرتا، لیکن اس نحیف اور بوڑھی صحابیہ کی زبان سے تپتے ہوئے صحرا میں صرف ایک ہی صدا گونجتی تھی: "اَحَدٌ، اَحَدٌ، لَا اِلٰہَ اِلَّا اللّٰہُ مُحَمَّدٌ رَّسُوْلُ اللّٰہِ"۔',
+      'ابو جہل ان سے کلمۂ کفر اور بتوں کی تعریف کا مطالبہ کرتا رہا، لیکن اس نحیف اور بوڑھی صحابیہ نے کفر کا ایک لفظ بھی زبان سے نہ نکالا اور کلمۂ توحید پر ثابت قدم رہیں۔ ("احد، احد" کے الفاظ حضرت بلال رضی اللہ عنہ کے ہیں، سیدہ سمیہ کے نہیں۔)',
       'جب ابو جہل ہر حربے میں ناکام ہو گیا اور اس ضعیفہ کے عزم کو نہ توڑ سکا، تو غیظ و غضب میں اندھا ہو کر اس نے نیزہ اٹھایا اور سیدتنا سمیہ کے جسم میں پیوست کر کے انہیں شہید کر دیا۔ وہ اسلام کی پہلی شہید بنیں جن کے خون نے مکہ میں کفر کے بتوں کو ہمیشہ کے لیے لرزا دیا۔',
       'جب غزوۂ بدر میں ابو جہل قتل ہوا، تو رسول اللہ ﷺ نے حضرت عمار سے فرمایا: "اللہ نے تمہاری والدہ کے قاتل کو انجام تک پہنچا دیا"'
     ],
     exhaustiveBiographyEnglish: [
       'Sayyidatuna Sumayyah (رضي الله عنها) was the first person to sacrifice her life for the message of Tawhid. When pagan elites subjected powerless believers to horrific persecution, Sumayyah, her husband Yasir, and her son Ammar were clad in heavy iron armor and pinned to burning desert sands at midday.',
-      'Abu Jahl demanded that she renounce the Prophet ﷺ and praise pagan idols, but from her parched lips issued only: "Ahad, Ahad! None has the right to be worshipped except Allah, and Muhammad is His Messenger."',
+      'Abu Jahl demanded that she renounce the Prophet ﷺ and praise pagan idols, but she refused to utter a single word of disbelief and remained steadfast upon Tawhid. (The words "Ahad, Ahad" are those of Bilal, may Allah be pleased with him, not of Sumayyah.)',
       'Furious that he could not break the spiritual resolve of an elderly woman, Abu Jahl thrust his spear into her heart, martyring her. She entered eternity as the very first Shahid of Islam.',
       'Years later, when Abu Jahl lay slain at the Battle of Badr, the Prophet ﷺ turned to Ammar declaring: "Allah has executed justice upon the murderer of your mother."'
     ],
@@ -690,7 +725,7 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
       {
         eventTitleUrdu: 'مکہ کے تپتے صحرا میں لوہے کی زرہوں میں تشدد پر صبر',
         eventTitleEnglish: 'Enduring Iron Armor Tortures in the Desert',
-        descriptionUrdu: 'دہکتی ریت پر احد احد کا ورد کر کے عزمِ ایمانی ثابت کیا۔',
+        descriptionUrdu: 'دہکتی ریت پر کلمۂ توحید پر ثابت قدم رہ کر عزمِ ایمانی ثابت کیا۔',
         descriptionEnglish: 'Tortured under scorching heat while maintaining unbending proclamation of Tawhid.'
       },
       {
@@ -706,8 +741,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'حافظ ابن حجر العسقلانی (رحمہ اللہ)',
         scholarNameEnglish: 'Hafidh Ibn Hajar al-Asqalani',
         bookTitle: 'الإصابة في تمييز الصحابة (جلد ۸)',
-        verbatimQuoteUrdu: 'سمیہ بنت خیاط اسلام کی پہلی شہید ہیں، جنہوں نے عذاب کی شدت کے باوجود کفر کا ایک لفظ نہ کہا۔',
-        verbatimQuoteEnglish: 'Sumayyah is the first martyr of Islam; despite the extremity of torment, she never uttered a word of compromise.'
+        paraphraseQuoteUrdu: 'سمیہ بنت خیاط اسلام کی پہلی شہید ہیں، جنہوں نے عذاب کی شدت کے باوجود کفر کا ایک لفظ نہ کہا۔',
+        paraphraseQuoteEnglish: 'Sumayyah is the first martyr of Islam; despite the extremity of torment, she never uttered a word of compromise.'
       }
     ]
   },
@@ -717,6 +752,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-08',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away in Madinah; year not firmly established (often placed around 30 AH)',
+    classicalCitationEnglish: 'Sahih al-Bukhari, Hadith 5049 / Sahih Muslim, Hadith 2456, 2457',
+    propheticPraiseSourceEnglish: 'Sahih Muslim, Kitab Fada’il as-Sahaba, Hadith 2456 / Sahih al-Bukhari, Hadith 3679 (number to be verified — hawala tasdeeq talab)',
     nameUrdu: 'سیدتنا ام سلیم بنت ملحان (الرمیصاء)',
     nameArabic: 'الرميصاء أم سليم بنت ملحان الأنصارية (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Umm Sulaym / Al-Rumaysa (رضي الله عنها)',
@@ -725,14 +764,14 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     kinshipToProphet: 'خادمِ رسول حضرت انس بن مالک کی والدہ ماجدہ، حضور ﷺ کی رضاعی خالہ',
     kinshipToProphetEnglish: 'Mother of Sayyiduna Anas ibn Malik, Foster Aunt of the Prophet ﷺ, Sage Matron of Madinah',
     classicalCitation: 'صحیح البخاری، حدیث ۵۰۴۹ / صحیح مسلم، حدیث ۲۴۵۶، ۲۴۵۷',
-    era: 'متوفی ۳۰ ہجری مدینہ منورہ',
+    era: 'متوفی مدینہ منورہ — سالِ وصال قطعی طور پر معلوم نہیں، تقریباً ۳۰ ہجری بیان ہوتا ہے',
     biographyUrdu: 'وہ عظیم خاتون جن کے نکاح کا مہر سونا چاندی نہیں بلکہ "اسلام" تھا۔ ابو طلحہ کے پیغامِ نکاح پر فرمایا: اگر تم بت پرستی چھوڑ کر مسلمان ہو جاؤ تو یہی میرا مہر ہوگا۔ انہوں نے اپنے دس سالہ بیٹے حضرت انس کو حضور ﷺ کی خدمت کے لیے وقف کیا۔ رسول اللہ ﷺ نے خواب میں جنت میں ان کے قدموں کی آہٹ سنی۔',
     biographyEnglish: 'The extraordinary woman whose bridal dowry was Islam itself. Refusing gold and silver, she accepted Abu Talha\'s marriage proposal only on condition of his conversion to Islam. She dedicated her son Anas ibn Malik to a decade of service to the Prophet ﷺ, who heard her footsteps in Paradise.',
     biographyRomanUrdu: "Woh ghair-mamooli khatoon jin ka haq-e-mahr khud Islam tha. Sona aur chaandi thukra kar unhon ne Abu Talha ki peshkash-e-nikah sirf is shart par qubool ki ke woh Islam qubool karein. Unhon ne apne bete Anas ibn Malik ko ek dahai tak Nabi ﷺ ki khidmat ke liye waqf kar diya, jinhon ne Jannat mein un ke qadmon ki aahat suni.",
     lineageAndBackgroundRomanUrdu: "Umm Sulaym bint Milhan, Madinah ke Banu Najjar qabile se. Un ki behen Umm Haram bhi ek numaya Sahabiyyah thin jinhon ne Islam ki pehli bahri muhim mein shahadat haasil ki.",
-    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne farmaya: \"Main Jannat mein daakhil hua aur main ne apne aage qadmon ki aahat suni. Main ne poocha: Yeh kaun hai? Unhon ne kaha: Yeh al-Rumaysa bint Milhan hain, Anas ibn Malik ki walida.\" (Sahih Muslim)",
+    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne farmaya: \"Main Jannat mein daakhil hua aur main ne apne aage qadmon ki aahat suni. Main ne poocha: Yeh kaun hai? Unhon ne kaha: Yeh al-Rumaysa bint Milhan hain, Anas ibn Malik ki walida.\" (Sahih Muslim, Hadith 2456)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Umm Sulaym (رضي الله عنها) be-misaal danayi ki haamil ek buzurg khatoon thin. Un ke pehle shohar ki wafat ke baad, ameer raees Abu Talha ne sone ki shandar daulat ke saath nikah ki peshkash ki. Unhon ne jawab diya: \"Aye Abu Talha, tum lakdi ke us tukde ki ibadat karte ho jise ek badhai ne tarasha hai, jo na tumhein nafa de sakta hai na nuqsan pahuncha sakta hai. Agar tum Islam qubool kar lo, to yahi mera haq-e-mahr hoga, aur main is ke siwa kuch nahi maangti!\" Bohat muta'assir ho kar Abu Talha ne Islam qubool kar liya, jis se un ka haq-e-mahr tareekh ka sab se azeem haq-e-mahr ban gaya.", "Jab Nabi ﷺ ne Madinah ki taraf hijrat farmayi, to Umm Sulaym apne 10 saala bete Anas ibn Malik ko le aayin aur use Nabi ﷺ ke khusoosi khadim ke taur par pesh kiya. Anas ne ek dahai tak Nabi ﷺ ki khidmat ki aur Sunnat ke numaya raawiyon mein se ek ban gaye.", "Jang-e-Hunayn mein unhon ne apni kamar se bandha hua ek khanjar uthaya hua tha. Jab Nabi ﷺ ne is ke baare mein daryaft farmaya, to unhon ne be-khaufi se elaan kiya: \"Ya Rasoolullah, agar koi mushrik Aap ke qareeb aaya, to main is se us ka pait chaak kar dungi!\"", "Jab un ka nau-maulood bachcha inteqal kar gaya, to unhon ne apna shadeed gham us waqt tak chhupaye rakha jab tak un ke shohar wapas na aa gaye, unhein khana khilaya, un ki rahat ka khayal rakha, aur phir narmi se unhein Allah ke faisle par raazi hone ki taraf ma'il kiya. Nabi ﷺ ne un ke mubarak jode ke liye dua farmayi, aur Allah ne unhein nau bete ata kiye jo sab Quran ke maahir hafiz bane."],
-    heroicAttributes: ['دولت پر ایمان کو ترجیح دینا', 'اولاد کی مثالی اسلامی تربیت', 'جنت میں قدموں کی چاپ کی بشارت'],
+    heroicAttributes: ['دولت پر ایمان کو ترجیح دینا', 'اولاد کی مثالی اسلامی تربیت', 'جنت میں قدموں کی چاپ کی بشارت', 'رسول اللہ ﷺ کی خدمت'],
     heroicAttributesEnglish: ['Exemplary Dowry of Faith', 'Steadfast Motherhood', 'Service to the Messenger ﷺ', 'Heroism at Uhud'],
     dailySunnahLessons: [
       {
@@ -750,8 +789,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«دَخَلْتُ الجَنَّةَ فَسَمِعْتُ خَشْفَةً، فَقُلْتُ: مَنْ هَذَا؟ قَالُوا: هَذِهِ الرُّمَيْصَاءُ بِنْتُ مِلْحَانَ أُمُّ أَنَسِ بْنِ مَالِكٍ» [صحيح مسلم: ۲۴۵۶]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے ارشاد فرمایا: "میں جنت میں داخل ہوا تو میں نے آگے کسی کے قدموں کی آہٹ سنی۔ میں نے پوچھا: یہ کون ہے؟ تو فرشتوں نے عرض کیا: یہ ام سلیم الرمیصاء بنت ملحان ہیں، جو انس بن مالک کی والدہ ہیں"۔',
-    propheticPraiseHadithEnglish: 'The Prophet ﷺ stated: "I entered Paradise and heard footsteps ahead of me. I asked: Who is this? They said: This is al-Rumaysa bint Milhan, mother of Anas ibn Malik." (Sahih Muslim)',
-    propheticPraiseSource: 'صحیح مسلم، کتاب فضائل الصحابة، حدیث رقم ۲۴۵۶ / صحیح البخاری، حدیث ۳۶۷۹',
+    propheticPraiseHadithEnglish: 'The Prophet ﷺ stated: "I entered Paradise and heard footsteps ahead of me. I asked: Who is this? They said: This is al-Rumaysa bint Milhan, mother of Anas ibn Malik." (Sahih Muslim, Hadith 2456)',
+    propheticPraiseSource: 'صحیح مسلم، کتاب فضائل الصحابة، حدیث رقم ۲۴۵۶ / صحیح البخاری، حدیث ۳۶۷۹ (حوالہ تصدیق طلب)',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا ام سلیم رضی اللہ عنہا انصار کی سب سے دانشمند اور عظیم المرتبت خواتین میں شمار ہوتی تھیں۔ جب ان کے پہلے شوہر مالک بن نضر نے اسلام کی مخالفت کی اور شام جا کر ہلاک ہوا، تو مدینہ کے سب سے امیر اور معزز سردار ابو طلحہ انصاری نے بے پناہ سونے چاندی اور باغات کے عوض نکاح کا پیغام بھیجا۔ ام سلیم نے وہ تاریخ ساز جواب دیا جو قیامت تک کے لیے مینارۂ نور ہے: "اے ابو طلحہ! تم لکڑی کے اس بت کو پوجتے ہو جسے زمین سے اگنے والے درخت سے نجار نے تراشا ہے، جو نہ نفع دے سکتا ہے نہ نقصان۔ اگر تم اسلام قبول کر لو تو میں تم سے نکاح کر لوں گی اور مجھے مہر میں ایک درہم بھی نہیں چاہیے، تمہارا اسلام ہی میرا مہر ہوگا!" چنانچہ ابو طلحہ نے کلمہ پڑھا اور تاریخِ اسلام کا سب سے باعزت نکاح عمل میں آیا۔',
@@ -798,8 +837,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'امام ابن حجر عسقلانی (رحمہ اللہ)',
         scholarNameEnglish: 'Hafidh Ibn Hajar al-Asqalani',
         bookTitle: 'الإصابة في تمييز الصحابة',
-        verbatimQuoteUrdu: 'ام سلیم جیسی دانشمند اور صابرہ خاتون کی نظیر تاریخ میں ملنا نایاب ہے۔',
-        verbatimQuoteEnglish: 'A matron combining such profound juristic wisdom, forbearance, and sacrifice is exceptionally rare in human history.'
+        paraphraseQuoteUrdu: 'ام سلیم جیسی دانشمند اور صابرہ خاتون کی نظیر تاریخ میں ملنا نایاب ہے۔',
+        paraphraseQuoteEnglish: 'A matron combining such profound juristic wisdom, forbearance, and sacrifice is exceptionally rare in human history.'
       }
     ]
   },
@@ -809,6 +848,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-09',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away in Madinah; year reported as 41 or 45 AH (buried in Jannat al-Baqi)',
+    classicalCitationEnglish: 'Sahih al-Bukhari, Hadith 4987 (compilation of the Qur’an) / Sunan Abi Dawud, Hadith 2283',
+    propheticPraiseSourceEnglish: 'Sunan Abi Dawud, Hadith 2283 / Al-Mustadrak by al-Hakim, Hadith 6753 (grading: sahih ala shart Muslim, per al-Hakim)',
     nameUrdu: 'ام المؤمنین سیدتنا حفصہ بنت عمر',
     nameArabic: 'حفصة بنت عمر بن الخطاب العدوية (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Hafsah bint Umar (رضي الله عنها)',
@@ -817,14 +860,14 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     kinshipToProphet: 'رسول اللہ ﷺ کی زوجۂ مطہرہ، امیر المؤمنین عمر بن الخطاب کی لختِ جگر',
     kinshipToProphetEnglish: 'Noble Spouse of the Prophet ﷺ, Daughter of Umar ibn al-Khattab, Custodian of the Master Quranic Codex',
     classicalCitation: 'صحیح البخاری، حدیث ۴۹۸۷ (جمع القرآن) / سنن ابی داؤد، حدیث ۲۲۸۳',
-    era: 'متوفی ۴۵ ہجری مدینہ منورہ (تدفین جنت البقیع)',
+    era: 'متوفی مدینہ منورہ — سالِ وصال ۴۱ یا ۴۵ ہجری بیان ہوا ہے (تدفین جنت البقیع)',
     biographyUrdu: 'حضرت عمر فاروق کی صاحبزادی اور کثرت سے روزے رکھنے اور راتوں کو عبادت کرنے والی جلیل القدر ام المؤمنین۔ ان کا سب سے عظیم تاریخی کارنامہ یہ ہے کہ حضرت ابوبکر صدیق اور حضرت عمر کے دور میں جمع کیا گیا قرآن مجید کا اولین اصل تحریری نسخہ (المصحف الامام) انہی کی تحویل اور حفاظت میں رکھا گیا، جس سے بعد میں خلافتِ عثمانی میں تمام نسخے نقل ہوئے۔',
     biographyEnglish: 'Daughter of Umar ibn al-Khattab and an extraordinary ascetic described by Angel Jibril as "frequently fasting and standing in prayer". Her monumental historical legacy was serving as the sole trusted custodian of the primary official written codex (Mushaf) of the Holy Quran, from which all copies were transcribed.',
     biographyRomanUrdu: "Umar ibn al-Khattab ki beti aur ek ghair-mamooli zahida, jinhein Farishta Jibril ne \"aksar roze rakhne wali aur namaz mein khadi rehne wali\" qaraar diya. Un ki azeem tareekhi miraas Quran-e-Majeed ke asal sarkaari tehreeri nuskhe (Mushaf) ki wahid qaabil-e-e'timaad muhafiz hona thi, jis se tamam nuskhe naqal kiye gaye.",
     lineageAndBackgroundRomanUrdu: "Hafsah bint Umar ibn al-Khattab al-Adawiyyah. Un ki walida Zaynab bint Madh'un thin. Unhon ne apne pehle shohar Khunays ke saath Madinah hijrat ki, jo Jang-e-Badr ke baad shaheed ho gaye, jis ke baad unhon ne Nabi ﷺ se nikah kiya.",
-    propheticPraiseHadithRomanUrdu: "Rasoolullah ﷺ ne farmaya: \"Jibril mere paas aaye aur kaha: Hafsah ko wapas le lein, kyunki beshak woh musalsal roze rakhti hain aur raat ko namaz mein khadi rehti hain, aur woh Jannat mein Aap ki biwi hain!\" (Sunan Abi Dawud)",
-    exhaustiveBiographyRomanUrdu: ["Sayyidatuna Hafsah (رضي الله عنها) wahi-e-ilahi ki hifazat mein be-misaal maqam rakhti hain. Jab Khalifa Abu Bakr ne Yamamah mein muta'addid huffaz ki shahadat ke baad Quran ka pehla asal nuskha murattab kiya, to woh asal makhtoota Umar ke supurd kiya gaya, jinhon ne apne bistar-e-marg par use apni beti Hafsah ke supurd kar diya, jo Kalamullah ki wahid muhafiz thin.", "Uthman ibn Affan ke daur-e-khilafat mein, jab lehjon ke ikhtilaafat ki wajah se Ummat ko ek hi mua'yari matan par muttahid karna zaroori ho gaya, to Khalifa Uthman ne Hafsah ke paas ek qasid bheja jis ne darkhwast ki: \"Humein Mushaf bhej dein taake hum asal nuskhe naqal kar ke aap ko wapas kar dein.\" Hafsah ne woh makhtoota faraham kar diya, jis se aaj maujood tamam aalamgeer Quran apna barah-e-raast rasm-ul-khat lete hain.", "Farishta Jibril ne zaati taur par Nabi ﷺ ke saamne un ki ibadat ki tareef ki aur unhein \"Sawwamah, Qawwamah\" (musalsal roze rakhne aur raat ko Tahajjud padhne wali khatoon) qaraar diya. Un ka inteqal 45 AH mein hua aur unhein Jannat al-Baqi mein dafn kiya gaya."],
-    heroicAttributes: ['قرآن مجید کے اولین نسخے کی امانت دار', 'کثرتِ صوم اور تہجد گزاری', 'کتابت اور تعلیم کی ماہر'],
+    propheticPraiseHadithRomanUrdu: "Rasoolullah ﷺ ne farmaya: \"Jibril mere paas aaye aur kaha: Hafsah ko wapas le lein, kyunki beshak woh musalsal roze rakhti hain aur raat ko namaz mein khadi rehti hain, aur woh Jannat mein Aap ki biwi hain!\" (Sunan Abi Dawud, Hadith 2283; Al-Mustadrak, Hadith 6753 bhi)",
+    exhaustiveBiographyRomanUrdu: ["Sayyidatuna Hafsah (رضي الله عنها) wahi-e-ilahi ki hifazat mein be-misaal maqam rakhti hain. Jab Khalifa Abu Bakr ne Yamamah mein muta’addid huffaz ki shahadat ke baad Quran ka pehla asal nuskha murattab kiya, to woh asal makhtoota Umar ke supurd kiya gaya, jinhon ne apne bistar-e-marg par use apni beti Hafsah ke supurd kar diya, jo Kalamullah ki wahid muhafiz thin.", "Uthman ibn Affan ke daur-e-khilafat mein, jab lehjon ke ikhtilaafat ki wajah se Ummat ko ek hi mua'yari matan par muttahid karna zaroori ho gaya, to Khalifa Uthman ne Hafsah ke paas ek qasid bheja jis ne darkhwast ki: \"Humein Mushaf bhej dein taake hum asal nuskhe naqal kar ke aap ko wapas kar dein.\" Hafsah ne woh makhtoota faraham kar diya, jis se aaj maujood tamam aalamgeer Quran apna barah-e-raast rasm-ul-khat lete hain.", "Farishta Jibril ne zaati taur par Nabi ﷺ ke saamne un ki ibadat ki tareef ki aur unhein \"Sawwamah, Qawwamah\" (musalsal roze rakhne aur raat ko Tahajjud padhne wali khatoon) qaraar diya. Un ke saal-e-wisal ki riwayaat 41 ya 45 Hijri bayan hui hain; Madinah mein wisal farmaya aur Jannat al-Baqi mein dafn hueen."],
+    heroicAttributes: ['قرآن مجید کے اولین نسخے کی امانت دار', 'کثرتِ صوم اور تہجد گزاری', 'کتابت اور تعلیم کی ماہر', 'سچائی و راست بازی'],
     heroicAttributesEnglish: ['Custodian of the Holy Codex', 'Vigilance in Worship', 'Truthfulness', 'Deep Devotion to Prayer'],
     dailySunnahLessons: [
       {
@@ -842,18 +885,18 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«أَتَانِي جِبْرِيلُ فَقَالَ: رَاجِعْ حَفْصَةَ؛ فَإِنَّهَا صَوَّامَةٌ قَوَّامَةٌ، وَإِنَّهَا زَوْجَتُكَ فِي الجَنَّةِ» [سنن أبي داود: ۲۲۸۳ / المستدرك]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے ارشاد فرمایا: "میرے پاس حضرت جبرائیل علیہ السلام تشریف لائے اور فرمایا: حفصہ سے رجوع فرما لیجیے، بے شک وہ کثرت سے روزے رکھنے والی اور راتوں کو طویل قیام کرنے والی ہیں، اور وہ جنت میں بھی آپ کی زوجہ ہیں"۔',
-    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ stated: "Jibril came to me and said: Take Hafsah back, for verily she is constantly fasting and standing in nocturnal prayer, and she is your wife in Paradise!" (Sunan Abi Dawud)',
-    propheticPraiseSource: 'سنن ابی داؤد، حدیث رقم ۲۲۸۳ / المستدرک للحاکم، حدیث ۶۷۵۳ (صحیح علی شرط مسلم)',
+    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ stated: "Jibril came to me and said: Take Hafsah back, for verily she is constantly fasting and standing in nocturnal prayer, and she is your wife in Paradise!" (Sunan Abi Dawud, Hadith 2283; also Al-Mustadrak, Hadith 6753)',
+    propheticPraiseSource: 'سنن ابی داؤد، حدیث رقم ۲۲۸۳ / المستدرک للحاکم، حدیث ۶۷۵۳ (درجہ: حاکم کے نزدیک صحیح علی شرط مسلم)',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا حفصہ رضی اللہ عنہا کا اسلام کی تاریخ میں وہ منفرد مقام ہے جو کسی اور کو حاصل نہیں ہوا۔ جب خلیفۂ اول حضرت ابوبکر صدیق رضی اللہ عنہ نے جنگِ یمامہ میں کبار حفاظ کی شہادت کے بعد قرآن مجید کو ایک جلد میں مدون فرمایا، تو وہ اصل نسخہ حضرت ابوبکر کے پاس رہا، پھر حضرت عمر فاروق کے پاس منتقل ہوا۔ حضرت عمر نے اپنے وصال کے وقت پوری امت میں سب سے زیادہ امانت دار اور لائق ہستی اپنی بیٹی سیدتنا حفصہ کو سمجھا اور وہ مقدس نسخہ ان کے سپرد فرمایا۔',
       'جب حضرت عثمان غنی رضی اللہ عنہ کے دور میں قراءتوں کے اختلاف کے سدِ باب کے لیے سرکاری نسخے تیار کرنے کا فیصلہ ہوا، تو حضرت عثمان نے سیدتنا حفصہ کی خدمت میں پیغام بھیجا: "ہمیں وہ مصحف عنایت فرمائیے تاکہ ہم اس سے مزید نسخے نقل کر کے واپس کر دیں"۔ سیدتنا حفصہ نے وہ امانت پیش فرمائی جس سے آج دنیا بھر میں موجود قرآن کے تمام نسخے نقل ہوئے۔ اسی لیے ائمہ انہیں "حارثۃ القرآن" (قرآن کی محافظہ) کہتے ہیں۔',
-      'آپ نے رسول اللہ ﷺ سے ۶۰ احادیث مبارکہ روایت فرمائیں۔ ۴۵ ہجری میں مدینہ منورہ میں وصال فرمایا اور جنت البقیع میں مدفون ہوئیں۔'
+      'آپ نے رسول اللہ ﷺ سے ۶۰ احادیث مبارکہ روایت فرمائیں۔ سالِ وصال ۴۱ یا ۴۵ ہجری بیان ہوا ہے؛ مدینہ منورہ میں وصال فرمایا اور جنت البقیع میں مدفون ہوئیں۔'
     ],
     exhaustiveBiographyEnglish: [
       'Sayyidatuna Hafsah (رضي الله عنها) occupies an unparalleled position in the preservation of the divine scripture. When Caliph Abu Bakr compiled the first master codex of the Quran following the martyrdom of numerous memorizers at Yamamah, the master manuscript was entrusted to Umar, who upon his deathbed entrusted it to his daughter Hafsah as the sole guardian of the Word of Allah.',
       'During the Caliphate of Uthman ibn Affan, when dialectical variations required unifying the Ummah upon a single standardized text, Caliph Uthman sent an envoy to Hafsah requesting: "Send us the Mushaf so that we may transcribe master codices and return it to you." Hafsah provided the manuscript, from which all universal Qurans in existence today trace their direct orthography.',
-      'Angel Jibril personally lauded her devotion to the Prophet ﷺ, describing her as "Sawwamah, Qawwamah" (a woman of unceasing fasts and nocturnal Tahajjud). She passed away in 45 AH and was interred in Jannat al-Baqi.'
+      'Angel Jibril personally lauded her devotion to the Prophet ﷺ, describing her as "Sawwamah, Qawwamah" (a woman of unceasing fasts and nocturnal Tahajjud). Her year of passing is reported as 41 or 45 AH; she passed away in Madinah and was buried in Jannat al-Baqi.'
     ],
 
     majorHistoricalMilestones: [
@@ -888,8 +931,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'امام ابن کثیر (رحمہ اللہ)',
         scholarNameEnglish: 'Hafidh Ibn Kathir',
         bookTitle: 'البداية والنهاية',
-        verbatimQuoteUrdu: 'ام المؤمنین حفصہ رضی اللہ عنہا نے امت پر قرآن کی حفاظت کی جو عظیم ذمہ داری نبھائی، وہ تاریخ کا روشن ترین باب ہے۔',
-        verbatimQuoteEnglish: 'Hafsah\'s guardianship of the primary Quranic codex remains one of the greatest services rendered to Islam.'
+        paraphraseQuoteUrdu: 'ام المؤمنین حفصہ رضی اللہ عنہا نے امت پر قرآن کی حفاظت کی جو عظیم ذمہ داری نبھائی، وہ تاریخ کا روشن ترین باب ہے۔',
+        paraphraseQuoteEnglish: 'Hafsah\'s guardianship of the primary Quranic codex remains one of the greatest services rendered to Islam.'
       }
     ]
   },
@@ -899,6 +942,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-10',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away 20 AH in Madinah, during the caliphate of Umar',
+    classicalCitationEnglish: 'Sunan Abi Dawud, Hadith 3887 / Al-Isabah by Ibn Hajar, vol. 8, p. 201',
+    propheticPraiseSourceEnglish: 'Sunan Abi Dawud, Kitab at-Tibb, Hadith 3887 (grade differs among scholars — darja mukhtalif-fih; no grader named in the source note)',
     nameUrdu: 'سیدتنا الشفاء بنت عبد اللہ العدویہ',
     nameArabic: 'الشفاء بنت عبد الله القرشية العدوية (رضي الله عنها)',
     nameEnglish: 'Sayyidatuna Ash-Shifa bint Abdullah (رضي الله عنها)',
@@ -912,9 +959,9 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     biographyEnglish: 'One of the exceptionally rare literate scholars of pre-Islamic Makkah. The Prophet ﷺ commissioned her to instruct Mother of the Believers Hafsah in writing. Caliph Umar ibn al-Khattab respected her integrity and commercial ethics so profoundly that he consulted her on marketplace administration in Madinah.',
     biographyRomanUrdu: "Islam se qabl Makkah ke nihayat hi kam parhe-likhe ulama mein se ek. Nabi ﷺ ne unhein Umm-ul-Momineen Hafsah ko likhna sikhane par muqarrar farmaya. Khalifa Umar ibn al-Khattab un ki diyanat aur tijarati akhlaq ka is qadar gehra ehteram karte the ke woh Madinah mein bazaar ke intezam ke baare mein un se mashwara karte the.",
     lineageAndBackgroundRomanUrdu: "Ash-Shifa bint Abd Allah al-Adawiyyah. Banu Adi qabile se thin. Un ka asal naam Layla tha; ilaaj ke nuskhoon aur parhne-likhne mein un ki maharat ne unhein \"Ash-Shifa\" (Shifa Dene Wali) ka izaazi laqab dilaya.",
-    propheticPraiseHadithRomanUrdu: "Rasoolullah ﷺ ne Ash-Shifa se farmaya: \"Kya tum Hafsah ko jild ki beemariyon ka ilaaj nahi sikhaogi jis tarah tum ne use likhna sikhaya tha?\" (Sunan Abi Dawud)",
+    propheticPraiseHadithRomanUrdu: "Rasoolullah ﷺ ne Ash-Shifa se farmaya: \"Kya tum Hafsah ko jild ki beemariyon ka ilaaj nahi sikhaogi jis tarah tum ne use likhna sikhaya tha?\" (Sunan Abi Dawud, Hadith 3887 — darja mukhtalif-fih)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Ash-Shifa (رضي الله عنها) Arab mein khawateen ki taleem ki baani thin. Makkah mein ibtada hi mein Islam qubool kar ke unhon ne Madinah hijrat ki, jahan Nabi ﷺ ne baqaida taur par unhein Umm-ul-Momineen Hafsah ko likhna, parhna aur tibbi ilaaj sikhane par muqarrar farmaya.", "Nabi ﷺ aksar un ke ghar tashreef le jate the, jahan unhon ne Aap ﷺ ke dopahar ke aaram (Qaylulah) ke liye ek makhsoos bistar rakha hua tha, jise un ki aulaad ne muqaddas tabaarrukaat ke taur par mehfooz rakha.", "Khalifa Umar ibn al-Khattab un ki zehni tezi aur akhlaqi faisle ko nihayat buland darje par rakhte the aur Madinah mein bazaar ke qawa'id, munsifana tijarati tareeqon aur tijarati nigrani ke baare mein baqaida un se mashwara karte the."],
-    heroicAttributes: ['اعلیٰ علمی و ادبی قابلیت', 'انتظامی فراست اور مارکیٹ کا نظم و نسق', 'پردے کے ساتھ امت کی رہنمائی'],
+    heroicAttributes: ['اعلیٰ علمی و ادبی قابلیت', 'انتظامی فراست اور مارکیٹ کا نظم و نسق', 'پردے کے ساتھ امت کی رہنمائی', 'دم و علاج کی مہارت'],
     heroicAttributesEnglish: ['First Female Teacher in Madinah', 'Healing and Medicine', 'Administrative Trust', 'Scholarly Erudition'],
     dailySunnahLessons: [
       {
@@ -932,8 +979,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«أَلَا تُعَلِّمِينَ هَذِهِ رُقْيَةَ النَّمْلَةِ كَمَا عَلَّمْتِيهَا الكِتَابَةَ؟» [سنن أبي داود: ۳۸۸۷]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے سیدتنا الشفاء سے ارشاد فرمایا: "کیا تم حفصہ کو جلد کی بیماری کا یہ مفید دم نہیں سکھاتیں جیسے تم نے اسے لکھنا پڑھنا سکھایا ہے؟"۔',
-    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ said to Ash-Shifa: "Will you not teach Hafsah the therapeutic remedy for skin ailments just as you taught her how to write?" (Sunan Abi Dawud)',
-    propheticPraiseSource: 'سنن ابی داؤد، کتاب الطب، حدیث رقم ۳۸۸۷ (حدیث صحیح)',
+    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ said to Ash-Shifa: "Will you not teach Hafsah the therapeutic remedy for skin ailments just as you taught her how to write?" (Sunan Abi Dawud, Hadith 3887 — grade differs among scholars)',
+    propheticPraiseSource: 'سنن ابی داؤد، کتاب الطب، حدیث رقم ۳۸۸۷ (درجہ مختلف فیہ — ماخذ نوٹ میں درجہ دینے والے کا نام درج نہیں)',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا الشفاء بنت عبد اللہ رضی اللہ عنہا ان اولین خواتین میں شامل تھیں جنہوں نے اسلام کی آمد سے قبل ہی مکہ کے ناخواندہ معاشرے میں کتابت اور خوشخطی کا ہنر سیکھا۔ جب وہ مسلمان ہوئیں تو رسول اللہ ﷺ نے ان کے علم کو نہ صرف برقرار رکھا بلکہ اسے فروغ دینے کا حکم فرمایا اور انہیں ام المؤمنین حفصہ کا استاد مقرر فرمایا۔',
@@ -972,8 +1019,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'حافظ ابن عبد البر (رحمہ اللہ)',
         scholarNameEnglish: 'Imam Ibn Abd al-Barr',
         bookTitle: 'الاستيعاب في معرفة الأصحاب',
-        verbatimQuoteUrdu: 'الشفاء بنت عبد اللہ کبار عقلاء اور صاحبِ فضیلت خواتین میں سے تھیں جن کی رائے پر حضرت عمر اعتماد فرماتے تھے۔',
-        verbatimQuoteEnglish: 'Ash-Shifa was among the most intellectually gifted women of her era, deeply trusted by Caliph Umar.'
+        paraphraseQuoteUrdu: 'الشفاء بنت عبد اللہ کبار عقلاء اور صاحبِ فضیلت خواتین میں سے تھیں جن کی رائے پر حضرت عمر اعتماد فرماتے تھے۔',
+        paraphraseQuoteEnglish: 'Ash-Shifa was among the most intellectually gifted women of her era, deeply trusted by Caliph Umar.'
       }
     ]
   },
@@ -983,6 +1030,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-11',
+    profileCategory: 'quranic_exemplar',
+    eraEnglish: 'Era of Bani Isra’il, before the birth of Isa (peace be upon him), Bayt al-Maqdis — Qur’anic exemplar, not a Sahabiyyah',
+    classicalCitationEnglish: 'Surah Aal-e-Imran 3:42 / Surah Maryam / Sahih al-Bukhari, Hadith 3431',
+    propheticPraiseSourceEnglish: 'Sahih al-Bukhari, Kitab Ahadith al-Anbiya, Hadith 3431 and 3769 / Sahih Muslim, Hadith 2431',
     nameUrdu: 'سیدتنا مریم بنت عمران (علیہا السلام)',
     nameArabic: 'مريم بنت عمران البتول العذراء (عليها السلام)',
     nameEnglish: 'Sayyidatuna Maryam bint Imran (Peace be upon her)',
@@ -991,14 +1042,14 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     kinshipToProphet: 'سیدنا عیسیٰ علیہ السلام کی والدہ ماجدہ، قرآن میں جن کے نام پر مکمل سورہ ہے',
     kinshipToProphetEnglish: 'Mother of Prophet Isa (Jesus) peace be upon him, Divinely Purified Sovereign Lady with a Quranic Surah named after her',
     classicalCitation: 'سورۃ آل عمران: ۴۲ / سورۃ مریم / صحیح البخاری، حدیث ۳۴۳۱',
-    era: 'دورِ بنی اسرائیل قبلِ میلادِ مسیح (بیت المقدس)',
+    era: 'دورِ بنی اسرائیل قبلِ میلادِ مسیح (بیت المقدس) — قرآنی مثال، صحابیہ نہیں',
     biographyUrdu: 'کائنات کی تمام عورتوں پر برگزیدہ اور پاکباز ہستی جن کی والدہ نے انہیں ولادت سے قبل ہی بیت المقدس کی خدمت کے لیے وقف کر دیا تھا۔ حضرت زکریا علیہ السلام کی کفالت میں محرابِ عبادت میں رہیں۔ اللہ تعالیٰ نے بے موسم کے جنتی پھلوں سے ان کی ضیافت فرمائی اور بغیر باپ کے حضرت عیسیٰ علیہ السلام کے معجزانہ حمل کی بشارت دی، جس پر انہوں نے بے مثال صبر اور تقویٰ کی مثال قائم کی۔',
     biographyEnglish: 'The pure, sanctified matriarch chosen by Allah Almighty above all the women of the universe. Dedicated to the Temple by her mother Hannah, nurtured under Prophet Zakariyya, provided with miraculous divine sustenance in her sanctuary (Mihrab), and chosen for the miraculous virgin birth of Prophet Isa (peace be upon him).',
     biographyRomanUrdu: "Woh pak, muqaddas buzurg khatoon jinhein Allah Ta'ala ne tamam jahanon ki aurton par chuna. Unki walida Hannah ne unhein Haikal ke liye waqf kiya, unki parwarish Nabi Zakariyya ke zair-e-nigrani hui, unhein unke mehrab mein mojizana ilahi rizq ata hua, aur unhein Nabi Isa (un par salamti ho) ki mojizana kunwari paidaish ke liye chuna gaya.",
     lineageAndBackgroundRomanUrdu: "Maryam bint Imran ibn Mathan, Nabi Dawud ki nasl aur muazzaz Aal-e-Imran se theen. Unki walida Hannah ne paidaish se pehle hi unhein Muqaddas Haram (Bayt al-Maqdis) ki hamesha khidmat ke liye waqf kar diya tha.",
     propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne farmaya: \"Tamam jahanon ki aurton mein sab se behtareen Maryam bint Imran hain, aur aurton mein sab se behtareen Khadijah hain.\" (Bukhari #3431) Aur Aap ne farmaya: \"Bahut se mard kamal ko pahunche, lekin aurton mein Maryam bint Imran aur Firaun ki biwi Asiyah ke siwa koi kamal ko na pahunchi.\" (Bukhari #3769)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Maryam bint Imran (un par salamti ho) wahid khatoon hain jinhein Quran-e-Pak mein wazeh naam ke saath izzat di gayi (34 martaba zikr), aur poori 19th Surah unhi ke naam par hai. Kalam-e-Ilahi unke aala tareen intikhab ki tasdeeq karta hai: \"Aur jab farishton ne kaha: Aye Maryam! Beshak Allah ne tumhein chun liya aur tumhein pak kar diya, aur tumhein tamam jahanon ki aurton par muntakhab kar liya.\" (3:42)", "Jerusalem ke muqaddas haram mein Nabi Zakariyya ke zair-e-nigrani parwarish pa kar, unhon ne apni jawani musalsal ibadat mein guzari. Jab bhi Zakariyya unke hujre mein dakhil hote, woh wahan mojizana be-mausam khurak paate — sardiyon mein garmiyon ke phal aur garmiyon mein sardiyon ki paidawar. Jab un se is ke manba ke baare mein poocha gaya, to unhon ne pur-sukoon andaaz mein jawab diya: \"Ye Allah ki taraf se hai; beshak Allah jise chahta hai be-hisaab rizq deta hai.\"", "Archangel Jibril unke saamne zahir hue taake Nabi Isa (un par salamti ho) ke pakiza hamal ki khushkhabri dein, jo Allah ki taraf se ek Kalma aur Rooh the. Jab dard-e-zah unhein tanhai ki takleef mein khajoor ke tane tak le gaya, to Allah ne unke qadmon mein taza chashma jaari kar diya aur paki hui khajoorein un par barsa dein.", "Jab woh nauzaida bache ko uthaye apni qaum ke paas wapas aaeen, aur shak karne walon ne un par ilzaam lagana chaha, to unhon ne khamoshi ki nazr ki pabandi karte hue bache ki taraf ishara kiya. Us azeem tareen mojize mein, nauzaida Isa ne gehwara se kaha: \"Beshak main Allah ka banda hun; Us ne mujhe Kitab di hai aur mujhe Nabi banaya hai.\" Unki be-misal pakeezgi hamesha ke liye ilahi farman mein mehfooz kar di gayi."],
-    heroicAttributes: ['اعلیٰ ترین حیا اور عفت', 'شب و روز کی کامل یکسوئی والی عبادت', 'الزام تراشی پر چٹان جیسا صبر'],
+    heroicAttributes: ['اعلیٰ ترین حیا اور عفت', 'شب و روز کی کامل یکسوئی والی عبادت', 'الزام تراشی پر چٹان جیسا صبر', 'قرآن میں بلند و برگزیدہ مقام'],
     heroicAttributesEnglish: ['Chastity and Devotion', 'Trust in Divine Decree', 'Sanctuary Worship', 'Exalted Quranic Rank'],
     dailySunnahLessons: [
       {
@@ -1068,8 +1119,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'امام ابن کثیر (رحمہ اللہ)',
         scholarNameEnglish: 'Hafidh Ibn Kathir',
         bookTitle: 'البدایہ والنہایہ، ج ۲',
-        verbatimQuoteUrdu: 'مریم بنت عمران تمام جہانوں کی عورتوں میں سب سے افضل صدیقہ ہیں جن کے تقویٰ اور کرامات پر قرآن شاہد ہے۔',
-        verbatimQuoteEnglish: 'Maryam bint Imran is the supreme Siddiqah above all women of existence, her piety attested by the Quran.'
+        paraphraseQuoteUrdu: 'مریم بنت عمران تمام جہانوں کی عورتوں میں سب سے افضل صدیقہ ہیں جن کے تقویٰ اور کرامات پر قرآن شاہد ہے۔',
+        paraphraseQuoteEnglish: 'Maryam bint Imran is the supreme Siddiqah above all women of existence, her piety attested by the Quran.'
       }
     ]
   },
@@ -1079,22 +1130,26 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-12',
+    profileCategory: 'quranic_exemplar',
+    eraEnglish: 'Era of Pharaoh of Egypt, Bani Isra’il before the Hijrah — Qur’anic exemplar, not a Sahabiyyah',
+    classicalCitationEnglish: 'Surah at-Tahrim 66:11 / Sahih al-Bukhari, Hadith 3411 / Al-Mu’jam al-Kabir',
+    propheticPraiseSourceEnglish: 'Surah at-Tahrim, verse 11 / Al-Mustadrak ala as-Sahihayn by al-Hakim, Hadith 3836 (number to be verified — hawala tasdeeq talab; grading sahih ala shart Muslim is per al-Hakim)',
     nameUrdu: 'سیدتنا آسیہ بنت مزاحم (علیہا السلام)',
     nameArabic: 'آسية بنت مزاحم امرأة فرعون (عليها السلام)',
     nameEnglish: 'Sayyidatuna Asiyah bint Muzahim (Peace be upon her)',
-    titleUrdu: 'شہیدۂ توحید، زوجۂ فرعون، سیدۃ نساء اہل الجنہ',
+    titleUrdu: 'شہیدۂ توحید، زوجۂ فرعون، افضل نساء اہل الجنہ میں سے ایک',
     titleEnglish: 'The Champion of Tawhid, Wife of Pharaoh, Matron of Paradise',
     kinshipToProphet: 'سیدنا موسیٰ علیہ السلام کی مربی والدہ، جنت میں حضور ﷺ کی رفیقہ',
     kinshipToProphetEnglish: 'Queen of Faith who rescued Prophet Musa (Moses) from the Nile, Martyr of Divine Monotheism',
     classicalCitation: 'سورۃ التحریم: ۱۱ / صحیح البخاری، حدیث ۳۴۱۱ / المعجم الکبیر',
-    era: 'دورِ فرعونِ مصر (قبلِ ہجرت بنی اسرائیل)',
+    era: 'دورِ فرعونِ مصر (بنی اسرائیل) — قرآنی مثال، صحابیہ نہیں',
     biographyUrdu: 'مصر کے سب سے متکبر اور خدائی کا دعویٰ کرنے والے بادشاہ فرعون کی ملکہ جنہوں نے محلات کی شاہانہ آسائشوں کو ٹھکرا کر اللہ کی وحدانیت کو قبول کیا۔ دریائے نیل سے حضرت موسیٰ علیہ السلام کے صندوق کو نکال کر اپنے سینے سے لگایا اور فرعون کے سامنے ان کی جان بچائی۔ جب فرعون کو ان کے ایمان کا پتہ چلا تو ان پر ہولناک تشدد کیا گیا مگر ان کے پائے ثبات میں لرزش نہ آئی۔',
     biographyEnglish: 'The Queen of Egypt who defied the supreme tyrant of history. She plucked baby Musa from the Nile, compelled Pharaoh to adopt him, embraced pure Monotheism (Tawhid) in the heart of royal oppression, and chose excruciating martyrdom over idolatrous palaces, praying for an eternal home in Paradise near Allah.',
     biographyRomanUrdu: "Misr ki Malika jinhon ne tareekh ke sab se bare zalim ki mukhalifat ki. Unhon ne nanhe Musa ko Nile se nikala, Firaun ko unhein god lene par majboor kiya, shahi zulm ke dil mein khalis Tauheed ko apnaya, aur but-parast mehlon par takleef-deh shahadat ko tarjeeh di, Allah ke qareeb Jannat mein hamesha ke ghar ki dua karte hue.",
     lineageAndBackgroundRomanUrdu: "Asiyah bint Muzahim qadim Misri shahi nasl se theen. Khudai ka dawa karne wale Firaun se shadi shuda, woh shahi shan-o-shaukat ke darmiyan raheen lekin apni rooh ko zulm aur takabbur se pak rakha.",
-    propheticPraiseHadithRomanUrdu: "Allah ne unhein Surah At-Tahrim mein iman ki hamesha ki misaal ke tor par pesh kiya: \"Mere Rabb, mere liye Apne paas Jannat mein ek ghar bana de aur mujhe Firaun aur uske aamaal se bacha le.\" (66:11) Aur Nabi ﷺ ne farmaya: \"Jannat ki sab se muazzaz aurtein Khadijah, Fatimah, Maryam, aur Asiyah hain.\" (Mustadrak al-Hakim)",
+    propheticPraiseHadithRomanUrdu: "Allah ne unhein Surah At-Tahrim mein iman ki hamesha ki misaal ke tor par pesh kiya: \"Mere Rabb, mere liye Apne paas Jannat mein ek ghar bana de aur mujhe Firaun aur uske aamaal se bacha le.\" (66:11) Aur Nabi ﷺ ne farmaya: \"Jannat ki sab se muazzaz aurtein Khadijah, Fatimah, Maryam, aur Asiyah hain.\" (Al-Mustadrak lil-Hakim, Hadith 3836 — hawala tasdeeq talab)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Asiyah bint Muzahim na jhukne wale iman ki sab se aala Qurani misaal ke tor par khari hain. Us zalim ke sunehri darbar mein rehte hue jis ne elan kiya tha \"Main tumhara sab se bara rabb hun\", unhon ne khalis Tauheed par qaim ek na-qabil-e-fasad rooh ko mehfooz rakha.", "Jab nanhe Musa ko liye hue lakri ka sandooq Nile par mehal ke kinaron tak beh kar aaya, to Asiyah ne use nikala. Roshan chehre wale bache ko dekh kar, maa ki mohabbat unke dil par ghalib aa gayi. Jab Firaun ne Ibrani bache ko qatal karne ke liye apni talwaar nikali, to Asiyah ne unki hifazat ki aur kaha: \"Ye mere liye aur tumhare liye aankh ki thandak hoga! Ise qatal na karo; shayad ye hamare liye faida-mand ho ya hum ise beta bana lein.\" Unki bahadurana sifarish ke zariye, Exodus ke Nabi mehfooz rahe.", "Jab Musa ne Firaun ke jadugaron ko shikast di aur jadugar Aaron aur Moses ke Rabb ke saamne sajde mein gir gaye, to Asiyah ne khule aam Tauheed se apni wabastagi ka elan kiya. Ghusse mein aa kar, Firaun ne un se malika ka martaba chheen liya, unke aaza ko jalti hui sehra ki dhoop mein khunton se baandh diya, kuchalne wale bare patharon ke neeche, aur mutalba kiya ke woh apne aqeede se phir jaein. Unhon ne uske shahi farmanon ko thukra diya.", "Takleef-deh aziyat ke dauran apne aakhri lamhon mein, unhon ne woh la-zawal dua ki jo Surah At-Tahrim mein hamesha ke liye mehfooz kar di gayi: \"Mere Rabb! Mere liye Apne paas Jannat mein ek ghar bana de, aur mujhe Firaun aur uske aamaal se bacha le.\" Qadim mufassireen bayan karte hain ke aasmani parde hat gaye; unhon ne Jannat mein motiyon ka apna mehal dekha aur muskura dein. Allah ne jallad ka aakhri pathar giraye jaane se pehle unki pak rooh ko Apni rehmat mein le liya."],
-    heroicAttributes: ['شاہی آسائشوں پر ایمان کو ترجیح دینا', 'فرعون کے جبر کے سامنے فولادی عزم', 'سیدنا موسیٰ کی مربیانہ حفاظت'],
+    heroicAttributes: ['شاہی آسائشوں پر ایمان کو ترجیح دینا', 'فرعون کے جبر کے سامنے فولادی عزم', 'سیدنا موسیٰ کی مربیانہ حفاظت', 'غیر متزلزل ایمان'],
     heroicAttributesEnglish: ['Rejection of Tyranny', 'Spiritual Sovereignty', 'Palace of Paradise', 'Unyielding Faith'],
     dailySunnahLessons: [
       {
@@ -1116,8 +1171,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«وَضَرَبَ اللَّهُ مَثَلًا لِّلَّذِينَ آمَنُوا امْرَأَتَ فِرْعَوْنَ إِذْ قَالَتْ رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ وَنَجِّنِي مِن فِرْعَوْنَ وَعَمَلِهِ» [التحريم: ۱۱] — وَقَالَ ﷺ: «أَفْضَلُ نِسَاءِ أَهْلِ الْجَنَّةِ خَدِيجَةُ، وَفَاطِمَةُ، وَمَرْيَمُ، وَآسِيَةُ» [المستدرك على الصحيحين: ۳۸۳۶]',
     propheticPraiseHadithUrdu: 'قرآن نے فرمایا: "اور اللہ نے ایمان والوں کے لیے فرعون کی بیوی (آسیہ) کی مثال بیان فرمائی جب انہوں نے عرض کی: اے میرے رب! میرے لیے اپنے پاس جنت میں ایک گھر بنا دے اور مجھے فرعون اور اس کے عمل سے نجات دے"۔ اور رسول اللہ ﷺ نے فرمایا: "اہلِ جنت کی عورتوں میں سب سے افضل خدیجہ، فاطمہ، مریم، اور آسیہ ہیں"۔',
-    propheticPraiseHadithEnglish: 'Allah presented her as the eternal archetype of faith in Surah At-Tahrim: "My Lord, build for me near You a house in Paradise and save me from Pharaoh and his deeds." (66:11) And the Prophet ﷺ declared: "The most noble women of Paradise are Khadijah, Fatimah, Maryam, and Asiyah." (Mustadrak al-Hakim)',
-    propheticPraiseSource: 'سورۃ التحریم، آیت ۱۱ / المستدرک علی الصحیحین للحاکم، حدیث ۳۸۳۶ (صحیح علی شرط مسلم)',
+    propheticPraiseHadithEnglish: 'Allah presented her as the eternal archetype of faith in Surah At-Tahrim: "My Lord, build for me near You a house in Paradise and save me from Pharaoh and his deeds." (66:11) And the Prophet ﷺ declared: "The most noble women of Paradise are Khadijah, Fatimah, Maryam, and Asiyah." (Al-Mustadrak by al-Hakim, Hadith 3836 — citation to be verified)',
+    propheticPraiseSource: 'سورۃ التحریم، آیت ۱۱ / المستدرک علی الصحیحین للحاکم، حدیث ۳۸۳۶ (حوالہ تصدیق طلب؛ درجہ حاکم کے نزدیک صحیح علی شرط مسلم)',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا آسیہ بنت مزاحم علیہا السلام تاریخِ انسانی کی وہ عظیم خاتون ہیں جنہیں اللہ تبارک و تعالیٰ نے قیامت تک کے تمام مردوں اور عورتوں کے لیے ایمان کا کامل نمونہ بنا کر پیش فرمایا ہے۔ وہ ایسے وقت میں ایمان لائیں جب زمین پر فرعون کی مطلق العنانی تھی اور وہ کہتا تھا: "أَنَا رَبُّكُمُ الْأَعْلَى" (میں تمہارا سب سے بڑا رب ہوں)۔',
@@ -1158,8 +1213,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'علامہ فخر الدین رازی (رحمہ اللہ)',
         scholarNameEnglish: 'Imam Fakhr al-Din al-Razi',
         bookTitle: 'التفسیر الکبیر (مفاتیح الغیب)',
-        verbatimQuoteUrdu: 'آسیہ نے پہلے "عِندَكَ" (تیرے پاس) کہا پھر "بَيْتًا" (گھر) مانگا، جس سے ثابت ہوتا ہے کہ وہ مکان سے پہلے اللہ کے قرب کی طلبگار تھیں۔',
-        verbatimQuoteEnglish: 'Asiyah requested "Near You" before asking for "a House", proving she sought divine nearness above the physical dwelling.'
+        paraphraseQuoteUrdu: 'آسیہ نے پہلے "عِندَكَ" (تیرے پاس) کہا پھر "بَيْتًا" (گھر) مانگا، جس سے ثابت ہوتا ہے کہ وہ مکان سے پہلے اللہ کے قرب کی طلبگار تھیں۔',
+        paraphraseQuoteEnglish: 'Asiyah requested "Near You" before asking for "a House", proving she sought divine nearness above the physical dwelling.'
       }
     ]
   },
@@ -1169,6 +1224,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-13',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away 8 AH in Madinah (Jannat al-Baqi)',
+    classicalCitationEnglish: 'Sahih al-Bukhari, Hadith 3138 / Sunan Abi Dawud, Hadith 2692',
+    propheticPraiseSourceEnglish: 'Sunan Abi Dawud, Kitab al-Jihad, Hadith 2692 / Al-Isabah by Ibn Hajar (the praise narration’s grade differs among scholars — darja mukhtalif-fih)',
     nameUrdu: 'سیدتنا زینب بنت رسول اللہ (رضی اللہ عنہا)',
     nameArabic: 'زينب بنت محمد رسول الله القرشية الهاشمية',
     nameEnglish: 'Sayyidatuna Zaynab bint Rasulillah (رضي الله عنها)',
@@ -1182,9 +1241,9 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     biographyEnglish: 'The eldest noble daughter of the Prophet ﷺ and Sayyidatuna Khadijah. Embraced Islam at its inception. During her migration to Madinah, she was brutally attacked while pregnant by Habbar ibn al-Aswad, falling from her camel. The Prophet ﷺ praised her fortitude: "She was the best of my daughters who was afflicted for my sake."',
     biographyRomanUrdu: "Nabi ﷺ aur Sayyidatuna Khadijah ki sab se bari muazzaz beti. Islam ke aaghaz mein hi Islam qubool kiya. Madinah ki taraf hijrat ke dauran, Habbar ibn al-Aswad ne hamal ki halat mein un par wahshiana hamla kiya, jis se woh apne oont se gir gaeen. Nabi ﷺ ne unke sabr ki tareef farmai: \"Woh meri betiyon mein sab se behtareen theen jo meri khatir takleef mein mubtala hueen.\"",
     lineageAndBackgroundRomanUrdu: "Nabi Muhammad ﷺ aur Sayyidatuna Khadijah ki sab se bari beti, Makkah mein us waqt paida hueen jab Nabi ﷺ 30 saal ke the. Islam se pehle unki shadi unki walida ki taraf se cousin Abu al-As ibn al-Rabi' se hui.",
-    propheticPraiseHadithRomanUrdu: "Allah ke Rasool ﷺ ne unke baare mein farmaya: \"Woh meri betiyon mein sab se aala theen jinhon ne meri wajah se takaleef uthaeen.\" (Sunan Abi Dawud #2692 / Mustadrak al-Hakim)",
+    propheticPraiseHadithRomanUrdu: "Allah ke Rasool ﷺ ne unke baare mein farmaya: \"Woh meri betiyon mein sab se aala theen jinhon ne meri wajah se takaleef uthaeen.\" (Sunan Abi Dawud, Hadith 2692 / Al-Mustadrak, Hadith 6869 — darja mukhtalif-fih)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Zaynab (رضي الله عنها) Nabi ﷺ ki sab se bari beti theen. Apni walida Khadijah ke foran baad Islam qubool kar ke, unhon ne Makkah ke talkh muqata'a ke dauran be-misal wafadari ka muzahira kiya.", "Battle of Badr mein, unke shohar Abu al-As ko Musalmanon ne qaid kar liya. Jab Makkah se fidye aaye, to Zaynab ne woh onyx haar bheja jo Khadijah ne unhein shadi ki raat tohfe mein diya tha. Jab Nabi ﷺ ne Khadijah ke haar ko pehchana, to Aap khule aam ro pare aur sahaba se farmaya: \"Agar tum munasib samjho, to uske qaidi ko riha kar do aur uski wirasati cheez use wapas kar do.\" Sahaba ne rote hue foran razamandi zahir ki.", "Rihai par, Abu al-As ne Zaynab ko Madinah hijrat karne dene ka apna wada pura kiya. Jab woh Makkah se rawana hueen, to Habbar ibn al-Aswad ne unke oont par ghaat laga kar hamla kiya aur unhein neze se mara. Woh sakhti se ek pathar par gir gaeen, jis se unka hamal zaya ho gaya aur shadeed andaruni khoon behne laga. Woh Madinah pahuncheen jahan Nabi ﷺ ne badi shafqat se unki dekh bhaal ki.", "Jab Abu al-As ne baad mein Islam qubool kiya, to Nabi ﷺ ne unhein dobara mila diya. Unki hijrat ki choton ki pechidgiyan jaari raheen yahan tak ke woh 8 AH mein Madinah mein inteqal kar gaeen. Nabi ﷺ ne khud unhein Jannat al-Baqi mein utara, aur apna mubarak tehband (Izar) unke kafan ke tor par ata farmaya."],
-    heroicAttributes: ['ہجرت میں جان لیوا زخموں پر صبر', 'والدِ محترم ﷺ پر والہانہ فداکاری', 'حیا اور وفائے شوہر کا اعلیٰ نمونہ'],
+    heroicAttributes: ['ہجرت میں جان لیوا زخموں پر صبر', 'والدِ محترم ﷺ پر والہانہ فداکاری', 'حیا اور وفائے شوہر کا اعلیٰ نمونہ', 'مثالی وفاداری و عبادت'],
     heroicAttributesEnglish: ['Patience during Hijrah', 'Marital Forbearance', 'Noble Lineage', 'Exemplary Devotion'],
     dailySunnahLessons: [
       {
@@ -1202,8 +1261,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«هِيَ خَيْرُ بَنَاتِي، أُصِيبَتْ فِيَّ» [سنن أبي داود: ۲۶۹۲ / المستدرك للحاكم: ۶۸۶۹]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے سیدتنا زینب کی فضیلت میں ارشاد فرمایا: "یہ میری بیٹیوں میں سب سے افضل ہے جو میری وجہ سے اتنی بڑی آزمائش میں ڈالی گئی"۔',
-    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ said of her: "She was the finest of my daughters who suffered tribulations on my account." (Sunan Abi Dawud #2692 / Mustadrak al-Hakim)',
-    propheticPraiseSource: 'سنن ابی داؤد، کتاب الجہاد، حدیث رقم ۲۶۹۲ / الاصابة لابن حجر',
+    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ said of her: "She was the finest of my daughters who suffered tribulations on my account." (Sunan Abi Dawud, Hadith 2692 / Al-Mustadrak, Hadith 6869 — grade differs among scholars)',
+    propheticPraiseSource: 'سنن ابی داؤد، کتاب الجہاد، حدیث رقم ۲۶۹۲ / الاصابة لابن حجر (اس روایت کا درجہ مختلف فیہ ہے)',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا زینب رضی اللہ عنہا آقائے دو جہاں ﷺ کی سب سے بڑی شہزادی تھیں۔ جب نبوت کا اعلان ہوا تو انہوں نے اپنی والدہ سیدہ خدیجہ کے فورا بعد اسلام قبول کیا۔ ان کے شوہر ابو العاص بن الربیع اس وقت تک مشرک تھے مگر اخلاق کے اچھے تھے۔ قریش نے ابو العاص پر دباؤ ڈالا کہ تم محمد (ﷺ) کی بیٹی کو طلاق دے دو ہم جس سردار کی بیٹی کہو تمہارے نکاح میں دے دیتے ہیں، مگر ابو العاص نے صاف انکار کر دیا کہ میں اپنی رفیقہ کو کبھی نہیں چھوڑوں گا۔',
@@ -1244,8 +1303,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'علامہ ابن عبد البر (رحمہ اللہ)',
         scholarNameEnglish: 'Imam Ibn Abd al-Barr',
         bookTitle: 'الاستیعاب فی معرفۃ الاصحاب',
-        verbatimQuoteUrdu: 'زینب حضور ﷺ کی سب سے بڑی بیٹی تھیں اور ان کی وفاداری اور صدمات پر صبر امت کے لیے مشعلِ راہ ہے۔',
-        verbatimQuoteEnglish: 'Zaynab was the eldest daughter of the Messenger ﷺ; her endurance of pain remains a beacon for the Ummah.'
+        paraphraseQuoteUrdu: 'زینب حضور ﷺ کی سب سے بڑی بیٹی تھیں اور ان کی وفاداری اور صدمات پر صبر امت کے لیے مشعلِ راہ ہے۔',
+        paraphraseQuoteEnglish: 'Zaynab was the eldest daughter of the Messenger ﷺ; her endurance of pain remains a beacon for the Ummah.'
       }
     ]
   },
@@ -1255,6 +1314,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-14',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away 2 AH in Madinah, on the day of the victory of Badr',
+    classicalCitationEnglish: 'Sahih al-Bukhari, Hadith 3130, 3698 / Al-Tabaqat al-Kubra by Ibn Sa’d',
+    propheticPraiseSourceEnglish: 'Al-Mustadrak ala as-Sahihayn, Hadith 6878 (grade differs among scholars — darja mukhtalif-fih) / Sahih al-Bukhari, Hadith 3130',
     nameUrdu: 'سیدتنا رقیہ بنت رسول اللہ (رضی اللہ عنہا)',
     nameArabic: 'رقية بنت محمد رسول الله القرشية الهاشمية',
     nameEnglish: 'Sayyidatuna Ruqayyah bint Rasulillah (رضي الله عنها)',
@@ -1268,9 +1331,9 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     biographyEnglish: 'The revered daughter of the Prophet ﷺ who undertook both foundational migrations of Islam: first to Abyssinia and then to Madinah alongside her husband Sayyiduna Uthman ibn Affan. During Badr, she fell mortally ill; the Prophet ﷺ ordered Uthman to nurse her, declaring he would receive the exact reward and spoils of a Badr warrior.',
     biographyRomanUrdu: "Nabi ﷺ ki muazzaz beti jinhon ne Islam ki dono bunyadi hijratein keen: pehle Abyssinia ki taraf aur phir apne shohar Sayyiduna Uthman ibn Affan ke saath Madinah ki taraf. Badr ke dauran, woh jaan-lewa tor par beemar par gaeen; Nabi ﷺ ne Uthman ko unki teemardari ka hukm diya aur farmaya ke unhein Badr ke mujahid ke barabar ajr aur maal-e-ghanimat milega.",
     lineageAndBackgroundRomanUrdu: "Nabi ﷺ aur Khadijah ki doosri beti, Nabuwwat se 7 saal pehle paida hueen. Sayyiduna Uthman ibn Affan se shadi hui, jis se Madinah ka sab se muazzaz aur haya-daar gharana bana.",
-    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne Uthman aur Ruqayyah ke baare mein farmaya: \"Beshak, Uthman aur Ruqayyah Ibrahim aur Lut ke baad Allah ki raah mein hijrat karne wala sab se pehla gharana hain.\" (Mustadrak al-Hakim)",
+    propheticPraiseHadithRomanUrdu: "Nabi ﷺ ne Uthman aur Ruqayyah ke baare mein farmaya: \"Beshak, Uthman aur Ruqayyah Ibrahim aur Lut ke baad Allah ki raah mein hijrat karne wala sab se pehla gharana hain.\" (Al-Mustadrak lil-Hakim, Hadith 6878 — darja mukhtalif-fih)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Ruqayyah (رضي الله عنها) ne Dhat al-Hijratayn (Do Hijraton Wali Khatoon) ka la-zawal tareekhi laqab paya. Makkah mein zulm ke sab se tareek tareen daur mein, unhon ne Sayyiduna Uthman ke saath Red Sea paar kiya taake Abyssinia ke insaaf-pasand Negus ke paas panah lein.", "Nabi ﷺ ki Madinah hijrat ki khabar sun kar, ye jora wapas aaya aur Nabi ke Sheher ki taraf doosra mushkil safar ikhtiyar kiya. Madinah mein, unhon ne apne chhote bete Abdullah ki parwarish ki yahan tak ke unka be-waqt inteqal ho gaya, aur maa ke gham ko mazboot namaz ke saath bardasht kiya.", "2 AH mein, jab Musalman fouj faisla-kun Battle of Badr ke liye tayyar hui, to Ruqayyah ko shadeed bukhar ho gaya. Uthman dil se Nabi ﷺ ke saath rawana hona chahte the, lekin Rasool ﷺ ne hukm diya: \"Ruqayyah ke paas raho; tumhein Badr mein hazir mujahid ka pura ajr aur maal-e-ghanimat milega.\" (Sahih al-Bukhari #3130).", "Usi dopehar jab Zayd ibn Harithah Badr ki tareekhi fatah ka elan karte hue Madinah mein dakhil hue, Ruqayyah ilahi hazoori mein chali gaeen. Unhein Jannat al-Baqi mein supurd-e-khaak kiya gaya, aur poori Musalman baradri ne unka sog manaya."],
-    heroicAttributes: ['حبشہ اور مدینہ کی دوہری ہجرت کا شرف', 'میکے اور سسرال کی مثالی پاکیزگی', 'مرضِ وفات پر صبر'],
+    heroicAttributes: ['حبشہ اور مدینہ کی دوہری ہجرت کا شرف', 'میکے اور سسرال کی مثالی پاکیزگی', 'مرضِ وفات پر صبر', 'سکون و وقار'],
     heroicAttributesEnglish: ['Emigrant of Two Hijrahs', 'Patience in Sickness', 'Sacred Lineage', 'Serenity of Character'],
     dailySunnahLessons: [
       {
@@ -1288,8 +1351,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«إِنَّ عُثْمَانَ وَرُقَيَّةَ لأَوَّلُ مَنْ هَاجَرَ إِلَى اللَّهِ بَعْدَ إِبْرَاهِيمَ وَلُوطٍ» [المستدرك للحاكم: ۶۸۷۸ / مجمع الزوائد]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے سیدنا عثمان اور سیدہ رقیہ کے حق میں ارشاد فرمایا: "بے شک ابراہیم اور لوط علیہما السلام کے بعد عثمان اور رقیہ وہ پہلے انسان ہیں جنہوں نے اپنے اہل خانہ سمیت اللہ کی راہ میں ہجرت کی"۔',
-    propheticPraiseHadithEnglish: 'The Prophet ﷺ proclaimed regarding Uthman and Ruqayyah: "Verily, Uthman and Ruqayyah are the very first household to migrate in the path of Allah since Ibrahim and Lut." (Mustadrak al-Hakim)',
-    propheticPraiseSource: 'المستدرک علی الصحیحین، حدیث ۶۸۷۸ / صحیح البخاری، حدیث ۳۱۳۰',
+    propheticPraiseHadithEnglish: 'The Prophet ﷺ proclaimed regarding Uthman and Ruqayyah: "Verily, Uthman and Ruqayyah are the very first household to migrate in the path of Allah since Ibrahim and Lut." (Al-Mustadrak by al-Hakim, Hadith 6878 — grade differs among scholars)',
+    propheticPraiseSource: 'المستدرک علی الصحیحین، حدیث ۶۸۷۸ (درجہ مختلف فیہ) / صحیح البخاری، حدیث ۳۱۳۰',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا رقیہ رضی اللہ عنہا کو تاریخِ اسلام میں "ذات الہجرتین" (دو ہجرتوں والی عظیم خاتون) کے لقب سے جانا جاتا ہے۔ جب مکہ میں قریش کا ظلم و ستم انتہا کو پہنچ گیا اور مسلمانوں پر زمین تنگ کر دی گئی، تو رسول اللہ ﷺ نے حبشہ کی طرف ہجرت کا حکم دیا۔ سیدتنا رقیہ اپنے شوہر سیدنا عثمان بن عفان کے ساتھ سمندر کا پرخطر سفر طے کر کے حبشہ پہنچیں اور وہاں کئی سال غربت و جلاوطنی میں صبر سے گزارے۔',
@@ -1330,8 +1393,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'حافظ ابن حجر العسقلانی (رحمہ اللہ)',
         scholarNameEnglish: 'Hafidh Ibn Hajar al-Asqalani',
         bookTitle: 'الاصابة فی تمييز الصحابة',
-        verbatimQuoteUrdu: 'رقیہ بنت رسول اللہ ہجرتین کی فضیلت رکھنے والی تھیں اور ان کے حق میں حضور ﷺ کی دعائیں مستجاب تھیں۔',
-        verbatimQuoteEnglish: 'Ruqayyah possessed the merit of both migrations, and the Prophet\'s prayers for her were universally answered.'
+        paraphraseQuoteUrdu: 'رقیہ بنت رسول اللہ ہجرتین کی فضیلت رکھنے والی تھیں اور ان کے حق میں حضور ﷺ کی دعائیں مستجاب تھیں۔',
+        paraphraseQuoteEnglish: 'Ruqayyah possessed the merit of both migrations, and the Prophet\'s prayers for her were universally answered.'
       }
     ]
   },
@@ -1341,6 +1404,10 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
   // =========================================================================
   {
     id: 'sah-15',
+    profileCategory: 'sahabiyyah',
+    eraEnglish: 'Passed away 9 AH in Madinah (Jannat al-Baqi)',
+    classicalCitationEnglish: 'Al-Mu’jam al-Kabir by at-Tabarani, vol. 22 / Majma az-Zawa’id by al-Haythami, vol. 9, p. 83 (grade differs among scholars — darja mukhtalif-fih)',
+    propheticPraiseSourceEnglish: 'Al-Mu’jam al-Kabir by at-Tabarani, vol. 22 / Majma az-Zawa’id by al-Haythami, vol. 9, p. 83 (grade differs among scholars — darja mukhtalif-fih)',
     nameUrdu: 'سیدتنا ام کلثوم بنت رسول اللہ (رضی اللہ عنہا)',
     nameArabic: 'أم كلثوم بنت محمد رسول الله القرشية الهاشمية',
     nameEnglish: 'Sayyidatuna Umm Kulthum bint Rasulillah (رضي الله عنها)',
@@ -1348,15 +1415,15 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
     titleEnglish: 'Daughter of the Prophet ﷺ, The Second Light of Uthman',
     kinshipToProphet: 'رسول اللہ ﷺ کی تیسری صاحبزادی، حضرت عثمان کی دوسری زوجۂ مطہرہ',
     kinshipToProphetEnglish: 'Third Daughter of the Prophet ﷺ, Second Noble Spouse of Sayyiduna Uthman ibn Affan (Dhun-Nurayn)',
-    classicalCitation: 'صحیح البخاری، حدیث ۱۲۸۵ / سنن ابن ماجہ، حدیث ۱۴۵۹',
+    classicalCitation: 'المعجم الکبیر للطبرانی، ج ۲۲ / مجمع الزوائد للہیثمی، ج ۹، ص ۸۳ (درجہ مختلف فیہ)',
     era: 'متوفی ۹ ہجری مدینہ منورہ (جنت البقیع)',
-    biographyUrdu: 'رسول اللہ ﷺ کی وہ عظیم الشان بیٹی جن کے عقد میں آنے کے بعد حضرت عثمان کو "ذوالنورین" (دو نوروں والا) کا تاریخی اور منفرد لقب ملا۔ جب سیدہ رقیہ کے وصال کے بعد رسول اللہ ﷺ نے اپنی تیسری بیٹی ام کلثوم کا نکاح حضرت عثمان سے فرمایا، تو ارشاد فرمایا: "اگر میری چالیس بیٹیاں بھی ہوتیں تو میں ایک کے بعد ایک کر کے سب عثمان کے نکاح میں دے دیتا"۔ شعبِ ابی طالب کی تین سالہ بھوک اور بائیکاٹ میں حضور ﷺ کی خدمت میں پیش پیش رہیں۔',
-    biographyEnglish: 'The blessed third daughter of the Prophet ﷺ whose marriage to Sayyiduna Uthman after Ruqayyah\'s passing cemented Uthman\'s eternal title Dhu al-Nurayn (Possessor of Two Lights). Endured the grueling 3-year siege of Shi\'b Abi Talib. The Prophet ﷺ proclaimed: "If I possessed forty daughters, I would marry them to Uthman one after another."',
-    biographyRomanUrdu: "Nabi ﷺ ki mubarak teesri beti jinki Ruqayyah ke inteqal ke baad Sayyiduna Uthman se shadi ne Uthman ke hamesha ke laqab Dhu al-Nurayn (Do Noor Walay) ko pakka kar diya. Shi'b Abi Talib ke sakht 3 saal ke muhasire ko bardasht kiya. Nabi ﷺ ne farmaya: \"Agar mere paas chalees betiyan hotin, to main unki shadi ek ke baad ek Uthman se kar deta.\"",
+    biographyUrdu: 'رسول اللہ ﷺ کی وہ عظیم الشان بیٹی جن کے عقد میں آنے کے بعد حضرت عثمان کو "ذوالنورین" (دو نوروں والا) کا تاریخی اور منفرد لقب ملا۔ جب سیدہ رقیہ کے وصال کے بعد رسول اللہ ﷺ نے اپنی تیسری بیٹی ام کلثوم کا نکاح حضرت عثمان سے فرمایا، تو ایک روایت میں ارشاد بیان ہوا ہے: "اگر میری چالیس بیٹیاں بھی ہوتیں تو میں ایک کے بعد ایک کر کے سب عثمان کے نکاح میں دے دیتا" (اس روایت کا درجہ مختلف فیہ ہے)۔ شعبِ ابی طالب کی تین سالہ بھوک اور بائیکاٹ میں حضور ﷺ کی خدمت میں پیش پیش رہیں۔',
+    biographyEnglish: 'The blessed third daughter of the Prophet ﷺ whose marriage to Sayyiduna Uthman after Ruqayyah\'s passing cemented Uthman\'s eternal title Dhu al-Nurayn (Possessor of Two Lights). Endured the grueling 3-year siege of Shi\'b Abi Talib. A narration reports the Prophet ﷺ as saying: "If I possessed forty daughters, I would marry them to Uthman one after another" (the grade of this narration differs among scholars).',
+    biographyRomanUrdu: "Nabi ﷺ ki mubarak teesri beti jinki Ruqayyah ke inteqal ke baad Sayyiduna Uthman se shadi ne Uthman ke hamesha ke laqab Dhu al-Nurayn (Do Noor Walay) ko pakka kar diya. Shi'b Abi Talib ke sakht 3 saal ke muhasire ko bardasht kiya. Ek riwayat mein Nabi ﷺ ka irshad bayan hua hai: \"Agar mere paas chalees betiyan hotin, to main unki shadi ek ke baad ek Uthman se kar deta\" (is riwayat ka darja mukhtalif-fih hai).",
     lineageAndBackgroundRomanUrdu: "Nabi ﷺ aur Khadijah ki teesri beti. Sayyidatuna Fatimah se bari theen. Nabuwwat ke aaghaz se 6 saal pehle Makkah mein paida hueen.",
-    propheticPraiseHadithRomanUrdu: "Allah ke Rasool ﷺ ne Sayyiduna Uthman ko tasalli di: \"Agar mere paas teesri beti hoti, aye Uthman, to main zaroor uski shadi tum se kar deta!\" (Al-Mu'jam al-Kabir / Majma' al-Zawa'id)",
+    propheticPraiseHadithRomanUrdu: "Allah ke Rasool ﷺ ne Sayyiduna Uthman ko tasalli di: \"Agar mere paas teesri beti hoti, aye Uthman, to main zaroor uski shadi tum se kar deta!\" (Al-Mu'jam al-Kabir lit-Tabarani, jild 22 / Majma' az-Zawa'id, jild 9, safha 83 — darja mukhtalif-fih)",
     exhaustiveBiographyRomanUrdu: ["Sayyidatuna Umm Kulthum (رضي الله عنها) ne bachpan se zulm ki aag bardasht ki. Teen takleef-deh saalon tak Shi'b Abi Talib ki dhoop se tapti hui ghaati mein Nabi ﷺ ke saath mehsoor reh kar, unhon ne apni beemar walida Khadijah ki dekh bhaal ki aur bhook aur samaji muqata'a ke dauran apne walid ki madad ki.", "Hijrah ke baad, Nabi ﷺ ne Zayd ibn Harithah ko Umm Kulthum, Fatimah, aur Ummul Momineen Sawdah ko hifazat se Madinah le jaane ke liye bheja, jahan unhon ne nayi qaim shuda Islami riyasat mein ghar ke kaam dobara sambhale.", "3 AH mein, Ruqayyah ke inteqal ke gham ke baad, Nabi ﷺ ne Uthman ko bataya ke Archangel Jibril nazil hue hain aur unki shadi Uthman se karne ka hukm de rahe hain. Tareekh mein kisi insan ne kabhi Allah ke Rasool ki do betiyon se shadi nahi ki siwa Uthman ke, jis ne unhein Dhu al-Nurayn (Do Noor Walay) ke tor par la-zawal kar diya.", "Unhon ne chhe pur-sukoon saalon tak Uthman ke ghar ko rounaq bakhshi, is ke baad woh beemar hueen aur Sha'ban 9 AH mein inteqal kar gaeen. Nabi ﷺ ne unki namaz-e-janaza parhai. Jab unhein Jannat al-Baqi mein utara gaya, to Nabi ﷺ ke chehre par aansu beh rahe the. Aap ne Uthman ko tasalli di aur farmaya: \"Agar mere paas teesri beti hoti, to main use tumhein de deta.\""],
-    heroicAttributes: ['شعبِ ابی طالب کے بائیکاٹ میں باپ کی خدمت', 'سیدنا عثمان کے گھر کو نور بنانے والی رفیقہ', 'بے پناہ زہد و حیا'],
+    heroicAttributes: ['شعبِ ابی طالب کے بائیکاٹ میں باپ کی خدمت', 'سیدنا عثمان کے گھر کو نور بنانے والی رفیقہ', 'بے پناہ زہد و حیا', 'راہِ خدا میں صبر'],
     heroicAttributesEnglish: ['Spouse of Dhun-Nurayn', 'Support of the Mission', 'Purity and Grace', 'Patience in the Path of Allah'],
     dailySunnahLessons: [
       {
@@ -1374,8 +1441,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
 
     propheticPraiseHadithArabic: '«لَوْ كَانَ عِنْدِي ثَالِثَةٌ لَزَوَّجْتُكَهَا يَا عُثْمَانُ» [المعجم الكبير للطبراني / مجمع الزوائد: ۹/۸۳]',
     propheticPraiseHadithUrdu: 'رسول اللہ ﷺ نے سیدتنا ام کلثوم کے وصال پر حضرت عثمان غنی سے فرمایا: "اے عثمان! اگر میرے پاس تیسری بیٹی بھی ہوتی تو میں اس کا نکاح بھی تم سے کر دیتا!"۔',
-    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ comforted Sayyiduna Uthman: "If I possessed a third daughter, O Uthman, I would surely have given her to you in marriage!" (Al-Mu\'jam al-Kabir / Majma\' al-Zawa\'id)',
-    propheticPraiseSource: 'المعجم الکبیر للطبرانی، ج ۲۲ / مجمع الزوائد للہیثمی، ج ۹، ص ۸۳',
+    propheticPraiseHadithEnglish: 'The Messenger of Allah ﷺ comforted Sayyiduna Uthman: "If I possessed a third daughter, O Uthman, I would surely have given her to you in marriage!" (Al-Mu\'jam al-Kabir by at-Tabarani, vol. 22 / Majma\' az-Zawa\'id, vol. 9, p. 83 — grade differs among scholars)',
+    propheticPraiseSource: 'المعجم الکبیر للطبرانی، ج ۲۲ / مجمع الزوائد للہیثمی، ج ۹، ص ۸۳ (درجہ مختلف فیہ)',
 
     exhaustiveBiographyUrdu: [
       'سیدتنا ام کلثوم رضی اللہ عنہا آقائے دو جہاں ﷺ کے گھرانے کا وہ روشن چراغ ہیں جنہوں نے اسلام کی خاطر بچپن ہی سے غیر معمولی مشقتیں دیکھیں۔ جب مشرکینِ مکہ نے رسول اللہ ﷺ اور بنو ہاشم کو شعبِ ابی طالب کی گھاٹی میں قید کیا، تو ام کلثوم نے اپنی والدہ حضرت خدیجہ اور بہنوں کے ساتھ تین سال تک پتے چبا کر اور بھوک پیاس کی سختیاں جھیل کر اپنے والد کا ساتھ دیا۔',
@@ -1416,8 +1483,8 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         scholarNameUrdu: 'امام جلال الدین السیوطی (رحمہ اللہ)',
         scholarNameEnglish: 'Imam Jalal al-Din al-Suyuti',
         bookTitle: 'الخصائص الکبریٰ',
-        verbatimQuoteUrdu: 'حضرت عثمان کے علاوہ تاریخ میں کسی بشر کو یہ شرف نہیں ملا کہ اس کے پاس کسی نبی کے دو نور جمع ہوئے ہوں۔',
-        verbatimQuoteEnglish: 'No human in history was honored to unite two lights of a Messenger in marriage except Sayyiduna Uthman.'
+        paraphraseQuoteUrdu: 'حضرت عثمان کے علاوہ تاریخ میں کسی بشر کو یہ شرف نہیں ملا کہ اس کے پاس کسی نبی کے دو نور جمع ہوئے ہوں۔',
+        paraphraseQuoteEnglish: 'No human in history was honored to unite two lights of a Messenger in marriage except Sayyiduna Uthman.'
       }
     ]
   }

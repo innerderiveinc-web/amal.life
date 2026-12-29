@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SanctuaryBook, SanctuaryBookChapter } from '../../lib/women-sanctuary-data';
 import { useLanguage } from '../../context/LanguageContext';
+import { arabicEvidenceLabels } from '../../lib/external-link-label';
 
 export interface SistersChapterReaderViewProps {
   isUrdu?: boolean;
@@ -27,6 +28,10 @@ export const SistersChapterReaderView: React.FC<SistersChapterReaderViewProps> =
   onOpenSanad,
 }) => {
   const { language, t } = useLanguage();
+  const chapterAny = activeChapter as any;
+  const arabicText: string =
+    activeChapter.arabicEvidence || chapterAny.arabicMatn || chapterAny.hawala || chapterAny.citation || '';
+  const arabicLabels = arabicEvidenceLabels(arabicText, readingBook.id);
   const [showFullPdf, setShowFullPdf] = useState(false);
 
   return (
@@ -83,7 +88,7 @@ export const SistersChapterReaderView: React.FC<SistersChapterReaderViewProps> =
             >
               {showFullPdf
                 ? t('📜 View Chapter Notes', '📜 منتخب باب دیکھیں', '📜 عرض الباب المختار', '📜 Muntakhab baab dekhein')
-                : t('📑 View Full Original PDF', '📑 مکمل اصل پی ڈی ایف کھولیں', '📑 فتح نسخة PDF الأصلية الكاملة', '📑 Mukammal asal PDF kholain')}
+                : t('📑 Bundled PDF (check edition)', '📑 شامل PDF (نسخہ دیکھیں)', '📑 نسخة PDF مرفقة (تحقق من الطبعة)', '📑 Bundled PDF (nuskha dekhein)')}
             </button>
           )}
 
@@ -120,7 +125,7 @@ export const SistersChapterReaderView: React.FC<SistersChapterReaderViewProps> =
             }}
           >
             <div style={{ fontSize: 13, fontWeight: 700, color: '#0F172A' }}>
-              📑 {t('Complete Printed Edition — ', 'مکمل اصل مطبوعہ نسخہ — ', 'النسخة المطبوعة الأصلية الكاملة — ', 'Mukammal asal matboo\'ah nuskha — ')}
+              📑 {t('Bundled PDF — check title page for edition/volume — ', 'شامل PDF — نسخہ/جلد سرورق سے دیکھیں — ', 'نسخة PDF مرفقة — تحقق من الطبعة/المجلد — ', 'Bundled PDF — nuskha/jild title page se dekhein — ')}
               {language === 'ar'
                 ? (readingBook.titleArabic || readingBook.titleUrdu)
                 : language === 'ur'
@@ -238,8 +243,14 @@ export const SistersChapterReaderView: React.FC<SistersChapterReaderViewProps> =
         </ul>
       </div>
 
-      {/* Authentic Classical Arabic Evidence if present */}
-      {activeChapter.arabicEvidence && (
+      {/* Arabic string: for women's chapters this is a Hawala
+          (citation), not Arabic matn — label it honestly. */}
+      {arabicText && (
+        <div style={{ fontSize: 12, fontWeight: 800, color: arabicLabels.isCitation ? '#92400E' : '#166534', marginBottom: 6 }}>
+          {t(arabicLabels.en, arabicLabels.urdu, arabicLabels.arabic, arabicLabels.roman)}
+        </div>
+      )}
+      {arabicText && (
         <div
           dir="rtl"
           style={{
@@ -255,7 +266,7 @@ export const SistersChapterReaderView: React.FC<SistersChapterReaderViewProps> =
             color: '#0F172A',
           }}
         >
-          {activeChapter.arabicEvidence}
+          {arabicText}
         </div>
       )}
 
@@ -339,7 +350,7 @@ export const SistersChapterReaderView: React.FC<SistersChapterReaderViewProps> =
             }}
           >
             <span>✓</span>
-            <span>{t('Verify Sanad', 'مستند سند دیکھیں', 'التحقق من السند', 'Mustanad Sanad Dekhein')}</span>
+            <span>{t('Source Note', 'ماخذ نوٹ', 'ملاحظة المصدر', 'Makhaz Note')}</span>
           </button>
         </div>
       </div>

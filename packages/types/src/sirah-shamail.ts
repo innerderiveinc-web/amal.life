@@ -31,7 +31,9 @@ export type SirahSourceType =
   | 'MANUSCRIPT';
 
 export type SirahSourceTier =
-  | 'TIER_A_PRIMARY_REVELATION' // Quran, Verified Hadith
+  | 'TIER_A_PRIMARY_REVELATION' // Qur'an only — divine revelation, not hadith collections
+  | 'TIER_A_PRIMARY_HADITH'     // Canonical hadith collections (e.g. Sahih al-Bukhari); grading per narration
+  | 'TIER_B_CLASSICAL_HADITH'   // Classical hadith/shama'il collections with mixed gradings (e.g. Shama'il at-Tirmidhi)
   | 'TIER_B_EARLY_SIRAH'        // Ibn Ishaq, Musa b. Uqbah, Ma'mar, early Maghazi
   | 'TIER_C_LATER_CLASSICAL'    // Ibn Hisham, Ibn Sa'd, Tabari, Ibn Kathir, Shifa
   | 'TIER_D_MODERN_ACADEMIC'    // Critical editions, contemporary scholarly studies

@@ -8,14 +8,16 @@ import { MASTER_CANONICAL_CORPUS, CanonicalEditionRecord } from '@amal/evidence'
 import { WOMEN_CLASSICAL_CANON } from '../lib/women-sanctuary-data';
 import { QURAN_SURAHS_COLLECTION, QuranSurahData } from '../lib/quran-surahs-data';
 import { ALL_114_SURAHS, QuranSurahMeta } from '../lib/quran-114-directory';
-import { getBookChapters, ClassicalBookWithChapters } from '../lib/classical-chapters-data';
+import { getBookChapters, getBookContentState, ClassicalBookWithChapters } from '../lib/classical-chapters-data';
+import { SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC } from '../lib/content-counts';
 
 const WOMEN_CANONICAL_EDITIONS: CanonicalEditionRecord[] = WOMEN_CLASSICAL_CANON.map((b) => ({
   work_id: b.id,
   title_arabic: b.titleArabic || b.titleUrdu,
   title_transliterated: b.titleEnglish,
   author_name: b.authorEnglish,
-  author_death_hijri: parseInt((b.authorEra.match(/\d+/) || ['1400'])[0], 10),
+  // 0 = living author or death year not recorded (never invent 1400 AH).
+  author_death_hijri: (b as any).authorDeathHijri ?? 0,
   discipline: b.category === 'fiqh_taharah' ? 'HANAFI_FIQH' : 'ISLAMIC_HISTORY',
   edition_publisher: 'Not recorded in catalogue (external link where shown)',
   publication_city: 'Not recorded in catalogue',
@@ -23,6 +25,14 @@ const WOMEN_CANONICAL_EDITIONS: CanonicalEditionRecord[] = WOMEN_CLASSICAL_CANON
   volume_count: 1,
   rights_status: 'RIGHTS_NOT_RECORDED' as any,
   scholarly_consensus_summary: b.scholarlyConsensusUrdu,
+  // Per-book description, carried through for the detail page. Defensive:
+  // accept current and possible renamed fields from the books data.
+  ...({
+    description:
+      (b as any).descriptionEnglish || (b as any).description || (b as any).description_english || '',
+    description_urdu:
+      (b as any).descriptionUrdu || (b as any).description_urdu || '',
+  } as any),
   scholarly_authority_level: b.classicalSourceTier as any,
   canonical_tier: (b.classicalSourceTier === 'TIER_A_CANONICAL'
     ? 'TIER_A_CANONICAL'
@@ -41,6 +51,18 @@ export const ALL_CANONICAL_WORKS: CanonicalEditionRecord[] = [
   ),
   ...WOMEN_CANONICAL_EDITIONS,
 ];
+// Badge counts derived from the actual data (single source: each
+// entry's content state), not hardcoded — measured 1 / 99 / 44 on
+// 2026-12-29. Lightweight surfaces use the matching constants in
+// lib/content-counts.ts.
+export const LIBRARY_BADGE_COUNTS = ALL_CANONICAL_WORKS.reduce(
+  (acc, w) => {
+    const state = getBookContentState(w.work_id);
+    acc[state] = (acc[state] ?? 0) + 1;
+    return acc;
+  },
+  { MUKAMMAL_MATN: 0, MUNTAKHAB_ASBAAQ: 0, SIRF_TAARUF: 0 } as Record<string, number>
+);
 import { AyahWisdomModal } from '../components/AyahWisdomModal';
 import { showAmalToast } from '../components/Toast';
 import { UniversalContentShareModal, UniversalCardPayload } from '../components/cards/UniversalContentShareModal';
@@ -498,10 +520,10 @@ export default function LibraryPage() {
               </div>
               <p style={{ fontSize: 14, color: '#475569', maxWidth: 740, lineHeight: 1.6, margin: 0 }}>
                 {t(
-                  `Catalogue of ${ALL_CANONICAL_WORKS.length} entries across the sacred disciplines, each listed with its author and source. This is not ${ALL_CANONICAL_WORKS.length} complete books in-app: the Quran is Mukammal Matn, most entries are Muntakhab Asbaaq (selected lessons/summaries), and the rest are Sirf Taaruf (introduction only) — each book shows its state. External links are not AMAL-verified editions.`,
-                  `شرعی علوم پر ${ALL_CANONICAL_WORKS.length} کیٹلاگ اندراجات، ہر ایک مصنف و ماخذ کے ساتھ۔ یہ ${ALL_CANONICAL_WORKS.length} مکمل کتب ایپ میں نہیں ہیں: قرآن مکمل متن ہے، بیشتر منتخب اسباق/خلاصہ ہیں اور باقی صرف تعارف — ہر کتاب پر اس کی حیثیت درج ہے۔ بیرونی لنک AMAL سے تصدیق شدہ نسخے نہیں ہیں۔`,
-                  `استكشف ${ALL_CANONICAL_WORKS.length} مؤلفات معتمدة عبر العلوم الشرعية. تشمل فصولاً دراسية منتقاة، وتراجم علمية شاملة، ووصولاً مباشراً إلى المخطوطات الكاملة.`,
-                  `Sharai uloom par ${ALL_CANONICAL_WORKS.length} catalogue entries, har ek musannif o makhaz ke sath. Yeh ${ALL_CANONICAL_WORKS.length} mukammal kitabein app mein nahi hain: Quran Mukammal Matn hai, aksar Muntakhab Asbaaq/khulasa hain aur baqi Sirf Taaruf — har kitab par uski haisiyat darj hai. External links AMAL-verified editions nahi hain.`
+                  `Catalogue of ${ALL_CANONICAL_WORKS.length} entries across the sacred disciplines, each listed with its author and source. This is not ${ALL_CANONICAL_WORKS.length} complete books in-app: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (the Quran), ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq (selected lessons/summaries) and ${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (introduction only, no in-app text) — each card shows its badge and lesson count before you open it. External links are not AMAL-verified editions; search links are labelled as search. Profiles: ${SAHABIYYAT_COUNT_LABEL_EN}.`,
+                  `شرعی علوم پر ${ALL_CANONICAL_WORKS.length} کیٹلاگ اندراجات، ہر ایک مصنف و ماخذ کے ساتھ۔ یہ ${ALL_CANONICAL_WORKS.length} مکمل کتب ایپ میں نہیں ہیں: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (قرآن)، ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq اور ${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (ایپ میں متن نہیں) — ہر کارڈ پر بیج اور اسباق کی تعداد کھولنے سے پہلے درج ہے۔ بیرونی لنک AMAL سے تصدیق شدہ نسخے نہیں؛ تلاش کے لنک تلاش ہی لکھے ہیں۔ نقوش: ${SAHABIYYAT_COUNT_LABEL_URDU}۔`,
+                  `فهرس من ${ALL_CANONICAL_WORKS.length} إدراجاً عبر العلوم الشرعية، كل إدراج مع مؤلفه ومصدره. ليست ${ALL_CANONICAL_WORKS.length} كتاباً كاملاً في التطبيق: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (القرآن)، ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq و${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (تعريف فقط، لا نص في التطبيق). الروابط الخارجية ليست طبعات موثقة؛ روابط البحث مبيّنة كبحث. السير: ${SAHABIYYAT_COUNT_LABEL_ARABIC}.`,
+                  `Sharai uloom par ${ALL_CANONICAL_WORKS.length} catalogue entries, har ek musannif o makhaz ke sath. Yeh ${ALL_CANONICAL_WORKS.length} mukammal kitabein app mein nahi hain: ${LIBRARY_BADGE_COUNTS.MUKAMMAL_MATN} Mukammal Matn (Quran), ${LIBRARY_BADGE_COUNTS.MUNTAKHAB_ASBAAQ} Muntakhab Asbaaq aur ${LIBRARY_BADGE_COUNTS.SIRF_TAARUF} Sirf Taaruf (app mein matn nahi) — har card par badge aur asbaaq ki tadaad kholne se pehle darj hai. External links AMAL-verified editions nahi hain; search links par talash hi likha hai. Profiles: ${SAHABIYYAT_COUNT_LABEL_EN}.`
                 )}
               </p>
             </div>

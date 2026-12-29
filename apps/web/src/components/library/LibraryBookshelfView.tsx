@@ -102,7 +102,7 @@ const SHELVES: ShelfCategory[] = [
     icon: '🌸',
     titleArabic: 'گوشۂ خواتین، فقہِ نسواں، امہات المؤمنین و صحابیات',
     titleEnglish: 'Women\'s Classical Canon: Fiqh, Purity, Mothers of the Believers & Sahabiyyat',
-    description: 'Foundational texts on female jurisprudence (Jannati Zewar, Bahar-e-Shariat Ahkam-un-Nisa, Fatawa Razawiyyah) and biographies of the Sahabiyyat. This shelf lists 22 entries: 21 women\'s books plus one Sahabiyyat compilation from the main catalogue.',
+    description: 'Foundational texts on female jurisprudence (Jannati Zewar, Bahar-e-Shariat Ahkam-un-Nisa, Fatawa Razawiyyah) and biographies. The 21 women\'s books are muntakhab asbaaq / khulasa, not complete texts; profiles are 13 Sahabiyyat + 2 Qur\'ani Misalein. Shelf count is shown on the shelf and can overlap other shelves.',
     matchDisciplines: [],
   },
 ];
@@ -192,7 +192,7 @@ export const LibraryBookshelfView: React.FC<LibraryBookshelfViewProps> = ({
                       borderRadius: 12,
                     }}
                   >
-                    {t(`${shelfWorks.length} Books`, `${shelfWorks.length} کتب`, `${shelfWorks.length} كتاباً`, `${shelfWorks.length} Kitabein`)}
+                    {t(`${shelfWorks.length} entries`, `${shelfWorks.length} اندراجات`, `${shelfWorks.length} إدراجاً`, `${shelfWorks.length} entries`)}
                   </span>
                 </div>
 

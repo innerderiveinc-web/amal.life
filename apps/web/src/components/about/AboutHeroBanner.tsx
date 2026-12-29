@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
-import { LIBRARY_ENTRY_COUNT } from '../../lib/content-counts';
+import { LIBRARY_ENTRY_COUNT, LIBRARY_BADGE_BREAKDOWN_LABEL, SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC } from '../../lib/content-counts';
 
 export const AboutHeroBanner: React.FC = () => {
   const { t } = useLanguage();
@@ -101,7 +101,7 @@ export const AboutHeroBanner: React.FC = () => {
               border: '1px solid rgba(255,255,255,0.2)',
             }}
           >
-            {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کیٹلاگ اندراجات)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} إدراجاً في الفهرس)`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} catalogue entries)`)}
+            {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries: ${LIBRARY_BADGE_BREAKDOWN_LABEL}) · ${SAHABIYYAT_COUNT_LABEL_EN}`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} اندراجات: ${LIBRARY_BADGE_BREAKDOWN_LABEL}) · ${SAHABIYYAT_COUNT_LABEL_URDU}`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} إدراجاً: ${LIBRARY_BADGE_BREAKDOWN_LABEL}) · ${SAHABIYYAT_COUNT_LABEL_ARABIC}`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} catalogue entries: ${LIBRARY_BADGE_BREAKDOWN_LABEL}) · ${SAHABIYYAT_COUNT_LABEL_EN}`)}
           </Link>
         </div>
       </div>

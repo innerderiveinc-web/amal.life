@@ -1,5 +1,6 @@
 import React, { useState, useEffect, memo } from 'react';
 import { SahabiyyatProfile } from '../../lib/women-sanctuary-data';
+import { SAHABIYYAT_ROMAN_URDU } from '../../data/sahabiyyat-roman-urdu';
 import { saveBookmark, isBookmarked, recordReadingHistory } from '../../lib/bookmarks-store';
 import { showAmalToast } from '../Toast';
 import { useLanguage } from '../../context/LanguageContext';
@@ -46,7 +47,7 @@ function SistersSahabiyyahDetailModalInner({
         id: `sah_${sah.id}`,
         titleUrdu: sah.nameUrdu,
         titleEnglish: sah.nameEnglish,
-        categoryLabel: 'Sahabiyyat',
+        categoryLabel: sah.profileCategory === 'quranic_exemplar' ? 'Qur\'anic Exemplar' : 'Sahabiyyat',
         routeUrl: '/sisters',
       });
     }
@@ -72,9 +73,11 @@ function SistersSahabiyyahDetailModalInner({
     );
   };
 
+  const roman = SAHABIYYAT_ROMAN_URDU[sah.id];
+  const isRoman = language === 'roman';
   const paragraphsUrdu = sah.exhaustiveBiographyUrdu || [sah.biographyUrdu];
   const paragraphsEnglish = sah.exhaustiveBiographyEnglish || [sah.biographyEnglish];
-  const paragraphsRoman = sah.exhaustiveBiographyRomanUrdu || (sah.biographyRomanUrdu ? [sah.biographyRomanUrdu] : paragraphsEnglish);
+  const paragraphsRoman = roman?.exhaustiveBiographyRomanUrdu || sah.exhaustiveBiographyRomanUrdu || (sah.biographyRomanUrdu ? [sah.biographyRomanUrdu] : paragraphsEnglish);
   const bioParagraphs = (language === 'ur' || language === 'ar')
     ? paragraphsUrdu
     : language === 'roman'
@@ -191,9 +194,9 @@ function SistersSahabiyyahDetailModalInner({
                 letterSpacing: 0.5,
               }}
             >
-              {t(sah.titleEnglish, sah.titleUrdu, sah.titleUrdu, sah.titleEnglish)}
+              {t(sah.titleEnglish, sah.titleUrdu, sah.titleUrdu, roman?.titleRomanUrdu || sah.titleEnglish)}
             </span>
-            <span style={{ fontSize: 13, color: '#A7F3D0' }}>{sah.era}</span>
+            <span style={{ fontSize: 13, color: '#A7F3D0' }}>{isRoman ? (roman?.eraRomanUrdu || sah.era) : isRtl ? sah.era : (sah.eraEnglish || sah.era)}</span>
           </div>
 
           <h2
@@ -214,8 +217,13 @@ function SistersSahabiyyahDetailModalInner({
             </div>
           )}
 
+          {sah.profileCategory === 'quranic_exemplar' && (
+            <div style={{ fontSize: 12, fontWeight: 800, color: '#FDE68A', marginTop: 6 }}>
+              {t('Qur\'anic exemplar — not a Sahabiyyah', 'قرآنی مثال — صحابیہ نہیں', 'مثال قرآني — ليست صحابية', 'Qur\'ani misal — Sahabiyyah nahi')}
+            </div>
+          )}
           <div style={{ fontSize: 13, color: '#A7F3D0', marginTop: 6 }}>
-            {isRtl ? sah.kinshipToProphet : (sah.kinshipToProphetEnglish || sah.kinshipToProphet)}
+            {isRoman ? (roman?.kinshipRomanUrdu || sah.kinshipToProphetEnglish || sah.kinshipToProphet) : isRtl ? sah.kinshipToProphet : (sah.kinshipToProphetEnglish || sah.kinshipToProphet)}
           </div>
         </div>
 
@@ -369,7 +377,7 @@ function SistersSahabiyyahDetailModalInner({
                       direction: isRtl ? 'rtl' : 'ltr',
                     }}
                   >
-                    {(language === 'ur' || language === 'ar') ? sah.lineageAndBackgroundUrdu : language === 'roman' ? (sah.lineageAndBackgroundRomanUrdu || sah.lineageAndBackgroundEnglish) : sah.lineageAndBackgroundEnglish}
+                    {(language === 'ur' || language === 'ar') ? sah.lineageAndBackgroundUrdu : language === 'roman' ? (roman?.lineageRomanUrdu || sah.lineageAndBackgroundRomanUrdu || sah.lineageAndBackgroundEnglish) : sah.lineageAndBackgroundEnglish}
                   </p>
                 </div>
               )}
@@ -428,7 +436,7 @@ function SistersSahabiyyahDetailModalInner({
                     }}
                   >
                     <strong>{t('Translation:', 'اردو ترجمہ:', 'المعنى:', 'Tarjuma:')} </strong>
-                    {(language === 'ur' || language === 'ar') ? sah.propheticPraiseHadithUrdu : language === 'roman' ? (sah.propheticPraiseHadithRomanUrdu || sah.propheticPraiseHadithEnglish) : sah.propheticPraiseHadithEnglish}
+                    {(language === 'ur' || language === 'ar') ? sah.propheticPraiseHadithUrdu : language === 'roman' ? (roman?.propheticPraiseRomanUrdu || sah.propheticPraiseHadithRomanUrdu || sah.propheticPraiseHadithEnglish) : sah.propheticPraiseHadithEnglish}
                   </div>
 
                   {sah.propheticPraiseSource && (
@@ -441,7 +449,7 @@ function SistersSahabiyyahDetailModalInner({
                         textAlign: isRtl ? 'left' : 'right',
                       }}
                     >
-                      {sah.propheticPraiseSource}
+                      {isRoman ? (roman?.propheticPraiseSourceRomanUrdu || sah.propheticPraiseSource) : isRtl ? sah.propheticPraiseSource : (sah.propheticPraiseSourceEnglish || sah.propheticPraiseSource)}
                     </div>
                   )}
                 </div>
@@ -498,7 +506,7 @@ function SistersSahabiyyahDetailModalInner({
                 }}
               >
                 <span>
-                  <strong>{t('Classical Reference:', 'مستند مآخذ و حوالہ:', 'المصدر المعتمد والمرجع:', 'Mustanad Ma\'akhaz o Hawala:')}</strong> {sah.classicalCitation}
+                  <strong>{t('Classical Reference:', 'ماخذ و حوالہ:', 'المصدر والمرجع:', 'Makhaz o Hawala:')}</strong> {isRoman ? (roman?.classicalCitationRomanUrdu || sah.classicalCitation) : isRtl ? sah.classicalCitation : (sah.classicalCitationEnglish || sah.classicalCitation)}
                 </span>
                 <span style={{ color: '#475569' }}>{t('See classical citation below — AMAL does not issue sanad certificates', 'کلاسیکی حوالہ نیچے دیکھیں — AMAL سند سرٹیفکیٹ جاری نہیں کرتا', 'انظر المرجع الكلاسيكي أدناه', 'Classical hawala neeche dekhein — AMAL sanad certificate jari nahi karta')}</span>
               </div>
@@ -561,7 +569,7 @@ function SistersSahabiyyahDetailModalInner({
                   }}
                 >
                   <strong>{t('Translation:', 'اردو ترجمہ:', 'الترجمة والمعنى:', 'Tarjuma:')} </strong>
-                  {(language === 'ur' || language === 'ar') ? sah.propheticPraiseHadithUrdu : language === 'roman' ? (sah.propheticPraiseHadithRomanUrdu || sah.propheticPraiseHadithEnglish || sah.propheticPraiseHadithUrdu) : (sah.propheticPraiseHadithEnglish || sah.propheticPraiseHadithUrdu)}
+                  {(language === 'ur' || language === 'ar') ? sah.propheticPraiseHadithUrdu : language === 'roman' ? (roman?.propheticPraiseRomanUrdu || sah.propheticPraiseHadithRomanUrdu || sah.propheticPraiseHadithEnglish || sah.propheticPraiseHadithUrdu) : (sah.propheticPraiseHadithEnglish || sah.propheticPraiseHadithUrdu)}
                 </div>
 
                 {isRtl && sah.propheticPraiseHadithEnglish && (
@@ -589,7 +597,7 @@ function SistersSahabiyyahDetailModalInner({
                       textAlign: 'right',
                     }}
                   >
-                    {sah.propheticPraiseSource}
+                    {isRoman ? (roman?.propheticPraiseSourceRomanUrdu || sah.propheticPraiseSource) : isRtl ? sah.propheticPraiseSource : (sah.propheticPraiseSourceEnglish || sah.propheticPraiseSource)}
                   </div>
                 )}
               </div>
@@ -652,10 +660,10 @@ function SistersSahabiyyahDetailModalInner({
                           marginBottom: 4,
                         }}
                       >
-                        {(language === 'ur' || language === 'ar') ? ms.eventTitleUrdu : ms.eventTitleEnglish}
+                        {(language === 'ur' || language === 'ar') ? ms.eventTitleUrdu : isRoman ? (roman?.milestonesRomanUrdu?.[idx]?.eventTitleRomanUrdu || ms.eventTitleEnglish) : ms.eventTitleEnglish}
                       </div>
                       <div style={{ fontSize: 13, color: '#4B5563', lineHeight: 1.7 }}>
-                        {(language === 'ur' || language === 'ar') ? ms.descriptionUrdu : ms.descriptionEnglish}
+                        {(language === 'ur' || language === 'ar') ? ms.descriptionUrdu : isRoman ? (roman?.milestonesRomanUrdu?.[idx]?.descriptionRomanUrdu || ms.descriptionEnglish) : ms.descriptionEnglish}
                       </div>
                     </div>
                   </div>
@@ -675,9 +683,12 @@ function SistersSahabiyyahDetailModalInner({
                   margin: 0,
                 }}
               >
-                {t('Classical Scholars & Muhaddithin Testimonies', 'کبار ائمہ و محدثین کے ارشادات و توثیق', 'أقوال كبار الأئمة والمحدثين والشهادات', 'Kibar Aimma o Muhaddithin Ke Irshadat o Tauseeq')}
+                {t('Classical Scholars — Summary (Khulasa / Paraphrase)', 'کبار ائمہ کے موقف کا خلاصہ', 'خلاصة مواقف كبار الأئمة', 'Kibar Aimma Ke Mauqif Ka Khulasa')}
               </h4>
 
+              <p style={{ margin: 0, fontSize: 12.5, color: '#92400E', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 8, padding: '8px 12px', lineHeight: 1.6 }}>
+                {t('Note: the summaries below are paraphrase (khulasa) of the named scholar\'s position, not word-for-word quotations. No page number or Arabic original is recorded; scholar review is pending.', 'نوٹ: ذیل کے خلاصے متعلقہ عالم کے موقف کا خلاصہ ہیں، لفظ بہ لفظ اقتباس نہیں۔ صفحہ نمبر یا عربی اصل درج نہیں؛ علمی جائزہ زیرِ التوا ہے۔', 'ملاحظة: الخلاصات التالية تلخيص لموقف العالم المذكور وليست اقتباسات حرفية. لا يوجد رقم صفحة أو أصل عربي مسجل؛ المراجعة العلمية قيد الانتظار.', 'Note: neeche ke khulase mutalliqah aalim ke mauqif ka khulasa hain, lafz-ba-lafz iqtibas nahi. Safha number ya Arabi asal darj nahi; scholar review pending hai.')}
+              </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {sah.classicalScholarlyEndorsements.map((sc, idx) => (
                   <div
@@ -700,7 +711,7 @@ function SistersSahabiyyahDetailModalInner({
                       }}
                     >
                       <span style={{ fontSize: 14, fontWeight: 800, color: '#1E293B' }}>
-                        {(language === 'ur' || language === 'ar') ? sc.scholarNameUrdu : sc.scholarNameEnglish}
+                        {(language === 'ur' || language === 'ar') ? sc.scholarNameUrdu : isRoman ? (roman?.endorsementsRomanUrdu?.[idx]?.scholarNameRomanUrdu || sc.scholarNameEnglish) : sc.scholarNameEnglish}
                       </span>
                       <span
                         style={{
@@ -727,7 +738,7 @@ function SistersSahabiyyahDetailModalInner({
                         textAlign: isRtl ? 'right' : 'left',
                       }}
                     >
-                      "{(language === 'ur' || language === 'ar') ? sc.verbatimQuoteUrdu : sc.verbatimQuoteEnglish}"
+                      <strong>{t('Khulasa: ', 'خلاصہ: ', 'الخلاصة: ', 'Khulasa: ')}</strong>{(language === 'ur' || language === 'ar') ? sc.paraphraseQuoteUrdu : isRoman ? (roman?.endorsementsRomanUrdu?.[idx]?.paraphraseQuoteRomanUrdu || sc.paraphraseQuoteEnglish) : sc.paraphraseQuoteEnglish}
                     </p>
                   </div>
                 ))}
@@ -746,7 +757,7 @@ function SistersSahabiyyahDetailModalInner({
                   margin: 0,
                 }}
               >
-                {t('Daily Sunnah & Moral Lessons', 'روزمرہ زندگی کے عملی سنہری اسباق', 'الدروس التربوية والسننية اليومية', 'Rozmarrah Zindagi Ke Amali Sunehri Asbaaq')}
+                {t(`${sah.dailySunnahLessons.length} Daily Sunnah & Moral Lessons`, `روزمرہ زندگی کے ${sah.dailySunnahLessons.length} عملی سنہری اسباق`, `${sah.dailySunnahLessons.length} دروس تربوية وسننية يومية`, `Rozmarrah Zindagi Ke ${sah.dailySunnahLessons.length} Amali Sunheri Asbaaq`)}
               </h4>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -766,7 +777,7 @@ function SistersSahabiyyahDetailModalInner({
                     <span style={{ fontSize: 20 }}>🌸</span>
                     <div style={{ flex: 1, direction: isRtl ? 'rtl' : 'ltr', textAlign: isRtl ? 'right' : 'left' }}>
                       <p style={{ margin: 0, fontSize: 14, lineHeight: 1.8, color: '#14532D', fontWeight: 600 }}>
-                        {(language === 'ur' || language === 'ar') ? lesson.ur : lesson.en}
+                        {(language === 'ur' || language === 'ar') ? lesson.ur : isRoman ? (roman?.lessonsRomanUrdu?.[idx] || lesson.en) : lesson.en}
                       </p>
                     </div>
                   </div>
@@ -779,7 +790,7 @@ function SistersSahabiyyahDetailModalInner({
                     {t('Heroic Attributes:', 'نمایاں ایمانی خصوصیات:', 'الصفات الإيمانية البارزة:', 'Numayan Imani Khasoosiyat:')}
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    {sah.heroicAttributes.map((attr, idx) => (
+                    {(isRoman ? (roman?.heroicAttributesRomanUrdu || sah.heroicAttributesEnglish || sah.heroicAttributes) : isRtl ? sah.heroicAttributes : (sah.heroicAttributesEnglish || sah.heroicAttributes)).map((attr, idx) => (
                       <span
                         key={idx}
                         style={{
@@ -846,8 +857,8 @@ function SistersSahabiyyahDetailModalInner({
                   sah.biographyEnglish,
                   t(
                     'Sources named in the classical citation below; verify in the original books',
-                    'صحیح بخاری، مسلم، الاصابہ اور ابن سعد کی مستند اسناد سے تصدیق شدہ',
-                    'موثق من صحيح البخاري ومسلم والإصابة وطبقات ابن سعد',
+                    'ماخذ کلاسیکی حوالے میں درج ہے؛ اصل کتابوں سے تصدیق کریں — علمی جائزہ زیرِ التوا ہے',
+                    'المصدر مذكور في المرجع الكلاسيكي؛ تحقق من الكتب الأصلية — المراجعة العلمية قيد الانتظار',
                     'Makhaz classical hawale mein darj hain; asal kitabon se tasdeeq karein'
                   )
                 )
@@ -867,7 +878,7 @@ function SistersSahabiyyahDetailModalInner({
               }}
             >
               <span>✓</span>
-              <span>{t('Verify Sanad', 'مستند سند ملاحظہ کریں', 'التحقق من السند', 'Mustanad Sanad Mulahiza Karein')}</span>
+              <span>{t('Source Note', 'ماخذ نوٹ', 'ملاحظة المصدر', 'Makhaz Note')}</span>
             </button>
           </div>
 

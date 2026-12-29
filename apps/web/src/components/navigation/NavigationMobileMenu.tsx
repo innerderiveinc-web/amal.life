@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { NavAppItem } from './AppsLauncherPopover';
-import { WOMEN_BOOK_COUNT, JOURNEY_COUNT, JOURNEY_MIN_DAYS, JOURNEY_MAX_DAYS } from '../../lib/content-counts';
+import { WOMEN_BOOK_COUNT, SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC, JOURNEY_COUNT, JOURNEY_MIN_DAYS, JOURNEY_MAX_DAYS } from '../../lib/content-counts';
 
 export interface NavigationMobileMenuProps {
   isOpen: boolean;
@@ -237,10 +237,10 @@ export const NavigationMobileMenu: React.FC<NavigationMobileMenuProps> = ({
           </div>
           <span style={{ fontSize: 10, backgroundColor: '#9D174D', color: '#FFFFFF', padding: '2px 6px', borderRadius: 4, fontWeight: 700 }}>
             {currentLang === 'ur'
-              ? `${WOMEN_BOOK_COUNT} کتب`
+              ? `${WOMEN_BOOK_COUNT} کتب · ${SAHABIYYAT_COUNT_LABEL_URDU}`
               : currentLang === 'ar'
-              ? `${WOMEN_BOOK_COUNT} كتاباً`
-              : `${WOMEN_BOOK_COUNT} Books`}
+              ? `${WOMEN_BOOK_COUNT} كتاباً · ${SAHABIYYAT_COUNT_LABEL_ARABIC}`
+              : `${WOMEN_BOOK_COUNT} Books · ${SAHABIYYAT_COUNT_LABEL_EN}`}
           </span>
         </Link>
 

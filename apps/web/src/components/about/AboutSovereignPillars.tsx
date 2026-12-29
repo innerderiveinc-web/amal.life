@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
-import { LIBRARY_ENTRY_COUNT } from '../../lib/content-counts';
+import { LIBRARY_ENTRY_COUNT, LIBRARY_BADGE_BREAKDOWN_LABEL, SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC } from '../../lib/content-counts';
 
 export const AboutSovereignPillars: React.FC = () => {
   const { t } = useLanguage();
@@ -89,12 +89,12 @@ export const AboutSovereignPillars: React.FC = () => {
             },
             {
               icon: '📚',
-              title: t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کیٹلاگ اندراجات)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} إدراجاً في الفهرس)`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} catalogue entries)`),
+              title: t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries: ${LIBRARY_BADGE_BREAKDOWN_LABEL})`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} اندراجات: ${LIBRARY_BADGE_BREAKDOWN_LABEL})`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} إدراجاً: ${LIBRARY_BADGE_BREAKDOWN_LABEL})`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} catalogue entries: ${LIBRARY_BADGE_BREAKDOWN_LABEL})`),
               desc: t(
-                'Library entries name their author and source edition (for example Al-Hidayah, Al-Umm, Al-Risalah, Al-Mughni, Bahar-e-Shariat, Riyadh al-Salihin) so you can check a reference yourself. A few works appear under more than one category, so the entry count is not a count of unique titles.',
-                'ہر حوالہ، حدیث کا درجہ اور فقہی مسئلہ براہ راست بنیادی کتب (الہدایہ، الام، الرسالہ، المغنی، بہارِ شریعت، ریاض الصالحین) سے ماخوذ و مصدقہ ہے۔',
-                'كل نص وحكم فقهي موثق بدقة من أمهات الكتب المعتمدة (الهداية، الأم، الرسالة، المغني، بهار شريعت، رياض الصالحين).',
-                'Har hawala aur fiqhi ruling classical motabar kutub (Al-Hidayah, Bahar-e-Shariat, Riyadh al-Salihin) se verified hai.'
+                `Library entries name their author and source (for example Al-Hidayah, Al-Umm, Al-Risalah, Al-Mughni, Bahar-e-Shariat, Riyadh al-Salihin) so you can check a reference yourself: ${LIBRARY_BADGE_BREAKDOWN_LABEL}. External links are not AMAL-verified editions. Profiles: ${SAHABIYYAT_COUNT_LABEL_EN}.`,
+                `ہر اندراج میں مصنف و ماخذ درج ہے (الہدایہ، الام، الرسالہ، المغنی، بہارِ شریعت، ریاض الصالحین) تاکہ حوالہ خود دیکھا جا سکے: ${LIBRARY_BADGE_BREAKDOWN_LABEL}۔ بیرونی لنک AMAL سے تصدیق شدہ نسخے نہیں۔ نقوش: ${SAHABIYYAT_COUNT_LABEL_URDU}۔`,
+                `يذكر كل إدراج مؤلفه ومصدره (الهداية، الأم، الرسالة، المغني، بهار شريعت، رياض الصالحين) لمراجعة المرجع بنفسك: ${LIBRARY_BADGE_BREAKDOWN_LABEL}. الروابط الخارجية ليست طبعات موثقة من التطبيق. السير: ${SAHABIYYAT_COUNT_LABEL_ARABIC}.`,
+                `Har entry mein musannif o makhaz darj hai (Al-Hidayah, Bahar-e-Shariat, Riyadh al-Salihin) taake hawala khud dekha ja sake: ${LIBRARY_BADGE_BREAKDOWN_LABEL}. External links AMAL-verified editions nahi hain. Profiles: ${SAHABIYYAT_COUNT_LABEL_EN}.`
               ),
             },
           ].map((pillar, idx) => (
@@ -253,7 +253,7 @@ export const AboutSovereignPillars: React.FC = () => {
                   )}
                 </div>
                 <p style={{ fontSize: 13, color: '#E5E7EB', lineHeight: 1.6, margin: 0 }}>
-                  {t('When a user writes: “I feel overwhelmed by workplace pressure and cannot focus during prayer,” the semantic search engine identifies the exact Ayahs on Sakinah (peace) and Sabr (patience) directly from the verified classical corpus — without altering a single word or letter of Islamic text.', 'جب کوئی صارف لکھتا ہے: ”میں دفتر کے دباؤ سے پریشان ہوں اور نماز میں توجہ نہیں دے پاتا“ تو معنوی تلاش کا نظام سکینہ اور صبر پر متعلقہ آیات براہِ راست مستند کلاسیکی ذخیرے سے تلاش کرتا ہے — اسلامی متن کے کسی لفظ یا حرف کو بدلے بغیر۔', 'عندما يكتب المستخدم: «أشعر بضغط العمل ولا أستطيع التركيز في الصلاة»، يحدد محرك البحث الدلالي الآيات المتعلقة بالسكينة والصبر مباشرة من التراث الموثق — دون تغيير أي كلمة أو حرف من النص الإسلامي.', 'Jab koi user likhta hai: “Main daftar ke dabao se pareshan hun aur namaz mein tawajjoh nahi de pata” to ma\'nawi talash ka nizam Sakinah aur Sabr par mutalliqah Ayatein barah-e-rast mustanad classical zakheere se talash karta hai — Islami matan ke kisi lafz ya harf ko badle baghair.')}
+                  {t('When a user writes: “I feel overwhelmed by workplace pressure and cannot focus during prayer,” the semantic search engine identifies the exact Ayahs on Sakinah (peace) and Sabr (patience) from the classical catalogue with its named sources — always check the original book for research and fatwa.', 'جب کوئی صارف لکھتا ہے: ”میں دفتر کے دباؤ سے پریشان ہوں اور نماز میں توجہ نہیں دے پاتا“ تو معنوی تلاش کا نظام سکینہ اور صبر پر متعلقہ آیات کلاسیکی کیٹلاگ سے ماخذ کے ذکر کے ساتھ تلاش کرتا ہے — تحقیق و فتویٰ کے لیے اصل کتاب دیکھیں۔', 'عندما يكتب المستخدم: «أشعر بضغط العمل ولا أستطيع التركيز في الصلاة»، يحدد محرك البحث الدلالي الآيات المتعلقة بالسكينة والصبر من الفهرس التراثي مع ذكر المصدر — راجع الأصل للبحث والفتوى.', 'Jab koi user likhta hai: “Main daftar ke dabao se pareshan hun aur namaz mein tawajjoh nahi de pata” to ma\'nawi talash ka nizam Sakinah aur Sabr par mutalliqah Ayatein classical catalogue se makhaz ke zikr ke sath talash karta hai — tehqeeq o fatwa ke liye asal kitab dekhein.')}
                 </p>
               </div>
               <div
@@ -269,7 +269,7 @@ export const AboutSovereignPillars: React.FC = () => {
                   fontWeight: 500,
                 }}
               >
-                <span>{t("Shar'i Boundary: 100% Verbatim", 'شرعی حد: سو فیصد اصل متن', 'الحد الشرعي: النص الأصلي ١٠٠٪', "Shar'i Hadd: Sau Feesad Asal Matan")}</span>
+                <span>{t("Shar'i Boundary: sources named, originals to be checked", 'شرعی حد: ماخذ درج، اصل کتاب سے تصدیق', 'الحد الشرعي: المصدر مذكور، راجع الأصل', "Shar'i Hadd: makhaz darj, asal kitab se tasdeeq")}</span>
                 <Link href="/ask" style={{ color: '#6EE7B7', textDecoration: 'none', fontWeight: 700 }}>
                   {t('Try Ask AMAL ➔', 'Ask AMAL آزمائیں ←', 'جرّب اسأل عمل ←', 'Ask AMAL Aazmayein ➔')}
                 </Link>

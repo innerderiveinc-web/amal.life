@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { LIBRARY_ENTRY_COUNT } from '../../lib/content-counts';
+import { LIBRARY_ENTRY_COUNT, LIBRARY_BADGE_BREAKDOWN_LABEL, SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC } from '../../lib/content-counts';
 
 export interface FooterTrustBannerProps {
   isUrdu?: boolean;
@@ -68,10 +68,10 @@ export const FooterTrustBanner: React.FC<FooterTrustBannerProps> = () => {
             </div>
             <p style={{ margin: '4px 0 0', fontSize: 13, color: '#CBD5E1', lineHeight: 1.5, overflowWrap: 'break-word' }}>
               {t(
-                `Sunni practice presented with references to classical texts · ${LIBRARY_ENTRY_COUNT} catalogue entries across Hanafi, Shafi'i, Maliki & Hanbali heritage (muntakhab asbaaq / sirf taaruf — not complete books)`,
-                `سنی معمولات کلاسیکی کتب کے حوالوں کے ساتھ · فقہ حنفی، شافعی، مالکی و حنبلی کے ${LIBRARY_ENTRY_COUNT} کیٹلاگ اندراجات (منتخب اسباق/صرف تعارف — مکمل کتب نہیں)`,
-                `ممارسات سنية مع الإحالة إلى كتب التراث · ${LIBRARY_ENTRY_COUNT} إدراجاً في الفهرس عبر الفقه الحنفي والشافعي والمالكي والحنبلي (دروس مختارة/تعريف فقط — ليست كتباً كاملة)`,
-                `Sunni ma'moolat classical kitabon ke hawalon ke sath · Hanafi, Shafi'i, Maliki aur Hanbali ke ${LIBRARY_ENTRY_COUNT} catalogue entries (muntakhab asbaaq / sirf taaruf — mukammal kitabein nahi)`
+                `Sunni practice presented with references to classical texts · ${LIBRARY_ENTRY_COUNT} catalogue entries (${LIBRARY_BADGE_BREAKDOWN_LABEL} — not complete books) · ${SAHABIYYAT_COUNT_LABEL_EN}`,
+                `سنی معمولات کلاسیکی کتب کے حوالوں کے ساتھ · ${LIBRARY_ENTRY_COUNT} کیٹلاگ اندراجات (${LIBRARY_BADGE_BREAKDOWN_LABEL} — مکمل کتب نہیں) · ${SAHABIYYAT_COUNT_LABEL_URDU}`,
+                `ممارسات سنية مع الإحالة إلى كتب التراث · ${LIBRARY_ENTRY_COUNT} إدراجاً في الفهرس (${LIBRARY_BADGE_BREAKDOWN_LABEL} — ليست كتباً كاملة) · ${SAHABIYYAT_COUNT_LABEL_ARABIC}`,
+                `Sunni ma'moolat classical kitabon ke hawalon ke sath · ${LIBRARY_ENTRY_COUNT} catalogue entries (${LIBRARY_BADGE_BREAKDOWN_LABEL} — mukammal kitabein nahi) · ${SAHABIYYAT_COUNT_LABEL_EN}`
               )}
             </p>
           </div>

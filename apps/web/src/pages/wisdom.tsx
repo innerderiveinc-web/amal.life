@@ -170,7 +170,7 @@ export default function QuranWisdomDedicatedPage() {
             id: `${wid}:${chap.chapterId}`,
             category: cfg.cat,
             categoryUrdu: cfg.label,
-            sourceWork: book.verifiedExternalName || book.workId,
+            sourceWork: book.workId,
             chapterTitleArabic: chap.chapterTitleArabic,
             chapterTitleUrdu: chap.chapterTitleUrdu,
             arabicMatn: chap.arabicMatn,

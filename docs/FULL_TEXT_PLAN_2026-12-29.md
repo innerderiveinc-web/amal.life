@@ -16,9 +16,41 @@ Ye plan inventory + architecture + phases par mabni hai. Koi kitab
 - Ask ka asal evidence sirf 15 passages hai.
 
 ## 2. Irfan ka apna source material (inventory, measured)
-- ~/Downloads/islamic book: 56 files, 1.284 GB (Stories production
-  subfolders alag). 151 mein se sirf 20 entries ke source PDF maujood
-  hain (26 files, 729 MB); 131 ke paas koi source file nahi.
+- RE-INVENTORY 2026-12-29 raat (Irfan: "aur bhi books hain"): recursive
+  ginati 166 files, 2.26 GB — 68 PDF, 92 JPG (Stories illustrations),
+  1 DOCX, 1 TXT, 4 folders. Pehli ginati (56 files/1.284 GB) ne DI
+  subfolder aur Stories production subfolders ko alag rakha tha; asal
+  farq yahi hai, nayi classical kitabein zyada nahi nikleen.
+- 68 PDF mein se ~23 Stories of Iman ke print/KDP variants hain (ek hi
+  apni kitab ke editions), baqi ~45 asal kitab files hain jin mein
+  multi-volume aur duplicates shamil hain (Tafsir Madarik 2 copies
+  identical size, Jalalayn 3 files).
+- Catalogue (ab 144 entries) se match: ~19-20 entries ke source PDF
+  maujood hain; ~124 entries ke paas ab bhi koi source file nahi.
+- DI subfolder (Dawat-e-Islami booklets, pehli ginati mein chhuta):
+  Bahar-e-Shariat jild 1 + hissa 16 (catalogue match), Aulad kay
+  Huqooq, Walidain/Zaujain/Asatza kay Huqooq, Faizan-e-Baba Farid,
+  Faizan-e-Data Ali Hajveri, Faizan-e-Khwaja Ghareeb Nawaz,
+  Tazkira-e-Imam Ahmad Raza, Tazkira Mujaddid-e-Alf-e-Sani — ye 8
+  catalogue mein NAHI hain, add karne ke candidates hain.
+- Catalogue mein na honay wali aur maujood kitabein (candidates):
+  Anwaarul Hadees Roman Urdu (Mufti Jalaluddin Amjadi, 380 pp,
+  text layer saaf, lekin "all rights reserved" — permission chahiye),
+  Tuhfat al-Qari Sharh Bukhari (118 MB), Bukhari Sharif aur Aqaid-e-
+  Ahl-e-Sunnat (96 MB), Tafsir-e-Madarik (Nasafi), Afzal-ul-Siddiqeen,
+  Anwaar-e-Ahmadi, Ummahat al-Muminin, Darood o Salam ka Anmol
+  Khazana, Nabi ﷺ ki 50 Jame Duain, Peer Kamil (Umera Ahmed novel —
+  rights ki wajah se library ke liye mozoon nahi), Stories of Iman
+  (apni kitab, rights saaf), Modern Muslim Handbook Workbook (apna).
+- Ek benaam PDF 4_5936130297585208615.pdf (71 pp, CamScanner scan,
+  text layer nahi) — pehchan baqi, Irfan se poochna hai.
+- Downloads root mein loose Islamic kitabein: Aao Deen Seekhein,
+  Lets Learn Our Deen (English), Noor-ul-Hidayat, Safar-e-Deen
+  Workbook, Tibb-e-Nabawi (2 files) — sab candidates, catalogue mein
+  nahi. EPUB koi nahi, zip islamic book mein koi nahi.
+- Text-layer sample (nayi files): Anwaarul Hadees saaf text;
+  DI booklets scanned (sirf dawateislami.net watermark text);
+  benaam PDF CamScanner scan. Zyada tar OCR hi lagega.
 - Maujood ahem: Fath al-Qadir (Arabic, mukammal, 143 MB), Sahih Muslim
   (Arabic, 1,473 pp), Bukhari sirf jild 2 (Arabic), Sunan al-Nasa'i
   Urdu 3 jild, Muwatta Malik 3 jild, Jalalayn, Baydawi, Tafsir Kabir

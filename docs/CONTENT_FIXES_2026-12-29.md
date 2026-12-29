@@ -467,3 +467,120 @@ Live check ke baad do cheezein baqi theen, dono code mein theek:
 2. **Sahabiyyat Roman body:** Asal wajah — Roman biography data mein tha hi nahi (sirf Urdu/English fields thay), modal Roman mode mein English par gir raha tha. Ab 15/15 profiles ke liye `biographyRomanUrdu`, `lineageAndBackgroundRomanUrdu`, `propheticPraiseHadithRomanUrdu`, `exhaustiveBiographyRomanUrdu` asal Roman Urdu tarjumay ke saath data mein hain (paragraph counts English se match, verify kiya), interface mein fields jode, modal Roman mode mein Roman, EN mein English, Urdu/Arabic mein Urdu dikhata hai.
 
 Files: `apps/web/src/pages/library.tsx`, `components/library/LibraryBookshelfView.tsx`, `components/sisters/SistersSahabiyyahDetailModal.tsx`, `data/women-sanctuary-data.ts`, `data/sahabiyyat-detailed-biographies.ts`. Bun transpile pass, Mac se read-back confirm. Live verify restart ke baad: Desktop `AMAL-Web-Restart.command`, phir library mein "Bukhari" search aur Roman mode mein koi Sahabiyyah profile.
+
+## Leftover fix 2 (2026-12-29 late) — Sahabiyyat listing cards Roman Urdu
+
+Detail modal Roman Urdu ho gaya tha lekin Sisters listing cards par body text Roman mode mein abhi bhi English tha ("She was a wealthy and respected merchant of Makkah...") — card `biographyEnglish` par gir raha tha. Fix `components/sisters/SistersSahabiyyatTab.tsx` mein: card biography ab Roman mode mein `biographyRomanUrdu` (15/15 profiles mein maujood, data verify kiya), EN mein English, Urdu/Arabic mein Urdu; card par hadith tarjuma bhi Roman mode mein `propheticPraiseHadithRomanUrdu` se; search bhi Roman biography match karta hai. Bun transpile pass, Mac se read-back confirm. Live verify restart ke baad: Desktop `AMAL-Web-Restart.command`, phir Roman mode mein Sisters → Sahabiyyat cards.
+
+## Deep-check round (2026-12-29 late) — books + personalities details
+
+Source: `CONTENT_DEEP_CHECK_2026-12-29.md`. Web only; scholar review still pending.
+
+### Books
+- Per-book introductions for all 144 entries (`data/book-introductions.ts`,
+  `descriptionEnglish`/`descriptionRomanUrdu`, `getBookIntroduction`);
+  wrong-ID introductions/excerpts remapped (Tabari/Ibn Kathir, Ibn Hisham/Shifa,
+  Hidayah, Radd, Quduri). Ibn Kathir Busra, Tahawi nephew corrected.
+  Detail page prefers per-book description; discipline boilerplate is labelled
+  generic fallback only.
+- Shamela: 0 verified, all 71 unverified deep links replaced with honest
+  external-search links; 144/144 external-link coverage, no homepage fallback.
+  Legacy `verifiedExternal*` stripped at data layer (`data/chapter-sanitize.ts`);
+  raw keys remain inert in ~112 chapter JSONs on disk (mass raw cleanup pending).
+- Authors: Jannati Zewar/Munajat-e-Maqbool = Thanvi (derived-khulasa labelled),
+  Ta'lim al-Islam = Mufti Kifayatullah, Al-Muhaddithat = Akram Nadwi,
+  NIS-07 = Zarkashi only, unknown authors honest, invented Arabic titles for
+  Urdu books removed, farzi 1400 AH removed (`authorDeathHijri: number|null`,
+  library mapping uses it; 0 = living/not recorded).
+- Women's citation-string "Arabic matn" relabelled Hawala (citation);
+  Bengali digits fixed; AQD-002 Russian word removed; script scan clean.
+- Bahar-e-Shariat/Jannati Zewar chapter titles distinct; non-book body text
+  labelled muntakhab hawala / derived khulasa.
+- Badge truth derived: **1 Mukammal Matn / 99 Muntakhab Asbaaq / 44 Sirf Taaruf**
+  (total 144) on home/footer/library/About/menu; cards/detail show chapter count.
+
+### Personalities (13 Sahabiyyat + 2 Qur'ani Misalein)
+- Nusaybah Yamamah = Khilafat-e-Siddiqui 11 AH, severed-arm exaggeration removed;
+  Sumayyah "Ahad, Ahad" misattribution removed (Bilal r.a.); Asiyah title fixed.
+- `sahabiyyat-roman-urdu.ts` wired live (was dead code): Roman mode 15/15
+  title/kinship/bio/lessons/milestones/endorsements/attributes Roman Urdu.
+- Maryam/Asiyah labelled Qur'ani misalein everywhere: "13 Sahabiyyat + 2
+  Qur'ani Misalein"; `profileCategory` in data.
+- Verbatim claims removed: 18 endorsements labelled khulasa/paraphrase;
+  hadith numbers present in English/Roman fields.
+- Death-year variants noted (Umm Salamah 59/61/62, Hafsah 41/45, Fatimah
+  birth/age); attributes aligned 4/4/4; lessons heading dynamic.
+- Weak citations: Umm Kulthum Bukhari 1285 replaced (Tabarani/Majma, darja
+  mukhtalif-fih); Zaynab/Ruqayyah grading notes; suspect numbers labelled
+  "hawala tasdeeq talab"; graders named where known.
+- Sirah engine: Bukhari/Shamail tiers honest (not primary revelation),
+  Hijrah date DISPUTED, claim ledger PENDING scholar review.
+
+### Remaining
+- Restart/rebuild + live visual check (Desktop AMAL-Web-Restart.command).
+- Scholar review pending; full-text plan separate; introductions Urdu-script/
+  Arabic translation pending; raw legacy keys in chapter JSONs inert;
+  depth unchanged (44 Sirf Taaruf) but now visibly labelled.
+
+## Candidate additions (2026-12-29 late) — 23 books added to catalogue
+
+User: "Candidates catalogue mein shamil karo". Source: inventory in
+`FULL_TEXT_PLAN_2026-12-29.md`, re-verified against actual files in
+`~/Downloads/islamic book` (+ DI subfolder) and Downloads root.
+Web only; mobile untouched; nothing deleted; NO text copied from
+source PDFs (metadata + honest introduction only, Sirf Taaruf badge).
+
+### Added (23, CANON-ADD-001..023, new file
+`packages/evidence/src/corpus/candidate-additions-corpus.ts` + dist JS/d.ts,
+wired into corpus index src+dist)
+- DI booklets (7 entries): Aulad kay Huqooq; Walidain, Zaujain aur
+  Asatza kay Huqooq (ONE combined source PDF, so one entry, not three);
+  Faizan-e-Baba Farid Ganj-e-Shakar; Faizan-e-Data Ali Hajveri;
+  Faizan-e-Khwaja Ghareeb Nawaz; Tazkira-e-Imam Ahmad Raza;
+  Tazkira Mujaddid-e-Alf-e-Sani. Author shown as Dawat-e-Islami
+  booklet, musannif ki tasdeeq baqi.
+- Anwaarul Hadees Roman Urdu (Mufti Jalaluddin Amjadi) — taaruf only,
+  rights-reserved note in data, no text hosted.
+- Tuhfat al-Qari Sharh Bukhari (Mufti Saeed Ahmad Palanpuri);
+  Bukhari Sharif aur Aqaid-e-Ahl-e-Sunnat (author tasdeeq baqi);
+  Tafsir-e-Madarik / Madarik al-Tanzil (Imam al-Nasafi);
+  Afzal-ul-Siddiqeen, Anwaar-e-Ahmadi, Ummahat al-Muminin (standalone,
+  distinct from Sisters Madarij excerpt), Darood o Salam ka Anmol
+  Khazana, Nabi ﷺ ki 50 Jame Duain (authors tasdeeq baqi).
+- Own books: Stories of Iman (Dr. Irfan Ashraf, one entry, print
+  variants excluded), The Modern Muslim Handbook Workbook (his DOCX).
+- Downloads loose: Aao Deen Seekhein, Lets Learn Our Deen (English),
+  Noor-ul-Hidayat, Safar-e-Deen Workbook, Tibb-e-Nabawi (2 files, one
+  entry, doctor-advice note). Authors tasdeeq baqi.
+- Each entry: specific introduction EN + Roman Urdu
+  (`data/book-introductions.ts`, now 167), Archive.org SEARCH link
+  labelled as search (no fake Shamela links), no grades,
+  rights_status METADATA_ONLY, real Urdu/Arabic title script only.
+
+### Counts
+- Master corpus 123 -> 146; total catalogue 144 -> **167**
+  (146 + 21 women's, women's count unchanged).
+- Badges: **1 Mukammal Matn / 99 Muntakhab Asbaaq / 67 Sirf Taaruf**
+  (44 + 23 candidates; badge derived from chapter map, candidates
+  have no chapters so Sirf Taaruf automatically).
+- Single source `lib/content-counts.ts` updated; home/footer/menu/
+  About/library all read constants or derive from data (verified by
+  grep: no hardcoded 144 on those surfaces).
+
+### Skipped
+- Peer Kamil (novel/rights), benaam PDF 4_5936130297585208615.pdf
+  (unidentified), Stories print/KDP variants (one entry only),
+  Bahar-e-Shariat DI files (already in catalogue).
+
+### Verification
+- Candidate files verified present on Mac before adding; duplicate
+  title check against 123 master + introductions: none.
+- Bun transpile pass: candidate corpus, book-introductions,
+  classical-chapters-data, content-counts (146/167, badge label
+  "1 Mukammal Matn · 99 Muntakhab Asbaaq · 67 Sirf Taaruf").
+- Read-back from Mac: corpus index + content-counts.
+- NOT live-verified: restart Desktop `AMAL-Web-Restart.command`,
+  then check localhost:3005 library count 167, search new titles
+  (e.g. "Aulad", "Anwaarul", "Stories of Iman"), Sirf Taaruf badges.
+  Scholar review still pending; author tasdeeq for unknown-author
+  entries pending.

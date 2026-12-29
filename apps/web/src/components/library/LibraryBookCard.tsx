@@ -4,6 +4,7 @@ import { AmalTheme } from '@amal/ui';
 import { getBookChapters, getExternalSourceUrl, getLocalPdfForWork, getBookContentState, BOOK_CONTENT_STATE_LABEL } from '../../lib/classical-chapters-data';
 import { IslamicStarRosette } from '../ui/IslamicArabesqueFrame';
 import { useLanguage } from '../../context/LanguageContext';
+import { externalLinkLabels } from '../../lib/external-link-label';
 
 interface LibraryBookCardProps {
   work: CanonicalEditionRecord;
@@ -20,7 +21,9 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
 }) => {
   const { t, isUrdu, isArabic } = useLanguage();
   const isQuran = work.discipline === 'QURAN' || work.work_id === 'CANON-QUR-001';
-  const hasInAppChapters = !isQuran && !!getBookChapters(work.work_id);
+  const bookChapters = !isQuran ? getBookChapters(work.work_id) : null;
+  const chapterCount = bookChapters?.chapters?.length ?? 0;
+  const hasInAppChapters = !isQuran && !!bookChapters;
   const localPdf = getLocalPdfForWork(work.work_id);
   const source = getExternalSourceUrl(work.work_id, work.discipline);
   const contentState = getBookContentState(work.work_id);
@@ -100,7 +103,12 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
                 color: contentState === 'MUKAMMAL_MATN' ? '#166534' : contentState === 'MUNTAKHAB_ASBAAQ' ? '#92400E' : '#475569',
               }}
             >
-              {BOOK_CONTENT_STATE_LABEL[contentState]}{isQuran ? ' · 114 Surahs' : ''}
+              {BOOK_CONTENT_STATE_LABEL[contentState]}
+              {isQuran
+                ? ' · 114 Surahs'
+                : chapterCount > 0
+                ? ` · ${chapterCount} ${t('asbaaq in-app', 'اسباق ایپ میں', 'دروس في التطبيق', 'asbaaq app mein')}`
+                : ` · ${t('no in-app text', 'ایپ میں متن نہیں', 'لا نص في التطبيق', 'app mein matn nahi')}`}
             </span>
             {localPdf && (
               <span style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 6, backgroundColor: '#FDF2F8', color: '#9D174D' }}>
@@ -162,6 +170,23 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
           {work.volume_count > 1 && (
             <span style={{ backgroundColor: '#F1F5F9', padding: '2px 6px', borderRadius: 4, fontWeight: 600 }}>
               {work.volume_count} Volumes
+            </span>
+          )}
+          {!isQuran && (
+            <span style={{ fontWeight: 600, color: chapterCount > 0 ? '#92400E' : '#64748B' }}>
+              {chapterCount > 0
+                ? t(
+                    `${chapterCount} selected lesson(s) in-app — not the complete book`,
+                    `${chapterCount} منتخب اسباق ایپ میں — مکمل کتاب نہیں`,
+                    `${chapterCount} دروس مختارة في التطبيق — ليست الكتاب الكامل`,
+                    `${chapterCount} muntakhab asbaaq app mein — mukammal kitab nahi`
+                  )
+                : t(
+                    'Sirf Taaruf: introduction/metadata only — no in-app text yet',
+                    'صرف تعارف: فی الحال تعارف و معلومات — ایپ میں متن نہیں',
+                    'تعريف فقط: مقدمة ومعلومات — لا نص في التطبيق بعد',
+                    'Sirf Taaruf: filhaal taaruf o maloomat — app mein matn nahi'
+                  )}
             </span>
           )}
           {work.critical_editor_muhaqqiq && (
@@ -247,14 +272,19 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
             }}
           >
             <span>🌐</span>
-            <span>{t('Shamela Archives', 'الشاملہ نسخہ', 'المكتبة الشاملة', 'Shamela Archives')}</span>
+            <span>
+              {(() => {
+                const labels = externalLinkLabels(source as any);
+                return t(labels.en, labels.urdu, labels.arabic, labels.roman);
+              })()}
+            </span>
           </a>
         )}
 
         {/* View Sanad & Details Button */}
         <button
           onClick={() => onSelectWork(work)}
-          title={t('Inspect Critical Sanad & Provenance', 'سند و تحقیقِ نسخہ دیکھیں', 'معاينة السند والتحقيق', 'Sanad o Tehqeeq Dekhein')}
+          title={t('Book details & source note', 'کتاب کی تفصیل و ماخذ نوٹ', 'تفاصيل الكتاب وملاحظة المصدر', 'Kitab ki tafseel o makhaz note')}
           style={{
             padding: '8px 12px',
             borderRadius: 8,

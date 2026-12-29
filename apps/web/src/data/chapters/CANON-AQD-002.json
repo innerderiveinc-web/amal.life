@@ -1,7 +1,7 @@
 {
   "workId": "CANON-AQD-002",
-  "verifiedExternalUrl": "https://archive.org/search?query=al+fiqh+al+akbar+abu+hanifa",
-  "verifiedExternalName": "Sunni Creed Archives (Al-Fiqh al-Akbar — Imam Abu Hanifah)",
+  "externalUrl": "https://archive.org/search?query=fiqh+akbar+abu+hanifa",
+  "externalName": "Archive.org par talash — external search, kisi makhsoos edition ka link nahi (Al-Fiqh al-Akbar)",
   "chapters": [
     {
       "chapterId": "fqh_akb_1",
@@ -15,7 +15,7 @@
     },
     {
       "chapterId": "fqh_akb_2",
-      "chapterTitleArabic": "الْقَدَرُ وَالْمَشِيئَةُ وَخَلْقُ أَفْعَالِ الْعِبَادِ وَالْك приобретение (الْكَسْبُ)",
+      "chapterTitleArabic": "الْقَدَرُ وَالْمَشِيئَةُ وَخَلْقُ أَفْعَالِ الْعِبَادِ وَالْكَسْبِ",
       "chapterTitleUrdu": "دوسرا باب: تقدیر، مشیتِ الٰہی، بندوں کے افعال کی تخلیق اور انسانی کسب و اختیار",
       "chapterTitleEnglish": "Chapter 2: Divine Decree (Qadar), Predestination & The Acquisition of Human Deeds (Kasb)",
       "arabicMatn": "«وَخَلَقَ اللَّهُ تَعَالَى الْخَلْقَ سَلِيمًا مِنَ الْكُفْرِ وَالإِيمَانِ، ثُمَّ خَاطَبَهُمْ وَأَمَرَهُمْ وَنَهَاهُمْ، فَكَفَرَ مَنْ كَفَرَ بِفِعْلِهِ وَإِنْكَارِهِ وَجُحُودِهِ الْحَقَّ بِخِذْلانِ اللَّهِ تَعَالَى إِيَّاهُ، وَآمَنَ مَنْ آمَنَ بِفِعْلِهِ وَإِقْرَارِهِ وَتَصْدِيقِهِ بِتَوْفِيقِ اللَّهِ تَعَالَى لَهُ وَنُصْرَتِهِ إِيَّاهُ.\n\nوَجَمِيعُ أَفْعَالِ الْعِبَادِ مِنَ الْحَرَكَةِ وَالسُّكُونِ كَسْبُهُمْ عَلَى الْحَقِيقَةِ، وَاللَّهُ تَعَالَى خَالِقُهَا، وَهِيَ كُلُّهَا بِمَشِيئَتِهِ وَعِلْمِهِ وَقَضَائِهِ وَقَدَرِهِ.\nوَالطَّاعَاتُ كُلُّهَا كَانَتْ وَاجِبَةً بِأَمْرِ اللَّهِ تَعَالَى، وَبِمَحَبَّتِهِ، وَبِرِضَاهُ، وَعِلْمِهِ، وَمَشِيئَتِهِ، وَقَضَائِهِ، وَتَقْدِيرِهِ.\nوَالْمَعَاصِي كُلُّهَا بِعِلْمِهِ، وَقَضَائِهِ، وَتَقْدِيرِهِ، وَمَشِيئَتِهِ؛ لا بِمَحَبَّتِهِ، وَلا بِرِضَاهُ، وَلا بِأَمْرِهِ».",

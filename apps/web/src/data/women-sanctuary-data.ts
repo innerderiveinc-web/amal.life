@@ -4,10 +4,10 @@
  * Authentic Ahl al-Sunnah wal-Jama'ah Canon & Fiqh Engine
  * 
  * Rigorously sourced from:
- * 1. "Jannati Zewar" — Shaykh al-Hadith Allama Abdul Mustafa Azmi (رحمة الله عليه)
+ * 1. "Jannati Zewar" — Mawlana Ashraf Ali Thanvi (رحمة الله عليه); in-app chapters are a derived khulasa
  * 2. "Bahar-e-Shari'at (Ahkam-e-Taharah wa Niswan)" — Sadr al-Shari'ah Mufti Amjad Ali Azmi (رحمة الله عليه)
  * 3. "Madarij-un-Nubuwwah (Zikr Ummahat al-Mu'minin)" — Shaykh Abd al-Haqq Muhaddith Dehlawi (رحمة الله عليه)
- * 4. "Al-Ijabah li-Irad ma Istadrakathu 'Aisha 'ala al-Sahaba" — Imam Badr al-Din al-Zarkashi & Imam al-Suyuti
+ * 4. "Al-Ijabah li-Irad ma Istadrakathu 'Aisha 'ala al-Sahaba" — Imam Badr al-Din al-Zarkashi
  * 5. "Thughur al-Basim fi Manaqib Sayyidatina Fatimah" — Imam Jalal al-Din al-Suyuti (رحمة الله عليه)
  * 6. "Al-Sayyidah Khadijah al-Kubra" — Sayyid Muhammad ibn Alawi al-Maliki al-Hasani (رحمة الله عليه)
  * 7. "Tazkar-e-Sahabiyyat" & Seerat Treatises — Allama Faiz Ahmad Owaisi (رحمة الله عليه)
@@ -35,6 +35,8 @@ export interface SanctuaryBook {
   authorUrdu: string;
   authorEnglish: string;
   authorEra: string;
+  /** Hijri death year if known; null = living or not recorded (never invent/default). */
+  authorDeathHijri: number | null;
   category: 'fiqh_taharah' | 'ummahat_banat' | 'sahabiyyat_muhaddithat' | 'salihat_tarbiyat';
   categoryLabelUrdu: string;
   categoryLabelEnglish: string;
@@ -60,12 +62,18 @@ export interface ClassicalScholarEndorsement {
   scholarNameUrdu: string;
   scholarNameEnglish: string;
   bookTitle: string;
-  verbatimQuoteUrdu: string;
-  verbatimQuoteEnglish: string;
+  paraphraseQuoteUrdu: string;
+  paraphraseQuoteEnglish: string;
 }
 
 export interface SahabiyyatProfile {
   id: string;
+  // 'sahabiyyah' for the 13 Sahabiyyat; Maryam and Asiyah (peace be upon
+  // them) are Qur'anic exemplars, not Sahabiyyat, and are labelled as such.
+  profileCategory?: 'sahabiyyah' | 'quranic_exemplar';
+  eraEnglish?: string;
+  classicalCitationEnglish?: string;
+  propheticPraiseSourceEnglish?: string;
   nameUrdu: string;
   nameArabic: string;
   nameEnglish: string;
@@ -144,19 +152,20 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-01',
     titleUrdu: 'جنتی زیور',
-    titleArabic: 'الزيور الجناتي في فقه المرأة المسلمة',
+    titleArabic: 'جنتی زیور',
     titleEnglish: 'Jannati Zewar (The Heavenly Adornment)',
-    authorUrdu: 'شیخ الحدیث علامہ عبد المصطفیٰ اعظمی (رحمة الله عليه)',
-    authorEnglish: 'Shaykh al-Hadith Allama Abdul Mustafa Azmi (d. 1406 AH)',
-    authorEra: '1406ھ / معاصر اکابرینِ اہل سنت',
+    authorUrdu: 'مولانا اشرف علی تھانوی (رحمة الله عليه)',
+    authorEnglish: 'Mawlana Ashraf Ali Thanvi (d. 1362 AH)',
+    authorEra: '1362ھ / حکیم الامت',
+    authorDeathHijri: 1362,
     category: 'fiqh_taharah',
     categoryLabelUrdu: 'احکام و فقہِ نسواں',
     categoryLabelEnglish: 'Fiqh & Purity for Women',
     descriptionUrdu: 'اہل سنت و جماعت میں خواتین کے لیے سب سے جامع، مستند اور مقبول ترین انسائیکلوپیڈیا۔ اس میں صحیح اسلامی عقائد، نماز، طہارت، حیض و نفاس کے مسائل اور مثالی اسلامی گھریلو زندگی کو آسان اور دلنشین زبان میں بیان کیا گیا ہے۔',
-    descriptionEnglish: 'The premier comprehensive encyclopedia for Muslim women in Ahl al-Sunnah. Covers sound Sunni creed, modesty, prayer, comprehensive rulings on Haidh, Nifas, and moral character for the home.',
+    descriptionEnglish: 'Mawlana Ashraf Ali Thanvi\'s well-known Urdu guide for women: creed, modesty, prayer, rulings on haidh and nifas, zakat, marriage and conduct. In-app chapters are a derived khulasa of selected topics, not the full text.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'جمہور علمائے اہل سنت کے نزدیک خواتین کے مسائل کے لیے نہایت قابلِ اعتماد اور مستند کتاب ہے۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://www.dawateislami.net/bookslibrary/ur/jannati-zewar',
     onlineArchiveName: 'Maktaba-tul-Madina (Jannati Zewar)',
     coreChapters: [
@@ -213,7 +222,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
         titleEnglish: 'Fasting Rulings for Women: Pregnancy, Nursing & Makeup Fasts',
         summaryUrdu: 'حاملہ یا دودھ پلانے والی عورت کو اگر اپنی یا بچے کی جان یا صحت کے شدید نقصان کا اندیشہ ہو تو روزہ مؤخر کرنے کی اجازت ہے، بعد میں صرف قضا لازم ہوگی، کفارہ نہیں۔',
         summaryEnglish: 'Pregnant and nursing mothers may defer fasting if there is genuine medical risk to mother or infant; only single-day makeup (Qadha) is owed later without expiation (Kaffarah).',
-        hadithOrFiqhReference: 'سنن الترمذی، حدیث رقم ৭১৫ / رد المحتار باب ما یفسد الصوم',
+        hadithOrFiqhReference: 'سنن الترمذی، حدیث رقم ۷۱۵ / رد المحتار باب ما یفسد الصوم',
         keyTakeaways: [
           'ماہر مسلمان طبیب یا ذاتی تجربے کی بنیاد پر اگر صحت کو خطرہ ہو تو روزہ نہ رکھنے کی رخصت ہے۔',
           'ان دنوں کی بعد میں صحت یابی اور فراغت کے بعد ایک ایک روزہ قضا رکھنا لازم ہوگا۔',
@@ -264,6 +273,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     authorUrdu: 'صدر الشریعہ مفتی محمد امجد علی اعظمی (رحمة الله عليه)',
     authorEnglish: 'Sadr al-Shari\'ah Mufti Amjad Ali Azmi (d. 1367 AH)',
     authorEra: '1367ھ / خلیفہ اعلیٰ حضرت امام احمد رضا خان',
+    authorDeathHijri: 1367,
     category: 'fiqh_taharah',
     categoryLabelUrdu: 'احکام و فقہِ نسواں',
     categoryLabelEnglish: 'Fiqh & Purity for Women',
@@ -271,7 +281,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'The supreme Hanafi legal compendium of the subcontinent, thoroughly verified from Fatawa Razawiyyah and al-Durr al-Mukhtar. The definitive reference for women\'s legal jurisprudence.',
     classicalSourceTier: 'TIER_B_CLASSICAL_AUTHORITATIVE',
     scholarlyConsensusUrdu: 'فقہ حنفی میں برصغیر کا مستند ترین حوالہ، جس کے فتاویٰ پر تمام دار الافتاء اعتماد کرتے ہیں۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://www.dawateislami.net/bookslibrary/ur/bahar-e-shariat',
     onlineArchiveName: 'Maktaba-tul-Madina (Bahar-e-Shari\'at)',
     coreChapters: [
@@ -345,6 +355,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     authorUrdu: 'اعلیٰ حضرت امام احمد رضا خان بریلوی (رحمة الله عليه)',
     authorEnglish: 'Imam Ahmad Raza Khan Barelvi (d. 1340 AH)',
     authorEra: '1340ھ / مجددِ دین و ملت',
+    authorDeathHijri: 1340,
     category: 'fiqh_taharah',
     categoryLabelUrdu: 'احکام و فقہِ نسواں',
     categoryLabelEnglish: 'Fiqh & Purity for Women',
@@ -352,7 +363,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'Authoritative jurisprudential treatises demonstrating women\'s rights to mahr, inheritance, financial support, and the sacred boundaries of modesty from Quran and Sunnah.',
     classicalSourceTier: 'TIER_B_CLASSICAL_AUTHORITATIVE',
     scholarlyConsensusUrdu: 'تحقیقی اور استدلالی لحاظ سے بے مثال فتاویٰ کا مجموعہ۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://www.dawateislami.net/bookslibrary/ur/fatawa-razawiyya',
     onlineArchiveName: 'Maktaba-tul-Madina (Fatawa Razawiyyah)',
     coreChapters: [
@@ -406,11 +417,12 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-04',
     titleUrdu: 'اسلامی بہنوں کی نماز و طہارت',
-    titleArabic: 'صلاة وطهارة المرأة المسلمة وفق الفقه الحنفي',
+    titleArabic: 'اسلامی بہنوں کی نماز و طہارت',
     titleEnglish: 'Salah and Taharah Guide for Muslim Sisters',
-    authorUrdu: 'مصنف کا نام فہرست میں درج نہیں',
-    authorEnglish: 'Author not recorded in catalogue (compiler unnamed)',
-    authorEra: 'معاصر مستند تدوین',
+    authorUrdu: 'مصنف غیر مستند — نام فہرست میں درج نہیں',
+    authorEnglish: 'Musannif ghair-mustanad — author not recorded in catalogue',
+    authorEra: 'سالِ وفات درج نہیں',
+    authorDeathHijri: null,
     category: 'fiqh_taharah',
     categoryLabelUrdu: 'احکام و فقہِ نسواں',
     categoryLabelEnglish: 'Fiqh & Purity for Women',
@@ -418,7 +430,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'A step-by-step practical manual for Wudu, Ghusl, menstrual purification, and the precise prayer method for women.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'مبتدی اور متوسط بہنوں کے لیے روزمرہ مسائل کا آسان و صحیح حل۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://www.dawateislami.net/bookslibrary/ur/islami-behno-ki-namaz',
     onlineArchiveName: 'Maktaba-tul-Madina (Islami Behnon Ki Namaz)',
     coreChapters: [
@@ -472,11 +484,12 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-05',
     titleUrdu: 'حقوقِ زوجین و تحفۃ الزوجین',
-    titleArabic: 'حقوق الزوجين والتآلف الأسري',
+    titleArabic: 'حقوقِ زوجین و تحفۃ الزوجین',
     titleEnglish: 'Marital Harmony and Mutual Rights in Islam',
     authorUrdu: 'فقیہ ملت مفتی جلال الدین امجدی (رحمة الله عليه)',
     authorEnglish: 'Mufti Jalaluddin Amjadi (d. 1422 AH)',
     authorEra: '1422ھ / مصنف انوار الحدیث و فتاویٰ فیض الرسول',
+    authorDeathHijri: 1422,
     category: 'fiqh_taharah',
     categoryLabelUrdu: 'احکام و فقہِ نسواں',
     categoryLabelEnglish: 'Fiqh & Purity for Women',
@@ -484,7 +497,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'A classic guide to mutual respect, rights between spouses, and establishing spiritual tranquility in the home based on Quran and Hadith.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'خاندانی استحکام اور گھریلو امن کے لیے اہل سنت کی انتہائی مفید کتاب۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Huquq+uz+Zawjain+Amjadi',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -545,6 +558,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     authorUrdu: 'محدث الحرمین سید محمد بن علوی المالکی الحسنی (رحمة الله عليه)',
     authorEnglish: 'Sayyid Muhammad ibn Alawi al-Maliki al-Hasani (d. 1425 AH)',
     authorEra: '1425ھ / شیخ الحدیث مکہ مکرمہ',
+    authorDeathHijri: 1425,
     category: 'ummahat_banat',
     categoryLabelUrdu: 'امہات المؤمنین و بناتِ رسول',
     categoryLabelEnglish: 'Mothers of the Believers & Daughters',
@@ -552,7 +566,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'The sublime Makkan masterwork chronicling the first believer, her profound business wisdom, unwavering emotional solace to the Prophet ﷺ, and the divine greeting delivered by Jibril (عليه السلام).',
     classicalSourceTier: 'TIER_A_CANONICAL',
     scholarlyConsensusUrdu: 'عالمِ اسلام کے اکابر محدثین کے نزدیک انتہائی پرتاثیر اور ثقہ تصنیف۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Sayyidah+Khadijah+Alawi+Maliki',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -578,9 +592,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     titleUrdu: 'الإجابة فیما استدركته عائشة على الصحابة',
     titleArabic: 'الإجابة لإيراد ما استدركته عائشة على الصحابة',
     titleEnglish: 'Al-Ijabah: Sayyidatuna Aisha\'s Juristic Corrections',
-    authorUrdu: 'امام بدر الدین زرکشی و امام جلال الدین سیوطی (رحمة الله عليهما)',
-    authorEnglish: 'Imam Badr al-Din al-Zarkashi (d. 794 AH) & Imam al-Suyuti',
-    authorEra: '794ھ / 911ھ — کبار ائمۂ حدیث و اصول',
+    authorUrdu: 'امام بدر الدین زرکشی (رحمة الله عليه)',
+    authorEnglish: 'Imam Badr al-Din al-Zarkashi (d. 794 AH)',
+    authorEra: '794ھ — کبار ائمۂ حدیث و اصول',
+    authorDeathHijri: 794,
     category: 'ummahat_banat',
     categoryLabelUrdu: 'امہات المؤمنین و بناتِ رسول',
     categoryLabelEnglish: 'Mothers of the Believers & Daughters',
@@ -588,9 +603,9 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'The historic classical Arabic masterwork demonstrating the peerless juristic intellect, critical Hadith analysis, and corrections that Sayyidatuna Aisha Siddiqah provided to senior companions.',
     classicalSourceTier: 'TIER_A_CANONICAL',
     scholarlyConsensusUrdu: 'تمام محدثین کے نزدیک ام المؤمنین عائشہ کے فقہی مقام کو سمجھنے کے لیے بنیادی کلاسیکی ماخذ ہے۔',
-    isOfflineAvailable: true,
-    onlineArchiveUrl: 'https://shamela.ws/book/8381',
-    onlineArchiveName: 'Al-Maktaba al-Shamela (Al-Ijabah - Imam al-Zarkashi & al-Suyuti)',
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
+    onlineArchiveUrl: 'https://archive.org/search?query=al+ijabah+zarkashi+aisha',
+    onlineArchiveName: 'Archive.org par talash — external search, kisi makhsoos edition ka link nahi (Al-Ijabah - Imam al-Zarkashi)',
     coreChapters: [
       {
         chapterId: 'ai-01',
@@ -612,11 +627,12 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-08',
     titleUrdu: 'سیرتِ سیدتنا عائشہ صدیقہ',
-    titleArabic: 'سيرة الصديقة الطاهرة عائشة أم المؤمنين',
+    titleArabic: 'سیرتِ سیدتنا عائشہ صدیقہ',
     titleEnglish: 'Biography of Sayyidatuna Aisha Siddiqah',
     authorUrdu: 'علامہ مفتی فیض احمد اویسی (رحمة الله عليه)',
     authorEnglish: 'Allama Mufti Faiz Ahmad Owaisi (d. 1431 AH)',
     authorEra: '1431ھ / بہاولپور، محققِ اہل سنت',
+    authorDeathHijri: 1431,
     category: 'ummahat_banat',
     categoryLabelUrdu: 'امہات المؤمنین و بناتِ رسول',
     categoryLabelEnglish: 'Mothers of the Believers & Daughters',
@@ -624,7 +640,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'An exhaustive, devotional Urdu biography of the Mother of the Believers: her Divine exoneration in Surah an-Nur, nocturnal worship, and lifelong pedagogy.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'اہل سنت کے ہاں ازواجِ مطہرات کی پاکیزگی اور عظمت کو اجاگر کرنے کے لیے معتبر تالیف۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Seerat+Hazrat+Aisha+Owaisi',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -653,6 +669,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     authorUrdu: 'امام جلال الدین سیوطی (رحمة الله عليه)',
     authorEnglish: 'Imam Jalal al-Din al-Suyuti (d. 911 AH)',
     authorEra: '911ھ / قاہرہ، امام الحدیث والتفسیر',
+    authorDeathHijri: 911,
     category: 'ummahat_banat',
     categoryLabelUrdu: 'امہات المؤمنین و بناتِ رسول',
     categoryLabelEnglish: 'Mothers of the Believers & Daughters',
@@ -660,7 +677,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'Imam al-Suyuti\'s verified treatise collecting the singular spiritual virtues, asceticism, and station of the Leader of the Women of Paradise.',
     classicalSourceTier: 'TIER_A_CANONICAL',
     scholarlyConsensusUrdu: 'مناقبِ اہل بیت اور سیدہ زہراء کی سیرت کے لیے متفقہ کلاسیکی مرجع۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Thughur+al-Basim+Suyuti',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -684,11 +701,12 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-10',
     titleUrdu: 'سیرتِ سیدۃ النساء فاطمۃ الزہراء',
-    titleArabic: 'سيرة سيدة نساء أهل الجنة فاطمة الزهراء',
+    titleArabic: 'سیرتِ سیدۃ النساء فاطمۃ الزہراء',
     titleEnglish: 'Seerat Sayyidat an-Nisa Fatimah az-Zahra',
     authorUrdu: 'علامہ مفتی فیض احمد اویسی (رحمة الله عليه)',
     authorEnglish: 'Allama Mufti Faiz Ahmad Owaisi (d. 1431 AH)',
     authorEra: '1431ھ / بہاولپور',
+    authorDeathHijri: 1431,
     category: 'ummahat_banat',
     categoryLabelUrdu: 'امہات المؤمنین و بناتِ رسول',
     categoryLabelEnglish: 'Mothers of the Believers & Daughters',
@@ -696,7 +714,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'Comprehensive biographical survey of Sayyidatuna Fatimah: her childhood defending the Prophet in Makkah, marriage to Ali (رضي الله عنه), and nurturing the Hasani-Husayni lineage.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'اہل سنت کے ہاں حسنین کریمین کی والدہ ماجدہ کی سیرت پر مستند تالیف۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Seerat+Sayyidah+Fatimah+Owaisi',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -719,11 +737,12 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-11',
     titleUrdu: 'بناتِ مصطفیٰ ﷺ',
-    titleArabic: 'بنات النبي صلى الله عليه وسلم وسيرتهن العطرة',
+    titleArabic: 'بناتِ مصطفیٰ ﷺ',
     titleEnglish: 'Banat-e-Mustafa: The Four Daughters of the Prophet ﷺ',
     authorUrdu: 'علامہ عبد المصطفیٰ اعظمی (رحمة الله عليه)',
     authorEnglish: 'Allama Abdul Mustafa Azmi (d. 1406 AH)',
     authorEra: '1406ھ / مصنف سیرتِ مصطفیٰ',
+    authorDeathHijri: 1406,
     category: 'ummahat_banat',
     categoryLabelUrdu: 'امہات المؤمنین و بناتِ رسول',
     categoryLabelEnglish: 'Mothers of the Believers & Daughters',
@@ -731,7 +750,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'Biographical masterwork on all four noble daughters of the Prophet ﷺ (Zainab, Ruqayyah, Umm Kulthum, and Fatimah az-Zahra) in authentic Ahl al-Sunnah tradition.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'اہل سنت کے ہاں چاروں بناتِ رسول کے احوال پر متفقہ اور مستند کتاب۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Banat+e+Mustafa+Azmi',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -755,11 +774,12 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-12',
     titleUrdu: 'سیدتنا حلیمہ سعدیہ رضی اللہ عنہا',
-    titleArabic: 'السيدة حليمة السعدية مرضعة خير البرية',
+    titleArabic: 'سیدتنا حلیمہ سعدیہ رضی اللہ عنہا',
     titleEnglish: 'Sayyidatuna Halimah al-Sa\'diyyah: The Blessed Foster Mother',
     authorUrdu: 'علامہ مفتی فیض احمد اویسی (رحمة الله عليه)',
     authorEnglish: 'Allama Mufti Faiz Ahmad Owaisi (d. 1431 AH)',
     authorEra: '1431ھ / بہاولپور',
+    authorDeathHijri: 1431,
     category: 'ummahat_banat',
     categoryLabelUrdu: 'امہات المؤمنین و بناتِ رسول',
     categoryLabelEnglish: 'Mothers of the Believers & Daughters',
@@ -767,7 +787,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'The life of the Prophet\'s foster mother, the miraculous blessings that filled Banu Sa\'d upon his arrival, and her noble status.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'حضور ﷺ کی رضاعت اور برکاتِ نبوی کے حوالے سے نہایت مقبول کتاب۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Hazrat+Halima+Sadia+Owaisi',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -795,6 +815,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     authorUrdu: 'شیخ عبد الحق محدث دہلوی (رحمة الله عليه)',
     authorEnglish: 'Shaykh Abd al-Haqq Muhaddith Dehlawi (d. 1052 AH)',
     authorEra: '1052ھ / دہلی، امام محدثینِ ہند',
+    authorDeathHijri: 1052,
     category: 'ummahat_banat',
     categoryLabelUrdu: 'امہات المؤمنین و بناتِ رسول',
     categoryLabelEnglish: 'Mothers of the Believers & Daughters',
@@ -802,7 +823,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'Part 5 of the classical Madarij-un-Nubuwwah dedicated to the virtues, wisdom, and demises of all the Mothers of the Believers.',
     classicalSourceTier: 'TIER_B_CLASSICAL_AUTHORITATIVE',
     scholarlyConsensusUrdu: 'برصغیر میں سیرت کا سب سے معتمد اور بنیادی کلاسیکی حوالہ۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     coreChapters: [
       {
         chapterId: 'md-01',
@@ -825,11 +846,12 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-14',
     titleUrdu: 'تذکارِ صحابیات',
-    titleArabic: 'تذكار الصحابيات رضوان الله عليهن',
+    titleArabic: 'تذکارِ صحابیات',
     titleEnglish: 'Tazkar-e-Sahabiyyat: The Noble Women Companions',
     authorUrdu: 'علامہ مفتی فیض احمد اویسی (رحمة الله عليه)',
     authorEnglish: 'Allama Mufti Faiz Ahmad Owaisi (d. 1431 AH)',
     authorEra: '1431ھ / بہاولپور',
+    authorDeathHijri: 1431,
     category: 'sahabiyyat_muhaddithat',
     categoryLabelUrdu: 'اسوۂ صحابیات و محدثات',
     categoryLabelEnglish: 'Sahabiyyat & Scholars',
@@ -837,7 +859,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'Heroic, faith-inspiring accounts of female companions at Uhud, Badr, and the migrations: Umm \'Umarah, Asma bint Abi Bakr, and Umm Sulaym.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'صحابیات کے ایمان افروز جہاد اور تقویٰ پر اردو کا بہترین گلدستہ۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Tazkar+e+Sahabiyat+Owaisi',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -865,6 +887,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     authorUrdu: 'حافظ الحدیث ابن حجر عسقلانی (رحمة الله عليه)',
     authorEnglish: 'Hafidh Ibn Hajar al-Asqalani (d. 852 AH)',
     authorEra: '852ھ / قاہرہ، شارح صحیح بخاری',
+    authorDeathHijri: 852,
     category: 'sahabiyyat_muhaddithat',
     categoryLabelUrdu: 'اسوۂ صحابیات و محدثات',
     categoryLabelEnglish: 'Sahabiyyat & Scholars',
@@ -872,9 +895,9 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'The foundational encyclopedic Hadith masterwork verifying the biographical transmission, names, lineages, and virtues of over 1,500 female companions.',
     classicalSourceTier: 'TIER_A_CANONICAL',
     scholarlyConsensusUrdu: 'تمام ائمۂ حدیث کے ہاں صحابہ اور صحابیات کی شناخت کا آخری اور حتمی فیصلہ کن ماخذ۔',
-    isOfflineAvailable: true,
-    onlineArchiveUrl: 'https://shamela.ws/book/9767',
-    onlineArchiveName: 'Al-Maktaba al-Shamela (Al-Isabah - Ibn Hajar al-Asqalani)',
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
+    onlineArchiveUrl: 'https://archive.org/search?query=al+isabah+ibn+hajar',
+    onlineArchiveName: 'Archive.org par talash — external search, kisi makhsoos edition ka link nahi (Al-Isabah - Ibn Hajar)',
     coreChapters: [
       {
         chapterId: 'is-01',
@@ -901,6 +924,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     authorUrdu: 'علامہ محمد بن سعد کاتب الواقدی (رحمة الله عليه)',
     authorEnglish: 'Allama Ibn Sa\'d (d. 230 AH)',
     authorEra: '230ھ / بغداد، کبار مؤرخینِ اسلام',
+    authorDeathHijri: 230,
     category: 'sahabiyyat_muhaddithat',
     categoryLabelUrdu: 'اسوۂ صحابیات و محدثات',
     categoryLabelEnglish: 'Sahabiyyat & Scholars',
@@ -908,9 +932,9 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'Volume 8 of the earliest biographical dictionary of Islam, recording the earliest Muslim women, their pledges of allegiance, and daily spiritual life.',
     classicalSourceTier: 'TIER_A_CANONICAL',
     scholarlyConsensusUrdu: 'خواتینِ اسلام کی تاریخ کا سب سے قدیم اور معتبر ترین بنیادی ماخذ۔',
-    isOfflineAvailable: true,
-    onlineArchiveUrl: 'https://shamela.ws/book/1283',
-    onlineArchiveName: 'Al-Maktaba al-Shamela (Al-Tabaqat al-Kubra - Ibn Sa\'d Vol 8)',
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
+    onlineArchiveUrl: 'https://archive.org/search?query=tabaqat+ibn+sad+women',
+    onlineArchiveName: 'Archive.org par talash — external search, kisi makhsoos edition ka link nahi (Al-Tabaqat al-Kubra - Ibn Sa\'d)',
     coreChapters: [
       {
         chapterId: 't8-01',
@@ -933,17 +957,18 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     titleUrdu: 'المحدثات: نساء عالمات في الحديث',
     titleArabic: 'المحدثات: إسهام المرأة المسلمة في رواية الحديث ونقده',
     titleEnglish: 'Al-Muhaddithat: The Great Female Hadith Scholars',
-    authorUrdu: 'مصنف کا نام فہرست میں درج نہیں',
-    authorEnglish: 'Author not recorded in catalogue (compiler unnamed)',
-    authorEra: 'کلاسیکی اسناد و توثیق',
+    authorUrdu: 'شیخ محمد اکرم ندوی',
+    authorEnglish: 'Shaykh Muhammad Akram Nadwi (living scholar)',
+    authorEra: 'معاصر محقق (حیات)',
+    authorDeathHijri: null,
     category: 'sahabiyyat_muhaddithat',
     categoryLabelUrdu: 'اسوۂ صحابیات و محدثات',
     categoryLabelEnglish: 'Sahabiyyat & Scholars',
     descriptionUrdu: 'روایات کے اس عظیم سلسلے کا بیان جس میں ۸,۰۰۰ سے زائد جلیل القدر مسلم خواتین نے صحیح بخاری، صحیح مسلم اور سنن کی تدریس فرمائی، اور جن کے شاگردوں میں امام بخاری، امام شافعی اور ابن حجر جیسے ائمہ شامل تھے۔',
     descriptionEnglish: 'Documenting the monumental legacy of over 8,000 female Hadith scholars who preserved, audited, and taught the prophetic traditions to titans like Imam al-Shafi\'i and Ibn Hajar.',
-    classicalSourceTier: 'TIER_A_CANONICAL',
+    classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'علمِ حدیث کی تاریخ میں خواتین کے بے مثال کردار کی معتبر دستاویز۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Al-Muhaddithat+Akram+Nadwi',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -973,6 +998,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     authorUrdu: 'امام ابو عبد الرحمن السلمی (رحمة الله عليه)',
     authorEnglish: 'Imam Abu Abd al-Rahman al-Sulami (d. 412 AH)',
     authorEra: '412ھ / نیشاپور، کبار ائمۂ تصوف و حدیث',
+    authorDeathHijri: 412,
     category: 'salihat_tarbiyat',
     categoryLabelUrdu: 'صالحات، اولیاء و تربیتِ اولاد',
     categoryLabelEnglish: 'Ascetics & Motherhood',
@@ -980,7 +1006,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'The earliest dedicated classical biographical masterwork documenting 84 female Sufi saints, their nocturnal prayers, gnosis (ma\'rifah), and pure divine love.',
     classicalSourceTier: 'TIER_A_CANONICAL',
     scholarlyConsensusUrdu: 'تصوف اور باطنی پاکیزگی کے میدان میں خواتین کے مقام کا مستند ترین کلاسیکی ذخیرہ۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Dhikr+an-Niswah+Sulami',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -1003,11 +1029,12 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-19',
     titleUrdu: 'تذکرہ رابعہ بصری و عابداتِ اسلام',
-    titleArabic: 'سيرة سيدة العارفات رابعة العدوية البصرية',
+    titleArabic: 'تذکرہ رابعہ بصری و عابداتِ اسلام',
     titleEnglish: 'Rabi\'ah al-Adawiyyah: The Sultan of Divine Love',
-    authorUrdu: 'مصنف کا نام فہرست میں درج نہیں',
-    authorEnglish: 'Author not recorded in catalogue (compiler unnamed)',
-    authorEra: 'کلاسیکی روایت و استناد',
+    authorUrdu: 'مصنف غیر مستند — نام فہرست میں درج نہیں',
+    authorEnglish: 'Musannif ghair-mustanad — author not recorded in catalogue',
+    authorEra: 'سالِ وفات درج نہیں',
+    authorDeathHijri: null,
     category: 'salihat_tarbiyat',
     categoryLabelUrdu: 'صالحات، اولیاء و تربیتِ اولاد',
     categoryLabelEnglish: 'Ascetics & Motherhood',
@@ -1015,7 +1042,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'The life and wisdom of Sayyidatuna Rabi\'ah al-Basriyyah: her pure divine love, ascetic contentment, and spiritual dialogues with Imam Hasan al-Basri.',
     classicalSourceTier: 'TIER_B_CLASSICAL_AUTHORITATIVE',
     scholarlyConsensusUrdu: 'عشقِ الٰہی اور خلوصِ نیت کے لیے عالمگیر مسلمہ مثال۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Rabia+Basri+Urdu',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -1038,11 +1065,12 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   {
     id: 'CANON-NIS-20',
     titleUrdu: 'ماں کی گود اور تربیتِ اولاد',
-    titleArabic: 'تربية الأولاد في الإسلام ودور الأم المسلمة',
+    titleArabic: 'ماں کی گود اور تربیتِ اولاد',
     titleEnglish: 'The Mother\'s Lap: Cradle of Upbringing and Character',
     authorUrdu: 'علامہ عبد المصطفیٰ اعظمی (رحمة الله عليه)',
     authorEnglish: 'Allama Abdul Mustafa Azmi (d. 1406 AH)',
-    authorEra: '1406ھ / مصنف جنتی زیور',
+    authorEra: '1406ھ / مصنف سیرتِ مصطفیٰ',
+    authorDeathHijri: 1406,
     category: 'salihat_tarbiyat',
     categoryLabelUrdu: 'صالحات، اولیاء و تربیتِ اولاد',
     categoryLabelEnglish: 'Ascetics & Motherhood',
@@ -1050,7 +1078,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'A definitive guide on raising righteous children: the sublime rank of the mother\'s feet leading to Jannah, Tahneek, halal sustenance, and instilling love for the Prophet ﷺ in childhood.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'مسلم ماؤں کے لیے اولاد کی اسلامی تربیت کا بہترین اور مستند دستور العمل۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=Maa+Ki+Godh+Azmi',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
@@ -1076,9 +1104,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     titleUrdu: 'صحابۂ کرام کی مثالی بیویاں',
     titleArabic: 'صحابۂ کرام کی مثالی بیویاں (سیرتِ صحابیات و ازواجِ مطہرات)',
     titleEnglish: 'Sahaba-e-Kiram Ki Misali Biwiyan (Exemplary Wives of the Sahabah)',
-    authorUrdu: 'مصنف کا نام فہرست میں درج نہیں',
-    authorEnglish: 'Author not recorded in catalogue (compiler unnamed)',
-    authorEra: 'معاصر توثیق / مستند سوانح',
+    authorUrdu: 'مصنف غیر مستند — نام فہرست میں درج نہیں',
+    authorEnglish: 'Musannif ghair-mustanad — author not recorded in catalogue',
+    authorEra: 'سالِ وفات درج نہیں',
+    authorDeathHijri: null,
     category: 'sahabiyyat_muhaddithat',
     categoryLabelUrdu: 'اسوۂ صحابیات و محدثات',
     categoryLabelEnglish: 'Sahabiyyat & Scholars',
@@ -1086,7 +1115,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionEnglish: 'A dedicated, heart-touching biographical work illuminating the lives, marital devotions, piety, and heroic support of the Mothers of the Believers and noble female companions.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
     scholarlyConsensusUrdu: 'خواتین اور گھریلو تربیت کے لیے نہایت متاثر کن اور مستند سوانحی دستاویز۔',
-    isOfflineAvailable: true,
+    isOfflineAvailable: false, // no in-app PDF; muntakhab khulasa only
     onlineArchiveUrl: 'https://archive.org/search?query=sahaba+ki+misali+biwiyan',
     onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [

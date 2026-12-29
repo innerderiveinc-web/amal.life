@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
-import { LIBRARY_ENTRY_COUNT, JOURNEY_MIN_DAYS, JOURNEY_MAX_DAYS } from '../../lib/content-counts';
+import { LIBRARY_ENTRY_COUNT, LIBRARY_BADGE_BREAKDOWN_LABEL, SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC, JOURNEY_MIN_DAYS, JOURNEY_MAX_DAYS } from '../../lib/content-counts';
 
 export interface FooterNavigationGridProps {
   isUrdu?: boolean;
@@ -126,7 +126,12 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
           </li>
           <li>
             <Link href="/library" style={{ color: '#D1D5DB', textDecoration: 'none', fontSize: 13 }}>
-              {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کیٹلاگ اندراجات)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} إدراجاً في الفهرس)`, `Classical Library (${LIBRARY_ENTRY_COUNT} catalogue entries)`)}
+              {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries: ${LIBRARY_BADGE_BREAKDOWN_LABEL})`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کیٹلاگ اندراجات: ${LIBRARY_BADGE_BREAKDOWN_LABEL})`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} إدراجاً: ${LIBRARY_BADGE_BREAKDOWN_LABEL})`, `Classical Library (${LIBRARY_ENTRY_COUNT} catalogue entries: ${LIBRARY_BADGE_BREAKDOWN_LABEL})`)}
+            </Link>
+          </li>
+          <li>
+            <Link href="/sisters?tab=sahabiyyat" style={{ color: '#D1D5DB', textDecoration: 'none', fontSize: 13 }}>
+              {t(SAHABIYYAT_COUNT_LABEL_EN, SAHABIYYAT_COUNT_LABEL_URDU, SAHABIYYAT_COUNT_LABEL_ARABIC, SAHABIYYAT_COUNT_LABEL_EN)}
             </Link>
           </li>
           <li>
@@ -136,7 +141,7 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
           </li>
           <li>
             <Link href="/ask" style={{ color: '#D1D5DB', textDecoration: 'none', fontSize: 13 }}>
-              {t('Ask AMAL (Evidence Inquiries)', 'دینی سوال و مستند حوالہ جات', 'اسأل أمل (استفسارات موثقة)', 'Ask AMAL (Kitabon se Khoj)')}
+              {t('Ask AMAL (search with references)', 'دینی سوال و حوالہ جات', 'اسأل أمل (بحث مع المراجع)', 'Ask AMAL (Kitabon se Khoj)')}
             </Link>
           </li>
           <li>
