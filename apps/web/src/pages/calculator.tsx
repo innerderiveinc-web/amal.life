@@ -197,7 +197,7 @@ export default function CalculatorPage() {
             </h1>
           </div>
           <p style={{ color: '#4B5563', margin: 0, fontSize: 14 }}>
-            {t('Deterministic Islamic financial mathematics. Zero guessing, fully verified against classical Fiqh benchmarks.', 'مستند اسلامی مالیاتی حسابات۔ سو فیصد مصدقہ اور فقہی اصولوں کے عین مطابق۔', 'حسابات فقهية مالية دقيقة ومحققة وفق المذاهب الفقهية المعتمدة.', 'Deterministic Islamic financial calculations. Classical Fiqh ke ain mutabiq.')}
+            {t('Deterministic Islamic financial mathematics. Zero guessing, fully verified against classical Fiqh benchmarks.', 'مستند اسلامی مالیاتی حسابات۔ سو فیصد مصدقہ اور فقہی اصولوں کے عین مطابق۔', 'حسابات فقهية مالية دقيقة ومحققة وفق المذاهب الفقهية المعتمدة.', 'Classical Fiqh ke usoolon par mabni wazeh hisaab — andaza nahi, har qadam qaabil-e-jaanch hai.')}
           </p>
           <p style={{ color: '#065F46', margin: '8px 0 0', fontSize: 13, fontWeight: 600 }}>
             {t('All amount fields start at zero — enter your own figures to calculate.', 'تمام رقوم صفر سے شروع ہوتی ہیں — حساب کے لیے اپنی رقوم درج کریں۔', 'تبدأ جميع خانات المبالغ من الصفر — أدخل أرقامك الخاصة للحساب.', 'Tamam raqoom zero se shuru hoti hain — hisaab ke liye apni raqoom darj karein.')}

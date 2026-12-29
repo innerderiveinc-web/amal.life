@@ -1,11 +1,10 @@
 /**
  * AMAL OS — Tafteesh & Authenticity Verification Pipeline (Sanad Agent)
  * 
- * Multi-Step Content Verification Architecture:
- * 1. Parse Reference (Book, Hadith Number, Chapter, Narrator, Primary Source)
- * 2. Cross-reference with Classical Corpus Metadata (Bukhari, Muslim, Kanz-ul-Iman, Sirat-ul-Jinan)
- * 3. Verify Sanad Integrity & Grading (Mutawatir, Sahih, Hasan, Mashhur)
- * 4. Generate Cryptographic Sanad Verification Certificate & Badge
+ * Source-attribution helper (NOT a verification certificate).
+ * A small catalogue of specific references is matched ONLY on an exact
+ * book + hadith-number match. A book name alone never returns a verified
+ * grading. No hash/certificate is generated.
  */
 
 export type SanadGrading = 'MUTAWATIR' | 'SAHIH' | 'HASAN' | 'MASHHUR' | 'MAQBOOL_MUTABAR';
@@ -171,18 +170,6 @@ const CLASSICAL_VERIFICATION_REGISTRY: Record<string, Omit<SanadVerificationRepo
   },
 };
 
-/**
- * Generate a deterministic verification signature hash
- */
-function generateSanadHash(source: string, citation: string, grading: string): string {
-  let hash = 0;
-  const str = `${source}:${citation}:${grading}:AMAL_OS_VERIFIED`;
-  for (let i = 0; i < str.length; i++) {
-    hash = (hash << 5) - hash + str.charCodeAt(i);
-    hash |= 0;
-  }
-  return `AML-SND-${Math.abs(hash).toString(16).toUpperCase().padStart(8, '0')}`;
-}
 
 /**
  * Autonomous Verification Pipeline:
@@ -190,28 +177,32 @@ function generateSanadHash(source: string, citation: string, grading: string): s
  */
 export function verifyContentCitation(rawCitation: string): SanadVerificationReport {
   const normalized = rawCitation.toLowerCase().trim();
+  const numbers: string[] = normalized.match(/\d+/g) ?? [];
 
-  // 1. Direct Registry Match
+  // 1. Exact catalogue match only: book name AND the specific hadith
+  // number (or the exact key phrase). Name-only matches fall through to
+  // the honest not-verified fallback below.
   for (const [key, record] of Object.entries(CLASSICAL_VERIFICATION_REGISTRY)) {
-    if (
-      normalized.includes(key.replace('-', ' ')) ||
-      normalized.includes(record.citationReference.toLowerCase()) ||
-      normalized.includes(record.sourceNameEnglish.toLowerCase()) ||
-      normalized.includes(record.sourceNameUrdu)
-    ) {
-      const hash = generateSanadHash(record.source, record.citationReference, record.grading);
+    const keyNumber = (key.match(/\d+/) || [])[0];
+    const exactKey = normalized.includes(key.replace('-', ' '));
+    const exactNumber =
+      !!keyNumber &&
+      numbers.includes(keyNumber) &&
+      (normalized.includes(record.sourceNameEnglish.toLowerCase().replace('sahih al-', '').replace('jami` at-', '')) ||
+        normalized.includes(record.sourceNameUrdu));
+    if (exactKey || exactNumber) {
       return {
         id: `sanad-${key}`,
         ...record,
-        verificationTimestamp: '2026-10-24T00:00:00Z',
-        verificationHash: hash,
+        verificationTimestamp: new Date().toISOString(),
+        verificationHash: '',
       };
     }
   }
 
   // 2. Intelligent Rule-Based Extractor for Classical Books
   let source: ClassicalCorpusSource = 'AL_QURAN_AL_KAREEM';
-  let grading: SanadGrading = 'SAHIH';
+  let grading: SanadGrading = 'MAQBOOL_MUTABAR'; // placeholder enum only; gradingEnglish states not verified
   let sourceNameArabic = 'القرآن الكريم';
   let sourceNameUrdu = 'قرآنِ مجید و مستند کتبِ حدیث';
   let sourceNameEnglish = 'Holy Quran & Hadith Corpus';
@@ -248,10 +239,9 @@ export function verifyContentCitation(rawCitation: string): SanadVerificationRep
     sourceNameEnglish = 'Kanz-ul-Iman';
   }
 
-  const hash = generateSanadHash(source, rawCitation, grading);
 
   return {
-    id: `sanad-${hash.toLowerCase()}`,
+    id: 'sanad-unverified',
     source,
     sourceNameArabic,
     sourceNameUrdu,
@@ -273,6 +263,6 @@ export function verifyContentCitation(rawCitation: string): SanadVerificationRep
       ur: 'اس مخصوص حوالے پر اتفاقِ رائے کی تصدیق نہیں کی گئی۔',
       en: 'No scholarly-consensus check was performed for this specific citation.',
     },
-    verificationHash: hash,
+    verificationHash: '',
   };
 }

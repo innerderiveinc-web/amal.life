@@ -2,7 +2,7 @@
  * AMAL OS — Classical Chapters & Canonical Literature Interfaces
  *
  * Types for multi-chapter classical Arabic/Urdu datasets, local PDF records,
- * and verified scholarly repositories.
+ * and external source links (not AMAL-verified editions).
  */
 
 export interface ClassicalChapter {
@@ -19,8 +19,13 @@ export interface ClassicalChapter {
 export interface ClassicalBookWithChapters {
   workId: string;
   chapters: ClassicalChapter[];
-  verifiedExternalUrl: string;
-  verifiedExternalName: string;
+  /** External source link as catalogued; NOT an AMAL-verified edition. */
+  externalUrl?: string;
+  externalName?: string;
+  /** Legacy field names still present in chapter JSON data files.
+   *  Not displayed anywhere; do not treat as verification. */
+  verifiedExternalUrl?: string;
+  verifiedExternalName?: string;
 }
 
 export interface LocalPdfRecord {

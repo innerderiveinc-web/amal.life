@@ -17,7 +17,7 @@ export interface LibraryClassicalBookReaderViewProps {
   setSelectedChapterIndex: (idx: number) => void;
   readerTheme: 'CLEAN' | 'SEPIA' | 'DARK';
   fontSize: number;
-  verifiedSource: { name: string; url: string };
+  externalSource: { name: string; url: string };
   onSharePayload: (payload: UniversalCardPayload) => void;
 }
 
@@ -29,44 +29,17 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
   setSelectedChapterIndex,
   readerTheme,
   fontSize,
-  verifiedSource,
+  externalSource,
   onSharePayload,
 }) => {
   const { language, t } = useLanguage();
   const localPdf = getLocalPdfForWork(selectedWork.work_id);
   const bookProfile = getCanonicalBookProfile(selectedWork.work_id);
-  // Default to FULL_PDF if chapters are not available, otherwise default to CURATED
+  // Default: curated lessons if present; bundled PDF if that is all there is; otherwise Sirf Taaruf introduction view
   const [readerMode, setReaderMode] = useState<'CURATED' | 'FULL_PDF'>(
-    bookChaptersData && currentChapter ? 'CURATED' : 'FULL_PDF'
+    bookChaptersData && currentChapter ? 'CURATED' : localPdf ? 'FULL_PDF' : 'CURATED'
   );
-  const [archiveDocs, setArchiveDocs] = useState<Array<{ identifier: string; title: string; embedUrl: string; detailsUrl: string }>>([]);
-  const [activeArchiveIndex, setActiveArchiveIndex] = useState(0);
-  const [isLoadingArchive, setIsLoadingArchive] = useState(false);
 
-  useEffect(() => {
-    if (readerMode !== 'FULL_PDF' || localPdf) return;
-    let cancelled = false;
-    setIsLoadingArchive(true);
-    setArchiveDocs([]);
-    setActiveArchiveIndex(0);
-
-    const searchTitle = selectedWork.title_transliterated || selectedWork.title_arabic;
-    fetch(`/api/book-archive?title=${encodeURIComponent(searchTitle)}`)
-      .then((r) => r.json())
-      .then((json) => {
-        if (!cancelled && json?.success && Array.isArray(json.docs)) {
-          setArchiveDocs(json.docs);
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (!cancelled) setIsLoadingArchive(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [readerMode, localPdf, selectedWork.work_id, selectedWork.title_transliterated, selectedWork.title_arabic]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -130,10 +103,10 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                 }}
               >
                 {t(
-                  'These chapters contain curated pedagogical excerpts from this classical volume. For the unabridged edition with complete apparatus, click "Full Complete Edition" on the right.',
-                  'یہ ابواب اس ضخیم کتاب کے بنیادی تعلیمی و تدریسی خلاصے پر مشتمل ہیں۔ مکمل غیر محذوف اصل کتاب مع حواشی و مراجع کے مطالعے کے لیے دائیں جانب "مکمل اصل کتاب" پر کلک فرمائیں۔',
-                  'هذه الفصول تشتمل على خلاصات دراسية منتخبة من هذا السفر الجليل. ولمطالعة النسخة الكاملة مع الحواشي، انقر على "النسخة الكاملة".',
-                  'Yeh abwaab is kitab ke bunyadi taleemi o tadreesi khulasa par mushtamil hain. Mukammal kitab ke mutala ke liye "Full Complete Edition" par click karein.'
+                  'These chapters contain curated pedagogical excerpts from this classical volume. This is not the complete book. Where a bundled PDF exists it is labelled as such; otherwise use the external source link and verify the edition yourself.',
+                  'یہ ابواب منتخب اسباق/خلاصہ ہیں، مکمل کتاب نہیں۔ جہاں شامل PDF ہے وہاں واضح درج ہے؛ ورنہ بیرونی لنک استعمال کریں اور نسخے کی خود تصدیق کریں۔',
+                  'هذه الفصول دروس/خلاصات مختارة، وليست الكتاب الكامل. حيث توجد نسخة PDF مرفقة فهي مبيّنة؛ وإلا فاستخدم الرابط الخارجي وتحقق من الطبعة بنفسك.',
+                  'Yeh abwaab is kitab ke bunyadi taleemi o tadreesi khulasa par mushtamil hain. Yeh mukammal kitab nahi hai. Jahan bundled PDF hai wahan wazeh darj hai; warna external link istemal karein aur nuskhe ki khud tasdeeq karein.'
                 )}
               </div>
               <div
@@ -216,7 +189,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                 transition: 'all 0.15s ease',
               }}
             >
-              📑 {t('Full Complete Edition', 'مکمل اصل کتاب', 'النسخة الكاملة المعتمدة', 'Mukammal Asal Kitab (Full Edition)')}
+              📑 {localPdf ? t('Bundled PDF', 'شامل PDF', 'نسخة PDF المرفقة', 'Bundled PDF') : t('External Source', 'بیرونی ماخذ', 'المصدر الخارجي', 'External Source')}
             </button>
           </div>
         </div>
@@ -329,7 +302,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                         cursor: 'pointer',
                       }}
                     >
-                      📑 {t('Open Full PDF', 'مکمل پی ڈی ایف کھولیں', 'فتح النسخة المصورة الكاملة', 'Mukammal PDF Kholein')}
+                      📑 {t('Open Bundled PDF', 'شامل PDF کھولیں', 'فتح نسخة PDF المرفقة', 'Bundled PDF Kholein')}
                     </button>
                   )}
 
@@ -589,10 +562,10 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
               >
                 <div style={{ fontSize: 14, fontWeight: 700, color: '#92400E', marginBottom: 8 }}>
                   {t(
-                    `Complete text of this book (${selectedWork.volume_count} volumes) with Sanad and commentaries is available.`,
-                    `اس کتاب کا مکمل اصل متن (${selectedWork.volume_count} جلدیں) مع اسانید و تفاسیر دستیاب ہے`,
-                    `النص الكامل المعتمد لهذا الكتاب (${selectedWork.volume_count} مجلدات) متاح بالأسانيد والحواشي.`,
-                    `Is kitab ka mukammal asal matn (${selectedWork.volume_count} jildain) dastyab hai.`
+                    `Sirf Taaruf — muntakhab asbaaq jald. The complete book (${selectedWork.volume_count} catalogued volume(s)) is not in-app; see the external source.`,
+                    `صرف تعارف — منتخب اسباق جلد۔ مکمل کتاب (${selectedWork.volume_count} درج جلدیں) ایپ میں نہیں ہے؛ بیرونی ماخذ دیکھیں۔`,
+                    `تعريف فقط — دروس مختارة قريباً. الكتاب الكامل (${selectedWork.volume_count} مجلدات مدرجة) ليس في التطبيق؛ انظر المصدر الخارجي.`,
+                    `Sirf Taaruf — muntakhab asbaaq jald. Mukammal kitab (${selectedWork.volume_count} catalogued jildein) app mein nahi hai; external source dekhein.`
                   )}
                 </div>
                 <button
@@ -610,10 +583,10 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                   }}
                 >
                   📑 {t(
-                    'Read Full Manuscript Edition',
-                    'مکمل اصل کتاب کا مطالعہ شروع کریں',
-                    'بدء مطالعة المخطوط والمطبوع الكامل',
-                    'Mukammal Asal Kitab ka Mutala Karein'
+                    'External Source Dekhein',
+                    'بیرونی ماخذ دیکھیں',
+                    'انظر المصدر الخارجي',
+                    'External Source Dekhein'
                   )}
                 </button>
               </div>
@@ -648,7 +621,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                     {localPdf.pdfTitle}
                   </div>
                   <div style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>
-                    {t('Language:', 'زبان:', 'اللغة:', 'Zuban:')} <strong>{localPdf.language}</strong> • {t('Size:', 'سائز:', 'الحجم:', 'Size:')} <strong>{localPdf.fileSizeBytes}</strong> • {t('Unabridged Edition', 'مکمل غیر محذوف نسخہ', 'نسخة كاملة غير محذوفة', 'Mukammal Ghair Mahzoof Nuskha')}
+                    {t('Language:', 'زبان:', 'اللغة:', 'Zuban:')} <strong>{localPdf.language}</strong> • {t('Size:', 'سائز:', 'الحجم:', 'Size:')} <strong>{localPdf.fileSizeBytes}</strong> • {t('Bundled PDF — check title page for edition/volume', 'شامل PDF — نسخہ/جلد سرورق سے دیکھیں', 'نسخة PDF مرفقة — تحقق من الطبعة/المجلد من صفحة العنوان', 'Bundled PDF — nuskha/jild title page se dekhein')}
                   </div>
                 </div>
 
@@ -736,64 +709,8 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
               </div>
             </div>
           ) : (
-            /* B) LIVE IN-APP DIGITIZED ARCHIVE.ORG BOOKREADER + WAQF REPOSITORY */
+            /* B) EXTERNAL SOURCE LINK ONLY — no auto-embedded search results (could be wrong/DEMO edition) */
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {isLoadingArchive && (
-                <div style={{ padding: '28px 20px', textAlign: 'center', backgroundColor: readerTheme === 'DARK' ? '#0F172A' : '#F8FAFC', borderRadius: 14, border: `1px solid ${readerTheme === 'DARK' ? '#334155' : '#E2E8F0'}`, color: readerTheme === 'DARK' ? '#CBD5E1' : '#475569', fontSize: 14, fontWeight: 600 }}>
-                  📚 {t('Loading digitized full manuscript from Archive.org...', 'ڈیجیٹل لائبریری سے مکمل اصل کتاب لوڈ ہو رہی ہے...', 'جاري تحميل المخطوطة الكاملة من الأرشيف...', 'Archive.org se mukammal kitab load ho rahi hai...')}
-                </div>
-              )}
-
-              {!isLoadingArchive && archiveDocs.length > 0 && archiveDocs[activeArchiveIndex] && (
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, padding: '10px 14px', borderRadius: 10, backgroundColor: readerTheme === 'DARK' ? '#0F172A' : '#ECFDF5', border: `1px solid ${readerTheme === 'DARK' ? '#334155' : '#A7F3D0'}`, marginBottom: 10 }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: readerTheme === 'DARK' ? '#34D399' : '#065F46' }}>
-                      🏛️ {archiveDocs[activeArchiveIndex]!.title}
-                    </div>
-                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                      {archiveDocs.slice(0, 3).map((doc, idx) => (
-                        <button
-                          key={doc.identifier}
-                          type="button"
-                          onClick={() => setActiveArchiveIndex(idx)}
-                          style={{
-                            padding: '4px 10px',
-                            borderRadius: 6,
-                            fontSize: 11.5,
-                            fontWeight: 700,
-                            border: 'none',
-                            cursor: 'pointer',
-                            backgroundColor: idx === activeArchiveIndex ? '#065F46' : '#FFFFFF',
-                            color: idx === activeArchiveIndex ? '#FFFFFF' : '#334155',
-                          }}
-                        >
-                          {t(`Edition ${idx + 1}`, `نسخہ ${idx + 1}`, `طبعة ${idx + 1}`, `Edition ${idx + 1}`)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div style={{ fontSize: 11, color: '#92400E', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 8, padding: '8px 12px', lineHeight: 1.5, marginBottom: 10 }}>
-                    {t(
-                      'Note: This edition loads from an external archive (Archive.org). Its file size is not shown here and data use may be significant on metered connections.',
-                      'نوٹ: یہ نسخہ بیرونی آرکائیو (Archive.org) سے لوڈ ہوتا ہے۔ اس کا فائل سائز یہاں ظاہر نہیں ہوتا اور محدود ڈیٹا کنکشن پر زیادہ ڈیٹا استعمال ہو سکتا ہے۔',
-                      'ملاحظة: تُحمَّل هذه الطبعة من أرشيف خارجي (Archive.org). لا يظهر حجم الملف هنا وقد يكون استهلاك البيانات كبيراً على الاتصالات المحدودة.',
-                      'Note: Yeh edition external archive (Archive.org) se load hota hai. Iska file size yahan show nahi hota aur limited data connection par zyada data use ho sakta hai.'
-                    )}
-                  </div>
-                  <div style={{ position: 'relative', width: '100%', height: '720px', borderRadius: 14, overflow: 'hidden', border: '1px solid #CBD5E1', backgroundColor: '#1E293B' }}>
-                    <iframe
-                      src={archiveDocs[activeArchiveIndex]!.embedUrl}
-                      width="100%"
-                      height="100%"
-                      style={{ border: 'none' }}
-                      allowFullScreen
-                      title={archiveDocs[activeArchiveIndex]!.title}
-                    />
-                  </div>
-                </div>
-              )}
-
               <div
                 style={{
                   padding: '24px 20px',
@@ -805,7 +722,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
               >
                 <div style={{ fontSize: 34, marginBottom: 8 }}>🏛️</div>
                 <h3 style={{ fontSize: 17, fontWeight: 800, margin: '0 0 6px', color: readerTheme === 'DARK' ? '#F8FAFC' : '#0F172A' }}>
-                  {t('Authentic Waqf Repository', 'مستند اوقافی کتب خانہ', 'المكتبة الوقفية المعتمدة', 'Mustanad Awqaf Library')} — {selectedWork.title_transliterated} ({selectedWork.title_arabic})
+                  {t('External Source (not AMAL-verified)', 'بیرونی ماخذ (AMAL سے تصدیق شدہ نہیں)', 'مصدر خارجي (غير موثق من التطبيق)', 'External Source (AMAL-verified nahi)')} — {selectedWork.title_transliterated} ({selectedWork.title_arabic})
                 </h3>
                 <p
                   style={{
@@ -817,10 +734,10 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                   }}
                 >
                   {t(
-                    `This classical work (${selectedWork.volume_count} volumes) is preserved in verified Islamic endowments. You can also open the direct Shamela / Waqf source in a new tab.`,
-                    `یہ کلاسیکی کتاب (${selectedWork.volume_count} جلدیں) اوقافی اسلامی ذخیرے میں محفوظ ہے۔ آپ شاملہ یا مستند اوقافی لنک بھی کھول سکتے ہیں۔`,
-                    `هذا السفر الجليل (${selectedWork.volume_count} مجلدات) محفوظ في المستودعات الوقفية المعتمدة.`,
-                    `Yeh classical kitab (${selectedWork.volume_count} jildain) awqafi zakheerey mein mehfooz hai.`
+                    `The complete book is not in-app. This external link (${selectedWork.volume_count} catalogued volume(s)) is provided for convenience; AMAL has not verified that edition — check the title page, editor and volume before relying on it.`,
+                    `مکمل کتاب ایپ میں نہیں ہے۔ یہ بیرونی لنک (${selectedWork.volume_count} درج جلدیں) سہولت کے لیے ہے؛ AMAL نے اس نسخے کی تصدیق نہیں کی — سرورق، محقق اور جلد خود دیکھیں۔`,
+                    `الكتاب الكامل ليس في التطبيق. هذا الرابط الخارجي (${selectedWork.volume_count} مجلدات مدرجة) للراحة فقط؛ لم يتحقق التطبيق من تلك الطبعة — تحقق من صفحة العنوان والمحقق والمجلد بنفسك.`,
+                    `Mukammal kitab app mein nahi hai. Yeh external link (${selectedWork.volume_count} catalogued jildein) sahoolat ke liye hai; AMAL ne is nuskhe ki tasdeeq nahi ki — title page, muhaqqiq aur jild khud dekhein.`
                   )}
                 </p>
 
@@ -833,7 +750,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                   }}
                 >
                   <a
-                    href={verifiedSource.url}
+                    href={externalSource.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -851,21 +768,8 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                   }}
                 >
                   <span>🏛️</span>
-                  <span>{t('Open Original Manuscript Edition', 'اصل مطبوعہ نسخہ کھولیں', 'فتح النسخة المطبوعة الأصلية', 'Asal Matboo\'a Nuskha Kholein')} ({verifiedSource.name}) ↗</span>
+                  <span>{t('Open External Source', 'بیرونی ماخذ کھولیں', 'فتح المصدر الخارجي', 'External Source Kholein')} ({externalSource.name}) ↗</span>
                 </a>
-
-                <div
-                  style={{
-                    fontSize: 11,
-                    color: '#475569',
-                    fontFamily: 'monospace',
-                    backgroundColor: '#F1F5F9',
-                    padding: '4px 10px',
-                    borderRadius: 6,
-                  }}
-                >
-                  SHA-256 Provenance: {selectedWork.provenance_sha256.slice(0, 24)}...
-                </div>
               </div>
               </div>
             </div>

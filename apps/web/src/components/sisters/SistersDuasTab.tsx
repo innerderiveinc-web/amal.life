@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MOTHERHOOD_FAMILY_DUAS, MasnoonFamilyDua } from '../../lib/women-sanctuary-data';
+import { ALL_DUAS, MOTHERHOOD_FAMILY_DUAS, MasnoonFamilyDua } from '../../data/duas-data';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface SistersDuasTabProps {
@@ -12,6 +12,7 @@ export function SistersDuasTab({
 }: SistersDuasTabProps) {
   const { isUrdu, isRomanUrdu, t } = useLanguage();
   const [copiedDuaId, setCopiedDuaId] = useState<string | null>(null);
+  const [showAllDuas, setShowAllDuas] = useState(false);
 
   const getDuaTitle = (dua: MasnoonFamilyDua) => {
     if (isRomanUrdu) return dua.titleRomanUrdu || dua.titleEnglish;
@@ -299,6 +300,49 @@ export function SistersDuasTab({
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Consolidated all-duas index (single source: data/duas-data) */}
+      <div style={{ backgroundColor: '#FFFFFF', borderRadius: 14, padding: 20, border: '1px solid #E5E7EB' }}>
+        <button
+          onClick={() => setShowAllDuas(!showAllDuas)}
+          style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 16, fontWeight: 800, color: '#064E3B' }}
+        >
+          {showAllDuas ? '▲ ' : '▼ '}
+          {t(
+            `All Duas in AMAL (${ALL_DUAS.length})`,
+            `امل کی تمام دعائیں (${ALL_DUAS.length})`,
+            `جميع الأدعية في أمل (${ALL_DUAS.length})`,
+            `AMAL ki tamam duayein (${ALL_DUAS.length})`
+          )}
+        </button>
+        <p style={{ margin: '6px 0 0', fontSize: 13, color: '#4B5563' }}>
+          {t(
+            'Morning/evening adhkar, family duas, daily duas, Hajj/Umrah duas and tasbih, gathered in one list.',
+            'صبح و شام کے اذکار، خاندانی دعائیں، روزانہ کی دعائیں، حج/عمرہ کی دعائیں اور تسبیح — ایک ہی فہرست میں۔',
+            'أذكار الصباح والمساء وأدعية الأسرة والأدعية اليومية وأدعية الحج/العمرة والتسبيح في قائمة واحدة.',
+            'Subah o sham ke adhkar, khandani duayein, rozana ki duayein, Hajj/Umrah ki duayein aur tasbih — ek hi fehrist mein.'
+          )}
+        </p>
+        {showAllDuas && (
+          <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {ALL_DUAS.map((dua) => (
+              <div key={dua.id} style={{ border: '1px solid #E5E7EB', borderRadius: 10, padding: 14, backgroundColor: '#F9FAFB' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                  <strong style={{ fontSize: 14, color: '#064E3B' }}>{isUrdu ? dua.titleUrdu : dua.titleEnglish}</strong>
+                  <span style={{ fontSize: 11, color: '#92400E', backgroundColor: '#FEF3C7', padding: '2px 8px', borderRadius: 6, fontWeight: 700 }}>{dua.reference}</span>
+                </div>
+                <div style={{ fontSize: 19, direction: 'rtl', textAlign: 'right', lineHeight: 1.9, color: '#111827', margin: '8px 0' }}>{dua.arabicText}</div>
+                {dua.transliteration && <div style={{ fontSize: 13, color: '#6B7280', fontStyle: 'italic' }}>{dua.transliteration}</div>}
+                {(dua.translationEnglish || dua.translationUrdu) && (
+                  <div style={{ fontSize: 13.5, color: '#374151', lineHeight: 1.6, marginTop: 4 }}>
+                    {isRomanUrdu && dua.translationRomanUrdu ? dua.translationRomanUrdu : isUrdu ? dua.translationUrdu : dua.translationEnglish}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

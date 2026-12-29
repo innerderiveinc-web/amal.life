@@ -557,7 +557,8 @@ const SurahReaderHeaderInner: React.FC<SurahReaderHeaderProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <button
               onClick={() => setShowRomanUrdu(!showRomanUrdu)}
-              aria-label="Toggle Roman Urdu Transliteration"
+              aria-label="Toggle Roman transliteration (pronunciation) and Roman Urdu tarjuma where available (84 of 6,236 ayahs)"
+              title={t('Roman transliteration (pronunciation, not tarjuma) + Roman Urdu tarjuma where curated (84 of 6,236 ayahs)', 'رومن تلفظ (ترجمہ نہیں) + رومن اردو ترجمہ جہاں مرتب ہے (۶٬۲۳۶ میں سے ۸۴ آیات)', 'النطق اللاتيني (ليس ترجمة) + الترجمة الأردية اللاتينية حيث توفرت (٨٤ من ٦٢٣٦ آية)', 'Roman talaffuz (tarjuma nahi) + Roman Urdu tarjuma jahan murattab hai (6,236 mein se 84 aayaat)')}
               style={{
                 padding: '5px 10px',
                 borderRadius: 6,

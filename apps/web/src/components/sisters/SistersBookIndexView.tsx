@@ -136,7 +136,7 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
               onOpenSanad(
                 readingBook.titleUrdu,
                 readingBook.authorUrdu,
-                readingBook.verificationHash,
+                '',
                 readingBook.authorEra,
                 readingBook.descriptionUrdu,
                 readingBook.descriptionEnglish,
@@ -154,7 +154,7 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
               cursor: 'pointer',
             }}
           >
-            ✓ {t('Sanad Certificate', 'تحقیق و سندِ کتاب', 'شهادة السند والتوثيق', 'Tehqeeq o Sanad-e-Kitab')}
+            ✓ {t('Source Note', 'ماخذ نوٹ', 'ملاحظة المصدر', 'Makhaz Note')}
           </button>
         </div>
       </div>
@@ -325,7 +325,7 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
               </div>
             </div>
           ) : readingBook.onlineArchiveUrl ? (
-            /* B) VERIFIED WAQF DIGITAL ARCHIVE PORTAL (SHAMELA / MAKTABA-TUL-MADINA / ARCHIVE) */
+            /* B) EXTERNAL SOURCE LINK (not AMAL-verified; may be a search page) */
             <div
               style={{
                 padding: '24px',
@@ -348,10 +348,10 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
               >
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 16, color: '#064E3B' }}>
-                    🏛️ {t('Verified Waqf Digital Archive Edition', 'مستند وقف ڈیجیٹل نسخہ برائے علماء و محققین', 'النسخة الوقفية الرقمية المعتمدة للباحثين', 'Mustanad Waqf Digital Nuskha Baraye Ulama o Muhaqqiqeen')}
+                    🏛️ {t('External Source Link (not AMAL-verified)', 'بیرونی ماخذ لنک (AMAL سے تصدیق شدہ نہیں)', 'رابط مصدر خارجي (غير موثق)', 'External Source Link (AMAL-verified nahi)')}
                   </div>
                   <div style={{ fontSize: 12.5, color: '#64748B', marginTop: 2 }}>
-                    {t('Source: ', 'ماخذ: ', 'المصدر: ', 'Maakhaz: ')}<strong>{readingBook.onlineArchiveName || t('Maktaba-tul-Madina & Shamela Research Desk', 'مکتبۃ المدینہ و الشاملہ ریسرچ ڈیسک', 'مكتبة المدينة والمكتبة الشاملة', 'Maktaba-tul-Madina wa Shamela')}</strong>
+                    {t('Source: ', 'ماخذ: ', 'المصدر: ', 'Maakhaz: ')}<strong>{readingBook.onlineArchiveName || t('External site — specific edition not recorded', 'بیرونی سائٹ — مخصوص نسخہ درج نہیں', 'موقع خارجي — طبعة محددة غير مسجلة', 'External site — makhsoos nuskha darj nahi')}</strong>
                   </div>
                 </div>
 
@@ -374,32 +374,11 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
                     }}
                   >
                     <span>↗</span>
-                    <span>{t('Open Complete Original Edition', 'مکمل اصل ایڈیشن کھولیں (نئی ونڈو)', 'فتح النسخة الأصلية الكاملة', 'Mukammal Asal Edition Kholain')}</span>
+                    <span>{t('Open External Link (new window)', 'بیرونی لنک کھولیں (نئی ونڈو)', 'فتح الرابط الخارجي', 'External Link Kholain')}</span>
                   </a>
                 </div>
               </div>
 
-              {/* In-app embedded viewer for the verified online edition */}
-              <div
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  height: '750px',
-                  borderRadius: 12,
-                  overflow: 'hidden',
-                  border: '1px solid #CBD5E1',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
-                  backgroundColor: '#FFFFFF',
-                }}
-              >
-                <iframe
-                  src={readingBook.onlineArchiveUrl}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 'none' }}
-                  title={readingBook.titleEnglish}
-                />
-              </div>
 
               <div
                 style={{
@@ -416,12 +395,12 @@ export const SistersBookIndexView: React.FC<SistersBookIndexViewProps> = ({
               >
                 <span>📜</span>
                 <span>
-                  <strong>{t('Scholarly Verification:', 'تحقیقی ضمانت:', 'الضمانة العلمية والتوثيق:', 'Tehqeeqi Zamanat:')}</strong>{' '}
+                  <strong>{t('Source note:', 'ماخذ نوٹ:', 'ملاحظة المصدر:', 'Makhaz note:')}</strong>{' '}
                   {t(
-                    'This edition connects directly to the unabridged manuscript certified by orthodox Islamic academic libraries.',
-                    'یہ نسخہ باضابطہ دارالافتاء و علمی مراکز سے مصدقہ اصل غیر محذوف ایڈیشن ہے۔ اگر آپ کے پاس اس کتاب کی اضافی پی ڈی ایف فائل موجود ہے تو آپ اسے بھی اپنے سسٹم میں براہِ راست لنک کر سکتے ہیں۔',
-                    'هذه النسخة موثقة ومعتمدة من دور الإفتاء والمكتبات العلمية الإسلامية الكبرى.',
-                    'Yeh nuskha ba-zaabita Dar-ul-Ifta o ilmi marakiz se musaddiqah asal ghair mahzoof edition hai.'
+                    'This is an external link provided for convenience. AMAL has not verified that edition (it may be a search page); check the title page, editor and volume yourself. In-app content is muntakhab asbaaq / khulasa, not the complete book.',
+                    'یہ سہولت کے لیے بیرونی لنک ہے۔ AMAL نے اس نسخے کی تصدیق نہیں کی (یہ تلاش کا صفحہ بھی ہو سکتا ہے)؛ سرورق، محقق اور جلد خود دیکھیں۔ ایپ میں منتخب اسباق/خلاصہ ہے، مکمل کتاب نہیں۔',
+                    'هذا رابط خارجي للراحة فقط. لم يتحقق التطبيق من تلك الطبعة (قد تكون صفحة بحث)؛ تحقق من صفحة العنوان والمحقق والمجلد بنفسك. محتوى التطبيق دروس مختارة/خلاصة، ليس الكتاب الكامل.',
+                    'Yeh sahoolat ke liye external link hai. AMAL ne is nuskhe ki tasdeeq nahi ki (yeh search page bhi ho sakta hai); title page, muhaqqiq aur jild khud dekhein. App mein muntakhab asbaaq/khulasa hai, mukammal kitab nahi.'
                   )}
                 </span>
               </div>

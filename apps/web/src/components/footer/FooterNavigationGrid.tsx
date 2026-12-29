@@ -126,7 +126,7 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
           </li>
           <li>
             <Link href="/library" style={{ color: '#D1D5DB', textDecoration: 'none', fontSize: 13 }}>
-              {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Library (${LIBRARY_ENTRY_COUNT} Kitabein)`)}
+              {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کیٹلاگ اندراجات)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} إدراجاً في الفهرس)`, `Classical Library (${LIBRARY_ENTRY_COUNT} catalogue entries)`)}
             </Link>
           </li>
           <li>

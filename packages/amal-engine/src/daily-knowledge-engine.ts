@@ -259,9 +259,9 @@ export class DailyKnowledgeEngine {
       titleArabic: 'آية الكرسي — الحفظ والأمان التام',
       titleUrdu: 'شام کی جامع قرآنی حفاظت (آیۃ الکرسی)',
       titleEnglish: 'Evening Protection & Grandeur (Ayat al-Kursi)',
-      arabicText: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ',
-      urduTranslation: 'اللہ! اس کے سوا کوئی عبادت کے لائق نہیں، وہ خود زندہ اور سب کو قائم رکھنے والا ہے، اسے نہ اونگھ آتی ہے نہ نیند۔',
-      englishTranslation: 'Allah! There is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep.',
+      arabicText: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+      urduTranslation: 'اللہ ہے جس کے سوا کوئی معبود نہیں، وہ آپ زندہ اور اوروں کا قائم رکھنے والا، نہ اسے اونگھ آئے نہ نیند، اسی کا ہے جو کچھ آسمانوں میں ہے اور جو کچھ زمین میں۔ کون ہے جو اس کے یہاں سفارش کرے بے اس کے حکم کے۔ جانتا ہے جو کچھ ان کے آگے ہے اور جو کچھ ان کے پیچھے، اور وہ نہیں پاتے اس کے علم میں سے مگر جتنا وہ چاہے۔ اس کی کرسی میں سمائے ہوئے ہیں آسمان اور زمین، اور اسے بھاری نہیں ان کی نگہبانی، اور وہی ہے بلند بڑائی والا۔ (کنز الایمان)',
+      englishTranslation: 'Allah - there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.',
       timeSlot: 'EVENING',
       virtue: 'Whoever recites it in the evening remains under Divine guardianship through the night (Sahih al-Bukhari 2311).',
       audioUrl: 'https://everyayah.com/data/Husary_128kbps/002255.mp3',
@@ -277,6 +277,83 @@ export class DailyKnowledgeEngine {
       timeSlot: 'FRIDAY',
       virtue: 'Whoever sends one blessing upon the Prophet ﷺ, Allah sends ten blessings upon him (Sahih Muslim). Special on Jumu\'ah.',
       audioUrl: 'https://everyayah.com/data/Husary_128kbps/033056.mp3',
+    },
+    {
+        "sourceBook": "Morning/Evening Adhkar (existing AMAL adhkar set)",
+        "titleArabic": "سَيِّدُ الاسْتِغْفَارِ",
+        "titleUrdu": "سید الاستغفار (توبہ کی سب سے افضل دعا)",
+        "titleEnglish": "The Master Supplication for Forgiveness (Sayyid al-Istighfar)",
+        "arabicText": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عهدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+        "urduTranslation": "اے اللہ! تو ہی میرا رب ہے، تیرے سوا کوئی معبود نہیں، تو نے ہی مجھے پیدا کیا اور میں تیرا بندہ ہوں، اور میں اپنی استطاعت کے مطابق تیرے عہد اور وعدے پر قائم ہوں۔ میں اپنے کیے کے شر سے تیری پناہ مانگتا ہوں، اپنے اوپر تیری نعمتوں کا اعتراف کرتا ہوں اور اپنے گناہوں کا اقرار کرتا ہوں، پس مجھے بخش دے کیونکہ تیرے سوا گناہوں کو کوئی نہیں بخش سکتا۔",
+        "englishTranslation": "O Allah, You are my Lord; none has the right to be worshipped except You. You created me and I am Your servant, and I abide by Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I confess my sins, so forgive me, for none forgives sins except You.",
+        "timeSlot": "MORNING",
+        "virtue": "Existing AMAL adhkar entry (sayyidul-istighfar), included in the daily rotation."
+    },
+    {
+        "sourceBook": "Morning/Evening Adhkar (existing AMAL adhkar set)",
+        "titleArabic": "دُعَاءُ الْحِمَايَةِ مِنَ الشُّرُورِ",
+        "titleUrdu": "ہر قسم کے ضرر و زہر سے حفاظت کی دعا",
+        "titleEnglish": "Supplication for Divine Protection from All Harm",
+        "arabicText": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ العَلِيمُ",
+        "urduTranslation": "اللہ کے نام سے، جس کے نام کی برکت سے زمین اور آسمان میں کوئی چیز نقصان نہیں پہنچا سکتی، اور وہی سب کچھ سننے والا، سب کچھ جاننے والا ہے۔",
+        "englishTranslation": "In the Name of Allah, with Whose Name nothing can cause harm in the earth or in the heavens, and He is the All-Hearing, the All-Knowing.",
+        "timeSlot": "MORNING",
+        "virtue": "Existing AMAL adhkar entry (bismillahilladhi-la-yadurru), recited three times morning and evening."
+    },
+    {
+        "sourceBook": "Morning/Evening Adhkar (existing AMAL adhkar set)",
+        "titleArabic": "تَسْبِيحٌ عَظِيمٌ",
+        "titleUrdu": "کثیر نیکیوں کے برابر عظیم تسبیح",
+        "titleEnglish": "Subhan-Allah with the Multiplier of Creation, Throne, and Ink",
+        "arabicText": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
+        "urduTranslation": "اللہ پاک ہے اپنی حمد کے ساتھ، اس کی مخلوق کی تعداد کے برابر، اس کی اپنی رضا کے مطابق، اس کے عرش کے وزن کے برابر، اور اس کے کلمات کی سیاہی کے برابر۔",
+        "englishTranslation": "Glory is to Allah and praise is to Him, according to the number of His creation, according to His personal pleasure, according to the weight of His Throne, and according to the ink of His words.",
+        "timeSlot": "MORNING",
+        "virtue": "Existing AMAL adhkar entry (subhanallahi-wa-bihamdihi-adada-khalqih)."
+    },
+    {
+        "sourceBook": "Morning/Evening Adhkar (existing AMAL adhkar set)",
+        "titleArabic": "التَّعَوُّذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ",
+        "titleUrdu": "شام کے وقت مخلوق کے شر سے پناہ",
+        "titleEnglish": "Refuge in the Perfect Words of Allah from the Evil of Creation",
+        "arabicText": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+        "urduTranslation": "میں اللہ کے مکمل کلمات کے وسیلے سے اس کی تمام پیدا کردہ مخلوق کے شر سے پناہ مانگتا ہوں۔",
+        "englishTranslation": "I seek refuge in the Perfect Words of Allah from the evil of what He has created.",
+        "timeSlot": "EVENING",
+        "virtue": "Existing AMAL adhkar entry (evening-audhu-bikalimatillah), recited three times in the evening."
+    },
+    {
+        "sourceBook": "Morning/Evening Adhkar (existing AMAL adhkar set)",
+        "titleArabic": "الرِّضَا بِاللَّهِ وَالإِسْلامِ وَالنَّبِيِّ ﷺ",
+        "titleUrdu": "ایمان پر راضی رہنے کی دعا",
+        "titleEnglish": "Contentment with Allah, Islam, and the Beloved Prophet ﷺ",
+        "arabicText": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+        "urduTranslation": "میں راضی ہوا اللہ کے رب ہونے پر، اور اسلام کے دین ہونے پر، اور حضرت محمد ﷺ کے نبی ہونے پر۔",
+        "englishTranslation": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings be upon him) as my Prophet.",
+        "timeSlot": "GENERAL",
+        "virtue": "Existing AMAL adhkar entry (raditu-billahi-rabba)."
+    },
+    {
+        "sourceBook": "Family Duas (existing AMAL set) — Surah Al-Furqan 25:74",
+        "titleArabic": "دعاء قرة الأعين",
+        "titleUrdu": "آنکھوں کی ٹھنڈک اور صالح گھرانے کی دعا",
+        "titleEnglish": "Dua for Family Peace & Consolation of the Eyes",
+        "arabicText": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+        "urduTranslation": "اے ہمارے رب! ہمیں ہماری بیویوں اور ہماری اولاد کی طرف سے آنکھوں کی ٹھنڈک عطا فرما اور ہمیں پرہیزگاروں کا پیشوا بنا۔",
+        "englishTranslation": "Our Lord, grant us from among our spouses and offspring comfort to our eyes and make us an example for the righteous.",
+        "timeSlot": "GENERAL",
+        "virtue": "Existing AMAL family dua (dua-02), included in the daily rotation."
+    },
+    {
+        "sourceBook": "Family Duas (existing AMAL set) — Surah Ali 'Imran 3:38",
+        "titleArabic": "دعاء الذرية الطيبة",
+        "titleUrdu": "نیک اور صالح اولاد کے لیے قرآنی دعا",
+        "titleEnglish": "Dua for Righteous Offspring (Prophet Zakariyya's Supplication)",
+        "arabicText": "رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ",
+        "urduTranslation": "اے میرے پروردگار! مجھے اپنی جناب سے پاکیزہ اولاد عطا فرما، بیشک تو ہی دعا سننے والا ہے۔",
+        "englishTranslation": "My Lord, grant me from Yourself a good offspring. Indeed, You are the Hearer of supplication.",
+        "timeSlot": "GENERAL",
+        "virtue": "Existing AMAL family dua (dua-01), included in the daily rotation."
     },
   ];
 
@@ -322,6 +399,11 @@ export class DailyKnowledgeEngine {
       practicalReflection: 'Pick one sunnah or habit you know is virtuous and practice it consistently today.',
     },
   ];
+
+  /** All daily-rotation duas (single source for the consolidated duas list). */
+  public static getAllDuas(): DailyDua[] {
+    return this.DUAS_CORPUS;
+  }
 
   /**
    * Generates the day-of-year index (1-366)
@@ -369,17 +451,21 @@ export class DailyKnowledgeEngine {
     const hadithIndex = dayOfYear % this.HADITH_CORPUS.length;
     const hadith = this.HADITH_CORPUS[hadithIndex]!;
 
-    // Time-aware / Friday-aware Dua
+    // Time-aware / Friday-aware Dua, rotating by day within each slot
+    // across the full corpus (12 duas), not always the first match.
+    const pickRotating = (slot: DailyDua['timeSlot']): DailyDua => {
+      const pool = this.DUAS_CORPUS.filter(d => d.timeSlot === slot);
+      return pool[dayOfYear % pool.length] || this.DUAS_CORPUS[dayOfYear % this.DUAS_CORPUS.length]!;
+    };
     let dua: DailyDua;
     if (isFriday && (activeTimeSlot === 'CHASHT' || activeTimeSlot === 'DHUHR' || activeTimeSlot === 'ASR')) {
-      dua = this.DUAS_CORPUS.find(d => d.timeSlot === 'FRIDAY') || this.DUAS_CORPUS[0]!;
+      dua = pickRotating('FRIDAY');
     } else if (activeTimeSlot === 'FAJR' || activeTimeSlot === 'CHASHT') {
-      dua = this.DUAS_CORPUS.find(d => d.timeSlot === 'MORNING') || this.DUAS_CORPUS[0]!;
+      dua = pickRotating('MORNING');
     } else if (activeTimeSlot === 'ASR' || activeTimeSlot === 'MAGHRIB') {
-      dua = this.DUAS_CORPUS.find(d => d.timeSlot === 'EVENING') || this.DUAS_CORPUS[0]!;
+      dua = pickRotating('EVENING');
     } else {
-      const generalDuas = this.DUAS_CORPUS.filter(d => d.timeSlot === 'GENERAL');
-      dua = generalDuas[dayOfYear % generalDuas.length] || this.DUAS_CORPUS[0]!;
+      dua = pickRotating('GENERAL');
     }
 
     // Rotating Hikmat

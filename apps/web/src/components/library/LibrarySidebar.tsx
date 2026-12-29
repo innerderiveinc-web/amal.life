@@ -177,8 +177,8 @@ export function LibrarySidebar({
                     {isWorkQuran
                       ? t('114 SURAHS IN-APP', 'مکمل ۱۱۴ سورتیں', '١١٤ سورة داخل التطبيق', '114 SURAHS IN-APP')
                       : hasInApp
-                      ? t('CORE CURATED CHAPTERS', 'منتخب اساسی ابواب', 'فصول دراسية مختارة', 'CORE CURATED CHAPTERS')
-                      : t('VERIFIED REPOSITORY', 'معتمد ڈیجیٹل نسخہ', 'مستودع رقمي موثق', 'VERIFIED REPOSITORY')}
+                      ? t('Muntakhab Asbaaq (in-app)', 'منتخب اسباق (ایپ میں)', 'دروس مختارة', 'Muntakhab Asbaaq')
+                      : t('Sirf Taaruf — muntakhab asbaaq jald', 'صرف تعارف — منتخب اسباق جلد', 'تعريف فقط — دروس مختارة قريباً', 'Sirf Taaruf — muntakhab asbaaq jald')}
                   </span>
                 </div>
                 <span style={{ fontSize: 12, color: '#64748B', fontWeight: 600 }}>

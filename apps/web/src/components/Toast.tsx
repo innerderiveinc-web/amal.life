@@ -59,37 +59,49 @@ export const ToastContainer: React.FC = () => {
 
   return (
     <>
-      {/* Toasts sit bottom-LEFT, clear of page headings/mode buttons at
-          the top and of the floating Quran player / "Tilawat Sunein"
-          button at bottom-right. The player wraps taller on narrow
-          screens, so the toast sits progressively higher there. */}
+      {/* Toasts sit at the TRUE bottom-LEFT corner. Root cause of the
+          old mid-height float: fixed 112-224px bottom offsets were
+          reserving clearance for the persistent audio player even when
+          no track was playing (player unmounted), so the toast hovered
+          over page content (e.g. the Quran surah search box). Now the
+          toast anchors to the viewport bottom and only rises when the
+          player is actually in the DOM (body:has), or above the mobile
+          bottom nav on narrow screens. */}
       <style>{`
         .amal-toast-container {
-          bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+          bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
           left: 16px !important;
           right: auto !important;
+          top: auto !important;
           transform: none !important;
           align-items: flex-start !important;
+          justify-content: flex-end !important;
         }
-        @media (max-width: 1024px) {
-          .amal-toast-container { bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important; }
+        /* Player present (track playing): sit just above it. */
+        body:has(.amal-persistent-audio-player) .amal-toast-container {
+          bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important;
         }
-        @media (max-width: 640px) {
+        @media (max-width: 768px) {
+          /* Above the mobile bottom nav. */
           .amal-toast-container {
-            bottom: calc(224px + env(safe-area-inset-bottom, 0px)) !important;
+            bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
             left: 12px !important;
             right: 12px !important;
             width: auto !important;
             max-width: calc(100vw - 24px) !important;
           }
+          /* Nav + player stacked: above both. */
+          body:has(.amal-persistent-audio-player) .amal-toast-container {
+            bottom: calc(196px + env(safe-area-inset-bottom, 0px)) !important;
+          }
         }
       `}</style>
     <div className="amal-toast-container" role="status" aria-live="polite" style={{
       position: 'fixed',
-      // Bottom-left, above the bottom bars: never over page headings or
-      // mode buttons (top) and never over the bottom-right Quran player /
-      // "Tilawat Sunein" controls.
-      bottom: 'calc(112px + env(safe-area-inset-bottom, 0px))',
+      // True bottom-left corner (see style block above for player/nav
+      // clearance): never over page headings, search boxes, or the
+      // bottom-right Quran player / "Tilawat Sunein" controls.
+      bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))',
       left: 16,
       right: 'auto',
       transform: 'none',

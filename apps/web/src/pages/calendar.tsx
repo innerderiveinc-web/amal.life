@@ -46,11 +46,27 @@ export default function CalendarPage() {
     return hijriFastingEngine.evaluateFasting(dateObj, moonAdjustment);
   }, [dateObj, moonAdjustment]);
 
+  // Events respect the same moon-sighting offset as the Hijri date above.
+  const todaysEvents = useMemo(() => {
+    return hijriFastingEngine.getEventsForDate(dateObj, moonAdjustment);
+  }, [dateObj, moonAdjustment]);
+  const allEvents = hijriFastingEngine.listIslamicEvents();
+  const moonNote = t(
+    'Moon-sighting dependent: the Gregorian date follows local Ru\'yat-e-Hilal; your selected offset is applied.',
+    'چاند دیکھنے پر منحصر: عیسوی تاریخ مقامی رویتِ ہلال کے مطابق ہوگی؛ آپ کا منتخب آف سیٹ لاگو ہے۔',
+    'يعتمد على رؤية الهلال محلياً؛ ويُطبَّق التعديل الذي اخترته.',
+    'Chand dekhne par munhasir: angrezi tareekh maqami Ru\'yat-e-Hilal ke mutabiq hogi; aap ka muntakhab offset laagu hai.'
+  );
+  const eventName = (e: (typeof allEvents)[number]) =>
+    t(e.nameEnglish, e.nameUrdu, e.nameArabic, e.nameRomanUrdu);
+  const eventDesc = (e: (typeof allEvents)[number]) =>
+    t(e.descriptionEnglish, e.descriptionUrdu, e.descriptionEnglish, e.descriptionRomanUrdu);
+
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8F9FA' }}>
       <Head>
         <title>Islamic Hijri Calendar & Fasting Schedule | AMAL OS</title>
-        <meta name="description" content="Islamic Hijri Calendar, Sunnah Fasting Days, Urs-e-Awliya, and Sacred Months Astronomical Calculations." />
+        <meta name="description" content="Islamic Hijri Calendar, Sunnah Fasting Days, Islamic Events (moon-sighting dependent), and Sacred Months." />
       </Head>
       <Navigation />
 
@@ -211,6 +227,51 @@ export default function CalendarPage() {
               </div>
             </div>
           )}
+        </div>
+
+
+        {/* Islamic Events for Selected Date */}
+        <div style={{ backgroundColor: '#FFFFFF', borderRadius: 12, padding: 24, border: '1px solid #E5E7EB', marginBottom: 24 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: '#1B4332', marginBottom: 6 }}>
+            {t('Islamic Events on This Date', 'اس تاریخ کے اسلامی واقعات/ایام', 'المناسبات الإسلامية في هذا التاريخ', 'Is Tareekh Ke Islami Ayyam')}
+          </h2>
+          <p style={{ fontSize: 12, color: '#6B7280', margin: '0 0 14px' }}>🌙 {moonNote}</p>
+          {todaysEvents.length === 0 ? (
+            <div style={{ fontSize: 14, color: '#4B5563' }}>
+              {t('No listed Islamic event falls on this Hijri date.', 'اس ہجری تاریخ پر کوئی درج اسلامی دن نہیں ہے۔', 'لا توجد مناسبة إسلامية مدرجة في هذا التاريخ الهجري.', 'Is Hijri tareekh par koi darj Islami din nahi hai.')}
+            </div>
+          ) : (
+            todaysEvents.map((e) => (
+              <div key={e.id} style={{ padding: 14, borderRadius: 8, backgroundColor: '#F0FDF4', border: '1px solid #86EFAC', marginBottom: 10 }}>
+                <div style={{ fontSize: 15, fontWeight: 800, color: '#166534' }}>{eventName(e)}</div>
+                <p style={{ fontSize: 13, color: '#14532D', margin: '6px 0 0', lineHeight: 1.6 }}>{eventDesc(e)}</p>
+                {e.observanceNote && (
+                  <p style={{ fontSize: 12, color: '#92400E', margin: '6px 0 0', lineHeight: 1.6 }}>⚖️ {e.observanceNote}</p>
+                )}
+              </div>
+            ))
+          )}
+
+          <h3 style={{ fontSize: 15, fontWeight: 700, color: '#1B4332', margin: '20px 0 10px' }}>
+            {t('All Islamic Events (Hijri Dates)', 'تمام اسلامی ایام (ہجری تاریخیں)', 'جميع المناسبات الإسلامية (بالتواريخ الهجرية)', 'Tamam Islami Ayyam (Hijri Tareekhein)')}
+          </h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10 }}>
+            {allEvents.map((e) => {
+              const month = HijriFastingEngine.HIJRI_MONTHS[e.hijriMonth - 1];
+              const dayLabel = e.hijriDayStart === e.hijriDayEnd ? `${e.hijriDayStart}` : `${e.hijriDayStart}-${e.hijriDayEnd}`;
+              return (
+                <div key={e.id} style={{ padding: 12, borderRadius: 8, backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB' }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: '#1B4332' }}>{eventName(e)}</div>
+                  <div style={{ fontSize: 11.5, color: '#6B7280', marginTop: 2 }}>
+                    {dayLabel} {month ? month.english : ''} · 🌙 {t('moon-sighting dependent', 'چاند دیکھنے پر منحصر', 'يعتمد على رؤية الهلال', 'chand dekhne par munhasir')}
+                  </div>
+                  {e.observanceNote && (
+                    <div style={{ fontSize: 11.5, color: '#92400E', marginTop: 4, lineHeight: 1.5 }}>⚖️ {e.observanceNote}</div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* 12 Months Summary Table */}

@@ -20,6 +20,9 @@ export interface DhikrItem {
   transliteration: string;
   translationUrdu: string;
   translationEnglish: string;
+  titleRomanUrdu?: string;
+  translationRomanUrdu?: string;
+  virtueRomanUrdu?: string;
   targetCount: number;
   sourceHadith: string;
   virtueUrdu: string;
@@ -280,3 +283,16 @@ export const SUNNAH_ADHKAR_LIST: DhikrItem[] = [
       'The Prophet ﷺ said: Whoever sends blessings upon me ten times in the morning and ten times in the evening, my intercession will reach him on the Day of Resurrection.',
   },
 ];
+
+import { ADHKAR_ROMAN_URDU } from './adhkar-roman-urdu';
+
+// Roman Urdu meanings (faithful renderings of the Urdu text above) for
+// every adhkar item; see adhkar-roman-urdu.ts.
+for (const item of SUNNAH_ADHKAR_LIST) {
+  const roman = ADHKAR_ROMAN_URDU[item.id];
+  if (roman) {
+    item.titleRomanUrdu = roman.titleRomanUrdu;
+    item.translationRomanUrdu = roman.translationRomanUrdu;
+    item.virtueRomanUrdu = roman.virtueRomanUrdu;
+  }
+}

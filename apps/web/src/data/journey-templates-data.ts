@@ -10,22 +10,35 @@ export interface JourneyDayPlan {
   day: number;
   phase: number;
   phaseName: string;
+  phaseNameRomanUrdu?: string;
   title: string;
+  titleRomanUrdu?: string;
   action: string;
+  actionRomanUrdu?: string;
   evidence: {
     text: string;
     reference: string;
   };
   reflectionPrompt: string;
+  reflectionPromptRomanUrdu?: string;
 }
 
 export interface JourneyTemplateDetails {
   id: string;
   title: string;
+  titleRomanUrdu?: string;
   durationDays: number;
   phaseCount: number;
-  phases: { phase: number; name: string; daysRange: string; focus: string }[];
+  phases: {
+    phase: number;
+    name: string;
+    nameRomanUrdu?: string;
+    daysRange: string;
+    focus: string;
+    focusRomanUrdu?: string;
+  }[];
   description: string;
+  descriptionRomanUrdu?: string;
   days: JourneyDayPlan[];
 }
 
@@ -1912,4 +1925,33 @@ export const JOURNEY_TEMPLATES: Record<string, JourneyTemplateDetails> = {
 
 export function getJourneyTemplateDetails(templateId: string): JourneyTemplateDetails | null {
   return JOURNEY_TEMPLATES[templateId] || null;
+}
+
+import { JOURNEY_ROMAN_URDU } from './journey-roman-urdu';
+
+// Roman Urdu titles, descriptions, phase names/focus and daily
+// amal + reflection text for all 9 journeys / 145 days; see
+// journey-roman-urdu.ts. Evidence text and references are unchanged.
+for (const journey of Object.values(JOURNEY_TEMPLATES)) {
+  const roman = JOURNEY_ROMAN_URDU[journey.id];
+  if (!roman) continue;
+  journey.titleRomanUrdu = roman.titleRomanUrdu;
+  journey.descriptionRomanUrdu = roman.descriptionRomanUrdu;
+  journey.phases.forEach((phase, i) => {
+    const rp = roman.phases[i];
+    if (rp) {
+      phase.nameRomanUrdu = rp.nameRomanUrdu;
+      phase.focusRomanUrdu = rp.focusRomanUrdu;
+    }
+  });
+  for (const day of journey.days) {
+    const rd = roman.days[day.day];
+    const rp = roman.phases[day.phase - 1];
+    if (rp) day.phaseNameRomanUrdu = rp.nameRomanUrdu;
+    if (rd) {
+      day.titleRomanUrdu = rd.titleRomanUrdu;
+      day.actionRomanUrdu = rd.actionRomanUrdu;
+      day.reflectionPromptRomanUrdu = rd.reflectionPromptRomanUrdu;
+    }
+  }
 }

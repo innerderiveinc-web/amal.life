@@ -1,5 +1,10 @@
 import { MASTER_CANONICAL_CORPUS, CanonicalEditionRecord } from '@amal/evidence';
 import { CLASSICAL_BOOKS_CHAPTERS, ClassicalChapter } from '../data/classical-chapters-data';
+import {
+  expandQueryTokens,
+  isAskStopWord,
+  variantsMatchText,
+} from './ask-search';
 
 export interface ClassicalAuthorityMatch {
   workId: string;
@@ -13,12 +18,7 @@ export interface ClassicalAuthorityMatch {
   relevanceScore: number;
 }
 
-const STOP_WORDS = new Set([
-  'and', 'the', 'for', 'with', 'from', 'this', 'that', 'what', 'how', 'who', 'why',
-  'are', 'was', 'not', 'you', 'your', 'about', 'can', 'does', 'did', 'had', 'have',
-  'is', 'in', 'of', 'on', 'at', 'to', 'by', 'an', 'as', 'ki', 'ka', 'ke', 'ko', 'se',
-  'mein', 'par', 'hai', 'hain', 'ho', 'aur', 'kya', 'kyun', 'kise'
-]);
+// Stop words (English + Roman Urdu question words) live in ask-search.ts.
 
 /**
  * Normalizes user queries across Arabic, Urdu, and English Latin transliteration diacritics.
@@ -58,7 +58,10 @@ export function findClassicalAuthorities(query: string, maxResults = 3): Classic
   if (!normQuery || normQuery.length < 2) return [];
 
   const rawTokens = normQuery.split(' ');
-  const queryTokens = rawTokens.filter((t) => t.length > 2 && !STOP_WORDS.has(t));
+  const queryTokens = rawTokens.filter((t) => t.length > 2 && !isAskStopWord(t));
+  // Roman Urdu keyword layer: each token also matches its English /
+  // Urdu-Arabic script corpus terms (sabr -> patience / صبر, etc.).
+  const expandedTokens = expandQueryTokens(queryTokens);
   if (queryTokens.length === 0 && rawTokens.length > 0) {
     queryTokens.push(...rawTokens);
   }
@@ -73,10 +76,12 @@ export function findClassicalAuthorities(query: string, maxResults = 3): Classic
   for (const [workId, book] of Object.entries(CLASSICAL_BOOKS_CHAPTERS)) {
     if (!book || !book.chapters) continue;
     const meta = bookMetaMap.get(workId);
+    if (!meta) continue; // merged/removed catalogue entries never surface as references
 
     const normBookTitle = normalizeQuery(meta?.title_transliterated || '');
     const normBookAr = normalizeQuery(meta?.title_arabic || '');
     const normAuthor = normalizeQuery(meta?.author_name || '');
+    const normDiscipline = normalizeQuery(meta?.discipline || '');
 
     book.chapters.forEach((chapter, chapterIdx) => {
       // Never surface an empty chapter as a reference.
@@ -108,24 +113,35 @@ export function findClassicalAuthorities(query: string, maxResults = 3): Classic
         score += 60;
       }
 
-      // 2. Meaningful token matches
+      // 2. Meaningful token matches (Roman Urdu tokens match through
+      // their expanded corpus variants; counted once per query token)
       let matchedTokens = 0;
-      for (const tok of queryTokens) {
+      for (const { variants } of expandedTokens) {
         let tokHit = false;
-        if (normTitleEn.includes(tok) || normTitleUr.includes(tok) || normTitleAr.includes(tok)) {
+        if (
+          variantsMatchText(variants, normTitleEn) ||
+          variantsMatchText(variants, normTitleUr) ||
+          variantsMatchText(variants, normTitleAr)
+        ) {
           score += 20;
           tokHit = true;
         }
-        if (normSynopsis.includes(tok)) {
+        if (variantsMatchText(variants, normSynopsis)) {
           score += 15;
           tokHit = true;
         }
-        if (normUrdu.includes(tok)) {
+        if (variantsMatchText(variants, normUrdu)) {
           score += 12;
           tokHit = true;
         }
-        if (normArabic.includes(tok)) {
+        if (variantsMatchText(variants, normArabic)) {
           score += 18;
+          tokHit = true;
+        }
+        // Discipline match (seerat -> SIRAH, hadith -> HADITH): the
+        // chapter genuinely belongs to the asked subject.
+        if (normDiscipline && variantsMatchText(variants, normDiscipline)) {
+          score += 10;
           tokHit = true;
         }
         if (tokHit) matchedTokens++;
@@ -136,9 +152,14 @@ export function findClassicalAuthorities(query: string, maxResults = 3): Classic
         score += 40;
       }
 
-      // 3. Author / Book title relevance
-      for (const tok of queryTokens) {
-        if (normAuthor.includes(tok) || normBookTitle.includes(tok) || normBookAr.includes(tok)) {
+      // 3. Author / Book title relevance (boost only — never counts as
+      // a matched token, so a title coincidence alone cannot surface)
+      for (const { variants } of expandedTokens) {
+        if (
+          variantsMatchText(variants, normAuthor) ||
+          variantsMatchText(variants, normBookTitle) ||
+          variantsMatchText(variants, normBookAr)
+        ) {
           score += 25;
         }
       }
@@ -146,11 +167,11 @@ export function findClassicalAuthorities(query: string, maxResults = 3): Classic
       // Require a real token/phrase hit, not only a book-title coincidence,
       // and at least half the query tokens for multi-token queries.
       const minMatchedTokens = Math.max(1, Math.ceil(queryTokens.length / 2));
-      if (score >= 25 && matchedTokens >= minMatchedTokens) {
+      if (score >= 20 && matchedTokens >= minMatchedTokens) {
         matches.push({
           workId,
-          bookTitleArabic: meta?.title_arabic || book.verifiedExternalName,
-          bookTitleTransliterated: meta?.title_transliterated || book.verifiedExternalName || workId,
+          bookTitleArabic: meta.title_arabic,
+          bookTitleTransliterated: meta.title_transliterated,
           authorName: meta?.author_name || '',
           authorDeathHijri: meta?.author_death_hijri || 0,
           discipline: meta?.discipline || '',
@@ -162,8 +183,20 @@ export function findClassicalAuthorities(query: string, maxResults = 3): Classic
     });
   }
 
-  // Sort descending by relevance score and deduplicate
-  return matches
-    .sort((a, b) => b.relevanceScore - a.relevanceScore)
-    .slice(0, maxResults);
+  // Sort descending by relevance score, then deduplicate: the same
+  // chapter text stored under two catalogue titles (a known duplicate
+  // in the chapter data) is shown once, under the higher-ranked title,
+  // never as two separate references.
+  const seenChapterText = new Set<string>();
+  const deduped: ClassicalAuthorityMatch[] = [];
+  for (const match of matches.sort((a, b) => b.relevanceScore - a.relevanceScore)) {
+    const textKey = normalizeQuery(
+      `${match.chapter.arabicMatn || ''} ${match.chapter.urduTranslation || ''}`
+    ).slice(0, 240);
+    if (textKey.length >= 20 && seenChapterText.has(textKey)) continue;
+    if (textKey.length >= 20) seenChapterText.add(textKey);
+    deduped.push(match);
+    if (deduped.length >= maxResults) break;
+  }
+  return deduped;
 }

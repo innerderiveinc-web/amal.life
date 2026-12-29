@@ -13,7 +13,7 @@ import {
 } from '../components/cards/UniversalContentShareModal';
 
 export default function TasbihPage() {
-  const { t, isUrdu, isArabic } = useLanguage();
+  const { t, isUrdu, isArabic, isRomanUrdu } = useLanguage();
   useWakeLock(true); // Keeps device display active during sacred Tasbih counter sessions
   const presets = MasnoonTasbihEngine.getAllPresets();
   const [selectedPresetId, setSelectedPresetId] = useState<string>(presets[0]?.id || 'subhanallah');
@@ -288,8 +288,17 @@ export default function TasbihPage() {
               {activePreset.transliteration}
             </div>
 
-            {/* Urdu & English Translations */}
-            {isUrdu || isArabic ? (
+            {/* Urdu, Roman Urdu & English Translations */}
+            {isRomanUrdu ? (
+              <>
+                <div style={{ fontSize: 16, color: '#1B4332', marginBottom: 4, fontWeight: 700 }}>
+                  {activePreset.romanUrduTranslation}
+                </div>
+                <div style={{ fontSize: 12, color: '#64748B', maxWidth: 500, marginBottom: 28 }}>
+                  {activePreset.fadilahRomanUrdu}
+                </div>
+              </>
+            ) : isUrdu || isArabic ? (
               <>
                 <div style={{ fontSize: 16, color: '#1B4332', marginBottom: 4, fontWeight: 700 }} className="font-urdu">
                   {activePreset.urduTranslation}

@@ -17,12 +17,11 @@ const WOMEN_CANONICAL_EDITIONS: CanonicalEditionRecord[] = WOMEN_CLASSICAL_CANON
   author_name: b.authorEnglish,
   author_death_hijri: parseInt((b.authorEra.match(/\d+/) || ['1400'])[0], 10),
   discipline: b.category === 'fiqh_taharah' ? 'HANAFI_FIQH' : 'ISLAMIC_HISTORY',
-  edition_publisher: b.onlineArchiveName || 'Classical Sunnah Heritage Archive',
-  publication_city: 'Subcontinent / Cairo / Damascus',
-  critical_editor_muhaqqiq: 'Scholarly Verification Board of Ahl al-Sunnah',
+  edition_publisher: 'Not recorded in catalogue (external link where shown)',
+  publication_city: 'Not recorded in catalogue',
+  critical_editor_muhaqqiq: 'Not recorded in catalogue',
   volume_count: 1,
-  rights_status: 'PUBLIC_DOMAIN_CONFIRMED' as const,
-  provenance_sha256: b.verificationHash,
+  rights_status: 'RIGHTS_NOT_RECORDED' as any,
   scholarly_consensus_summary: b.scholarlyConsensusUrdu,
   scholarly_authority_level: b.classicalSourceTier as any,
   canonical_tier: (b.classicalSourceTier === 'TIER_A_CANONICAL'
@@ -33,7 +32,13 @@ const WOMEN_CANONICAL_EDITIONS: CanonicalEditionRecord[] = WOMEN_CLASSICAL_CANON
 }));
 
 export const ALL_CANONICAL_WORKS: CanonicalEditionRecord[] = [
-  ...MASTER_CANONICAL_CORPUS,
+  // Honest display label (parallel C2 fix, reapplied 2026-12-29): in-app
+  // content is an excerpt (2 chapters, 5 sample questions), not 350 Q&A.
+  ...MASTER_CANONICAL_CORPUS.map((w) =>
+    w.work_id === 'CANON-SIRAH-350-QA'
+      ? { ...w, title_transliterated: 'Sirah Questions & Answers — Excerpt (in-app: 2 chapters, 5 sample questions)' }
+      : w
+  ),
   ...WOMEN_CANONICAL_EDITIONS,
 ];
 import { AyahWisdomModal } from '../components/AyahWisdomModal';
@@ -122,7 +127,7 @@ export default function LibraryPage() {
 
   const filterCategories = [
     { key: 'ALL', label: `${t('All Works', 'تمام کتب', 'جميع الكتب', 'Tamam Kutub')} (${ALL_CANONICAL_WORKS.length})` },
-    { key: 'SISTERS', label: `${t('Women\'s Books & Sahabiyyat', 'گوشۂ خواتین و صحابیات', 'كتب النساء والصحابيات', 'Kutub-e-Khawateen o Sahabiyyat')} (${WOMEN_CLASSICAL_CANON.length + 1})` },
+    { key: 'SISTERS', label: `${t('Women\'s Books & Sahabiyyat', 'گوشۂ خواتین و صحابیات', 'كتب النساء والصحابيات', 'Kutub-e-Khawateen o Sahabiyyat')} (${WOMEN_CLASSICAL_CANON.length})` },
     { key: 'DUA', label: t('Duas & Liturgies', 'ادعیہ و اوراد', 'الأدعية والأوراد', 'Duas & Liturgies') },
     { key: 'HADITH', label: t('Hadith & Commentaries', 'حدیث و شروحات', 'الحديث والشروح', 'Hadith o Shurooh') },
     { key: 'TAFSIR', label: t('Tafsir', 'تفسیر قرآن', 'التفسير', 'Tafsir') },
@@ -163,62 +168,88 @@ export default function LibraryPage() {
       .trim();
   };
 
-  const filteredWorks = ALL_CANONICAL_WORKS.filter((item) => {
-    if (search.trim()) {
-      const normSearch = normalizeSearchText(search);
-      const q = search.toLowerCase().trim();
-
-      const normAr = normalizeSearchText(item.title_arabic);
-      const normTrans = normalizeSearchText(item.title_transliterated);
-      const normAuthor = normalizeSearchText(item.author_name);
-      const normPub = normalizeSearchText(item.edition_publisher);
-      const normEditor = normalizeSearchText(item.critical_editor_muhaqqiq);
-      const normId = item.work_id.toLowerCase();
-
-      // Deep chapter search across Arabic Matn, Urdu Translation, and English Synopsis
-      const bookData = getBookChapters(item.work_id, item.title_arabic, item.title_transliterated);
+  // Search relevance (2026-12-29 trust fix): exact/prefix title matches rank
+  // first (e.g. "Bukhari" -> Sahih al-Bukhari before commentaries or books
+  // that merely mention Bukhari in a chapter), then title-token, author,
+  // publisher/editor/id, and chapter-content-only matches last.
+  // Results are deduped by work_id and by normalized title+author.
+  const scoreWork = (item: CanonicalEditionRecord): number => {
+    const normSearch = normalizeSearchText(search);
+    if (!normSearch) return 0;
+    const q = search.toLowerCase().trim();
+    const normAr = normalizeSearchText(item.title_arabic);
+    const normTrans = normalizeSearchText(item.title_transliterated);
+    const normAuthor = normalizeSearchText(item.author_name);
+    const normPub = normalizeSearchText(item.edition_publisher);
+    const normEditor = normalizeSearchText(item.critical_editor_muhaqqiq);
+    const normId = item.work_id.toLowerCase();
+    const tokens = normSearch.split(' ').filter(Boolean);
+    let score = -1;
+    if (normTrans === normSearch || normAr === normSearch) score = Math.max(score, 1000);
+    if (normTrans.startsWith(normSearch) || normAr.startsWith(normSearch)) score = Math.max(score, 900);
+    // Title contains the whole query (e.g. "Sahih al-Bukhari" for "bukhari"):
+    // shorter titles rank higher, so the book itself beats its commentaries.
+    if (normTrans.includes(normSearch) || normAr.includes(normSearch)) {
+      score = Math.max(score, 800 - Math.min(120, normTrans.length));
+    }
+    if (tokens.length > 1 && tokens.every((tok) => normTrans.includes(tok) || normAr.includes(tok))) score = Math.max(score, 700);
+    if (normAuthor.includes(normSearch)) score = Math.max(score, 500);
+    if (tokens.length > 1 && tokens.every((tok) => normTrans.includes(tok) || normAuthor.includes(tok) || normAr.includes(tok))) score = Math.max(score, 450);
+    if (normPub.includes(normSearch) || normEditor.includes(normSearch) || normId.includes(q)) score = Math.max(score, 300);
+    if (score < 0) {
+      const bookData = getBookChapters(item.work_id);
       const matchesChapterContent = bookData?.chapters?.some((ch) => {
-        const chAr = normalizeSearchText(ch.chapterTitleArabic + ' ' + ch.arabicMatn);
-        const chUr = normalizeSearchText(ch.chapterTitleUrdu + ' ' + ch.urduTranslation);
-        const chEn = normalizeSearchText(ch.chapterTitleEnglish + ' ' + ch.englishSynopsis);
-        return chAr.includes(normSearch) || chUr.includes(normSearch) || chEn.includes(normSearch);
+        const hay = normalizeSearchText(
+          ch.chapterTitleArabic + ' ' + ch.arabicMatn + ' ' + ch.chapterTitleUrdu + ' ' +
+          ch.urduTranslation + ' ' + ch.chapterTitleEnglish + ' ' + ch.englishSynopsis
+        );
+        return hay.includes(normSearch);
       });
-
-      const matchesSearch =
-        normAr.includes(normSearch) ||
-        normTrans.includes(normSearch) ||
-        normAuthor.includes(normSearch) ||
-        normPub.includes(normSearch) ||
-        normEditor.includes(normSearch) ||
-        normId.includes(q) ||
-        matchesChapterContent ||
-        // Check partial transliteration matches (e.g. "bukhari", "nawawi", "quran", "tafsir", "sirah")
-        normSearch.split(' ').every((token) => normTrans.includes(token) || normAuthor.includes(token) || normAr.includes(token));
-
-      if (!matchesSearch) return false;
+      if (matchesChapterContent) score = 100;
     }
+    return score;
+  };
 
-    // Only apply discipline filter if user has not entered a cross-cutting search query
-    if (!search.trim()) {
-      if (selectedDiscipline === 'SISTERS') return item.work_id.startsWith('CANON-NIS-') || item.work_id.includes('SAHABIYYAT');
-      if (selectedDiscipline === 'DUA' && !item.work_id.includes('DUA') && !item.work_id.includes('DEV')) return false;
-      if (selectedDiscipline === 'HANAFI' && item.discipline !== 'HANAFI_FIQH') return false;
-      if (selectedDiscipline === 'MALIKI' && item.discipline !== 'MALIKI_FIQH') return false;
-      if (selectedDiscipline === 'SHAFII' && item.discipline !== 'SHAFII_FIQH') return false;
-      if (selectedDiscipline === 'HANBALI' && item.discipline !== 'HANBALI_FIQH') return false;
-      if (selectedDiscipline === 'SIRAH' && item.discipline !== 'SIRAH' && item.discipline !== 'SHAMAIL') return false;
-      if (selectedDiscipline === 'TAZKIYAH' && item.discipline !== 'TAZKIYAH' && item.discipline !== 'SPIRITUAL_HERITAGE') return false;
-      if (selectedDiscipline === 'USUL' && item.discipline !== 'USUL_AL_FIQH') return false;
-      if (selectedDiscipline === 'MUSTALAH' && item.discipline !== 'MUSTALAH_AL_HADITH') return false;
-      if (selectedDiscipline === 'HISTORY' && item.discipline !== 'ISLAMIC_HISTORY') return false;
-      if (selectedDiscipline === 'HADITH' && item.discipline !== 'HADITH') return false;
-      if (selectedDiscipline === 'TAFSIR' && item.discipline !== 'TAFSIR') return false;
-      if (selectedDiscipline === 'AQEEDAH' && item.discipline !== 'AQEEDAH') return false;
+  const matchesDiscipline = (item: CanonicalEditionRecord): boolean => {
+    if (search.trim()) return true; // cross-cutting search ignores shelf filter
+    const shelves = [item.discipline, ...(item.also_on_shelves || [])];
+    switch (selectedDiscipline) {
+      case 'SISTERS': return item.work_id.startsWith('CANON-NIS-');
+      case 'DUA': return item.work_id.includes('DUA') || item.work_id.includes('DEV');
+      case 'HANAFI': return shelves.includes('HANAFI_FIQH');
+      case 'MALIKI': return shelves.includes('MALIKI_FIQH');
+      case 'SHAFII': return shelves.includes('SHAFII_FIQH');
+      case 'HANBALI': return shelves.includes('HANBALI_FIQH');
+      case 'SIRAH': return shelves.includes('SIRAH') || shelves.includes('SHAMAIL');
+      case 'TAZKIYAH': return shelves.includes('TAZKIYAH') || shelves.includes('SPIRITUAL_HERITAGE');
+      case 'USUL': return shelves.includes('USUL_AL_FIQH');
+      case 'MUSTALAH': return shelves.includes('MUSTALAH_AL_HADITH');
+      case 'HISTORY': return shelves.includes('ISLAMIC_HISTORY');
+      case 'HADITH': return shelves.includes('HADITH');
+      case 'TAFSIR': return shelves.includes('TAFSIR');
+      case 'AQEEDAH': return shelves.includes('AQEEDAH');
+      default: return true;
     }
+  };
 
-    return true;
-  });
-
+  const filteredWorks = (() => {
+    const scored = ALL_CANONICAL_WORKS
+      .filter(matchesDiscipline)
+      .map((item) => ({ item, score: search.trim() ? scoreWork(item) : 0 }))
+      .filter(({ score }) => !search.trim() || score >= 0)
+      .sort((a, b) => b.score - a.score);
+    const seenIds = new Set<string>();
+    const seenTitles = new Set<string>();
+    const out: CanonicalEditionRecord[] = [];
+    for (const { item } of scored) {
+      const titleKey = normalizeSearchText(item.title_transliterated) + '|' + normalizeSearchText(item.author_name);
+      if (seenIds.has(item.work_id) || seenTitles.has(titleKey)) continue;
+      seenIds.add(item.work_id);
+      seenTitles.add(titleKey);
+      out.push(item);
+    }
+    return out;
+  })();
   const isQuran = selectedWork?.discipline === 'QURAN' || selectedWork?.work_id === 'CANON-QUR-001';
 
   const bookChaptersData: ClassicalBookWithChapters | null = selectedWork && !isQuran
@@ -454,10 +485,10 @@ export default function LibraryPage() {
               </div>
               <p style={{ fontSize: 14, color: '#475569', maxWidth: 740, lineHeight: 1.6, margin: 0 }}>
                 {t(
-                  `Explore ${ALL_CANONICAL_WORKS.length} classical works across the sacred disciplines, each listed with its author and source. Selected chapters, scholarly biographies, and links to digital editions where available.`,
-                  `شرعی و دینی علوم پر ${ALL_CANONICAL_WORKS.length} معتبر کلاسیکی کتب کا جائزہ لیں۔ منتخب اسباق، تفصیلی علمی سوانح اور اصل عربی و اردو نسخہ جات تک براہِ راست رسائی حاصل کریں۔`,
+                  `Catalogue of ${ALL_CANONICAL_WORKS.length} entries across the sacred disciplines, each listed with its author and source. This is not ${ALL_CANONICAL_WORKS.length} complete books in-app: the Quran is Mukammal Matn, most entries are Muntakhab Asbaaq (selected lessons/summaries), and the rest are Sirf Taaruf (introduction only) — each book shows its state. External links are not AMAL-verified editions.`,
+                  `شرعی علوم پر ${ALL_CANONICAL_WORKS.length} کیٹلاگ اندراجات، ہر ایک مصنف و ماخذ کے ساتھ۔ یہ ${ALL_CANONICAL_WORKS.length} مکمل کتب ایپ میں نہیں ہیں: قرآن مکمل متن ہے، بیشتر منتخب اسباق/خلاصہ ہیں اور باقی صرف تعارف — ہر کتاب پر اس کی حیثیت درج ہے۔ بیرونی لنک AMAL سے تصدیق شدہ نسخے نہیں ہیں۔`,
                   `استكشف ${ALL_CANONICAL_WORKS.length} مؤلفات معتمدة عبر العلوم الشرعية. تشمل فصولاً دراسية منتقاة، وتراجم علمية شاملة، ووصولاً مباشراً إلى المخطوطات الكاملة.`,
-                  `Sharai uloom par ${ALL_CANONICAL_WORKS.length} motabar kutub ka jaiza lein. Muntakhab asbaq, tafseeli ilmi sawaneh aur asal nuskho tak direct rasai hasil karein.`
+                  `Sharai uloom par ${ALL_CANONICAL_WORKS.length} catalogue entries, har ek musannif o makhaz ke sath. Yeh ${ALL_CANONICAL_WORKS.length} mukammal kitabein app mein nahi hain: Quran Mukammal Matn hai, aksar Muntakhab Asbaaq/khulasa hain aur baqi Sirf Taaruf — har kitab par uski haisiyat darj hai. External links AMAL-verified editions nahi hain.`
                 )}
               </p>
             </div>
@@ -548,10 +579,10 @@ export default function LibraryPage() {
             <div>
               <div style={{ fontSize: 14, fontWeight: 800, color: '#9D174D' }}>
                 {t(
-                  `The Sisters Sanctuary: ${WOMEN_CLASSICAL_CANON.length} Classical Books on Women & Sahabiyyat`,
-                  `گوشۂ خواتین: خواتین و صحابیات پر ${WOMEN_CLASSICAL_CANON.length} معتبر کتب`,
+                  `The Sisters Sanctuary: ${WOMEN_CLASSICAL_CANON.length} women's books (muntakhab asbaaq / khulasa — not complete texts)`,
+                  `گوشۂ خواتین: ${WOMEN_CLASSICAL_CANON.length} کتب (منتخب اسباق/خلاصہ — مکمل متن نہیں)`,
                   `جناح الأخوات: ${WOMEN_CLASSICAL_CANON.length} كتاباً في فقه المرأة والصحابيات`,
-                  `Gosha-e-Khawateen: ${WOMEN_CLASSICAL_CANON.length} Classical Books on Women & Sahabiyyat`
+                  `Gosha-e-Khawateen: ${WOMEN_CLASSICAL_CANON.length} kitabein (muntakhab asbaaq / khulasa — mukammal matn nahi)`
                 )}
               </div>
               <div style={{ fontSize: 12, color: '#4B5563' }}>
@@ -657,7 +688,7 @@ export default function LibraryPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={`Search ${ALL_CANONICAL_WORKS.length} Classical Masterworks by title (Arabic/English), author, publisher, or muhaqqiq...`}
+                placeholder={`Search ${ALL_CANONICAL_WORKS.length} catalogue entries by title (Arabic/English), author, publisher, or muhaqqiq...`}
                 style={{
                   width: '100%',
                   padding: '12px 16px',
@@ -776,10 +807,10 @@ export default function LibraryPage() {
 
         <p style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.6, margin: '0 0 16px' }}>
           {t(
-            'Categories overlap: one book can appear on more than one shelf, so shelf counts add up to more than the total. For example, Al-Bidayah wan-Nihayah is listed under both Sirah and History, and the Women\'s shelf shows 22 entries — 21 women\'s books plus one Sahabiyyat compilation from the main catalogue.',
+            'Categories overlap: one entry can appear on more than one shelf, so shelf counts add up to more than the catalogue total. For example, Al-Bidayah wan-Nihayah is one entry on both the Sirah and History shelves, and the 21 women\'s books also appear on their discipline shelves. Duplicate entries for the same book were merged (2026-12-29).',
             'زمرے ایک دوسرے سے ملتے ہیں: ایک کتاب ایک سے زیادہ شیلف پر آ سکتی ہے، اس لیے شیلفوں کا مجموعہ کل تعداد سے زیادہ ہوتا ہے۔ مثلاً البدایہ والنہایہ سیرت اور تاریخ دونوں میں درج ہے، اور خواتین کے شیلف پر ۲۲ اندراجات ہیں — ۲۱ خواتین کی کتب اور مرکزی فہرست سے صحابیات کی ایک کتاب۔',
             'تتداخل التصنيفات: قد يظهر الكتاب الواحد على أكثر من رف، لذا يتجاوز مجموع الرفوف العدد الكلي. فالبداية والنهاية مدرجة في السيرة والتاريخ معاً، ورف النساء يعرض ٢٢ مدخلاً — ٢١ كتاباً للنساء وكتاباً عن الصحابيات من الفهرس الرئيسي.',
-            'Categories overlap ho sakti hain: ek kitab ek se zyada shelf par aa sakti hai, is liye shelf counts ka majmua kul tadaad se zyada hota hai. Maslan Al-Bidayah wan-Nihayah Sirah aur Tareekh dono mein darj hai, aur khawateen shelf par 22 entries hain — 21 khawateen ki kitabein aur markazi fehrist se Sahabiyyat ki ek kitab.'
+            'Categories overlap ho sakti hain: ek entry ek se zyada shelf par aa sakti hai, is liye shelf counts ka majmua catalogue total se zyada hota hai. Maslan Al-Bidayah wan-Nihayah ek hi entry hai jo Sirah aur Tareekh dono shelves par hai, aur 21 khawateen ki kitabein apni discipline shelves par bhi aati hain. Ek hi kitab ki duplicate entries merge kar di gayi hain (2026-12-29).'
           )}
         </p>
 

@@ -1,12 +1,16 @@
 /**
- * AMAL OS — QURAN ROMAN URDU TRANSLITERATION & KANZ-UL-IMAN TARJUMA
- * 
- * Provides:
- * 1. Roman Arabic Transliteration (Pronunciation / Tajweed guide)
- * 2. Roman Urdu Kanz-ul-Iman Translation (Word-for-word orthodox rendering)
- * 
- * Sourced strictly from Kanz-ul-Iman (Ala Hazrat Imam Ahmad Raza Khan Barelvi)
- * rendered accurately in Roman script.
+ * AMAL OS — QURAN ROMAN TRANSLITERATION & ROMAN URDU TARJUMA
+ *
+ * Provides two different things, which the UI must never confuse:
+ * 1. Roman transliteration of the Arabic (pronunciation / talaffuz
+ *    guide). This is NOT a translation (tarjuma nahi hai). For ayahs
+ *    outside the curated set below it is generated letter-by-letter
+ *    from the Arabic text.
+ * 2. Roman Urdu tarjuma (Kanz-ul-Iman rendered in Roman script),
+ *    curated for only 84 of the 6,236 ayahs (see
+ *    ROMAN_URDU_TARJUMA_AYAH_COUNT). For every other ayah there is
+ *    no Roman Urdu tarjuma in the app yet, and the UI says so
+ *    honestly instead of presenting transliteration as tarjuma.
  */
 
 export interface RomanAyahData {
@@ -631,7 +635,26 @@ export function convertUrduToRomanUrdu(urduText: string): string {
 }
 
 /**
- * Get verified Roman Transliteration for an Ayah
+ * Number of ayahs with a curated Roman Urdu tarjuma (84 of 6,236).
+ * Transliteration (talaffuz) is separate and is not tarjuma.
+ */
+export const ROMAN_URDU_TARJUMA_AYAH_COUNT =
+  Object.keys(VERIFIED_ROMAN_QURAN).length;
+
+export const QURAN_TOTAL_AYAHS = 6236;
+
+/** True only when a curated Roman Urdu tarjuma exists for this ayah. */
+export function hasRomanUrduTarjuma(
+  surahNumber: number,
+  ayahNumber: number
+): boolean {
+  return Boolean(
+    VERIFIED_ROMAN_QURAN[`${surahNumber}:${ayahNumber}`]?.tarjumaRomanUrdu
+  );
+}
+
+/**
+ * Get Roman transliteration (pronunciation only, not tarjuma) for an Ayah
  */
 export function getAyahRomanTransliteration(
   surahNumber: number,
@@ -652,7 +675,10 @@ export function getAyahRomanTransliteration(
 }
 
 /**
- * Get verified Roman Urdu Tarjuma (Kanz-ul-Iman) for an Ayah
+ * Get curated Roman Urdu Tarjuma (Kanz-ul-Iman in Roman script) for
+ * an Ayah. Returns '' when no curated tarjuma exists for the ayah
+ * (only 84 of 6,236 ayahs have one); transliteration is never
+ * returned here as a substitute for tarjuma.
  */
 export function getAyahRomanUrduTarjuma(
   surahNumber: number,

@@ -16,7 +16,20 @@ import { useLanguage } from '../context/LanguageContext';
 import { AskCrisisBanner } from '../components/ask/AskCrisisBanner';
 import { AskScholarEscalationBanner } from '../components/ask/AskScholarEscalationBanner';
 import { AskWisdomMatchesSection } from '../components/ask/AskWisdomMatchesSection';
-import { AskEvidenceResultsSection, isDisplayableEvidence } from '../components/ask/AskEvidenceResultsSection';
+import {
+  AskEvidenceResultsSection,
+  AskCatalogueIntroSection,
+  isDisplayableEvidence,
+} from '../components/ask/AskEvidenceResultsSection';
+import type { CatalogueIntroItem } from '../components/ask/AskEvidenceResultsSection';
+import {
+  englishExpansionQuery,
+  expandQueryTokens,
+  expandTokenVariants,
+  isAskStopWord,
+  isToolOrAppResult,
+  variantsMatchText,
+} from '../lib/ask-search';
 import { AskClassicalMutunMatchesSection } from '../components/ask/AskClassicalMutunMatchesSection';
 import { findClassicalAuthorities, normalizeQuery, ClassicalAuthorityMatch } from '../lib/classical-rag-engine';
 import { SacredAiDisclaimer } from '../components/common/SacredAiDisclaimer';
@@ -29,6 +42,7 @@ export default function AskAmalPage() {
   const [safetyResult, setSafetyResult] = useState<SafetyClassification | null>(null);
   const [matchedWisdomCards, setMatchedWisdomCards] = useState<QuranAyahWisdomCard[]>([]);
   const [classicalMatches, setClassicalMatches] = useState<ClassicalAuthorityMatch[]>([]);
+  const [catalogueIntro, setCatalogueIntro] = useState<CatalogueIntroItem[]>([]);
   const [modalCard, setModalCard] = useState<QuranAyahWisdomCard | null>(null);
   const [activeAudioKey, setActiveAudioKey] = useState<string | null>(null);
   const askAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -69,6 +83,7 @@ export default function AskAmalPage() {
       setResults(null);
       setMatchedWisdomCards([]);
       setClassicalMatches([]);
+      setCatalogueIntro([]);
       return;
     }
 
@@ -77,6 +92,7 @@ export default function AskAmalPage() {
       setResults(null);
       setMatchedWisdomCards([]);
       setClassicalMatches([]);
+      setCatalogueIntro([]);
       return;
     }
 
@@ -88,12 +104,14 @@ export default function AskAmalPage() {
     const normQuery = normalizeQuery(cleanQuery);
     const tokens = normQuery
       .split(' ')
-      .filter((t) => t.length > 2)
+      .filter((t) => t.length > 2 && !isAskStopWord(t))
       .map((t) => t.trim());
+    // Roman Urdu keyword layer (sabr -> patience / صبر, etc.)
+    const expandedTokens = expandQueryTokens(tokens);
 
     // Semantic Theme Expansion Dictionary
     const themeSynonyms: Record<string, string[]> = {
-      TAWAKKUL: ['sabr', 'patience', 'shukr', 'gratitude', 'trust', 'tawakkul', 'grief', 'sad', 'hardship', 'mushkil', 'pareshani', 'asani', 'ease', 'depression', 'stress', 'dua', 'help', 'madad'],
+      TAWAKKUL: ['sabr', 'patience', 'istiqamah', 'istiqamat', 'steadfastness', 'steadfast', 'shukr', 'gratitude', 'trust', 'tawakkul', 'grief', 'sad', 'hardship', 'mushkil', 'pareshani', 'asani', 'ease', 'depression', 'stress', 'dua', 'help', 'madad'],
       SALAH: ['salah', 'namaz', 'prayer', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'qiyam', 'sajda', 'khushu', 'tahajjud', 'witr', 'rakat', 'azaan', 'adhan', 'masjid', 'wudu', 'taharah', 'paaki', 'ghusl'],
       IKHLAS: ['ikhlas', 'sincerity', 'pure', 'intention', 'niyyah', 'riya', 'shirk', 'tawbah', 'astaghfirullah', 'forgiveness', 'maghfirat', 'istighfar', 'tawheed', 'gunah', 'mafi'],
       AKHLAQ: ['akhlaq', 'manner', 'adab', 'character', 'kind', 'anger', 'ghussa', 'gheebat', 'backbiting', 'jhoot', 'lie', 'parents', 'walidain', 'maa', 'baap', 'brother', 'silat', 'rehm'],
@@ -116,17 +134,21 @@ export default function AskAmalPage() {
       if (normTafsir.includes(normQuery)) score += 60;
       if (normSurahEn.includes(normQuery) || normSurahUr.includes(normQuery)) score += 80;
 
-      // 2. Token level matching
-      for (const tok of tokens) {
-        if (normUr.includes(tok)) score += 25;
-        if (normEn.includes(tok)) score += 20;
-        if (normAr.includes(tok)) score += 35;
-        if (normTafsir.includes(tok)) score += 15;
-        if (normSurahEn.includes(tok) || normSurahUr.includes(tok)) score += 30;
+      // 2. Token level matching (through Roman Urdu expansions, so
+      // "sabr" matches English "patience" / Urdu صبر in the card text)
+      for (const { token: tok, variants } of expandedTokens) {
+        if (variantsMatchText(variants, normUr)) score += 25;
+        if (variantsMatchText(variants, normEn)) score += 20;
+        if (variantsMatchText(variants, normAr)) score += 35;
+        if (variantsMatchText(variants, normTafsir)) score += 15;
+        if (variantsMatchText(variants, normSurahEn) || variantsMatchText(variants, normSurahUr)) score += 30;
 
         // Theme synonym boost
         for (const [themeKey, syns] of Object.entries(themeSynonyms)) {
-          if (cardTheme === themeKey && syns.some((s) => s.includes(tok) || tok.includes(s))) {
+          if (
+            cardTheme === themeKey &&
+            syns.some((syn) => syn.includes(tok) || tok.includes(syn) || variants.includes(syn))
+          ) {
             score += 30;
           }
         }
@@ -145,26 +167,62 @@ export default function AskAmalPage() {
 
     setLoading(true);
     const res = await AmalApiClient.searchEvidence(cleanQuery);
-    setLoading(false);
-
-    const apiResults = res.success && res.data
+    let apiResults = res.success && res.data
       ? (Array.isArray(res.data) ? res.data : [res.data]).filter(isDisplayableEvidence)
       : [];
-    if (apiResults.length > 0) {
-      setResults(apiResults);
-    } else {
-      // Local fallback index. Empty or source-less entries are filtered out
-      // here too, so they can never be shown as evidence.
-      const localResults = UniversalSearchEngine.search(cleanQuery, 5)
-        .map((m) => ({
-          sourceType: m.category,
-          reference: m.titleEn,
-          arabicText: m.titleUr,
-          translatedText: m.snippetEn,
-        }))
-        .filter(isDisplayableEvidence);
-      setResults(localResults);
+
+    // Seed evidence passages are English/Arabic: if the Roman Urdu query
+    // found nothing, retry once with its English expansion
+    // (e.g. "Sabr aur Istiqamah" -> "patience steadfastness").
+    if (apiResults.length === 0) {
+      const expandedQuery = englishExpansionQuery(tokens);
+      if (expandedQuery && expandedQuery !== cleanQuery.toLowerCase()) {
+        const retry = await AmalApiClient.searchEvidence(expandedQuery);
+        if (retry.success && retry.data) {
+          apiResults = (Array.isArray(retry.data) ? retry.data : [retry.data]).filter(
+            isDisplayableEvidence
+          );
+        }
+      }
     }
+    setLoading(false);
+    // Evidence = quote-level API results only. Catalogue snippets are
+    // never mapped into evidence fields (title-as-reference,
+    // Urdu-title-as-Arabic, snippet-as-quote was the old fallback bug).
+    setResults(apiResults);
+
+    // Local catalogue index -> "Kitab taaruf" introductions, shown in a
+    // separate labelled section. App tool/calculator results (Tasbih
+    // counter, Zakat calculator, ...) are excluded entirely: a tool is
+    // never a hawala. Roman Urdu tokens search through their expansions
+    // because the catalogue index matches whole phrases only.
+    const catalogueQueries = Array.from(
+      new Set([
+        cleanQuery,
+        ...tokens.flatMap((tok) => expandTokenVariants(tok)),
+      ])
+    ).filter((q) => q.length > 2);
+    const seenCatalogueIds = new Set<string>();
+    const introItems: CatalogueIntroItem[] = [];
+    for (const catalogueQuery of catalogueQueries) {
+      for (const item of UniversalSearchEngine.search(catalogueQuery, 5)) {
+        if (isToolOrAppResult(item)) continue;
+        if (seenCatalogueIds.has(item.id)) continue;
+        seenCatalogueIds.add(item.id);
+        introItems.push({
+          id: item.id,
+          titleEn: item.titleEn,
+          titleUr: item.titleUr,
+          snippetEn: item.snippetEn,
+          snippetUr: item.snippetUr,
+          href: item.href,
+          category: item.category,
+        });
+        if (introItems.length >= 5) break;
+      }
+      if (introItems.length >= 5) break;
+    }
+    setCatalogueIntro(introItems);
   };
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -450,8 +508,20 @@ export default function AskAmalPage() {
           t={t}
         />
 
-        {/* REFERENCE RESULTS (empty/source-less entries filtered in the section) */}
-        <AskEvidenceResultsSection results={results} />
+        {/* REFERENCE RESULTS (quote-level evidence only; empty/source-less
+            entries filtered in the section) */}
+        <AskEvidenceResultsSection
+          results={results}
+          hasOtherResults={
+            classicalMatches.length > 0 ||
+            matchedWisdomCards.length > 0 ||
+            catalogueIntro.length > 0
+          }
+        />
+
+        {/* KITAB TAARUF: catalogue introductions, clearly separate from
+            evidence — not quotations, not hawala-jaat */}
+        <AskCatalogueIntroSection items={catalogueIntro} />
 
         {/* Ayah Wisdom Modal for deep reading on Ask page */}
         {modalCard && (

@@ -19,24 +19,16 @@ import CANON_FIQ_HAN_001 from './CANON-FIQ-HAN-001.json';
 import CANON_FIQ_HAN_002 from './CANON-FIQ-HAN-002.json';
 import CANON_FIQ_HAN_003 from './CANON-FIQ-HAN-003.json';
 import CANON_FIQ_HAN_006 from './CANON-FIQ-HAN-006.json';
-import CANON_FIQ_HNB_001 from './CANON-FIQ-HNB-001.json';
 import CANON_FIQ_HNB_002 from './CANON-FIQ-HNB-002.json';
 import CANON_FIQ_HNB_004 from './CANON-FIQ-HNB-004.json';
-import CANON_FIQ_HNB_005 from './CANON-FIQ-HNB-005.json';
 import CANON_FIQ_HNB_006 from './CANON-FIQ-HNB-006.json';
 import CANON_FIQ_HNF_001 from './CANON-FIQ-HNF-001.json';
 import CANON_FIQ_HNF_002 from './CANON-FIQ-HNF-002.json';
-import CANON_FIQ_HNF_003 from './CANON-FIQ-HNF-003.json';
 import CANON_FIQ_HNF_004 from './CANON-FIQ-HNF-004.json';
 import CANON_FIQ_HNF_005 from './CANON-FIQ-HNF-005.json';
-import CANON_FIQ_HNF_006 from './CANON-FIQ-HNF-006.json';
-import CANON_FIQ_HNF_007 from './CANON-FIQ-HNF-007.json';
 import CANON_FIQ_HNF_008 from './CANON-FIQ-HNF-008.json';
-import CANON_FIQ_MAL_001 from './CANON-FIQ-MAL-001.json';
-import CANON_FIQ_MAL_002 from './CANON-FIQ-MAL-002.json';
 import CANON_FIQ_MAL_003 from './CANON-FIQ-MAL-003.json';
 import CANON_FIQ_MAL_006 from './CANON-FIQ-MAL-006.json';
-import CANON_FIQ_MAL_007 from './CANON-FIQ-MAL-007.json';
 import CANON_FIQ_SHA_002 from './CANON-FIQ-SHA-002.json';
 import CANON_FIQ_SHAF_001 from './CANON-FIQ-SHAF-001.json';
 import CANON_FIQ_SHAF_002 from './CANON-FIQ-SHAF-002.json';
@@ -58,29 +50,22 @@ import CANON_MST_004 from './CANON-MST-004.json';
 import CANON_QUR_001 from './CANON-QUR-001.json';
 import CANON_QWD_001 from './CANON-QWD-001.json';
 import CANON_QWD_002 from './CANON-QWD-002.json';
-import CANON_SAHABIYYAT_001 from './CANON-SAHABIYYAT-001.json';
 import CANON_SHM_001 from './CANON-SHM-001.json';
 import CANON_SHR_005 from './CANON-SHR-005.json';
 import CANON_SHR_006 from './CANON-SHR-006.json';
-import CANON_SIR_001 from './CANON-SIR-001.json';
 import CANON_SIR_003 from './CANON-SIR-003.json';
-import CANON_SIR_004 from './CANON-SIR-004.json';
-import CANON_SIR_005 from './CANON-SIR-005.json';
 import CANON_SIR_007 from './CANON-SIR-007.json';
 import CANON_SIR_008 from './CANON-SIR-008.json';
 import CANON_SIR_009 from './CANON-SIR-009.json';
 import CANON_SIR_MADARIJ from './CANON-SIR-MADARIJ.json';
 import CANON_SIRAH_350_QA from './CANON-SIRAH-350-QA.json';
 import CANON_SIRAH_HAMARE_HUZOOR from './CANON-SIRAH-HAMARE-HUZOOR.json';
-import CANON_SIRAH_MADARIJ from './CANON-SIRAH-MADARIJ.json';
 import CANON_SIRAH_MUSTAFA_ENG from './CANON-SIRAH-MUSTAFA-ENG.json';
 import CANON_TAF_002 from './CANON-TAF-002.json';
 import CANON_TAF_005 from './CANON-TAF-005.json';
 import CANON_TAF_010 from './CANON-TAF-010.json';
 import CANON_TAF_011 from './CANON-TAF-011.json';
 import CANON_TAZ_001 from './CANON-TAZ-001.json';
-import CANON_TAZ_002 from './CANON-TAZ-002.json';
-import CANON_TAZ_003 from './CANON-TAZ-003.json';
 import CANON_TAZ_004 from './CANON-TAZ-004.json';
 import CANON_TAZ_005 from './CANON-TAZ-005.json';
 import CANON_TAZ_007 from './CANON-TAZ-007.json';
@@ -137,24 +122,16 @@ export const CLASSICAL_BOOKS_CHAPTERS: Record<string, ClassicalBookWithChapters>
   'CANON-FIQ-HAN-002': CANON_FIQ_HAN_002 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HAN-003': CANON_FIQ_HAN_003 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HAN-006': CANON_FIQ_HAN_006 as unknown as ClassicalBookWithChapters,
-  'CANON-FIQ-HNB-001': CANON_FIQ_HNB_001 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HNB-002': CANON_FIQ_HNB_002 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HNB-004': CANON_FIQ_HNB_004 as unknown as ClassicalBookWithChapters,
-  'CANON-FIQ-HNB-005': CANON_FIQ_HNB_005 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HNB-006': CANON_FIQ_HNB_006 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HNF-001': CANON_FIQ_HNF_001 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HNF-002': CANON_FIQ_HNF_002 as unknown as ClassicalBookWithChapters,
-  'CANON-FIQ-HNF-003': CANON_FIQ_HNF_003 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HNF-004': CANON_FIQ_HNF_004 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HNF-005': CANON_FIQ_HNF_005 as unknown as ClassicalBookWithChapters,
-  'CANON-FIQ-HNF-006': CANON_FIQ_HNF_006 as unknown as ClassicalBookWithChapters,
-  'CANON-FIQ-HNF-007': CANON_FIQ_HNF_007 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-HNF-008': CANON_FIQ_HNF_008 as unknown as ClassicalBookWithChapters,
-  'CANON-FIQ-MAL-001': CANON_FIQ_MAL_001 as unknown as ClassicalBookWithChapters,
-  'CANON-FIQ-MAL-002': CANON_FIQ_MAL_002 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-MAL-003': CANON_FIQ_MAL_003 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-MAL-006': CANON_FIQ_MAL_006 as unknown as ClassicalBookWithChapters,
-  'CANON-FIQ-MAL-007': CANON_FIQ_MAL_007 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-SHA-002': CANON_FIQ_SHA_002 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-SHAF-001': CANON_FIQ_SHAF_001 as unknown as ClassicalBookWithChapters,
   'CANON-FIQ-SHAF-002': CANON_FIQ_SHAF_002 as unknown as ClassicalBookWithChapters,
@@ -176,29 +153,22 @@ export const CLASSICAL_BOOKS_CHAPTERS: Record<string, ClassicalBookWithChapters>
   'CANON-QUR-001': CANON_QUR_001 as unknown as ClassicalBookWithChapters,
   'CANON-QWD-001': CANON_QWD_001 as unknown as ClassicalBookWithChapters,
   'CANON-QWD-002': CANON_QWD_002 as unknown as ClassicalBookWithChapters,
-  'CANON-SAHABIYYAT-001': CANON_SAHABIYYAT_001 as unknown as ClassicalBookWithChapters,
   'CANON-SHM-001': CANON_SHM_001 as unknown as ClassicalBookWithChapters,
   'CANON-SHR-005': CANON_SHR_005 as unknown as ClassicalBookWithChapters,
   'CANON-SHR-006': CANON_SHR_006 as unknown as ClassicalBookWithChapters,
-  'CANON-SIR-001': CANON_SIR_001 as unknown as ClassicalBookWithChapters,
   'CANON-SIR-003': CANON_SIR_003 as unknown as ClassicalBookWithChapters,
-  'CANON-SIR-004': CANON_SIR_004 as unknown as ClassicalBookWithChapters,
-  'CANON-SIR-005': CANON_SIR_005 as unknown as ClassicalBookWithChapters,
   'CANON-SIR-007': CANON_SIR_007 as unknown as ClassicalBookWithChapters,
   'CANON-SIR-008': CANON_SIR_008 as unknown as ClassicalBookWithChapters,
   'CANON-SIR-009': CANON_SIR_009 as unknown as ClassicalBookWithChapters,
   'CANON-SIR-MADARIJ': CANON_SIR_MADARIJ as unknown as ClassicalBookWithChapters,
   'CANON-SIRAH-350-QA': CANON_SIRAH_350_QA as unknown as ClassicalBookWithChapters,
   'CANON-SIRAH-HAMARE-HUZOOR': CANON_SIRAH_HAMARE_HUZOOR as unknown as ClassicalBookWithChapters,
-  'CANON-SIRAH-MADARIJ': CANON_SIRAH_MADARIJ as unknown as ClassicalBookWithChapters,
   'CANON-SIRAH-MUSTAFA-ENG': CANON_SIRAH_MUSTAFA_ENG as unknown as ClassicalBookWithChapters,
   'CANON-TAF-002': CANON_TAF_002 as unknown as ClassicalBookWithChapters,
   'CANON-TAF-005': CANON_TAF_005 as unknown as ClassicalBookWithChapters,
   'CANON-TAF-010': CANON_TAF_010 as unknown as ClassicalBookWithChapters,
   'CANON-TAF-011': CANON_TAF_011 as unknown as ClassicalBookWithChapters,
   'CANON-TAZ-001': CANON_TAZ_001 as unknown as ClassicalBookWithChapters,
-  'CANON-TAZ-002': CANON_TAZ_002 as unknown as ClassicalBookWithChapters,
-  'CANON-TAZ-003': CANON_TAZ_003 as unknown as ClassicalBookWithChapters,
   'CANON-TAZ-004': CANON_TAZ_004 as unknown as ClassicalBookWithChapters,
   'CANON-TAZ-005': CANON_TAZ_005 as unknown as ClassicalBookWithChapters,
   'CANON-TAZ-007': CANON_TAZ_007 as unknown as ClassicalBookWithChapters,
@@ -236,14 +206,11 @@ export const CLASSICAL_BOOKS_CHAPTERS: Record<string, ClassicalBookWithChapters>
   'CANON-NIS-21': CANON_NIS_21 as unknown as ClassicalBookWithChapters,
 };
 
-// Catalog Cross-Mapping Aliases
-CLASSICAL_BOOKS_CHAPTERS['CANON-FIQ-HNF-007'] = CLASSICAL_BOOKS_CHAPTERS['CANON-FIQ-HAN-003']!;
-CLASSICAL_BOOKS_CHAPTERS['CANON-FIQ-HNF-003'] = CLASSICAL_BOOKS_CHAPTERS['CANON-FIQ-HNF-004']!;
-CLASSICAL_BOOKS_CHAPTERS['CANON-SIR-008'] = CLASSICAL_BOOKS_CHAPTERS['CANON-SIR-004']!;
-CLASSICAL_BOOKS_CHAPTERS['CANON-SIR-009'] = CLASSICAL_BOOKS_CHAPTERS['CANON-SIR-005']!;
-CLASSICAL_BOOKS_CHAPTERS['CANON-TAZ-012'] = CLASSICAL_BOOKS_CHAPTERS['CANON-TAZ-002']!;
-CLASSICAL_BOOKS_CHAPTERS['CANON-TAZ-016'] = CLASSICAL_BOOKS_CHAPTERS['CANON-TAZ-003']!;
-CLASSICAL_BOOKS_CHAPTERS['CANON-FIQ-MAL-007'] = CLASSICAL_BOOKS_CHAPTERS['CANON-FIQ-MAL-002']!;
-CLASSICAL_BOOKS_CHAPTERS['CANON-HAD-013'] = CLASSICAL_BOOKS_CHAPTERS['CANON-HAD-006']!;
-CLASSICAL_BOOKS_CHAPTERS['CANON-SIRAH-MADARIJ'] = CLASSICAL_BOOKS_CHAPTERS['CANON-SIR-MADARIJ']!;
-CLASSICAL_BOOKS_CHAPTERS['CANON-FIQ-HNB-005'] = CLASSICAL_BOOKS_CHAPTERS['CANON-FIQ-HNB-002']!;
+// NOTE (2026-12-29 trust fix): no cross-book aliasing. Entries whose only
+// chapter file contained a DIFFERENT book's text (Nur al-Idah/Maraqi,
+// Al-Mughni/Umdat al-Fiqh, Al-Mudawwanah/Matn Ibn Ashir, Rawd al-Unuf/
+// Sirat-e-Mustafa, Dala'il al-Nubuwwah/Raheeq, Al-Ghuniyah/Bidayat al-Hidayah,
+// Qushayriyyah/Ayyuhal Walad, Sirat Ibn Hisham/Shama'il, Risalah
+// al-Qayrawaniyyah/Muwatta) are intentionally NOT mapped here, so they show
+// the honest "Sirf Taaruf" state instead of another book's text. The genuine
+// owners keep their own files. Merged duplicate entries are likewise unmapped.

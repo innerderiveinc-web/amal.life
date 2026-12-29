@@ -1,7 +1,7 @@
 import React from 'react';
 import { CanonicalEditionRecord } from '@amal/evidence';
 import { AmalTheme } from '@amal/ui';
-import { getBookChapters, getVerifiedSourceUrl, getLocalPdfForWork } from '../../lib/classical-chapters-data';
+import { getBookChapters, getExternalSourceUrl, getLocalPdfForWork, getBookContentState, BOOK_CONTENT_STATE_LABEL } from '../../lib/classical-chapters-data';
 import { IslamicStarRosette } from '../ui/IslamicArabesqueFrame';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -22,7 +22,8 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
   const isQuran = work.discipline === 'QURAN' || work.work_id === 'CANON-QUR-001';
   const hasInAppChapters = !isQuran && !!getBookChapters(work.work_id);
   const localPdf = getLocalPdfForWork(work.work_id);
-  const source = getVerifiedSourceUrl(work.work_id, work.discipline);
+  const source = getExternalSourceUrl(work.work_id, work.discipline);
+  const contentState = getBookContentState(work.work_id);
 
   const getDisciplineColor = (disc: string) => {
     switch (disc) {
@@ -91,19 +92,21 @@ export const LibraryBookCard: React.FC<LibraryBookCardProps> = ({
               {work.discipline.replace(/_/g, ' ')}
             </span>
 
-            {isQuran ? (
-              <span style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 6, backgroundColor: '#DCFCE7', color: '#166534' }}>
-                {t('114 SURAHS', '۱۱۴ سورتیں', '١١٤ سورة', '114 SURAHS')}
-              </span>
-            ) : hasInAppChapters ? (
-              <span style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 6, backgroundColor: '#FEF3C7', color: '#92400E' }}>
-                {t('IN-APP READER', 'اندرونی ریڈر', 'قراءة داخلية', 'IN-APP READER')}
-              </span>
-            ) : localPdf ? (
+            {/* Honest content-state badge (2026-12-29): what is actually in-app */}
+            <span
+              style={{
+                fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 6,
+                backgroundColor: contentState === 'MUKAMMAL_MATN' ? '#DCFCE7' : contentState === 'MUNTAKHAB_ASBAAQ' ? '#FEF3C7' : '#F1F5F9',
+                color: contentState === 'MUKAMMAL_MATN' ? '#166534' : contentState === 'MUNTAKHAB_ASBAAQ' ? '#92400E' : '#475569',
+              }}
+            >
+              {BOOK_CONTENT_STATE_LABEL[contentState]}{isQuran ? ' · 114 Surahs' : ''}
+            </span>
+            {localPdf && (
               <span style={{ fontSize: 10.5, fontWeight: 700, padding: '2px 7px', borderRadius: 6, backgroundColor: '#FDF2F8', color: '#9D174D' }}>
-                {t('BUNDLED PDF', 'اصل نسخہ PDF', 'نسخة PDF', 'BUNDLED PDF')}
+                {t('BUNDLED PDF', 'شامل PDF', 'نسخة PDF', 'BUNDLED PDF')}
               </span>
-            ) : null}
+            )}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>

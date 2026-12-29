@@ -24,7 +24,7 @@ export const ilmItems: NavigationItem[] = [
   { title: 'Quran Audio Hub (4 Master Qurra)', titleUrdu: 'تلاوت قرآن (۴ قراء)', titleArabic: 'تلاوات القرآن (٤ قراء)', titleRoman: 'Quran Audio (4 Mashhoor Qurra)', href: '/quran?tab=audio', icon: '♪' },
   { title: 'Word-by-Word Tajweed & Makharij', titleUrdu: 'تجوید و مخارج آڈیو', titleArabic: 'أحكام التجويد والمخارج', titleRoman: 'Tajweed & Makharij Audio', href: '/quran?tab=tajweed', icon: '♫' },
   { title: 'Ayah Wisdom & Sunnah Cards Studio', titleUrdu: 'قرآنی حکمت و تدبر کارڈز', titleArabic: 'بطاقات الحكمة والتدبر', titleRoman: 'Quranic Wisdom Cards', href: '/wisdom', icon: '✦' },
-  { title: `${LIBRARY_ENTRY_COUNT}-Book Canonical Library`, titleUrdu: 'کتب خانہ السواد الاعظم', titleArabic: 'المكتبة التراثية الجامعة', titleRoman: `Classical Library (${LIBRARY_ENTRY_COUNT} Kitabein)`, href: '/library', icon: '▦' },
+  { title: `Classical Library (${LIBRARY_ENTRY_COUNT} catalogue entries)`, titleUrdu: 'کتب خانہ السواد الاعظم', titleArabic: 'المكتبة التراثية الجامعة', titleRoman: `Classical Library (${LIBRARY_ENTRY_COUNT} catalogue entries — muntakhab asbaaq / sirf taaruf)`, href: '/library', icon: '▦' },
   { title: 'Living Sirah & Shama\'il Audiobooks', titleUrdu: 'سیرت النبی ﷺ و شمائل آڈیو بکس', titleArabic: 'السيرة العطرة والشمائل المحمدية', titleRoman: 'Sirat-un-Nabi ﷺ & Shamail Audiobooks', href: '/audio?tab=SIRAH', icon: '✿' },
   { title: 'Classical Dars & Knowledge Vault', titleUrdu: 'خطبات و درس کا خزانہ', titleArabic: 'خزانة الدروس والخطب', titleRoman: 'Dars & Bayan Vault', href: '/vault', icon: '⌂' },
 ];
@@ -32,7 +32,7 @@ export const ilmItems: NavigationItem[] = [
 // Pillar 3: Family & Sisters Sanctuary (خاندان و گوشۂ نسواں)
 export const familySistersItems: NavigationItem[] = [
   { title: 'The Sisters Sanctuary (Amal Nisa)', titleUrdu: 'گوشۂ خواتین و صحابیات', titleArabic: 'واحة المرأة المسلمة والصحابيات', titleRoman: 'Sisters Sanctuary (Khawateen & Sahabiyyat)', href: '/sisters', icon: '✿' },
-  { title: `${WOMEN_BOOK_COUNT} Classical Women's Books`, titleUrdu: `${WOMEN_BOOK_COUNT} کتبِ نسواں (جنتی زیور وغیرہ)`, titleArabic: `${WOMEN_BOOK_COUNT} كتاباً في فقه المرأة`, titleRoman: `Khawateen ki ${WOMEN_BOOK_COUNT} Kitabein (Jannati Zewar)`, href: '/sisters?tab=library', icon: '❦' },
+  { title: `${WOMEN_BOOK_COUNT} Women's Books (muntakhab asbaaq / khulasa)`, titleUrdu: `${WOMEN_BOOK_COUNT} کتبِ نسواں (جنتی زیور وغیرہ)`, titleArabic: `${WOMEN_BOOK_COUNT} كتاباً في فقه المرأة`, titleRoman: `Khawateen ki ${WOMEN_BOOK_COUNT} kitabein — muntakhab asbaaq/khulasa (Jannati Zewar)`, href: '/sisters?tab=library', icon: '❦' },
   { title: `${SAHABIYYAT_COUNT} Noble Sahabiyyat & Paragons`, titleUrdu: `${SAHABIYYAT_COUNT} جلیل القدر صحابیات و امہات المؤمنین`, titleArabic: `${SAHABIYYAT_COUNT} صحابية وقدوة من أمهات المؤمنين`, titleRoman: `${SAHABIYYAT_COUNT} Noble Sahabiyyat & Ummahat-ul-Momineen`, href: '/sisters?tab=sahabiyyat', icon: '✿' },
   { title: 'Taharah & Hanafi Fiqh Guide', titleUrdu: 'احکامِ طہارت و حیض', titleArabic: 'أحكام الطهارة والحيض والنفاس', titleRoman: 'Taharah & Khawateen ke Ahkaam', href: '/sisters?tab=fiqh', icon: '⚖' },
   { title: 'Motherhood & Family Duas', titleUrdu: 'ماؤں کی دعائیں و برکت', titleArabic: 'أدعية الأمهات والبركة الأسرية', titleRoman: 'Maaon aur Family ki Duayein', href: '/sisters?tab=duas', icon: '♡' },

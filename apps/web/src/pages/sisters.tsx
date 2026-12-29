@@ -87,24 +87,24 @@ export default function SistersSanctuaryPage() {
   const handleOpenSanad = (
     title: string,
     author: string,
-    hash: string,
+    _hash: string,
     citation: string,
     notesUrdu: string,
     notesEnglish: string,
     consensusUrdu: string
   ) => {
     const report: SanadVerificationReport = {
-      id: hash,
-      source: 'MISHKAT_AL_MASABIH',
+      id: 'source-note',
+      source: 'CATALOGUE_SOURCE_NOTE' as any,
       sourceNameArabic: title,
       sourceNameUrdu: title,
       sourceNameEnglish: title,
       citationReference: citation,
       primaryNarrator: author,
-      grading: 'SAHIH',
-      gradingUrdu: 'صحیح و مستند (اہل سنت و جماعت)',
-      gradingEnglish: 'Referenced (Ahl al-Sunnah sources named)',
-      isVerifiedAuthentic: true,
+      grading: 'MAQBOOL_MUTABAR' as any,
+      gradingUrdu: 'درجہ متعین نہیں — ماخذ درج ہے، اصل کتاب سے تصدیق کریں',
+      gradingEnglish: 'No grade assigned by AMAL — source named; verify in the original book',
+      isVerifiedAuthentic: false,
       verificationTimestamp: new Date().toISOString(),
       verificationAuditNotes: {
         ur: notesUrdu,
@@ -112,9 +112,9 @@ export default function SistersSanctuaryPage() {
       },
       scholarlyConsensus: {
         ur: consensusUrdu,
-        en: 'Rigorously audited against classical Sunni scholarship.',
+        en: 'Source attribution as catalogued; AMAL has not audited every narration or edition.',
       },
-      verificationHash: hash,
+      verificationHash: '',
     };
     setSelectedSanadReport(report);
     setIsSanadModalOpen(true);
@@ -266,7 +266,7 @@ export default function SistersSanctuaryPage() {
           )}
         </div>
 
-        {/* Global Sanad Certificate Verification Modal */}
+        {/* Source attribution note modal */}
         <SanadVerificationModal
           isOpen={isSanadModalOpen}
           report={selectedSanadReport}

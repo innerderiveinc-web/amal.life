@@ -824,6 +824,268 @@ export class SirahShamailKnowledgeEngine {
         related_amal_practices: ['Never abandoning the prayer under any circumstance', 'Living with constant remembrance of the Akhirah'],
         review_status: 'VERIFIED_PUBLISHED',
       },
+      {
+            "event_id": "SIR-EVT-0000011",
+            "canonical_title": "Birth, Nursing and Early Childhood",
+            "arabic_title": "المولد والرضاعة والطفولة",
+            "alternate_titles": [],
+            "event_type": "FAMILY_EVENT",
+            "life_period": "PRE_PROPHETIC_EARLY_LIFE",
+            "description_neutral": "Prophet Muhammad ﷺ was born in Makkah in the Year of the Elephant (c. 570 CE) to Abdullah ibn Abd al-Muttalib, who had passed away before his birth, and Aminah bint Wahb. He was nursed first by Thuwaybah and then by Halimah al-Sa'diyyah among Banu Sa'd, and his mother passed away at al-Abwa when he was about six, after which his grandfather Abd al-Muttalib and then his uncle Abu Talib cared for him.",
+            "start_gregorian_year": 570,
+            "date_precision": "APPROXIMATE_YEAR",
+            "chronology_status": "ACCEPTED_STANDARD",
+            "chronology_notes": "Year of the Elephant is the standard sirah dating; exact day/month reports differ.",
+            "location_name": "Makkah and Banu Sa'd",
+            "location_certainty": "ESTABLISHED",
+            "key_participants": [
+                  "Prophet Muhammad ﷺ",
+                  "Aminah bint Wahb",
+                  "Halimah al-Sa'diyyah",
+                  "Abd al-Muttalib",
+                  "Abu Talib"
+            ],
+            "evidence_items": [
+                  {
+                        "evidence_id": "EVD-11-01",
+                        "source_id": "SIR-SRC-0000004",
+                        "source_tier": "TIER_B_EARLY_SIRAH",
+                        "evidence_type": "LATER_SIRAH",
+                        "reference": "Summary-level account as narrated in Sirat Ibn Hisham and summarised in Ar-Raheeq al-Makhtum (general attribution; no exact page/edition cited here)",
+                        "passage_text_translation": "Summary entry prepared for orientation; consult the classical sirah works for full narration and chains.",
+                        "directness": "CONTEXTUAL_BACKGROUND",
+                        "confidence_state": "SUPPORTED",
+                        "scholarly_note": "Summary-level entry; dates marked approximate where sirah chronology differs."
+                  }
+            ],
+            "variant_reports": [],
+            "quran_cross_references": [],
+            "hadith_cross_references": [],
+            "lessons": [
+                  "Allah's care for the orphan Prophet ﷺ from his earliest years.",
+                  "Honouring foster-mothers and kinship ties."
+            ],
+            "related_shamail_traits": [],
+            "related_amal_practices": [],
+            "review_status": "SCHOLAR_REVIEW"
+      },
+      {
+            "event_id": "SIR-EVT-0000012",
+            "canonical_title": "Hilf al-Fudul, Trade and Marriage to Khadijah",
+            "arabic_title": "حلف الفضول والتجارة والزواج بخديجة",
+            "alternate_titles": [],
+            "event_type": "SOCIAL_EVENT",
+            "life_period": "PRE_PROPHETIC_EARLY_LIFE",
+            "description_neutral": "As a young man he ﷺ took part in Hilf al-Fudul, a Makkan pact to defend the wronged, and became known for truthfulness and trustworthiness (al-Sadiq al-Amin) in trade. At about twenty-five he married Khadijah bint Khuwaylid (radiyallahu anha), a respected merchant, and their household remained a place of support through the early years of revelation.",
+            "start_gregorian_year": 595,
+            "date_precision": "APPROXIMATE_YEAR",
+            "chronology_status": "ACCEPTED_STANDARD",
+            "chronology_notes": "Ages and years are approximate in sirah chronology.",
+            "location_name": "Makkah",
+            "location_certainty": "ESTABLISHED",
+            "key_participants": [
+                  "Prophet Muhammad ﷺ",
+                  "Khadijah bint Khuwaylid"
+            ],
+            "evidence_items": [
+                  {
+                        "evidence_id": "EVD-12-01",
+                        "source_id": "SIR-SRC-0000004",
+                        "source_tier": "TIER_B_EARLY_SIRAH",
+                        "evidence_type": "LATER_SIRAH",
+                        "reference": "Summary-level account as narrated in Sirat Ibn Hisham and summarised in Ar-Raheeq al-Makhtum (general attribution; no exact page/edition cited here)",
+                        "passage_text_translation": "Summary entry prepared for orientation; consult the classical sirah works for full narration and chains.",
+                        "directness": "CONTEXTUAL_BACKGROUND",
+                        "confidence_state": "SUPPORTED",
+                        "scholarly_note": "Summary-level entry; dates marked approximate where sirah chronology differs."
+                  }
+            ],
+            "variant_reports": [],
+            "quran_cross_references": [],
+            "hadith_cross_references": [],
+            "lessons": [
+                  "Standing for justice even before prophethood.",
+                  "Honesty in trade and loyalty in marriage."
+            ],
+            "related_shamail_traits": [],
+            "related_amal_practices": [],
+            "review_status": "SCHOLAR_REVIEW"
+      },
+      {
+            "event_id": "SIR-EVT-0000013",
+            "canonical_title": "Migration of the Companions to Abyssinia",
+            "arabic_title": "هجرة الصحابة إلى الحبشة",
+            "alternate_titles": [],
+            "event_type": "MIGRATION",
+            "life_period": "MAKKAH_PERSECUTION_BOYCOTT",
+            "description_neutral": "Under intensifying persecution in Makkah, groups of Companions migrated to Abyssinia (al-Habashah), where the Negus gave them protection. Ja'far ibn Abi Talib (radiyallahu anhu) presented the Muslims' case before the king, reciting from Surah Maryam, and the refugees were allowed to remain in safety.",
+            "start_gregorian_year": 615,
+            "date_precision": "APPROXIMATE_YEAR",
+            "chronology_status": "ACCEPTED_STANDARD",
+            "chronology_notes": "Two migrations are reported in the fifth year of prophethood and after; details vary by report.",
+            "location_name": "Makkah to Abyssinia (al-Habashah)",
+            "location_certainty": "ESTABLISHED",
+            "key_participants": [
+                  "Ja'far ibn Abi Talib",
+                  "The Negus (al-Najashi)",
+                  "Early Companions"
+            ],
+            "evidence_items": [
+                  {
+                        "evidence_id": "EVD-13-01",
+                        "source_id": "SIR-SRC-0000004",
+                        "source_tier": "TIER_B_EARLY_SIRAH",
+                        "evidence_type": "LATER_SIRAH",
+                        "reference": "Summary-level account as narrated in Sirat Ibn Hisham and summarised in Ar-Raheeq al-Makhtum (general attribution; no exact page/edition cited here)",
+                        "passage_text_translation": "Summary entry prepared for orientation; consult the classical sirah works for full narration and chains.",
+                        "directness": "CONTEXTUAL_BACKGROUND",
+                        "confidence_state": "SUPPORTED",
+                        "scholarly_note": "Summary-level entry; dates marked approximate where sirah chronology differs."
+                  }
+            ],
+            "variant_reports": [],
+            "quran_cross_references": [],
+            "hadith_cross_references": [],
+            "lessons": [
+                  "Seeking safety to preserve faith under persecution.",
+                  "Presenting Islam with clarity and dignity before rulers."
+            ],
+            "related_shamail_traits": [],
+            "related_amal_practices": [],
+            "review_status": "SCHOLAR_REVIEW"
+      },
+      {
+            "event_id": "SIR-EVT-0000014",
+            "canonical_title": "Boycott of Banu Hashim in Shi'b Abi Talib",
+            "arabic_title": "حصار بني هاشم في شعب أبي طالب",
+            "alternate_titles": [],
+            "event_type": "OTHER",
+            "life_period": "MAKKAH_PERSECUTION_BOYCOTT",
+            "description_neutral": "Quraysh imposed a social and economic boycott on Banu Hashim and Banu al-Muttalib for sheltering the Prophet ﷺ, confining them in Shi'b Abi Talib for about three years with severe hardship, until the boycott document was annulled and the clans emerged.",
+            "start_gregorian_year": 616,
+            "date_precision": "APPROXIMATE_YEAR",
+            "chronology_status": "ACCEPTED_STANDARD",
+            "chronology_notes": "Duration is commonly reported as about three years; exact dating differs.",
+            "location_name": "Shi'b Abi Talib, Makkah",
+            "location_certainty": "ESTABLISHED",
+            "key_participants": [
+                  "Prophet Muhammad ﷺ",
+                  "Abu Talib",
+                  "Khadijah bint Khuwaylid",
+                  "Banu Hashim"
+            ],
+            "evidence_items": [
+                  {
+                        "evidence_id": "EVD-14-01",
+                        "source_id": "SIR-SRC-0000004",
+                        "source_tier": "TIER_B_EARLY_SIRAH",
+                        "evidence_type": "LATER_SIRAH",
+                        "reference": "Summary-level account as narrated in Sirat Ibn Hisham and summarised in Ar-Raheeq al-Makhtum (general attribution; no exact page/edition cited here)",
+                        "passage_text_translation": "Summary entry prepared for orientation; consult the classical sirah works for full narration and chains.",
+                        "directness": "CONTEXTUAL_BACKGROUND",
+                        "confidence_state": "SUPPORTED",
+                        "scholarly_note": "Summary-level entry; dates marked approximate where sirah chronology differs."
+                  }
+            ],
+            "variant_reports": [],
+            "quran_cross_references": [],
+            "hadith_cross_references": [],
+            "lessons": [
+                  "Patience and solidarity under collective hardship.",
+                  "The support of family and community in times of trial."
+            ],
+            "related_shamail_traits": [],
+            "related_amal_practices": [],
+            "review_status": "SCHOLAR_REVIEW"
+      },
+      {
+            "event_id": "SIR-EVT-0000015",
+            "canonical_title": "Building Masjid al-Nabawi and the Adhan",
+            "arabic_title": "بناء المسجد النبوي والأذان",
+            "alternate_titles": [],
+            "event_type": "COMMUNITY_EVENT",
+            "life_period": "MADINAH_EARLY_COMMUNITY",
+            "description_neutral": "After arriving in Madinah, the Prophet ﷺ established Masjid al-Nabawi on land purchased for the purpose, with rooms for his household beside it; the mosque became the centre of prayer, learning and community life. The adhan was instituted in this early Madinan period as the call to prayer.",
+            "start_gregorian_year": 622,
+            "date_precision": "YEAR",
+            "chronology_status": "ACCEPTED_STANDARD",
+            "chronology_notes": "1 AH; the adhan is dated to 1-2 AH in sirah reports.",
+            "location_name": "Madinah",
+            "location_certainty": "ESTABLISHED",
+            "key_participants": [
+                  "Prophet Muhammad ﷺ",
+                  "The Companions",
+                  "Bilal ibn Rabah"
+            ],
+            "evidence_items": [
+                  {
+                        "evidence_id": "EVD-15-01",
+                        "source_id": "SIR-SRC-0000004",
+                        "source_tier": "TIER_B_EARLY_SIRAH",
+                        "evidence_type": "LATER_SIRAH",
+                        "reference": "Summary-level account as narrated in Sirat Ibn Hisham and summarised in Ar-Raheeq al-Makhtum (general attribution; no exact page/edition cited here)",
+                        "passage_text_translation": "Summary entry prepared for orientation; consult the classical sirah works for full narration and chains.",
+                        "directness": "CONTEXTUAL_BACKGROUND",
+                        "confidence_state": "SUPPORTED",
+                        "scholarly_note": "Summary-level entry; dates marked approximate where sirah chronology differs."
+                  }
+            ],
+            "variant_reports": [],
+            "quran_cross_references": [],
+            "hadith_cross_references": [],
+            "lessons": [
+                  "The mosque as the heart of the community.",
+                  "Building institutions before expansion."
+            ],
+            "related_shamail_traits": [],
+            "related_amal_practices": [],
+            "review_status": "SCHOLAR_REVIEW",
+            "start_hijri_year": 1
+      },
+      {
+            "event_id": "SIR-EVT-0000016",
+            "canonical_title": "Muwakhat (Brotherhood) and the Charter of Madinah",
+            "arabic_title": "المؤاخاة وصحيفة المدينة",
+            "alternate_titles": [],
+            "event_type": "COMMUNITY_EVENT",
+            "life_period": "MADINAH_EARLY_COMMUNITY",
+            "description_neutral": "The Prophet ﷺ established muwakhat, a formal brotherhood pairing Muhajirun and Ansar who shared homes and livelihoods, and a written charter (Sahifat al-Madinah) organising relations among Madinah's communities, including mutual defence and the rights of its Jewish tribes as one community with the believers in civic matters.",
+            "start_gregorian_year": 623,
+            "date_precision": "APPROXIMATE_YEAR",
+            "chronology_status": "ACCEPTED_STANDARD",
+            "chronology_notes": "1-2 AH; clause-by-clause dating and transmission of the charter are discussed by scholars.",
+            "location_name": "Madinah",
+            "location_certainty": "ESTABLISHED",
+            "key_participants": [
+                  "Prophet Muhammad ﷺ",
+                  "Muhajirun",
+                  "Ansar"
+            ],
+            "evidence_items": [
+                  {
+                        "evidence_id": "EVD-16-01",
+                        "source_id": "SIR-SRC-0000004",
+                        "source_tier": "TIER_B_EARLY_SIRAH",
+                        "evidence_type": "LATER_SIRAH",
+                        "reference": "Summary-level account as narrated in Sirat Ibn Hisham and summarised in Ar-Raheeq al-Makhtum (general attribution; no exact page/edition cited here)",
+                        "passage_text_translation": "Summary entry prepared for orientation; consult the classical sirah works for full narration and chains.",
+                        "directness": "CONTEXTUAL_BACKGROUND",
+                        "confidence_state": "SUPPORTED",
+                        "scholarly_note": "Summary-level entry; dates marked approximate where sirah chronology differs."
+                  }
+            ],
+            "variant_reports": [],
+            "quran_cross_references": [],
+            "hadith_cross_references": [],
+            "lessons": [
+                  "Brotherhood that shares wealth and burden, not words alone.",
+                  "Written covenants and civic responsibility."
+            ],
+            "related_shamail_traits": [],
+            "related_amal_practices": [],
+            "review_status": "SCHOLAR_REVIEW",
+            "start_hijri_year": 1
+      }
     ];
 
     for (const evt of eventList) {
@@ -1040,6 +1302,10 @@ export class SirahShamailKnowledgeEngine {
   public getEventEvidence(eventId: string): SirahEventEvidenceItem[] {
     const evt = this.events.get(eventId);
     return evt ? evt.evidence_items : [];
+  }
+
+  public listReportVariants(): SirahReportVariantRecord[] {
+    return Array.from(this.variants.values());
   }
 
   public getEventReportVariants(eventId: string): SirahReportVariantRecord[] {

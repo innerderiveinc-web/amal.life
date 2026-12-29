@@ -5718,15 +5718,19 @@ header nav.amal-main-nav { flex-wrap: wrap; row-gap: 6px; width: 100%; box-sizin
   .footer-nav-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
-/* Toasts: bottom-LEFT corner (round 3) — clear of page headings/mode
-   buttons at the top and of the bottom-right Quran player / Tilawat
-   controls. Vertical offsets live in Toast.tsx (responsive, above the
-   player/bottom nav); never wider than viewport. Container ignores
-   clicks, but the toast item itself stays clickable so ✕ works. */
-.amal-toast-container { width: max-content; max-width: min(92vw, 420px); box-sizing: border-box; left: 16px !important; right: auto !important; transform: none !important; align-items: flex-start !important; pointer-events: none !important; }
+/* Toasts: TRUE bottom-LEFT corner (round 4). The old fixed 112-224px
+   bottom offsets reserved audio-player clearance even when no track
+   was playing, so toasts floated mid-height over page content (Quran
+   surah search box). Now anchored to the viewport bottom; rises only
+   when the persistent player is actually mounted (body:has), or above
+   the mobile bottom nav. Mirrors Toast.tsx. Container ignores clicks,
+   toast item stays clickable so ✕ works. */
+.amal-toast-container { width: max-content; max-width: min(92vw, 420px); box-sizing: border-box; bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; left: 16px !important; right: auto !important; top: auto !important; transform: none !important; align-items: flex-start !important; justify-content: flex-end !important; pointer-events: none !important; }
+body:has(.amal-persistent-audio-player) .amal-toast-container { bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important; }
 .amal-toast-item { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; pointer-events: auto !important; }
-@media (max-width: 640px) {
-  .amal-toast-container { left: 12px !important; right: 12px !important; width: auto !important; max-width: calc(100vw - 24px) !important; }
+@media (max-width: 768px) {
+  .amal-toast-container { bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important; left: 12px !important; right: 12px !important; width: auto !important; max-width: calc(100vw - 24px) !important; }
+  body:has(.amal-persistent-audio-player) .amal-toast-container { bottom: calc(196px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 
 /* Saved-duas side tab / drawer trigger (wherever rendered): keep it

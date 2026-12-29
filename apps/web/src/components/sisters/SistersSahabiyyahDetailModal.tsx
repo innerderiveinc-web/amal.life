@@ -494,7 +494,7 @@ function SistersSahabiyyahDetailModalInner({
                 <span>
                   <strong>{t('Classical Reference:', 'مستند مآخذ و حوالہ:', 'المصدر المعتمد والمرجع:', 'Mustanad Ma\'akhaz o Hawala:')}</strong> {sah.classicalCitation}
                 </span>
-                <span style={{ fontFamily: 'monospace', color: '#047857' }}>{sah.sanadVerificationHash}</span>
+                <span style={{ color: '#475569' }}>{t('See classical citation below — AMAL does not issue sanad certificates', 'کلاسیکی حوالہ نیچے دیکھیں — AMAL سند سرٹیفکیٹ جاری نہیں کرتا', 'انظر المرجع الكلاسيكي أدناه', 'Classical hawala neeche dekhein — AMAL sanad certificate jari nahi karta')}</span>
               </div>
             </div>
           )}
@@ -834,15 +834,15 @@ function SistersSahabiyyahDetailModalInner({
                 onOpenSanad(
                   sah.nameUrdu,
                   sah.titleUrdu,
-                  sah.sanadVerificationHash,
+                  '',
                   sah.classicalCitation,
                   sah.biographyUrdu,
                   sah.biographyEnglish,
                   t(
-                    'Authenticated from Sahih Bukhari, Muslim, Al-Isabah and Ibn Sa\'d',
+                    'Sources named in the classical citation below; verify in the original books',
                     'صحیح بخاری، مسلم، الاصابہ اور ابن سعد کی مستند اسناد سے تصدیق شدہ',
                     'موثق من صحيح البخاري ومسلم والإصابة وطبقات ابن سعد',
-                    'Sahih Bukhari, Muslim, Al-Isabah aur Ibn Sa\'d ki mustanad asnad se tasdeeq shuda'
+                    'Makhaz classical hawale mein darj hain; asal kitabon se tasdeeq karein'
                   )
                 )
               }

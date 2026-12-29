@@ -1,9 +1,8 @@
 import React from 'react';
 import { CanonicalEditionRecord } from '@amal/evidence';
 import { AmalTheme } from '@amal/ui';
-import { getBookChapters, getVerifiedSourceUrl, getLocalPdfForWork } from '../../lib/classical-chapters-data';
+import { getBookChapters, getExternalSourceUrl, getLocalPdfForWork, getBookContentState, BOOK_CONTENT_STATE_LABEL } from '../../lib/classical-chapters-data';
 import { getCanonicalBookProfile } from '../../data/canonical-book-introductions';
-import { showAmalToast } from '../Toast';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface LibraryWorkDetailProps {
@@ -33,8 +32,9 @@ export function LibraryWorkDetail({
   const isQuran =
     selectedWork.discipline === 'QURAN' || selectedWork.work_id === 'CANON-QUR-001';
   const hasSelectedInAppChapters = isQuran || !!getBookChapters(selectedWork.work_id);
-  const verifiedSource = getVerifiedSourceUrl(selectedWork.work_id);
+  const externalSource = getExternalSourceUrl(selectedWork.work_id);
   const localPdf = getLocalPdfForWork(selectedWork.work_id);
+  const contentState = getBookContentState(selectedWork.work_id);
   const bookProfile = getCanonicalBookProfile(selectedWork.work_id);
 
   return (
@@ -69,11 +69,7 @@ export function LibraryWorkDetail({
               : '#0369A1',
           }}
         >
-          {isQuran
-            ? t('COMPLETE 114 SURAHS · VERIFIED UTHMANIC MUSHAF', 'مکمل ۱۱۴ سورتیں · مصحفِ عثمانی', 'المصحف الشريف كاملاً (١١٤ سورة)', 'COMPLETE 114 SURAHS · VERIFIED UTHMANIC MUSHAF')
-            : hasSelectedInAppChapters
-            ? t('AUTHENTIC CORE CHAPTERS · VERIFIED SCHOLARLY MANUSCRIPT', 'منتخب اساسی ابواب · معتمد کلاسیکی مخطوطہ', 'أبواب دراسية مختارة · مخطوطة محققة', 'AUTHENTIC CORE CHAPTERS · VERIFIED SCHOLARLY MANUSCRIPT')
-            : t(`VERIFIED DIGITAL REPOSITORY · ${selectedWork.volume_count} VOLUME(S)`, `مستند ڈیجیٹل نسخہ · ${selectedWork.volume_count} جلدیں`, `المكتبة الرقمية المعتمدة · ${selectedWork.volume_count} مجلدات`, `VERIFIED DIGITAL REPOSITORY · ${selectedWork.volume_count} VOLUME(S)`)}
+          {BOOK_CONTENT_STATE_LABEL[contentState]}{isQuran ? ' · 114 Surahs' : ` · ${selectedWork.volume_count} catalogued volume(s)`}
         </span>
         <h2
           style={{
@@ -126,10 +122,10 @@ export function LibraryWorkDetail({
             {isQuran
               ? t('Read All 114 Surahs In-App', 'قرآنِ مجید کی مکمل ۱۱۴ سورتیں پڑھیں', 'قراءة المصحف الشريف كاملاً (١١٤ سورة)', 'Quran Majeed ki mukammal 114 Suratein parhein')
               : localPdf
-              ? t(`Read Lessons & Full Edition — ${selectedWork.title_transliterated}`, `مطالعہ شروع کریں: منتخب اسباق و مکمل کتاب — ${selectedWork.title_arabic}`, `بدء القراءة والنسخة الكاملة — ${selectedWork.title_arabic}`, `Mutala shuru karein: Muntakhab asbaaq o mukammal kitab — ${selectedWork.title_transliterated}`)
+              ? t(`Read Muntakhab Asbaaq & Bundled PDF — ${selectedWork.title_transliterated}`, `مطالعہ شروع کریں: منتخب اسباق و شامل PDF — ${selectedWork.title_arabic}`, `بدء القراءة: دروس مختارة ونسخة PDF مرفقة — ${selectedWork.title_arabic}`, `Mutala shuru karein: Muntakhab asbaaq o bundled PDF — ${selectedWork.title_transliterated}`)
               : hasSelectedInAppChapters
               ? t(`Read Curated Lessons — ${selectedWork.title_transliterated}`, `مطالعہ شروع کریں: منتخب اسباق و ماخذ — ${selectedWork.title_arabic}`, `قراءة الفصول المختارة — ${selectedWork.title_arabic}`, `Mutala shuru karein: Muntakhab asbaaq — ${selectedWork.title_transliterated}`)
-              : t(`View Manuscript Credentials — ${selectedWork.title_transliterated}`, `علمی اسناد و ماخذ کا معائنہ کریں — ${selectedWork.title_arabic}`, `معاينة السند والمخطوطة — ${selectedWork.title_arabic}`, `Ilmi Asnad o Maakhaz ka muaina karein — ${selectedWork.title_transliterated}`)}
+              : t(`Sirf Taaruf — muntakhab asbaaq jald — ${selectedWork.title_transliterated}`, `صرف تعارف — منتخب اسباق جلد — ${selectedWork.title_arabic}`, `تعريف فقط — دروس مختارة قريباً — ${selectedWork.title_arabic}`, `Sirf Taaruf — muntakhab asbaaq jald — ${selectedWork.title_transliterated}`)}
           </span>
         </button>
 
@@ -160,16 +156,16 @@ export function LibraryWorkDetail({
             <span>📥</span>
             <span>
               {t(
-                `Download Full Original PDF (${localPdf.fileSizeBytes})`,
-                `مکمل اصل پی ڈی ایف ڈاؤن لوڈ کریں (${localPdf.fileSizeBytes})`,
-                `تحميل نسخة PDF الكاملة (${localPdf.fileSizeBytes})`,
-                `Mukammal asal PDF download karein (${localPdf.fileSizeBytes})`
+                `Download Bundled PDF (${localPdf.fileSizeBytes})`,
+                `شامل PDF ڈاؤن لوڈ کریں (${localPdf.fileSizeBytes})`,
+                `تحميل نسخة PDF المرفقة (${localPdf.fileSizeBytes})`,
+                `Bundled PDF download karein (${localPdf.fileSizeBytes})`
               )}
             </span>
           </a>
         )}
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 10 }}>
           {isQuran ? (
             <a
               href="https://quran.com"
@@ -191,7 +187,7 @@ export function LibraryWorkDetail({
             </a>
           ) : (
             <a
-              href={verifiedSource.url}
+              href={externalSource.url}
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -208,33 +204,12 @@ export function LibraryWorkDetail({
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
               }}
-              title={verifiedSource.name}
+              title={externalSource.name}
             >
-              🏛️ {verifiedSource.name} ↗
+              🏛️ {externalSource.name} ↗
             </a>
           )}
 
-          <button
-            onClick={() => {
-              navigator.clipboard?.writeText(selectedWork.provenance_sha256);
-              showAmalToast(
-                t('Manuscript SHA-256 Hash copied to clipboard', 'مخطوطہ کا ہیش کلپ بورڈ پر کاپی ہو گیا', 'تم نسخ رمز التحقق بنجاح', 'Manuscript SHA-256 Hash copy ho gaya'),
-                'success'
-              );
-            }}
-            style={{
-              padding: '10px 14px',
-              borderRadius: 8,
-              backgroundColor: '#F8FAFC',
-              color: '#1E293B',
-              border: '1px solid #CBD5E1',
-              fontSize: 12,
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            {t('Copy Manuscript SHA-256 Hash', 'مخطوطہ کا ہیش کاپی کریں', 'نسخ رمز التحقق للمخطوط', 'Manuscript SHA-256 Hash Copy Karein')}
-          </button>
         </div>
         <div style={{ fontSize: 11, color: '#92400E', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 8, padding: '8px 12px', lineHeight: 1.5 }}>
           {t(
@@ -246,7 +221,12 @@ export function LibraryWorkDetail({
         </div>
       </div>
 
-      {/* Provenance Metadata Table */}
+      {selectedWork.catalogue_note && (
+        <div style={{ padding: '10px 14px', borderRadius: 10, backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', fontSize: 12.5, color: '#92400E', lineHeight: 1.6 }}>
+          {selectedWork.catalogue_note}
+        </div>
+      )}
+      {/* Catalogue Metadata Table */}
       <div
         style={{
           display: 'grid',
@@ -261,7 +241,7 @@ export function LibraryWorkDetail({
       >
         <div>
           <span style={{ color: '#64748B', display: 'block', fontSize: 11 }}>
-            {t('CANONICAL PUBLISHER', 'معتمد ناشر', 'الناشر المعتمد', 'CANONICAL PUBLISHER')}
+            {t('EDITION PUBLISHER (AS CATALOGUED)', 'ناشر (کیٹلاگ کے مطابق)', 'الناشر (حسب الفهرس)', 'EDITION PUBLISHER (AS CATALOGUED)')}
           </span>
           <span style={{ fontWeight: 600, color: '#0F172A' }}>{selectedWork.edition_publisher}</span>
         </div>
@@ -270,7 +250,7 @@ export function LibraryWorkDetail({
             {t('VOLUMES / EXTENT', 'مجلدات و ضخامت', 'عدد المجلدات', 'VOLUMES / EXTENT')}
           </span>
           <span style={{ fontWeight: 600, color: '#0F172A' }}>
-            {selectedWork.volume_count} {t('Volume(s)', 'جلدیں', 'مجلدات', 'Jildein')}
+            {BOOK_CONTENT_STATE_LABEL[contentState]} · {selectedWork.volume_count} {t('catalogued volume(s)', 'درج جلدیں', 'مجلدات مدرجة', 'catalogued jildein')}
           </span>
         </div>
         <div>
@@ -281,9 +261,9 @@ export function LibraryWorkDetail({
         </div>
         <div>
           <span style={{ color: '#64748B', display: 'block', fontSize: 11 }}>
-            {t('SCHOLARLY AUTHORITY LEVEL', 'علمی استناد کا درجہ', 'درجة الاعتماد العلمي', 'SCHOLARLY AUTHORITY LEVEL')}
+            {t('CATALOGUE TIER (NOT A HADITH GRADE)', 'کیٹلاگ درجہ (حدیث کا درجہ نہیں)', 'درجة الفهرس (ليست درجة حديث)', 'CATALOGUE TIER (NOT A HADITH GRADE)')}
           </span>
-          <span style={{ fontWeight: 600, color: '#059669' }}>{selectedWork.scholarly_authority_level}</span>
+          <span style={{ fontWeight: 600, color: '#059669' }}>{selectedWork.scholarly_authority_level.replace(/_/g, ' ')}</span>
         </div>
       </div>
 
@@ -363,10 +343,10 @@ export function LibraryWorkDetail({
         <div style={{ fontSize: 12, color: '#475569' }}>
           <strong>{t('Academic Methodology: ', 'علمی منہج و اسناد: ', 'المنهجية العلمية المعتمدة: ', 'Ilmi Manhaj o Asnaad: ')}</strong>
           {t(
-            'Disciplined study adheres to canonical Ahl al-Sunnah consensus (Sawad al-A\'zam). Inquiries are grounded in verified manuscript lines, primary Isnad, and unbroken scholarly heritage.',
-            'یہ مطالعہ اہل السنت والجماعت (السواد الاعظم) کے مسلّم اجماع پر مبنی ہے۔ تمام تحقیقات معتمد اسانید اور متصل علمی وراثت پر استوار ہیں۔',
-            'تلتزم هذه الدراسة بإجماع أهل السنة والجماعة (السواد الأعظم) معتمدة على أصح المخطوطات والأسانيد المتصلة.',
-            'Yeh mutala Ahl al-Sunnah wal-Jama\'ah ke ijma par mabni hai. Tamam tehqeeqaat mustanad asnaad par ustowar hain.'
+            'Disciplined study adheres to canonical Ahl al-Sunnah consensus (Sawad al-A\'zam). Each entry names its source; AMAL does not claim to have verified every edition or chain — check the original book for research and fatwa.',
+            'یہ مطالعہ اہل السنت والجماعت (السواد الاعظم) کے مسلّم اجماع پر مبنی ہے۔ ہر اندراج میں ماخذ درج ہے؛ AMAL ہر نسخے یا سند کی تصدیق کا دعویٰ نہیں کرتا — تحقیق و فتویٰ کے لیے اصل کتاب دیکھیں۔',
+            'تلتزم هذه الدراسة بإجماع أهل السنة والجماعة (السواد الأعظم) مع ذكر المصدر لكل إدراج؛ ولا يدّعي التطبيق التحقق من كل طبعة أو إسناد — راجع الأصل للبحث والفتوى.',
+            'Yeh mutala Ahl al-Sunnah wal-Jama\'ah ke ijma par mabni hai. Har entry mein makhaz darj hai; AMAL har nuskhe ya sanad ki tasdeeq ka dawa nahi karta — tehqeeq o fatwa ke liye asal kitab dekhein.'
           )}
         </div>
       </div>
@@ -475,7 +455,7 @@ export function LibraryWorkDetail({
         }}
       >
         <div style={{ fontWeight: 700, marginBottom: 4 }}>
-          {t('Theological Authenticity & Classical Protocol:', 'علمی دیانت داری و مستند ذخیرہ:', 'الأمانة العلمية والتوثيق المعتمد:', 'Ilmi Diyanat-daari o Mustanad Zakheera:')}
+          {t('Content State & Source Note:', 'مواد کی حیثیت و ماخذ:', 'حالة المحتوى والمصدر:', 'Content State o Makhaz:')}
         </div>
         {isQuran ? (
           <span>
@@ -489,10 +469,10 @@ export function LibraryWorkDetail({
         ) : (
           <span>
             {t(
-              'Selected foundational pedagogical chapters from this classical masterwork are included in-app for focused study and daily spiritual practice. For exhaustive research of full multi-volume editions, the verified digital repository is linked above.',
-              'اس کلاسیکی کتاب کے منتخب اور اساسی ابواب روزمرہ مطالعہ، خشوع اور اخلاقی رہنمائی کے لیے ایپ میں شامل کیے گئے ہیں۔ کثیر المجلد کتب کی تفصیلی تحقیق کے لیے اصل ذخیرہ اوپر دیے گئے لنک سے دیکھا جا سکتا ہے۔',
-              'تم تضمين الأبواب الدراسية الأساسية من هذا المصنف الأصيل للدراسة والعمل. وللاطلاع على المجلدات الكاملة المطبوعة يمكن الرجوع إلى الرابط الموثق أعلاه.',
-              'Is classical kitab ke muntakhab aur asasi abwaab rozmarrah mutala aur amli rehnumai ke liye shamil kiye gaye hain. Mukammal jildon ki tehqeeq ke liye asal repository ka link ooper diya gaya hai.'
+              'Content state: Muntakhab Asbaaq means selected lessons/summaries are in-app (not the complete book); Sirf Taaruf means introduction/metadata only, selected lessons coming. For the complete edition, use the external source link above and verify the edition yourself.',
+              'مواد کی حیثیت: منتخب اسباق کا مطلب ہے چنے ہوئے اسباق/خلاصہ ایپ میں ہے (مکمل کتاب نہیں)؛ صرف تعارف کا مطلب ہے فی الحال تعارف و معلومات ہیں، منتخب اسباق جلد آئیں گے۔ مکمل نسخے کے لیے اوپر بیرونی لنک دیکھیں اور نسخے کی خود تصدیق کریں۔',
+              'حالة المحتوى: الدروس المختارة تعني دروساً/خلاصات مختارة في التطبيق (ليست الكتاب الكامل)؛ والتعريف فقط يعني مقدمة ومعلومات حالياً. للنسخة الكاملة استخدم الرابط الخارجي أعلاه وتحقق من الطبعة بنفسك.',
+              'Content state: Muntakhab Asbaaq matlab chune hue asbaaq/khulasa app mein hai (mukammal kitab nahi); Sirf Taaruf matlab filhaal taaruf o maloomat hain, muntakhab asbaaq jald. Mukammal nuskhe ke liye ooper external link dekhein aur nuskhe ki khud tasdeeq karein.'
             )}
           </span>
         )}

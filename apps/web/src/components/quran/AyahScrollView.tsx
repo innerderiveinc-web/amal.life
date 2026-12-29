@@ -272,7 +272,7 @@ export const AyahScrollView: React.FC<AyahScrollViewProps> = ({
               return (
                 <div style={{ marginBottom: 10, fontSize: 13, color: '#334155', fontStyle: 'italic', lineHeight: 1.75, wordSpacing: '0.08em', overflowWrap: 'break-word' }}>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#64748B', fontStyle: 'normal', marginRight: 6 }}>
-                    {t('Pronunciation (Transliteration):', 'تلفظ:', 'النطق الصوتي:', 'Talaffuz (Transliteration):')}
+                    {t('Pronunciation (Transliteration — not translation):', 'تلفظ (ترجمہ نہیں):', 'النطق الصوتي (ليس ترجمة):', 'Talaffuz (Transliteration — tarjuma nahi):')}
                   </span>
                   {translit}
                 </div>
@@ -329,7 +329,7 @@ export const AyahScrollView: React.FC<AyahScrollViewProps> = ({
                           }}
                         >
                           <span>🔤</span>
-                          <span>{t('Roman Transliteration:', 'رومن تلفظ:', 'النطق الصوتي اللاتيني:', 'Roman Transliteration:')}</span>
+                          <span>{t('Roman Transliteration (pronunciation, not tarjuma):', 'رومن تلفظ (ترجمہ نہیں):', 'النطق اللاتيني (ليس ترجمة):', 'Roman Transliteration (talaffuz, tarjuma nahi):')}</span>
                         </div>
                         <div
                           style={{
@@ -344,7 +344,17 @@ export const AyahScrollView: React.FC<AyahScrollViewProps> = ({
                       </div>
                     )}
 
-                    {/* Roman Urdu Tarjuma */}
+                    {/* Roman Urdu Tarjuma — curated for only 84 of 6,236 ayahs */}
+                    {!romanTarjuma && (
+                      <div style={{ fontSize: 11, color: '#64748B', fontStyle: 'italic' }}>
+                        {t(
+                          'Roman Urdu tarjuma is not available for this ayah yet (curated for 84 of 6,236 ayahs). The Roman text above is transliteration (pronunciation) only, not tarjuma.',
+                          'اس آیت کا رومن اردو ترجمہ ابھی دستیاب نہیں (۶٬۲۳۶ آیات میں سے ۸۴ کا مرتب ہے)۔ اوپر دیا گیا رومن متن صرف تلفظ ہے، ترجمہ نہیں۔',
+                          'الترجمة الأردية بالحروف اللاتينية غير متاحة لهذه الآية بعد (متاحة لـ ٨٤ من ٦٢٣٦ آية). النص اللاتيني أعلاه نطق فقط، وليس ترجمة.',
+                          'Is aayat ka Roman Urdu tarjuma abhi dastiyab nahi (6,236 aayaat mein se 84 ka murattab hai). Upar diya gaya Roman matn sirf talaffuz hai, tarjuma nahi.'
+                        )}
+                      </div>
+                    )}
                     {romanTarjuma && (
                       <div>
                         <div
@@ -360,7 +370,7 @@ export const AyahScrollView: React.FC<AyahScrollViewProps> = ({
                           }}
                         >
                           <span>📖</span>
-                          <span>{t('Roman Urdu Translation:', 'رومن اردو ترجمہ:', 'ترجمة أردية بالحروف اللاتينية:', 'Roman Urdu Translation:')}</span>
+                          <span>{t('Roman Urdu Tarjuma (Kanz-ul-Iman):', 'رومن اردو ترجمہ (کنز الایمان):', 'الترجمة الأردية بالحروف اللاتينية (كنز الإيمان):', 'Roman Urdu Tarjuma (Kanz-ul-Iman):')}</span>
                         </div>
                         <div
                           style={{

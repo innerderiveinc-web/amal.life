@@ -89,7 +89,7 @@ export const AboutSovereignPillars: React.FC = () => {
             },
             {
               icon: '📚',
-              title: t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} Kitabein)`),
+              title: t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کیٹلاگ اندراجات)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} إدراجاً في الفهرس)`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} catalogue entries)`),
               desc: t(
                 'Library entries name their author and source edition (for example Al-Hidayah, Al-Umm, Al-Risalah, Al-Mughni, Bahar-e-Shariat, Riyadh al-Salihin) so you can check a reference yourself. A few works appear under more than one category, so the entry count is not a count of unique titles.',
                 'ہر حوالہ، حدیث کا درجہ اور فقہی مسئلہ براہ راست بنیادی کتب (الہدایہ، الام، الرسالہ، المغنی، بہارِ شریعت، ریاض الصالحین) سے ماخوذ و مصدقہ ہے۔',

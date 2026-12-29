@@ -101,7 +101,7 @@ export const AboutHeroBanner: React.FC = () => {
               border: '1px solid rgba(255,255,255,0.2)',
             }}
           >
-            {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} Kitabein)`)}
+            {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کیٹلاگ اندراجات)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} إدراجاً في الفهرس)`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} catalogue entries)`)}
           </Link>
         </div>
       </div>

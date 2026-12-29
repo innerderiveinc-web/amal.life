@@ -24,7 +24,7 @@ export interface SanctuaryBookChapter {
   arabicEvidence?: string;
   hadithOrFiqhReference: string;
   keyTakeaways: string[];
-  fullTextUrdu: string;
+  khulasaUrdu: string;
 }
 
 export interface SanctuaryBook {
@@ -41,8 +41,6 @@ export interface SanctuaryBook {
   descriptionUrdu: string;
   descriptionEnglish: string;
   classicalSourceTier: 'TIER_A_CANONICAL' | 'TIER_B_CLASSICAL_AUTHORITATIVE' | 'TIER_C_AUTHENTIC_SUNNI';
-  sanadGrade: 'MUTAWATIR' | 'SAHIH' | 'HASAN' | 'MAQBOOL_MUTABAR';
-  verificationHash: string;
   scholarlyConsensusUrdu: string;
   isOfflineAvailable: boolean;
   pdfUrl?: string;
@@ -85,7 +83,6 @@ export interface SahabiyyatProfile {
     ur: string;
     en: string;
   }[];
-  sanadVerificationHash: string;
 
   // Rich Scholarly Dimensions for Revered Female Personalities
   lineageAndBackgroundUrdu?: string;
@@ -136,7 +133,7 @@ export interface MasnoonFamilyDua {
 }
 
 // ==========================================
-// 1. THE 20 AUTHENTIC CLASSICAL BOOKS CATALOG
+// 1. WOMEN'S BOOKS CATALOGUE (muntakhab asbaaq / khulasa — mukammal matn nahi)
 // ==========================================
 export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
   // --- Category 1: Fiqh & Taharah ---
@@ -154,12 +151,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'اہل سنت و جماعت میں خواتین کے لیے سب سے جامع، مستند اور مقبول ترین انسائیکلوپیڈیا۔ اس میں صحیح اسلامی عقائد، نماز، طہارت، حیض و نفاس کے مسائل اور مثالی اسلامی گھریلو زندگی کو آسان اور دلنشین زبان میں بیان کیا گیا ہے۔',
     descriptionEnglish: 'The premier comprehensive encyclopedia for Muslim women in Ahl al-Sunnah. Covers sound Sunni creed, modesty, prayer, comprehensive rulings on Haidh, Nifas, and moral character for the home.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'MAQBOOL_MUTABAR',
-    verificationHash: 'SHA256-JANNATI-ZEWAR-AZMI-8819A',
     scholarlyConsensusUrdu: 'جمہور علمائے اہل سنت کے نزدیک خواتین کے مسائل کے لیے نہایت قابلِ اعتماد اور مستند کتاب ہے۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://www.dawateislami.net/bookslibrary/ur/jannati-zewar',
-    onlineArchiveName: 'Maktaba-tul-Madina Official Research Desk (Jannati Zewar Complete)',
+    onlineArchiveName: 'Maktaba-tul-Madina (Jannati Zewar)',
     coreChapters: [
       {
         chapterId: 'jz-01',
@@ -174,7 +169,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'روزوں کی قضا بعد میں رکھنا فرض ہے۔',
           'قرآن مجید کی تلاوت اور چھونا منع ہے، البتہ ذکر و درود پڑھنا مستحب ہے۔'
         ],
-        fullTextUrdu: 'حیض وہ خون ہے جو بالغہ عورت کے رحم سے بغیر کسی بیماری یا ولادت کے عادت کے مطابق نکلے۔ فقہ حنفی میں اس کی کم سے کم مدت پورے تین دن اور تین راتیں (یعنی ۷۲ گھنٹے) ہیں اور زیادہ سے زیادہ دس دن اور دس راتیں۔ حیض کی حالت میں نماز بالکل معاف ہے اور پاک ہونے کے بعد ان کی قضا بھی نہیں کرنی۔ البتہ رمضان کے روزوں کی قضا بعد میں رکھنا فرض ہے۔'
+        khulasaUrdu: 'حیض وہ خون ہے جو بالغہ عورت کے رحم سے بغیر کسی بیماری یا ولادت کے عادت کے مطابق نکلے۔ فقہ حنفی میں اس کی کم سے کم مدت پورے تین دن اور تین راتیں (یعنی ۷۲ گھنٹے) ہیں اور زیادہ سے زیادہ دس دن اور دس راتیں۔ حیض کی حالت میں نماز بالکل معاف ہے اور پاک ہونے کے بعد ان کی قضا بھی نہیں کرنی۔ البتہ رمضان کے روزوں کی قضا بعد میں رکھنا فرض ہے۔'
       },
       {
         chapterId: 'jz-02',
@@ -189,7 +184,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'سجدے میں بازو زمین سے ملائے جائیں اور پیٹ رانوں سے ملا رہے تاکہ مکمل ستر حاصل ہو۔',
           'تشہد میں دونوں پاؤں دائیں جانب نکال کر بیٹھا جائے (تورک)۔'
         ],
-        fullTextUrdu: 'شریعتِ مطہرہ نے عورت کے لیے نماز میں حیا اور ستر کو بنیاد بنایا ہے۔ تکبیر تحریمہ میں ہاتھ صرف سینے یا کندھوں تک چادر کے اندر سے اٹھائے جائیں۔ سجدے میں سمٹ کر سجدہ کرے، یعنی بازو زمین پر بچھا دے اور پیٹ کو رانوں سے چپکا لے۔ قعدہ میں تورک کرے یعنی دونوں پاؤں داہنی طرف نکال کر بائیں چوتڑ پر بیٹھے۔'
+        khulasaUrdu: 'شریعتِ مطہرہ نے عورت کے لیے نماز میں حیا اور ستر کو بنیاد بنایا ہے۔ تکبیر تحریمہ میں ہاتھ صرف سینے یا کندھوں تک چادر کے اندر سے اٹھائے جائیں۔ سجدے میں سمٹ کر سجدہ کرے، یعنی بازو زمین پر بچھا دے اور پیٹ کو رانوں سے چپکا لے۔ قعدہ میں تورک کرے یعنی دونوں پاؤں داہنی طرف نکال کر بائیں چوتڑ پر بیٹھے۔'
       },
       {
         chapterId: 'jz-03',
@@ -205,7 +200,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'اگر سونا اور چاندی دونوں ملے جلے ہوں تو چاندی کے نصاب (۵۲.۵ تولہ = ۶۱۲.۳۶ گرام) کی قیمت کے اعتبار سے حساب کیا جائے گا۔',
           'زکوٰۃ ادا کرنے کی شرعی ذمہ داری زیور کی مالکہ (عورت) پر ہے، شوہر اپنی خوشی سے ادا کرے تو جائز ہے۔'
         ],
-        fullTextUrdu: 'حضرت عمرو بن شعیب اپنے والد سے اور وہ اپنے دادا سے روایت کرتے ہیں کہ ایک خاتون رسول اللہ ﷺ کی خدمت میں حاضر ہوئیں اور ان کی بیٹی کے ہاتھ میں سونے کے دو موٹے کنگن تھے۔ آپ ﷺ نے فرمایا: "کیا تم اس کی زکوٰۃ دیتی ہو؟" انہوں نے عرض کیا: نہیں! آپ ﷺ نے فرمایا: "کیا تمہیں یہ پسند ہے کہ قیامت کے دن اللہ تعالیٰ تمہیں ان کے بدلے آگ کے کنگن پہنائے؟" پس انہوں نے وہ فوراً اتار کر پیش کر دیے۔ فقہ حنفی کی تمام معتمد کتب (ہدایہ، رد المحتار، بہارِ شریعت) میں یہی راجح ہے کہ زیورات خواہ روزمرہ پہنے جاتے ہوں، سال مکمل ہونے پر ڈھائی فیصد زکوٰۃ نکالنا فرض ہے۔'
+        khulasaUrdu: 'حضرت عمرو بن شعیب اپنے والد سے اور وہ اپنے دادا سے روایت کرتے ہیں کہ ایک خاتون رسول اللہ ﷺ کی خدمت میں حاضر ہوئیں اور ان کی بیٹی کے ہاتھ میں سونے کے دو موٹے کنگن تھے۔ آپ ﷺ نے فرمایا: "کیا تم اس کی زکوٰۃ دیتی ہو؟" انہوں نے عرض کیا: نہیں! آپ ﷺ نے فرمایا: "کیا تمہیں یہ پسند ہے کہ قیامت کے دن اللہ تعالیٰ تمہیں ان کے بدلے آگ کے کنگن پہنائے؟" پس انہوں نے وہ فوراً اتار کر پیش کر دیے۔ فقہ حنفی کی تمام معتمد کتب (ہدایہ، رد المحتار، بہارِ شریعت) میں یہی راجح ہے کہ زیورات خواہ روزمرہ پہنے جاتے ہوں، سال مکمل ہونے پر ڈھائی فیصد زکوٰۃ نکالنا فرض ہے۔'
       },
       {
         chapterId: 'jz-04',
@@ -221,7 +216,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'حیض کے چھوٹنے والے روزے بھی زندگی میں کسی بھی وقت قضا کیے جا سکتے ہیں، البتہ جلد ادا کرنا مستحب ہے۔',
           'اگر کوئی عورت بڑھاپے یا دائمی مرض کے سبب زندگی بھر قضا رکھنے پر قادر نہ رہے تو وہ ہر روزے کا فدیہ (ایک صدقہ فطر کی مقدار) ادا کرے۔'
         ],
-        fullTextUrdu: 'رسول اللہ ﷺ نے فرمایا: "بے شک اللہ تعالیٰ نے مسافر پر سے آدھی نماز معاف فرما دی، اور مسافر، حاملہ اور دودھ پلانے والی عورت پر سے روزے کی پابندی (اس وقت کے لیے) اٹھا لی ہے"۔ پس جو بہن حمل یا بچے کو دودھ پلانے کے زمانے میں کمزوری کی وجہ سے روزہ نہ رکھ سکے وہ گناہ گار نہیں ہوگی، بلکہ بعد کے مہینوں میں جب آسانی ہو قضا رکھ لے۔ اگر شوہر یا گھر والے بلاوجہ اصرار کریں جبکہ ڈاکٹر نے منع کیا ہو، تو شریعت کی رخصت پر عمل کرنا افضل ہے۔'
+        khulasaUrdu: 'رسول اللہ ﷺ نے فرمایا: "بے شک اللہ تعالیٰ نے مسافر پر سے آدھی نماز معاف فرما دی، اور مسافر، حاملہ اور دودھ پلانے والی عورت پر سے روزے کی پابندی (اس وقت کے لیے) اٹھا لی ہے"۔ پس جو بہن حمل یا بچے کو دودھ پلانے کے زمانے میں کمزوری کی وجہ سے روزہ نہ رکھ سکے وہ گناہ گار نہیں ہوگی، بلکہ بعد کے مہینوں میں جب آسانی ہو قضا رکھ لے۔ اگر شوہر یا گھر والے بلاوجہ اصرار کریں جبکہ ڈاکٹر نے منع کیا ہو، تو شریعت کی رخصت پر عمل کرنا افضل ہے۔'
       },
       {
         chapterId: 'jz-05',
@@ -237,7 +232,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'نان و نفقہ، رہائش اور علاج معالجہ کا مکمل خرچہ شوہر کے ذمے ہے خواہ بیوی خود صاحبِ ثروت ہو۔',
           'گھر کے اندر باہمی مشاورت، محبت اور درگزر سے زندگی گزارنا سنتِ نبوی ہے۔'
         ],
-        fullTextUrdu: 'اسلام نے عورت کو وہ مالی خود مختاری اور عزت عطا فرمائی ہے جو دنیا کے کسی قانون نے نہیں دی۔ نکاح کے وقت مقرر کردہ مہر عورت کی ذاتی ملکیت ہے، وہ جس طرح چاہے اسے خرچ کرے یا محفوظ رکھے۔ شوہر کے ذمے نان و نفقہ، مناسب رہائش اور عزت دار سلوک واجب ہے۔ رسول اللہ ﷺ نے حجۃ الوداع کے موقع پر خطبہ دیتے ہوئے ارشاد فرمایا: "لوگو! عورتوں کے معاملے میں اللہ سے ڈرو، تم نے انہیں اللہ کی امان سے اپنی رفاقت میں لیا ہے، پس ان کے ساتھ بھلائی اور نرمی کا برتاؤ کرو"۔'
+        khulasaUrdu: 'اسلام نے عورت کو وہ مالی خود مختاری اور عزت عطا فرمائی ہے جو دنیا کے کسی قانون نے نہیں دی۔ نکاح کے وقت مقرر کردہ مہر عورت کی ذاتی ملکیت ہے، وہ جس طرح چاہے اسے خرچ کرے یا محفوظ رکھے۔ شوہر کے ذمے نان و نفقہ، مناسب رہائش اور عزت دار سلوک واجب ہے۔ رسول اللہ ﷺ نے حجۃ الوداع کے موقع پر خطبہ دیتے ہوئے ارشاد فرمایا: "لوگو! عورتوں کے معاملے میں اللہ سے ڈرو، تم نے انہیں اللہ کی امان سے اپنی رفاقت میں لیا ہے، پس ان کے ساتھ بھلائی اور نرمی کا برتاؤ کرو"۔'
       },
       {
         chapterId: 'jz-06',
@@ -253,7 +248,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'گھر کے کام کاج کرتے وقت زبان پر استغفار، درود شریف اور سبحان اللہ کا ورد رکھنا گھر میں سکینہ لاتا ہے۔',
           'غصے کے وقت خاموشی اختیار کرنا اور معاف کر دینا اللہ کی بارگاہ میں اعلیٰ مقام دلاتا ہے۔'
         ],
-        fullTextUrdu: 'سیدہ عائشہ صدیقہ رضی اللہ عنہا بیان فرماتی ہیں کہ میں نے ایک بار رسول اللہ ﷺ کے سامنے کسی کے چھوٹے قد کی طرف اشارہ کیا تو آپ ﷺ نے سخت ناراضگی کا اظہار کرتے ہوئے فرمایا: "عائشہ! تم نے ایسا کلمہ بولا ہے کہ اگر سمندر کے پانی میں ملا دیا جائے تو اس کا سارا پانی کڑوا ہو جائے!" پس ایک مسلمان بہن کا زیور صرف سونا چاندی نہیں بلکہ اس کی میٹھی، پاکیزہ زبان اور پاک دامن اخلاق ہے جو اس کے گھر کو جنت کا نمونہ بنا دیتا ہے۔'
+        khulasaUrdu: 'سیدہ عائشہ صدیقہ رضی اللہ عنہا بیان فرماتی ہیں کہ میں نے ایک بار رسول اللہ ﷺ کے سامنے کسی کے چھوٹے قد کی طرف اشارہ کیا تو آپ ﷺ نے سخت ناراضگی کا اظہار کرتے ہوئے فرمایا: "عائشہ! تم نے ایسا کلمہ بولا ہے کہ اگر سمندر کے پانی میں ملا دیا جائے تو اس کا سارا پانی کڑوا ہو جائے!" پس ایک مسلمان بہن کا زیور صرف سونا چاندی نہیں بلکہ اس کی میٹھی، پاکیزہ زبان اور پاک دامن اخلاق ہے جو اس کے گھر کو جنت کا نمونہ بنا دیتا ہے۔'
       }
     ]
   },
@@ -271,12 +266,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'برصغیر میں فقہ حنفی کا سب سے معتبر اور جامع ترین شاہکار۔ اس کا ہر فتویٰ فتاویٰ ہندیہ، درِ مختار اور فتاویٰ رضویہ سے مدلل ہے۔ خواتین کی طہارت کے انتہائی باریک مسائل اس میں نہایت دیانت سے درج ہیں۔',
     descriptionEnglish: 'The supreme Hanafi legal compendium of the subcontinent, thoroughly verified from Fatawa Razawiyyah and al-Durr al-Mukhtar. The definitive reference for women\'s legal jurisprudence.',
     classicalSourceTier: 'TIER_B_CLASSICAL_AUTHORITATIVE',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-BAHAR-E-SHARIAT-AMJADI-9921B',
     scholarlyConsensusUrdu: 'فقہ حنفی میں برصغیر کا مستند ترین حوالہ، جس کے فتاویٰ پر تمام دار الافتاء اعتماد کرتے ہیں۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://www.dawateislami.net/bookslibrary/ur/bahar-e-shariat',
-    onlineArchiveName: 'Maktaba-tul-Madina (Bahar-e-Shari\'at Complete 3 Volumes)',
+    onlineArchiveName: 'Maktaba-tul-Madina (Bahar-e-Shari\'at)',
     coreChapters: [
       {
         chapterId: 'bs-01',
@@ -291,7 +284,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'ہر فرض نماز کے وقت کے داخل ہونے پر نیا وضو کیا جائے۔',
           'اس حالت میں تلاوتِ قرآن اور کعبہ کا طواف باوضو جائز ہے۔'
         ],
-        fullTextUrdu: 'رسول اللہ ﷺ نے حضرت فاطمہ بنت ابی حبیش رضی اللہ عنہا سے فرمایا: "یہ حیض نہیں بلکہ رگ کا خون (استحاضہ) ہے۔ جب حیض کے دن آئیں تو نماز چھوڑ دو اور جب وہ مدت گزر جائے تو غسل کر کے نماز پڑھو اور ہر نماز کے لیے وضو کرو۔" (صحیح بخاری)'
+        khulasaUrdu: 'رسول اللہ ﷺ نے حضرت فاطمہ بنت ابی حبیش رضی اللہ عنہا سے فرمایا: "یہ حیض نہیں بلکہ رگ کا خون (استحاضہ) ہے۔ جب حیض کے دن آئیں تو نماز چھوڑ دو اور جب وہ مدت گزر جائے تو غسل کر کے نماز پڑھو اور ہر نماز کے لیے وضو کرو۔" (صحیح بخاری)'
       },
       {
         chapterId: 'bs-02',
@@ -306,7 +299,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'اگر بال کھلے ہوں تو ایک ایک بال کا دھونا فرض ہے۔',
           'انگوٹھی، نتھ، بالیوں اور چوڑیوں کو ہلا کر نیچے پانی پہنچانا لازم ہے۔'
         ],
-        fullTextUrdu: 'ام المؤمنین حضرت ام سلمہ رضی اللہ عنہا نے بارگاہِ رسالت ﷺ میں عرض کیا: "یا رسول اللہ! میں اپنے سر کے بال گوندھ کر رکھتی ہوں، کیا حیض اور جنابت کے غسل کے لیے انہیں کھولوں؟" آپ ﷺ نے فرمایا: "نہیں! تمہارے لیے صرف یہ کافی ہے کہ تم اپنے سر پر تین چلو پانی ڈال لو، پھر تمام بدن پر پانی بہا لو، تم پاک ہو جاؤ گی۔" صدر الشریعہ فرماتے ہیں: یہ رخصت صرف عورتوں کے لیے ہے اور اس شرط کے ساتھ ہے کہ بالوں کی جڑوں میں پانی پہنچ جائے۔'
+        khulasaUrdu: 'ام المؤمنین حضرت ام سلمہ رضی اللہ عنہا نے بارگاہِ رسالت ﷺ میں عرض کیا: "یا رسول اللہ! میں اپنے سر کے بال گوندھ کر رکھتی ہوں، کیا حیض اور جنابت کے غسل کے لیے انہیں کھولوں؟" آپ ﷺ نے فرمایا: "نہیں! تمہارے لیے صرف یہ کافی ہے کہ تم اپنے سر پر تین چلو پانی ڈال لو، پھر تمام بدن پر پانی بہا لو، تم پاک ہو جاؤ گی۔" صدر الشریعہ فرماتے ہیں: یہ رخصت صرف عورتوں کے لیے ہے اور اس شرط کے ساتھ ہے کہ بالوں کی جڑوں میں پانی پہنچ جائے۔'
       },
       {
         chapterId: 'bs-03',
@@ -321,7 +314,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'خون ۱۰ یا ۲۰ دن میں رک جائے تو اسی وقت پاک شمار ہوگی اور غسل کر کے نماز شروع کرے۔',
           '۴۰ دن سے زیادہ آنے والا خون استحاضہ ہے، اس میں غسل کر کے ہر نماز کے لیے وضو کرے گی۔'
         ],
-        fullTextUrdu: 'سیدہ ام سلمہ رضی اللہ عنہا فرماتی ہیں: "رسول اللہ ﷺ کے مبارک زمانے میں نفاس والی خواتین چالیس دن تک انتظار کیا کرتی تھیں"۔ فقہ حنفی میں اس کی کم سے کم کوئی مدت نہیں، اگر ولادت کے بعد ایک گھنٹے میں بھی خون بند ہو جائے تو فوراً غسل کر کے نماز اور روزے شروع کرنا فرض ہے۔ چالیس دن کے بعد آنے والا خون استحاضہ (بیماری) ہے جس میں نماز نہیں چھوڑی جائے گی۔'
+        khulasaUrdu: 'سیدہ ام سلمہ رضی اللہ عنہا فرماتی ہیں: "رسول اللہ ﷺ کے مبارک زمانے میں نفاس والی خواتین چالیس دن تک انتظار کیا کرتی تھیں"۔ فقہ حنفی میں اس کی کم سے کم کوئی مدت نہیں، اگر ولادت کے بعد ایک گھنٹے میں بھی خون بند ہو جائے تو فوراً غسل کر کے نماز اور روزے شروع کرنا فرض ہے۔ چالیس دن کے بعد آنے والا خون استحاضہ (بیماری) ہے جس میں نماز نہیں چھوڑی جائے گی۔'
       },
       {
         chapterId: 'bs-04',
@@ -336,7 +329,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'سیدہ عائشہ نے فرمایا: جلدی نہ کرو جب تک سفید دھاگے کی طرح سفیدی نہ دیکھ لو۔',
           'عادت کے دن پورے ہونے پر سفید رطوبت آتے ہی غسل کر لیا جائے۔'
         ],
-        fullTextUrdu: 'حضرت عائشہ صدیقہ رضی اللہ عنہا کی خدمت میں خواتین روئی کے ٹکڑے بھیجتی تھیں جن پر پیلاہٹ ہوتی تھی، تو آپ فرماتی تھیں: "جلدی نہ کرو، یہاں تک کہ تم خالص سفید رطوبت (قصۂ بیضاء) نہ دیکھ لو"۔ پس جب تک سفید رطوبت ظاہر نہ ہو یا روئی بالکل خشک نہ نکلے، طہارت مکمل نہیں ہوتی۔'
+        khulasaUrdu: 'حضرت عائشہ صدیقہ رضی اللہ عنہا کی خدمت میں خواتین روئی کے ٹکڑے بھیجتی تھیں جن پر پیلاہٹ ہوتی تھی، تو آپ فرماتی تھیں: "جلدی نہ کرو، یہاں تک کہ تم خالص سفید رطوبت (قصۂ بیضاء) نہ دیکھ لو"۔ پس جب تک سفید رطوبت ظاہر نہ ہو یا روئی بالکل خشک نہ نکلے، طہارت مکمل نہیں ہوتی۔'
       }
     ]
   },
@@ -354,12 +347,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'اعلیٰ حضرت کے وہ نادر فقہی رسائل جن میں خواتین کے حقوقِ مہر، نان و نفقہ، عفت و حجاب کی شرعی حدود اور وراثت میں خواتین کا تحفظ قرآن و حدیث کے قوی دلائل سے ثابت کیا گیا ہے۔',
     descriptionEnglish: 'Authoritative jurisprudential treatises demonstrating women\'s rights to mahr, inheritance, financial support, and the sacred boundaries of modesty from Quran and Sunnah.',
     classicalSourceTier: 'TIER_B_CLASSICAL_AUTHORITATIVE',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-FATAWA-RAZAWIYYAH-NISWAN-7712C',
     scholarlyConsensusUrdu: 'تحقیقی اور استدلالی لحاظ سے بے مثال فتاویٰ کا مجموعہ۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://www.dawateislami.net/bookslibrary/ur/fatawa-razawiyya',
-    onlineArchiveName: 'Maktaba-tul-Madina (Fatawa Razawiyyah Complete 30 Volumes)',
+    onlineArchiveName: 'Maktaba-tul-Madina (Fatawa Razawiyyah)',
     coreChapters: [
       {
         chapterId: 'fr-01',
@@ -374,7 +365,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'شریعت میں عورت کو اپنی حلال جائداد کی خود مختار مالکہ تسلیم کیا گیا ہے۔',
           'عورت کی وراثت کو دبا لینا گناہِ کبیرہ اور جہنم کی وعید کا سبب ہے۔'
         ],
-        fullTextUrdu: 'قرآن کریم نے واضح ارشاد فرمایا: "اور عورتوں کو ان کے مہر خوشی سے دو" (النساء: ۴)۔ امام احمد رضا خان فرماتے ہیں کہ عورت اپنے مہر اور ذاتی مال کی آزاد مالکہ ہے، شوہر اس کا محتاج نہیں ہو سکتا اور نہ ہی زبردستی معاف کروا سکتا ہے۔'
+        khulasaUrdu: 'قرآن کریم نے واضح ارشاد فرمایا: "اور عورتوں کو ان کے مہر خوشی سے دو" (النساء: ۴)۔ امام احمد رضا خان فرماتے ہیں کہ عورت اپنے مہر اور ذاتی مال کی آزاد مالکہ ہے، شوہر اس کا محتاج نہیں ہو سکتا اور نہ ہی زبردستی معاف کروا سکتا ہے۔'
       },
       {
         chapterId: 'fr-02',
@@ -389,7 +380,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'باریک اور چست لباس پہننا جس سے جسم کے خدوخال ظاہر ہوں حرام ہے۔',
           'خوشبو لگا کر غیر محرموں کے مجمع میں جانا سخت گناہ ہے۔'
         ],
-        fullTextUrdu: 'اعلیٰ حضرت امام احمد رضا خان فرماتے ہیں: قرآن مجید میں ارشاد ہے: "اے نبی! اپنی بیویوں اور بیٹیوں اور مسلمانوں کی عورتوں سے فرما دیجیے کہ اپنے اوپر اپنی چادروں کا گھونگھٹ ڈال لیا کریں" (الاحزاب: ۵۹)۔ عورت کا وقار اور تقدس اس کے پردے میں مضمر ہے، اور سچے دل سے حجاب کی پابندی درحقیقت سیدہ فاطمۃ الزہراء رضی اللہ عنہا کی سنت کی پیروی ہے۔'
+        khulasaUrdu: 'اعلیٰ حضرت امام احمد رضا خان فرماتے ہیں: قرآن مجید میں ارشاد ہے: "اے نبی! اپنی بیویوں اور بیٹیوں اور مسلمانوں کی عورتوں سے فرما دیجیے کہ اپنے اوپر اپنی چادروں کا گھونگھٹ ڈال لیا کریں" (الاحزاب: ۵۹)۔ عورت کا وقار اور تقدس اس کے پردے میں مضمر ہے، اور سچے دل سے حجاب کی پابندی درحقیقت سیدہ فاطمۃ الزہراء رضی اللہ عنہا کی سنت کی پیروی ہے۔'
       },
       {
         chapterId: 'fr-03',
@@ -404,7 +395,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'بھائیوں کا بہنوں کا حصہ دبا لینا دوزخ کی آگ کھانا ہے۔',
           'دباؤ کے تحت کروایا گیا معاف نامہ شریعت میں باطل ہے۔'
         ],
-        fullTextUrdu: 'اعلیٰ حضرت لکھتے ہیں: روئے زمین پر سب سے بڑا ظلم یہ ہے کہ لوگ بیٹیوں اور بہنوں کا وراثت کا حصہ غصب کر لیتے ہیں اور حیلے بہانوں سے کہتے ہیں کہ "ہماری بہن نے معاف کر دیا"۔ یاد رکھو! جو معافی خاندانی دباؤ یا شرمندگی میں لی جائے وہ عند اللہ کالعدم ہے، اور ایسا کرنے والے قیامت کے دن سخت عذاب میں مبتلا ہوں گے۔'
+        khulasaUrdu: 'اعلیٰ حضرت لکھتے ہیں: روئے زمین پر سب سے بڑا ظلم یہ ہے کہ لوگ بیٹیوں اور بہنوں کا وراثت کا حصہ غصب کر لیتے ہیں اور حیلے بہانوں سے کہتے ہیں کہ "ہماری بہن نے معاف کر دیا"۔ یاد رکھو! جو معافی خاندانی دباؤ یا شرمندگی میں لی جائے وہ عند اللہ کالعدم ہے، اور ایسا کرنے والے قیامت کے دن سخت عذاب میں مبتلا ہوں گے۔'
       }
     ]
   },
@@ -413,8 +404,8 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     titleUrdu: 'اسلامی بہنوں کی نماز و طہارت',
     titleArabic: 'صلاة وطهارة المرأة المسلمة وفق الفقه الحنفي',
     titleEnglish: 'Salah and Taharah Guide for Muslim Sisters',
-    authorUrdu: 'تحقیقِ فقہائے اہل سنت و جماعت',
-    authorEnglish: 'Compiled by Jurists of Ahl al-Sunnah wal-Jama\'ah',
+    authorUrdu: 'مصنف کا نام فہرست میں درج نہیں',
+    authorEnglish: 'Author not recorded in catalogue (compiler unnamed)',
     authorEra: 'معاصر مستند تدوین',
     category: 'fiqh_taharah',
     categoryLabelUrdu: 'احکام و فقہِ نسواں',
@@ -422,12 +413,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'آسان اور مرحلہ وار گائیڈ جس میں وضو، غسل، مخصوص ایام کی طہارت اور پانچوں نمازوں کا طریقہ باقاعدہ فقہی احکام کے ساتھ بیان کیا گیا ہے۔',
     descriptionEnglish: 'A step-by-step practical manual for Wudu, Ghusl, menstrual purification, and the precise prayer method for women.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'MAQBOOL_MUTABAR',
-    verificationHash: 'SHA256-SISTERS-SALAH-GUIDE-3312D',
     scholarlyConsensusUrdu: 'مبتدی اور متوسط بہنوں کے لیے روزمرہ مسائل کا آسان و صحیح حل۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://www.dawateislami.net/bookslibrary/ur/islami-behno-ki-namaz',
-    onlineArchiveName: 'Maktaba-tul-Madina (Islami Behnon Ki Namaz Complete Edition)',
+    onlineArchiveName: 'Maktaba-tul-Madina (Islami Behnon Ki Namaz)',
     coreChapters: [
       {
         chapterId: 'ssg-01',
@@ -442,7 +431,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'اگر بالوں کی مینڈھیاں (چوٹیاں) کھلی نہ ہوں تو جڑوں تک پانی پہنچانا ضروری ہے۔',
           'ناخن پالش اگر جمی ہو تو اسے ہٹائے بغیر وضو اور غسل نہیں ہوگا۔'
         ],
-        fullTextUrdu: 'جب حیض کا خون بند ہو جائے تو غسل فرض ہے۔ غسل میں پہلے استنجا کرے اور نجاست دھوئے، پھر نماز کا وضو کرے۔ اس کے بعد تین بار سر پر، تین بار دائیں اور تین بار بائیں کاندھے پر پانی بہائے۔ کلی کرنا اور ناک کی نرم ہڈی تک پانی پہنچانا فرض ہے۔'
+        khulasaUrdu: 'جب حیض کا خون بند ہو جائے تو غسل فرض ہے۔ غسل میں پہلے استنجا کرے اور نجاست دھوئے، پھر نماز کا وضو کرے۔ اس کے بعد تین بار سر پر، تین بار دائیں اور تین بار بائیں کاندھے پر پانی بہائے۔ کلی کرنا اور ناک کی نرم ہڈی تک پانی پہنچانا فرض ہے۔'
       },
       {
         chapterId: 'ssg-02',
@@ -457,7 +446,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'آنکھوں کے کونوں میں کیچڑ یا کاجل کی پپڑی کو صاف کرنا ضروری ہے۔',
           'ایڑیوں اور انگلیوں کے درمیانی خلا کو اچھی طرح تر کیا جائے۔'
         ],
-        fullTextUrdu: 'فقہ حنفی میں وضو کے چار فرائض ہیں: (۱) چہرہ دھونا (پیشانی سے ٹھوڑی اور ایک کان سے دوسرے کان تک)، (۲) کہنیوں سمیت دونوں ہاتھ دھونا، (۳) چوتھائی سر کا مسح کرنا، (۴) ٹخنوں سمیت دونوں پاؤں دھونا۔ خواتین کو چاہیے کہ وضو کرتے وقت چوڑیوں اور انگوٹھیوں کو حرکت دیں تاکہ نیچے پانی پہنچ جائے، اور کاجل یا واٹر پروف میک اپ کی تہہ کو پہلے مکمل صاف کر لیں۔'
+        khulasaUrdu: 'فقہ حنفی میں وضو کے چار فرائض ہیں: (۱) چہرہ دھونا (پیشانی سے ٹھوڑی اور ایک کان سے دوسرے کان تک)، (۲) کہنیوں سمیت دونوں ہاتھ دھونا، (۳) چوتھائی سر کا مسح کرنا، (۴) ٹخنوں سمیت دونوں پاؤں دھونا۔ خواتین کو چاہیے کہ وضو کرتے وقت چوڑیوں اور انگوٹھیوں کو حرکت دیں تاکہ نیچے پانی پہنچ جائے، اور کاجل یا واٹر پروف میک اپ کی تہہ کو پہلے مکمل صاف کر لیں۔'
       },
       {
         chapterId: 'ssg-03',
@@ -472,7 +461,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'ٹھوڑی کے نیچے کا حصہ اور کلائیاں مکمل طور پر ڈھانپی ہونی چاہئیں۔',
           'سجدے میں جاتے وقت اگر پچھلی طرف سے بال یا پیٹھ ننگی ہو گئی تو نماز ٹوٹ جائے گی۔'
         ],
-        fullTextUrdu: 'رسول اللہ ﷺ نے ارشاد فرمایا: "اللہ تعالیٰ کسی بالغہ عورت کی نماز بغیر اوڑھنی (خمار) کے قبول نہیں فرماتا" (سنن ابی داؤد)۔ پس بہنوں پر لازم ہے کہ نماز کے وقت موٹی چادر یا ایسا اسکارف استعمال کریں جس سے بال اور گردن بالکل نہ جھلکیں۔ اگر غفلت کی وجہ سے بال یا گلا کھل جائے اور فوراً نہ ڈھانپا جائے تو نماز کا لوٹانا فرض ہے۔'
+        khulasaUrdu: 'رسول اللہ ﷺ نے ارشاد فرمایا: "اللہ تعالیٰ کسی بالغہ عورت کی نماز بغیر اوڑھنی (خمار) کے قبول نہیں فرماتا" (سنن ابی داؤد)۔ پس بہنوں پر لازم ہے کہ نماز کے وقت موٹی چادر یا ایسا اسکارف استعمال کریں جس سے بال اور گردن بالکل نہ جھلکیں۔ اگر غفلت کی وجہ سے بال یا گلا کھل جائے اور فوراً نہ ڈھانپا جائے تو نماز کا لوٹانا فرض ہے۔'
       }
     ]
   },
@@ -490,12 +479,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'ازدواجی زندگی میں باہمی محبت، شوہر اور بیوی کے شرعی حقوق، ساس سسر کے احترام اور گھر کو جنت نظیر بنانے کا مستند اسلامی دستور۔',
     descriptionEnglish: 'A classic guide to mutual respect, rights between spouses, and establishing spiritual tranquility in the home based on Quran and Hadith.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'MAQBOOL_MUTABAR',
-    verificationHash: 'SHA256-HUQUQ-ZAWJAYN-AMJADI-4411E',
     scholarlyConsensusUrdu: 'خاندانی استحکام اور گھریلو امن کے لیے اہل سنت کی انتہائی مفید کتاب۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Huquq+uz+Zawjain+Amjadi',
-    onlineArchiveName: 'Classical Sunnah Heritage Archive (Huquq-e-Zawjayn - Mufti Jalaluddin Amjadi)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'hz-01',
@@ -510,7 +497,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'چھوٹی چھوٹی باتوں پر طعنے دینا گھر کی برکت کو ختم کر دیتا ہے۔',
           'باہمی گفتگو میں نرمی اور پیار سنتِ نبوی ﷺ ہے۔'
         ],
-        fullTextUrdu: 'رسولِ اکرم ﷺ نے اپنے مبارک گھرانے میں کبھی کسی پر ہاتھ نہیں اٹھایا اور نہ ہی کبھی بدکلامی فرمائی۔ آپ ﷺ نے فرمایا: "تم میں سب سے بہتر وہ ہے جو اپنے گھر والوں کے ساتھ سب سے اچھا سلوک کرے"۔ مفتی جلال الدین امجدی فرماتے ہیں کہ میاں بیوی کے درمیان جھگڑوں کا خاتمہ اس وقت ممکن ہے جب دونوں اپنے فرائض پر نظر رکھیں اور ایک دوسرے کی خطاؤں کو معاف کرنے کا حوصلہ پیدا کریں۔'
+        khulasaUrdu: 'رسولِ اکرم ﷺ نے اپنے مبارک گھرانے میں کبھی کسی پر ہاتھ نہیں اٹھایا اور نہ ہی کبھی بدکلامی فرمائی۔ آپ ﷺ نے فرمایا: "تم میں سب سے بہتر وہ ہے جو اپنے گھر والوں کے ساتھ سب سے اچھا سلوک کرے"۔ مفتی جلال الدین امجدی فرماتے ہیں کہ میاں بیوی کے درمیان جھگڑوں کا خاتمہ اس وقت ممکن ہے جب دونوں اپنے فرائض پر نظر رکھیں اور ایک دوسرے کی خطاؤں کو معاف کرنے کا حوصلہ پیدا کریں۔'
       },
       {
         chapterId: 'hz-02',
@@ -525,7 +512,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'بیوی کو ایسا کمرہ دینا واجب ہے جس میں اس کا پردہ اور ذاتی سکون محفوظ ہو۔',
           'بیوی کی بیماری میں علاج معالجہ کروانا شوہر کی اخلاقی اور شرعی ذمہ داری ہے۔'
         ],
-        fullTextUrdu: 'حضرت معاویہ قشیری رضی اللہ عنہ نے رسول اللہ ﷺ سے دریافت کیا: "ہم پر ہماری بیوی کا کیا حق ہے؟" آپ ﷺ نے فرمایا: "جب تم کھاؤ تو اسے بھی کھلاؤ، جب تم پہنو تو اسے بھی پہناؤ، اس کے چہرے پر نہ مارو، اسے برا بھلا نہ کہو، اور گھر کے علاوہ اس سے قطع تعلق نہ کرو" (سنن ابی داؤد)۔ اسلام نے بیوی کو نوکرانی نہیں بلکہ گھر کی ملکہ اور سکون کا ذریعہ بنایا ہے۔'
+        khulasaUrdu: 'حضرت معاویہ قشیری رضی اللہ عنہ نے رسول اللہ ﷺ سے دریافت کیا: "ہم پر ہماری بیوی کا کیا حق ہے؟" آپ ﷺ نے فرمایا: "جب تم کھاؤ تو اسے بھی کھلاؤ، جب تم پہنو تو اسے بھی پہناؤ، اس کے چہرے پر نہ مارو، اسے برا بھلا نہ کہو، اور گھر کے علاوہ اس سے قطع تعلق نہ کرو" (سنن ابی داؤد)۔ اسلام نے بیوی کو نوکرانی نہیں بلکہ گھر کی ملکہ اور سکون کا ذریعہ بنایا ہے۔'
       },
       {
         chapterId: 'hz-03',
@@ -540,7 +527,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'ساس سسر کی خدمت اخلاقی اور نیکی کا اعلیٰ درجہ ہے جو نسلوں کو سنوارتا ہے۔',
           'شوہر کے رازوں اور مال کی حفاظت کرنا نیک عورت کی نشانی ہے۔'
         ],
-        fullTextUrdu: 'نبی کریم ﷺ نے ارشاد فرمایا: "اگر عورت پانچوں وقت کی نماز پڑھے، اپنے مہینے کے روزے رکھے، اپنی عفت کی حفاظت کرے اور اپنے شوہر کی اطاعت کرے، تو اس سے کہا جائے گا کہ جنت کے جس دروازے سے چاہے داخل ہو جا"۔ فقیہ ملت فرماتے ہیں کہ سسرال والوں کے ساتھ شفقت اور درگزر سے پیش آنا گھر میں محبت کی بنیاد ہے اور یہی وہ صفت ہے جو مومنہ عورت کو دنیا اور آخرت میں معزز بناتی ہے۔'
+        khulasaUrdu: 'نبی کریم ﷺ نے ارشاد فرمایا: "اگر عورت پانچوں وقت کی نماز پڑھے، اپنے مہینے کے روزے رکھے، اپنی عفت کی حفاظت کرے اور اپنے شوہر کی اطاعت کرے، تو اس سے کہا جائے گا کہ جنت کے جس دروازے سے چاہے داخل ہو جا"۔ فقیہ ملت فرماتے ہیں کہ سسرال والوں کے ساتھ شفقت اور درگزر سے پیش آنا گھر میں محبت کی بنیاد ہے اور یہی وہ صفت ہے جو مومنہ عورت کو دنیا اور آخرت میں معزز بناتی ہے۔'
       }
     ]
   },
@@ -560,12 +547,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'مکہ مکرمہ کے جلیل القدر محدث کا وہ نفیس شاہکار جس میں ام المؤمنین حضرت خدیجہ الکبریٰ رضی اللہ عنہا کی پہلی تصدیق، اسلام کے ابتدائی ایام کی قربانیاں اور اللہ تعالیٰ کی جانب سے سلام کا پیغام لانے کی فضیلتیں قلمبند کی گئی ہیں۔',
     descriptionEnglish: 'The sublime Makkan masterwork chronicling the first believer, her profound business wisdom, unwavering emotional solace to the Prophet ﷺ, and the divine greeting delivered by Jibril (عليه السلام).',
     classicalSourceTier: 'TIER_A_CANONICAL',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-KHADIJAH-AL-KUBRA-MALIKI-5512F',
     scholarlyConsensusUrdu: 'عالمِ اسلام کے اکابر محدثین کے نزدیک انتہائی پرتاثیر اور ثقہ تصنیف۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Sayyidah+Khadijah+Alawi+Maliki',
-    onlineArchiveName: 'Makkan Classical Archives (Al-Sayyidah Khadijah al-Kubra - Sayyid Muhammad Alawi al-Maliki)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'sk-01',
@@ -580,7 +565,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'حضرت جبرائیل علیہ السلام نے آ کر فرمایا: "یا رسول اللہ! خدیجہ کو ان کے رب کا اور میرا سلام کہیے۔"',
           'جنت میں سیدتنا خدیجہ کے لیے موتیوں کا ایک ایسا محل تیار ہے جہاں نہ کوئی شور ہوگا نہ کوئی مشقت۔'
         ],
-        fullTextUrdu: 'سیدتنا خدیجہ الکبریٰ رضی اللہ عنہا نہ صرف اسلام کی پہلی مؤمنہ تھیں بلکہ رسول اللہ ﷺ کی وہ رفیقۂ حیات تھیں جنہوں نے ہر کڑے وقت میں ڈھارس بندھائی۔ اللہ تعالیٰ نے خود حضرت جبرائیل علیہ السلام کے ذریعے ان کے لیے سلام کا تحفہ بھیجا، جو تمام کائنات کی خواتین میں منفرد شرف ہے۔'
+        khulasaUrdu: 'سیدتنا خدیجہ الکبریٰ رضی اللہ عنہا نہ صرف اسلام کی پہلی مؤمنہ تھیں بلکہ رسول اللہ ﷺ کی وہ رفیقۂ حیات تھیں جنہوں نے ہر کڑے وقت میں ڈھارس بندھائی۔ اللہ تعالیٰ نے خود حضرت جبرائیل علیہ السلام کے ذریعے ان کے لیے سلام کا تحفہ بھیجا، جو تمام کائنات کی خواتین میں منفرد شرف ہے۔'
       }
     ]
   },
@@ -598,8 +583,6 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'تاریخِ اسلام کا وہ بے نظیر کلاسیکل شاہکار جس میں ثابت کیا گیا ہے کہ سیدتنا عائشہ صدیقہ رضی اللہ عنہا نے کس طرح کبار صحابہ کرام کے فتاویٰ اور روایات کی فقہی اور علمی تصحیح فرمائی۔ یہ کتاب خواتین کی عظیم فقہی اور اجتہادی صلاحیت کا روشن ثبوت ہے۔',
     descriptionEnglish: 'The historic classical Arabic masterwork demonstrating the peerless juristic intellect, critical Hadith analysis, and corrections that Sayyidatuna Aisha Siddiqah provided to senior companions.',
     classicalSourceTier: 'TIER_A_CANONICAL',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-AL-IJABAH-ZARKASHI-SUYUTI-6612G',
     scholarlyConsensusUrdu: 'تمام محدثین کے نزدیک ام المؤمنین عائشہ کے فقہی مقام کو سمجھنے کے لیے بنیادی کلاسیکی ماخذ ہے۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://shamela.ws/book/8381',
@@ -618,7 +601,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'وہ علمِ میراث، طب، فقہ اور انساب و اشعار کی سب سے بڑی عالمہ تھیں۔',
           'کبار صحابہ جیسے حضرت عمر اور حضرت عثمان رضی اللہ عنہم ان کے فتاویٰ کی طرف رجوع فرماتے تھے۔'
         ],
-        fullTextUrdu: 'امام زہری رحمہ اللہ فرماتے ہیں: "اگر تمام لوگوں کا علم اور تمام ازواجِ مطہرات کا علم جمع کیا جائے تو عائشہ صدیقہ رضی اللہ عنہا کا علم ان سب سے وسیع تر نکلے گا۔" آپ نے دین کی گہری باریکیوں کو احادیث اور عقلِ سلیم کی روشنی میں واضح فرمایا۔'
+        khulasaUrdu: 'امام زہری رحمہ اللہ فرماتے ہیں: "اگر تمام لوگوں کا علم اور تمام ازواجِ مطہرات کا علم جمع کیا جائے تو عائشہ صدیقہ رضی اللہ عنہا کا علم ان سب سے وسیع تر نکلے گا۔" آپ نے دین کی گہری باریکیوں کو احادیث اور عقلِ سلیم کی روشنی میں واضح فرمایا۔'
       }
     ]
   },
@@ -636,12 +619,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'اردو زبان میں سیدتنا عائشہ کی حیاتِ طیبہ کا انتہائی عاشقانہ اور مدلل تذکرہ۔ واقعہ افک میں قرآن پاک کی سترہ آیات کے ذریعے براءت کا نزول، عبادت گزاری اور امت کے لیے علمی فیضان کو جامعیت سے سمیٹا گیا ہے۔',
     descriptionEnglish: 'An exhaustive, devotional Urdu biography of the Mother of the Believers: her Divine exoneration in Surah an-Nur, nocturnal worship, and lifelong pedagogy.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'MAQBOOL_MUTABAR',
-    verificationHash: 'SHA256-SEERAT-AISHA-OWAISI-7711H',
     scholarlyConsensusUrdu: 'اہل سنت کے ہاں ازواجِ مطہرات کی پاکیزگی اور عظمت کو اجاگر کرنے کے لیے معتبر تالیف۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Seerat+Hazrat+Aisha+Owaisi',
-    onlineArchiveName: 'Sunni Classical Heritage (Seerat Hazrat Aisha Siddiqah - Mufti Faiz Ahmad Owaisi)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'sa-01',
@@ -656,7 +637,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'رسول اللہ ﷺ کی زوجیتِ مطہرہ دنیا اور آخرت دونوں میں حضرت عائشہ کے لیے ثابت ہے۔',
           'آپ کی سخاوت کا عالم یہ تھا کہ ایک دن میں ایک لاکھ درہم صدقہ کر دئے اور خود روزے سے رہیں۔'
         ],
-        fullTextUrdu: 'سیدتنا عائشہ رضی اللہ عنہا نے مصیبت کے وقت فرمایا: "واللہ! میں صرف وہی کہتی ہوں جو حضرت یوسف علیہ السلام کے والد نے فرمایا تھا: فَصَبْرٌ جَمِيلٌ وَاللَّهُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ۔" پس اللہ تعالیٰ نے عرش سے ان کی پاکیزگی پر کلام نازل فرما دیا۔'
+        khulasaUrdu: 'سیدتنا عائشہ رضی اللہ عنہا نے مصیبت کے وقت فرمایا: "واللہ! میں صرف وہی کہتی ہوں جو حضرت یوسف علیہ السلام کے والد نے فرمایا تھا: فَصَبْرٌ جَمِيلٌ وَاللَّهُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ۔" پس اللہ تعالیٰ نے عرش سے ان کی پاکیزگی پر کلام نازل فرما دیا۔'
       }
     ]
   },
@@ -674,12 +655,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'امام سیوطی کا وہ مستند رسالہ جس میں سیدۃ نساء اہل الجنہ حضرت فاطمۃ الزہراء رضی اللہ عنہا کے مناقب، بضعۃ منی کا شرف اور آپ کے خصائص کو صحیح روایات سے جمع کیا گیا ہے۔',
     descriptionEnglish: 'Imam al-Suyuti\'s verified treatise collecting the singular spiritual virtues, asceticism, and station of the Leader of the Women of Paradise.',
     classicalSourceTier: 'TIER_A_CANONICAL',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-THUGHUR-AL-BASIM-SUYUTI-8812I',
     scholarlyConsensusUrdu: 'مناقبِ اہل بیت اور سیدہ زہراء کی سیرت کے لیے متفقہ کلاسیکی مرجع۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Thughur+al-Basim+Suyuti',
-    onlineArchiveName: 'Al-Maktaba al-Shamela (Thughur al-Basim - Imam Jalal al-Din al-Suyuti)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'tb-01',
@@ -694,7 +673,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'جب بھی رسول اللہ ﷺ کے پاس تشریف لاتیں، حضور ان کے احترام میں کھڑے ہو جاتے اور پیشانی پر بوسہ دیتے۔',
           'آپ کی سیرت زہد، قناعت اور راتوں کی طویل عبادات کا بے مثل نمونہ ہے۔'
         ],
-        fullTextUrdu: 'سیدہ بتول فاطمۃ الزہراء رضی اللہ عنہا حسن و اخلاق اور نشست و برخاست میں اپنے بابا حضور رحمتِ عالم ﷺ کے سب سے زیادہ مشابہ تھیں۔ گھر کی چکی خود پیستیں حتیٰ کہ ہاتھوں میں چھالے پڑ جاتے، لیکن زبان پر ہر دم شکرِ الٰہی جاری رہتا۔'
+        khulasaUrdu: 'سیدہ بتول فاطمۃ الزہراء رضی اللہ عنہا حسن و اخلاق اور نشست و برخاست میں اپنے بابا حضور رحمتِ عالم ﷺ کے سب سے زیادہ مشابہ تھیں۔ گھر کی چکی خود پیستیں حتیٰ کہ ہاتھوں میں چھالے پڑ جاتے، لیکن زبان پر ہر دم شکرِ الٰہی جاری رہتا۔'
       }
     ]
   },
@@ -712,12 +691,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'سیدہ پاک کی ولادت، بچپن، مکہ میں حضور ﷺ کا دفاع، شادی، سادگی، حسنین کریمین کی تربیت اور وصالِ نبوی پر غم کی کیفیات کا جامع احاطہ۔',
     descriptionEnglish: 'Comprehensive biographical survey of Sayyidatuna Fatimah: her childhood defending the Prophet in Makkah, marriage to Ali (رضي الله عنه), and nurturing the Hasani-Husayni lineage.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'MAQBOOL_MUTABAR',
-    verificationHash: 'SHA256-SEERAT-FATIMAH-OWAISI-9912J',
     scholarlyConsensusUrdu: 'اہل سنت کے ہاں حسنین کریمین کی والدہ ماجدہ کی سیرت پر مستند تالیف۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Seerat+Sayyidah+Fatimah+Owaisi',
-    onlineArchiveName: 'Sunni Classical Heritage (Seerat Sayyidat an-Nisa Fatimah - Mufti Faiz Ahmad Owaisi)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'sf-01',
@@ -731,7 +708,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'سیدہ فاطمہ کم عمری سے ہی دینِ حق اور اپنے والد گرامی کی محافظہ تھیں۔',
           'رسول اللہ ﷺ کو ان سے اتنی محبت تھی کہ سفر پر جاتے وقت سب سے آخر میں ان سے رخصت ہوتے اور واپسی پر سب سے پہلے ان کے ہاں تشریف لاتے۔'
         ],
-        fullTextUrdu: 'سیدہ پاک بچپن سے ہی شجاعت، وفاداری اور محبت کا پیکر تھیں۔ جب کفار مکہ نے ایذا رسانی کی انتہا کر دی، تو اس کمسن شہزادی نے تن تنہا اپنے والدِ ماجد کی دیکھ بھال کی، اسی لیے آپ کو "ام ابیہا" (اپنے باپ کی ماں) کا لقب ملا۔'
+        khulasaUrdu: 'سیدہ پاک بچپن سے ہی شجاعت، وفاداری اور محبت کا پیکر تھیں۔ جب کفار مکہ نے ایذا رسانی کی انتہا کر دی، تو اس کمسن شہزادی نے تن تنہا اپنے والدِ ماجد کی دیکھ بھال کی، اسی لیے آپ کو "ام ابیہا" (اپنے باپ کی ماں) کا لقب ملا۔'
       }
     ]
   },
@@ -749,12 +726,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'اہل سنت و جماعت کے عقیدے کے مطابق رسول اللہ ﷺ کی چاروں صاحبزادیوں (سیدتنا زینب، سیدتنا رقیہ، سیدتنا ام کلثوم، اور سیدتنا فاطمۃ الزہراء رضی اللہ عنہن) کے مستند حالات اور خدمات۔',
     descriptionEnglish: 'Biographical masterwork on all four noble daughters of the Prophet ﷺ (Zainab, Ruqayyah, Umm Kulthum, and Fatimah az-Zahra) in authentic Ahl al-Sunnah tradition.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-BANAT-MUSTAFA-AZMI-1101K',
     scholarlyConsensusUrdu: 'اہل سنت کے ہاں چاروں بناتِ رسول کے احوال پر متفقہ اور مستند کتاب۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Banat+e+Mustafa+Azmi',
-    onlineArchiveName: 'Ahl al-Sunnah Digital Heritage (Banat-e-Mustafa ﷺ - Allama Abdul Mustafa Azmi)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'bm-01',
@@ -769,7 +744,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'سیدتنا رقیہ نے حبشہ اور مدینہ کی دونوں ہجرتوں کا ثواب پایا۔',
           'سیدتنا ام کلثوم کے وصال پر حضور ﷺ نے فرمایا: اگر میری تیسری بیٹی بھی ہوتی تو میں عثمان کے نکاح میں دے دیتا۔'
         ],
-        fullTextUrdu: 'اہل سنت کا مسلّم عقیدہ ہے کہ سرکارِ دو عالم ﷺ کی چاروں بیٹیاں نورِ نبوت کی روشن شمعیں ہیں۔ سیدتنا زینب کی قربانیاں ہجرت کے موقع پر تاریخ کا درخشندہ باب ہیں۔'
+        khulasaUrdu: 'اہل سنت کا مسلّم عقیدہ ہے کہ سرکارِ دو عالم ﷺ کی چاروں بیٹیاں نورِ نبوت کی روشن شمعیں ہیں۔ سیدتنا زینب کی قربانیاں ہجرت کے موقع پر تاریخ کا درخشندہ باب ہیں۔'
       }
     ]
   },
@@ -787,12 +762,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'حضور اقدس ﷺ کی رضاعی والدہ سیدتنا حلیمہ سعدیہ رضی اللہ عنہا کے قبیلہ بنو سعد میں آمد، اونٹنی اور بکریوں کے دودھ کی برکتیں اور شقِ صدر کے ایمان افروز واقعات۔',
     descriptionEnglish: 'The life of the Prophet\'s foster mother, the miraculous blessings that filled Banu Sa\'d upon his arrival, and her noble status.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'HASAN',
-    verificationHash: 'SHA256-HALIMAH-SAADIYYAH-OWAISI-2202L',
     scholarlyConsensusUrdu: 'حضور ﷺ کی رضاعت اور برکاتِ نبوی کے حوالے سے نہایت مقبول کتاب۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Hazrat+Halima+Sadia+Owaisi',
-    onlineArchiveName: 'Sunni Classical Heritage (Sayyidatuna Halimah al-Sa\'diyyah - Mufti Faiz Ahmad Owaisi)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'hs-01',
@@ -806,7 +779,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'رسول اللہ ﷺ نے فتحِ حنین کے موقع پر سیدتنا حلیمہ کے آنے پر اپنی مبارک چادر بچھا کر ان کا استقبال فرمایا۔',
           'ماں کی خدمت اور دودھ پلانے والی کی تعظیم کا نبوی نمونہ دنیا کے سامنے پیش ہوا۔'
         ],
-        fullTextUrdu: 'جب بھی سیدتنا حلیمہ بارگاہِ رسالت میں حاضر ہوتیں، حضور ﷺ فرطِ محبت و تعظیم سے کھڑے ہو جاتے اور فرماتے: "مرحبا یا امی! مرحبا یا امی!" (اے میری ماں خوش آمدید!) اور اپنی ردائے مبارک زمین پر بچھا کر انہیں بٹھاتے۔'
+        khulasaUrdu: 'جب بھی سیدتنا حلیمہ بارگاہِ رسالت میں حاضر ہوتیں، حضور ﷺ فرطِ محبت و تعظیم سے کھڑے ہو جاتے اور فرماتے: "مرحبا یا امی! مرحبا یا امی!" (اے میری ماں خوش آمدید!) اور اپنی ردائے مبارک زمین پر بچھا کر انہیں بٹھاتے۔'
       }
     ]
   },
@@ -824,11 +797,8 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'مدارج النبوۃ کے قسم پنجم سے ازواجِ مطہرات کے فضائل، خصائص، اور ان کے وصال کے مفصل احوال۔ شیخ عبد الحق نے نہایت ادب اور ثقاہت سے ہر زوجۂ مطہرہ کا مقام واضح کیا ہے۔',
     descriptionEnglish: 'Part 5 of the classical Madarij-un-Nubuwwah dedicated to the virtues, wisdom, and demises of all the Mothers of the Believers.',
     classicalSourceTier: 'TIER_B_CLASSICAL_AUTHORITATIVE',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-MADARIJ-UMMAHAT-DEHLAWI-3303M',
     scholarlyConsensusUrdu: 'برصغیر میں سیرت کا سب سے معتمد اور بنیادی کلاسیکی حوالہ۔',
     isOfflineAvailable: true,
-    pdfUrl: '/books/madarij-un-nubuwwat-vol1.pdf',
     coreChapters: [
       {
         chapterId: 'md-01',
@@ -842,7 +812,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'ازواجِ مطہرات دنیا اور آخرت دونوں میں نبی کریم ﷺ کی ازواج ہیں۔',
           'ان کے ذریعے آدھے سے زیادہ پردے کے اور گھریلو مسائل امت تک پہنچے۔'
         ],
-        fullTextUrdu: 'شیخ عبد الحق دہلوی فرماتے ہیں کہ ازواجِ مطہرات کا شرف کائنات کی تمام خواتین سے بالا تر ہے، کیونکہ انہوں نے براہِ راست حضور ﷺ کے گھر کی صحبت پائی اور وہاں وحی کے نزول کا مشاہدہ کیا۔'
+        khulasaUrdu: 'شیخ عبد الحق دہلوی فرماتے ہیں کہ ازواجِ مطہرات کا شرف کائنات کی تمام خواتین سے بالا تر ہے، کیونکہ انہوں نے براہِ راست حضور ﷺ کے گھر کی صحبت پائی اور وہاں وحی کے نزول کا مشاہدہ کیا۔'
       }
     ]
   },
@@ -862,12 +832,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'غزوہ احد، بدر، بیعتِ عقبہ اور ہجرت میں شریک ہونے والی جلیل القدر صحابیات (حضرت ام عمارہ، حضرت اسما بنت ابی بکر، حضرت ام سلیم) کے دل دہلا دینے والے اور ایمان افروز واقعات۔',
     descriptionEnglish: 'Heroic, faith-inspiring accounts of female companions at Uhud, Badr, and the migrations: Umm \'Umarah, Asma bint Abi Bakr, and Umm Sulaym.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'MAQBOOL_MUTABAR',
-    verificationHash: 'SHA256-TAZKAR-SAHABIYYAT-OWAISI-4404N',
     scholarlyConsensusUrdu: 'صحابیات کے ایمان افروز جہاد اور تقویٰ پر اردو کا بہترین گلدستہ۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Tazkar+e+Sahabiyat+Owaisi',
-    onlineArchiveName: 'Sunni Classical Heritage (Tazkar-e-Sahabiyyat - Mufti Faiz Ahmad Owaisi)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'ts-01',
@@ -881,7 +849,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'ام عمارہ نے تیروں اور تلواروں کے زخم اپنے جسم پر کھائے مگر حضور ﷺ کا دفاع جاری رکھا۔',
           'رسول اللہ ﷺ نے ان کے لیے دعا فرمائی: "اے اللہ! ان کو جنت میں میرا رفیق بنا دے۔"'
         ],
-        fullTextUrdu: 'جب احد کے میدان میں افراتفری پھیلی اور کفار نے حضور ﷺ پر تیروں کی بارش کر دی، تو اس بہادر صحابیہ نے تلوار اور ڈھال اٹھائی اور دشمنوں کے وار اپنے سینے پر روکے۔ بارہ کاری زخم لگنے کے باوجود ان کے پائے ثبات میں لغزش نہ آئی۔'
+        khulasaUrdu: 'جب احد کے میدان میں افراتفری پھیلی اور کفار نے حضور ﷺ پر تیروں کی بارش کر دی، تو اس بہادر صحابیہ نے تلوار اور ڈھال اٹھائی اور دشمنوں کے وار اپنے سینے پر روکے۔ بارہ کاری زخم لگنے کے باوجود ان کے پائے ثبات میں لغزش نہ آئی۔'
       }
     ]
   },
@@ -899,12 +867,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'علمِ اسماء الرجال اور رجالِ حدیث کا سب سے مستند اور عظیم الشان دائرۃ المعارف۔ اس کے آخری حصے میں حافظ ابن حجر نے ۱۵۰۰ سے زائد صحابیات کے مکمل نام، نسب، اسناد اور فضائل کو سند کے ساتھ قلمبند کیا ہے۔',
     descriptionEnglish: 'The foundational encyclopedic Hadith masterwork verifying the biographical transmission, names, lineages, and virtues of over 1,500 female companions.',
     classicalSourceTier: 'TIER_A_CANONICAL',
-    sanadGrade: 'MUTAWATIR',
-    verificationHash: 'SHA256-AL-ISABAH-IBN-HAJAR-5505O',
     scholarlyConsensusUrdu: 'تمام ائمۂ حدیث کے ہاں صحابہ اور صحابیات کی شناخت کا آخری اور حتمی فیصلہ کن ماخذ۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://shamela.ws/book/9767',
-    onlineArchiveName: 'Al-Maktaba al-Shamela (Al-Isabah - Ibn Hajar al-Asqalani Complete 8 Vols)',
+    onlineArchiveName: 'Al-Maktaba al-Shamela (Al-Isabah - Ibn Hajar al-Asqalani)',
     coreChapters: [
       {
         chapterId: 'is-01',
@@ -919,7 +885,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'سو سال کی عمر میں بھی ان کی بینائی اور عقل سلیم مکمل طور پر سلامت تھی۔',
           'حضرت عبداللہ بن زبیر کی ایسی بہادرانہ تربیت کی جو تاریخ میں امر ہو گئی۔'
         ],
-        fullTextUrdu: 'حضرت اسماء رضی اللہ عنہا استقامت کا کوہِ گراں تھیں۔ جب حجاج بن یوسف نے ان کے بیٹے حضرت عبداللہ بن زبیر کو شہید کیا تو سو سالہ ضعیفہ نے حجاج کے سامنے کھڑے ہو کر جرات کے ساتھ کلمۂ حق فرمایا۔'
+        khulasaUrdu: 'حضرت اسماء رضی اللہ عنہا استقامت کا کوہِ گراں تھیں۔ جب حجاج بن یوسف نے ان کے بیٹے حضرت عبداللہ بن زبیر کو شہید کیا تو سو سالہ ضعیفہ نے حجاج کے سامنے کھڑے ہو کر جرات کے ساتھ کلمۂ حق فرمایا۔'
       }
     ]
   },
@@ -937,8 +903,6 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'اسلام کی اولین دو صدیوں میں لکھی گئی وہ تاریخی کتاب جس کی آٹھویں جلد خاص طور پر خواتینِ اسلام کے لیے وقف ہے۔ اس میں مدینہ منورہ اور مکہ کی انصار اور مہاجر خواتین کے ایمان کے احوال محفوظ ہیں۔',
     descriptionEnglish: 'Volume 8 of the earliest biographical dictionary of Islam, recording the earliest Muslim women, their pledges of allegiance, and daily spiritual life.',
     classicalSourceTier: 'TIER_A_CANONICAL',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-TABAQAT-IBN-SAD-VOL8-6606P',
     scholarlyConsensusUrdu: 'خواتینِ اسلام کی تاریخ کا سب سے قدیم اور معتبر ترین بنیادی ماخذ۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://shamela.ws/book/1283',
@@ -956,7 +920,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'رسول اللہ ﷺ نے فرمایا: "صبر کرو اے آلِ یاسر! تمہارا ٹھکانا جنت ہے۔"',
           'سیدہ سمیہ نے دکھایا کہ ایمان کی طاقت کے آگے دنیا کے ظالم ترین جابر بھی بے بس ہیں۔'
         ],
-        fullTextUrdu: 'مکہ کے تپتے ہوئے صحرا میں جب آلِ یاسر کو دہکتے انگاروں اور لوہے کی زرہوں میں جھلسایا جاتا، تو سیدہ سمیہ کی زبان پر صرف "احد، احد" جاری رہتا۔ ابو جہل نے نیزہ مار کر شہید کیا مگر وہ اپنے ایمان پر چٹان کی طرح قائم رہیں۔'
+        khulasaUrdu: 'مکہ کے تپتے ہوئے صحرا میں جب آلِ یاسر کو دہکتے انگاروں اور لوہے کی زرہوں میں جھلسایا جاتا، تو سیدہ سمیہ کی زبان پر صرف "احد، احد" جاری رہتا۔ ابو جہل نے نیزہ مار کر شہید کیا مگر وہ اپنے ایمان پر چٹان کی طرح قائم رہیں۔'
       }
     ]
   },
@@ -965,8 +929,8 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     titleUrdu: 'المحدثات: نساء عالمات في الحديث',
     titleArabic: 'المحدثات: إسهام المرأة المسلمة في رواية الحديث ونقده',
     titleEnglish: 'Al-Muhaddithat: The Great Female Hadith Scholars',
-    authorUrdu: 'مستند محققینِ اہل سنت و ائمۂ حدیث',
-    authorEnglish: 'Scholars of Hadith & Asma al-Rijal',
+    authorUrdu: 'مصنف کا نام فہرست میں درج نہیں',
+    authorEnglish: 'Author not recorded in catalogue (compiler unnamed)',
     authorEra: 'کلاسیکی اسناد و توثیق',
     category: 'sahabiyyat_muhaddithat',
     categoryLabelUrdu: 'اسوۂ صحابیات و محدثات',
@@ -974,12 +938,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'روایات کے اس عظیم سلسلے کا بیان جس میں ۸,۰۰۰ سے زائد جلیل القدر مسلم خواتین نے صحیح بخاری، صحیح مسلم اور سنن کی تدریس فرمائی، اور جن کے شاگردوں میں امام بخاری، امام شافعی اور ابن حجر جیسے ائمہ شامل تھے۔',
     descriptionEnglish: 'Documenting the monumental legacy of over 8,000 female Hadith scholars who preserved, audited, and taught the prophetic traditions to titans like Imam al-Shafi\'i and Ibn Hajar.',
     classicalSourceTier: 'TIER_A_CANONICAL',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-MUHADDITHAT-HADITH-MASTERS-7707Q',
     scholarlyConsensusUrdu: 'علمِ حدیث کی تاریخ میں خواتین کے بے مثال کردار کی معتبر دستاویز۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Al-Muhaddithat+Akram+Nadwi',
-    onlineArchiveName: 'Classical Hadith Research Archives (Al-Muhaddithat: Women Scholars in Islam)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'mh-01',
@@ -993,7 +955,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'امام خطیب بغدادی نے حرمِ مکہ میں کریمہ مروزیہ سے پوری صحیح بخاری سماعت فرمائی۔',
           'مسلمان خواتین حدیث کے حفظ، تحقیق اور متن کی تنقید میں اعلیٰ ترین درجے پر فائز تھیں۔'
         ],
-        fullTextUrdu: 'کریمہ بنت احمد المروزیہ رحمہا اللہ مکہ مکرمہ میں مجاورت فرماتی تھیں اور صحیح بخاری کی ایسی استاد تھیں جن کے سامنے بڑے بڑے فقہا زانوئے تلمذ طے کرتے تھے۔ ان کی دیانت اور تقویٰ پر پوری امت کا اجماع ہے۔'
+        khulasaUrdu: 'کریمہ بنت احمد المروزیہ رحمہا اللہ مکہ مکرمہ میں مجاورت فرماتی تھیں اور صحیح بخاری کی ایسی استاد تھیں جن کے سامنے بڑے بڑے فقہا زانوئے تلمذ طے کرتے تھے۔ ان کی دیانت اور تقویٰ پر پوری امت کا اجماع ہے۔'
       }
     ]
   },
@@ -1013,12 +975,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'تاریخِ اسلام کی سب سے پہلی کتاب جو خاص طور پر ۸۴ عظیم الشان صوفیاء و عابدات خواتین کے تذکرے پر لکھی گئی۔ ان کی شب بیداری، ذکرِ الٰہی، معرفت اور الٰہی عشق کے پاکیزہ کلمات اس میں درج ہیں۔',
     descriptionEnglish: 'The earliest dedicated classical biographical masterwork documenting 84 female Sufi saints, their nocturnal prayers, gnosis (ma\'rifah), and pure divine love.',
     classicalSourceTier: 'TIER_A_CANONICAL',
-    sanadGrade: 'HASAN',
-    verificationHash: 'SHA256-NISWA-SULAMI-SUFI-WOMEN-8808R',
     scholarlyConsensusUrdu: 'تصوف اور باطنی پاکیزگی کے میدان میں خواتین کے مقام کا مستند ترین کلاسیکی ذخیرہ۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Dhikr+an-Niswah+Sulami',
-    onlineArchiveName: 'Al-Maktaba al-Shamela / Archive (Dhikr al-Niswa - Imam Abu Abd al-Rahman al-Sulami)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'ns-01',
@@ -1032,7 +992,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'گھریلو ذمہ داریوں کے ساتھ ساتھ رات کے آخری حصے میں چند رکعت نفل اللہ کے قرب کا بڑا ذریعہ ہے۔',
           'دل کی پاکیزگی اور تقویٰ ہی اصل حسن ہے۔'
         ],
-        fullTextUrdu: 'امام سلمی رحمہ اللہ فرماتے ہیں کہ صحابیات اور صالحات تابعین کا اصل ہتھیار ان کا زہد اور خلوت میں اللہ سے مناجات تھی۔ انہوں نے اپنی دعاؤں سے امت کے بڑے بڑے مسائل کو حل کروایا۔'
+        khulasaUrdu: 'امام سلمی رحمہ اللہ فرماتے ہیں کہ صحابیات اور صالحات تابعین کا اصل ہتھیار ان کا زہد اور خلوت میں اللہ سے مناجات تھی۔ انہوں نے اپنی دعاؤں سے امت کے بڑے بڑے مسائل کو حل کروایا۔'
       }
     ]
   },
@@ -1041,8 +1001,8 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     titleUrdu: 'تذکرہ رابعہ بصری و عابداتِ اسلام',
     titleArabic: 'سيرة سيدة العارفات رابعة العدوية البصرية',
     titleEnglish: 'Rabi\'ah al-Adawiyyah: The Sultan of Divine Love',
-    authorUrdu: 'مستند اکابرینِ اہل سنت و جماعت',
-    authorEnglish: 'Compiled by Authorities of Ahl al-Sunnah',
+    authorUrdu: 'مصنف کا نام فہرست میں درج نہیں',
+    authorEnglish: 'Author not recorded in catalogue (compiler unnamed)',
     authorEra: 'کلاسیکی روایت و استناد',
     category: 'salihat_tarbiyat',
     categoryLabelUrdu: 'صالحات، اولیاء و تربیتِ اولاد',
@@ -1050,12 +1010,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'سیدہ رابعہ بصری رحمہا اللہ کے بے لوث عشقِ الٰہی، مناجات، سچی توبہ اور وقت کے کبار ائمہ جیسے حضرت حسن بصری و سفیان ثوری کے ساتھ علمی و روحانی مکالموں کا دلنشین بیان۔',
     descriptionEnglish: 'The life and wisdom of Sayyidatuna Rabi\'ah al-Basriyyah: her pure divine love, ascetic contentment, and spiritual dialogues with Imam Hasan al-Basri.',
     classicalSourceTier: 'TIER_B_CLASSICAL_AUTHORITATIVE',
-    sanadGrade: 'HASAN',
-    verificationHash: 'SHA256-RABIAH-ADAWIYYAH-SULTAN-9909S',
     scholarlyConsensusUrdu: 'عشقِ الٰہی اور خلوصِ نیت کے لیے عالمگیر مسلمہ مثال۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Rabia+Basri+Urdu',
-    onlineArchiveName: 'Sunni Classical Heritage (Tazkirah Sayyidatuna Rabia al-Adawiyyah)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'ra-01',
@@ -1069,7 +1027,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'عبادت میں لالچ یا دکھاوے کے بجائے رضائے الٰہی کی جستجو ہونی چاہیے۔',
           'دنیا کی ظاہری چمک دمک کے بجائے آخرت کی ابدی راحت کو ترجیح دی جائے۔'
         ],
-        fullTextUrdu: 'سیدہ رابعہ بصری رضی اللہ عنہا نے اپنی پوری زندگی کو مولیٰ کی یاد میں فنا کر دیا۔ وہ فرماتیں کہ اگر انسان اللہ تعالیٰ سے سچی محبت کرے تو گناہ کی طرف اس کا دل مائل ہی نہیں ہو سکتا۔'
+        khulasaUrdu: 'سیدہ رابعہ بصری رضی اللہ عنہا نے اپنی پوری زندگی کو مولیٰ کی یاد میں فنا کر دیا۔ وہ فرماتیں کہ اگر انسان اللہ تعالیٰ سے سچی محبت کرے تو گناہ کی طرف اس کا دل مائل ہی نہیں ہو سکتا۔'
       }
     ]
   },
@@ -1087,12 +1045,10 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     descriptionUrdu: 'اسلام میں ماں کے بلند ترین رتبے (الجَنَّةُ تَحْتَ أَقْدَامِ الأُمَّهَاتِ)، نوزائیدہ بچے کے کان میں اذان، تحنیک، حلال لقمے کی تاثیر اور بچوں کو سچا عاشقِ رسول بنانے کا جامع نبوی طریقہ۔',
     descriptionEnglish: 'A definitive guide on raising righteous children: the sublime rank of the mother\'s feet leading to Jannah, Tahneek, halal sustenance, and instilling love for the Prophet ﷺ in childhood.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'SAHIH',
-    verificationHash: 'SHA256-MOTHER-CRADLE-AZMI-1010T',
     scholarlyConsensusUrdu: 'مسلم ماؤں کے لیے اولاد کی اسلامی تربیت کا بہترین اور مستند دستور العمل۔',
     isOfflineAvailable: true,
     onlineArchiveUrl: 'https://archive.org/search?query=Maa+Ki+Godh+Azmi',
-    onlineArchiveName: 'Ahl al-Sunnah Digital Heritage (Maan Ki Goud - Allama Abdul Mustafa Azmi)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'mg-01',
@@ -1107,7 +1063,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'بچوں کے سامنے جھوٹ اور بدزبانی سے پرہیز کرنا فرض ہے کیونکہ بچے وہی سیکھتے ہیں جو دیکھتے ہیں۔',
           'سات سال کی عمر میں نماز کا حکم دیا جائے اور دس سال پر باقاعدہ عادت ڈالی جائے۔'
         ],
-        fullTextUrdu: 'رسول اللہ ﷺ نے فرمایا: "کسی باپ نے اپنی اولاد کو اچھے ادب اور تربیت سے بہتر کوئی تحفہ نہیں دیا۔" علامہ عبد المصطفیٰ اعظمی فرماتے ہیں کہ شیخ عبد القادر جیلانی اور امام احمد بن حنبل کی عظمت کے پیچھے ان کی متقی ماؤں کی تربیت اور دعائیں تھیں۔'
+        khulasaUrdu: 'رسول اللہ ﷺ نے فرمایا: "کسی باپ نے اپنی اولاد کو اچھے ادب اور تربیت سے بہتر کوئی تحفہ نہیں دیا۔" علامہ عبد المصطفیٰ اعظمی فرماتے ہیں کہ شیخ عبد القادر جیلانی اور امام احمد بن حنبل کی عظمت کے پیچھے ان کی متقی ماؤں کی تربیت اور دعائیں تھیں۔'
       }
     ]
   },
@@ -1116,22 +1072,19 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
     titleUrdu: 'صحابۂ کرام کی مثالی بیویاں',
     titleArabic: 'صحابۂ کرام کی مثالی بیویاں (سیرتِ صحابیات و ازواجِ مطہرات)',
     titleEnglish: 'Sahaba-e-Kiram Ki Misali Biwiyan (Exemplary Wives of the Sahabah)',
-    authorUrdu: 'مستند علماء و محققینِ سیرت و احوالِ صحابیات',
-    authorEnglish: 'Authentic Biographical Board of Ahl al-Sunnah',
+    authorUrdu: 'مصنف کا نام فہرست میں درج نہیں',
+    authorEnglish: 'Author not recorded in catalogue (compiler unnamed)',
     authorEra: 'معاصر توثیق / مستند سوانح',
     category: 'sahabiyyat_muhaddithat',
     categoryLabelUrdu: 'اسوۂ صحابیات و محدثات',
     categoryLabelEnglish: 'Sahabiyyat & Scholars',
-    descriptionUrdu: 'امہات المؤمنین اور جلیل القدر صحابیات کی مقدس زندگی، گھریلو اخلاق، شوہروں کی خدمت اور دین کے لیے لازوال قربانیوں کا ایمان افروز اور دلنشین مجموعہ۔ مکمل مستند پی ڈی ایف ایڈیشن کے ساتھ دستیاب۔',
+    descriptionUrdu: 'امہات المؤمنین اور جلیل القدر صحابیات کی مقدس زندگی، گھریلو اخلاق، شوہروں کی خدمت اور دین کے لیے لازوال قربانیوں کا ایمان افروز اور دلنشین مجموعہ۔ منتخب اسباق کا خلاصہ شامل ہے؛ مکمل کتاب شامل نہیں۔',
     descriptionEnglish: 'A dedicated, heart-touching biographical work illuminating the lives, marital devotions, piety, and heroic support of the Mothers of the Believers and noble female companions.',
     classicalSourceTier: 'TIER_C_AUTHENTIC_SUNNI',
-    sanadGrade: 'MAQBOOL_MUTABAR',
-    verificationHash: 'SHA256-SAHABA-KI-MISALI-BIWIYAN-AUTHENTIC',
     scholarlyConsensusUrdu: 'خواتین اور گھریلو تربیت کے لیے نہایت متاثر کن اور مستند سوانحی دستاویز۔',
     isOfflineAvailable: true,
-    pdfUrl: '/books/sahaba-ki-misali-biwiyan.pdf',
     onlineArchiveUrl: 'https://archive.org/search?query=sahaba+ki+misali+biwiyan',
-    onlineArchiveName: 'AMAL Local Digital Repository (Sahaba-e-Kiram Ki Misali Biwiyan Complete Scan)',
+    onlineArchiveName: 'Archive.org par talash (external search — kisi makhsoos edition ka link nahi)',
     coreChapters: [
       {
         chapterId: 'smb-01',
@@ -1145,7 +1098,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'گھریلو زندگی میں باہمی محبت، عزت اور ایک دوسرے کی پریشانی میں شریک ہونا اصل سنت ہے۔',
           'دین کے لیے اپنا تن، من، دھن قربان کرنا خواتینِ صحابہ کا خاص شیوہ رہا ہے۔'
         ],
-        fullTextUrdu: 'حضرت خدیجہ رضی اللہ عنہا نے اپنی تمام دولت رسول اللہ ﷺ کے قدموں میں ڈال دی اور اسلام کے نازک ترین دور میں وہ قلعہ بن کر کھڑی رہیں۔ تاریخ گواہ ہے کہ جب تک وہ حیات رہیں، حضور ﷺ نے دوسرا نکاح نہ فرمایا اور ان کے وصال کے بعد بھی ان کی سہیلیوں کو تحائف بھیج کر ان کی یاد تازہ فرماتے تھے۔'
+        khulasaUrdu: 'حضرت خدیجہ رضی اللہ عنہا نے اپنی تمام دولت رسول اللہ ﷺ کے قدموں میں ڈال دی اور اسلام کے نازک ترین دور میں وہ قلعہ بن کر کھڑی رہیں۔ تاریخ گواہ ہے کہ جب تک وہ حیات رہیں، حضور ﷺ نے دوسرا نکاح نہ فرمایا اور ان کے وصال کے بعد بھی ان کی سہیلیوں کو تحائف بھیج کر ان کی یاد تازہ فرماتے تھے۔'
       },
       {
         chapterId: 'smb-02',
@@ -1159,7 +1112,7 @@ export const WOMEN_CLASSICAL_CANON: SanctuaryBook[] = [
           'رسول اللہ ﷺ نے فرمایا: "فاطمہ میرے جگر کا ٹکڑا ہے"۔',
           'گھریلو کام کاج میں مشقت اٹھانا سنتِ سیدہ فاطمۃ الزہراء رضی اللہ عنہا ہے۔'
         ],
-        fullTextUrdu: 'سیدہ فاطمہ الزہراء رضی اللہ عنہا سیدۃ نساء العالمین تھیں، جن کے گھر میں کئی کئی دن چولہا نہ جلتا تھا مگر ذکرِ الٰہی کا چراغ کبھی گل نہ ہوتا تھا۔ جب آپ نے خادمہ کی درخواست کی تو حضور ﷺ نے رات کو ۳۳ مرتبہ سبحان اللہ، ۳۳ مرتبہ الحمد للہ اور ۳۴ مرتبہ اللہ اکبر پڑھنے کی تعلیم دی جو خادم سے بہتر ہے۔'
+        khulasaUrdu: 'سیدہ فاطمہ الزہراء رضی اللہ عنہا سیدۃ نساء العالمین تھیں، جن کے گھر میں کئی کئی دن چولہا نہ جلتا تھا مگر ذکرِ الٰہی کا چراغ کبھی گل نہ ہوتا تھا۔ جب آپ نے خادمہ کی درخواست کی تو حضور ﷺ نے رات کو ۳۳ مرتبہ سبحان اللہ، ۳۳ مرتبہ الحمد للہ اور ۳۴ مرتبہ اللہ اکبر پڑھنے کی تعلیم دی جو خادم سے بہتر ہے۔'
       }
     ]
   }

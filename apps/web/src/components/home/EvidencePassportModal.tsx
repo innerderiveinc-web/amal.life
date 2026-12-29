@@ -174,9 +174,6 @@ export const EvidencePassportModal: React.FC<EvidencePassportModalProps> = ({
                 <div>
                   <strong>{t('Editor (Muhaqqiq):', 'محقق:', 'المحقق:', 'Muhaqqiq:')}</strong> {p.muhaqqiq} • {t('Location:', 'مقام:', 'الموضع:', 'Maqam:')} {p.volumeAndPage}
                 </div>
-                <div style={{ fontSize: 10, color: '#6B7280', marginTop: 2 }}>
-                  SHA-256 Hash: {p.sha256ProvenanceHash}
-                </div>
               </div>
             ))}
           </div>

@@ -259,7 +259,10 @@ export const SistersChapterReaderView: React.FC<SistersChapterReaderViewProps> =
         </div>
       )}
 
-      {/* Classical Authentic Urdu Text */}
+      {/* Urdu khulasa (summary — not the complete book text) */}
+      <div style={{ fontSize: 12, fontWeight: 700, color: '#92400E', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 8, padding: '6px 10px', marginBottom: 8 }}>
+        {t('Khulasa (summary of selected lessons — not the complete book)', 'خلاصہ (منتخب اسباق کا خلاصہ — مکمل کتاب نہیں)', 'خلاصة (دروس مختارة — ليست الكتاب الكامل)', 'Khulasa (muntakhab asbaaq ka khulasa — mukammal kitab nahi)')}
+      </div>
       <div
         dir="rtl"
         style={{
@@ -272,7 +275,7 @@ export const SistersChapterReaderView: React.FC<SistersChapterReaderViewProps> =
           padding: '16px 8px',
         }}
       >
-        {activeChapter.fullTextUrdu}
+        {activeChapter.khulasaUrdu}
       </div>
 
       <div
@@ -314,7 +317,7 @@ export const SistersChapterReaderView: React.FC<SistersChapterReaderViewProps> =
               onOpenSanad(
                 readingBook.titleUrdu,
                 readingBook.authorUrdu,
-                readingBook.verificationHash,
+                '',
                 activeChapter.hadithOrFiqhReference,
                 activeChapter.summaryUrdu,
                 activeChapter.summaryEnglish,

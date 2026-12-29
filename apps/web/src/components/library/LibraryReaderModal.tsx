@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { CanonicalEditionRecord } from '@amal/evidence';
-import { getBookChapters, fetchBookChapters, getVerifiedSourceUrl, ClassicalBookWithChapters } from '../../lib/classical-chapters-data';
+import { getBookChapters, fetchBookChapters, getExternalSourceUrl, ClassicalBookWithChapters } from '../../lib/classical-chapters-data';
 import { QuranSurahMeta } from '../../lib/quran-114-directory';
 import { QuranSurahData } from '../../lib/quran-surahs-data';
 import { UniversalCardPayload } from '../cards/UniversalContentShareModal';
@@ -133,7 +133,7 @@ export function LibraryReaderModal({
   if (!isOpen || !selectedWork) return null;
 
   const bookChaptersData = asyncBookChapters || getBookChapters(selectedWork.work_id);
-  const verifiedSource = getVerifiedSourceUrl(selectedWork.work_id);
+  const externalSource = getExternalSourceUrl(selectedWork.work_id);
   const currentChapter =
     bookChaptersData?.chapters[selectedChapterIndex] || bookChaptersData?.chapters[0];
 
@@ -437,7 +437,7 @@ export function LibraryReaderModal({
             setSelectedChapterIndex={setSelectedChapterIndex}
             readerTheme={readerTheme}
             fontSize={fontSize}
-            verifiedSource={verifiedSource}
+            externalSource={externalSource}
             onSharePayload={onSharePayload}
           />
         )}

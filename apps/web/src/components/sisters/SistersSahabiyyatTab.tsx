@@ -468,7 +468,7 @@ export function SistersSahabiyyatTab({
                     onOpenSanad(
                       sah.nameUrdu,
                       sah.titleUrdu,
-                      sah.sanadVerificationHash,
+                      '',
                       sah.classicalCitation,
                       sah.biographyUrdu,
                       sah.biographyEnglish,
@@ -490,7 +490,7 @@ export function SistersSahabiyyatTab({
                   }}
                 >
                   <span>📜</span>
-                  <span>{t('Sanad Certificate', 'سندِ تصدیق', 'شهادة السند', 'Sanad-e-Tasdeeq')}</span>
+                  <span>{t('Source Note', 'ماخذ نوٹ', 'ملاحظة المصدر', 'Makhaz Note')}</span>
                 </button>
               </div>
             </div>

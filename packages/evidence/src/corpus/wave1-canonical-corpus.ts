@@ -1,15 +1,14 @@
 /**
  * AMAL OS — WAVE 1 REAL CANONICAL CORPUS REGISTRY
- * 50 Classical Islamic Masterworks with Authentic Bibliographic Metadata & Edition Provenance
+ * Classical Islamic works with bibliographic metadata (author, edition, publisher)
  *
  * Epistemic Invariant:
  * QURAN ≠ HADITH ≠ TAFSIR ≠ FIQH ≠ AQEEDAH ≠ SIRAH ≠ SHAMAIL ≠ TAZKIYAH ≠ TASAWWUF
  *
- * All editions verified by historical print authority, muhaqqiq, and SHA-256 provenance hash.
- * ZERO FABRICATED TITLES. ZERO FAKE EDITORS.
+ * Bibliographic metadata as catalogued; edition details are shown per entry
+ * and are not a verification certificate. Report errors via Contact.
  */
 
-import * as crypto from 'crypto';
 import { SirahRightsStatus, SirahSourceTier } from '@amal/types';
 
 export interface CanonicalEditionRecord {
@@ -39,8 +38,11 @@ export interface CanonicalEditionRecord {
   critical_editor_muhaqqiq: string;
   volume_count: number;
   rights_status: SirahRightsStatus;
-  provenance_sha256: string;
   scholarly_authority_level: SirahSourceTier;
+  /** Extra library shelves this single entry also appears on (merged duplicates). */
+  also_on_shelves?: string[];
+  /** Optional honest note shown with the entry (e.g. merged duplicate, excerpt state). */
+  catalogue_note?: string;
 }
 
 export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
@@ -59,7 +61,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Lajnah Ilmiyyah bi-Riasat Ali al-Hudhayfi',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('QURAN-MUSHAF-MADINAH-HAFS').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
 
@@ -78,7 +79,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Muhammad Zuhayr b. Nasir al-Nasir',
     volume_count: 9,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('BUKHARI-SULTANIYYAH-256AH').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
   {
@@ -93,7 +93,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Muhammad Fu\'ad Abd al-Baqi',
     volume_count: 5,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('MUSLIM-ABDALBAQI-261AH').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
   {
@@ -108,7 +107,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shu\'ayb al-Arna\'ut & Muhammad Kamil Qarah Belli',
     volume_count: 7,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('ABUDAWUD-ARNAUT-275AH').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
   {
@@ -123,7 +121,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Bashshar Awwad Ma\'ruf',
     volume_count: 6,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('TIRMIDHI-BASHSHAR-279AH').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
   {
@@ -138,7 +135,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shaykh Abd al-Fattah Abu Ghuddah',
     volume_count: 9,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('NASAI-ABUGHUDDAH-303AH').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
   {
@@ -153,7 +149,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shu\'ayb al-Arna\'ut et al.',
     volume_count: 5,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('IBNMAJAH-ARNAUT-273AH').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
   {
@@ -168,7 +163,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Bashshar Awwad Ma\'ruf',
     volume_count: 2,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('MUWATTA-MALIK-179AH').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
   {
@@ -183,7 +177,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shu\'ayb al-Arna\'ut et al.',
     volume_count: 50,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('MUSNAD-AHMAD-50VOLS-241AH').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
 
@@ -202,7 +195,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Abd Allah ibn Abd al-Muhsin al-Turki',
     volume_count: 26,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('TABARI-TURKI-26VOLS-310AH').digest('hex'),
     scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
   },
   {
@@ -217,7 +209,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Sami ibn Muhammad al-Salamah',
     volume_count: 8,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('IBNKATHIR-TAYBAH-774AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -232,7 +223,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Abd Allah ibn Abd al-Muhsin al-Turki',
     volume_count: 24,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('QURTUBI-TURKI-24VOLS-671AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -247,7 +237,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Muhammad Abd al-Rahman al-Mar\'ashli',
     volume_count: 5,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('BAYDAWI-685AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
 
@@ -266,7 +255,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Talal Yusuf',
     volume_count: 4,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('HIDAYAH-MARGHINANI-593AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -281,7 +269,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Kamil Muhammad Muhammad Uwaydah',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('QUDURI-428AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -296,7 +283,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Adil Ahmad Abd al-Mawjud & Ali Muhammad Mu\'awwad',
     volume_count: 12,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('IBNABIDIN-1252AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
 
@@ -315,7 +301,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Zakariyya Umayrat',
     volume_count: 4,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('MUDAWWANAH-SAHNUN-240AH').digest('hex'),
     scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
   },
   {
@@ -330,7 +315,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Al-Hadi Hammu & Muhammad Abu al-Ajfan',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('RISALAH-QAYRAWANI-386AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -345,7 +329,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Ahmad Jad',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('MUKHTASAR-KHALIL-776AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
 
@@ -364,7 +347,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Rif\'at Fawzi Abd al-Muttalib',
     volume_count: 11,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('AL-UMM-SHAFI-204AH').digest('hex'),
     scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
   },
   {
@@ -379,7 +361,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Ahmad b. Abd al-Aziz al-Haddad',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('MINHAJ-TALIBIN-NAWAWI-676AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
 
@@ -398,7 +379,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Abd Allah ibn Abd al-Muhsin al-Turki',
     volume_count: 15,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('AL-MUGHNI-IBNQUDAMAH-620AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -413,7 +393,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Abd al-Rahman al-Askar',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('ZAD-MUSTAQNI-968AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
 
@@ -432,7 +411,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Mustafa al-Saqqa, Ibrahim al-Ibyari, Abd al-Hafiz Shalabi',
     volume_count: 4,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('IBNHISHAM-4VOLS-218AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -447,7 +425,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shaykh Muhammad Awwamah',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('SHAMAIL-TIRMIDHI-AWWAMAH-279AH').digest('hex'),
     scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
   },
   {
@@ -457,12 +434,13 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     author_name: 'Al-Hafiz Isma\'il ibn Kathir al-Dimashqi',
     author_death_hijri: 774,
     discipline: 'SIRAH',
+    also_on_shelves: ['ISLAMIC_HISTORY'],
+    catalogue_note: 'Ek hi kitab hai; Sirah aur Tareekh dono shelves par darj hai (duplicate entry merge kar di gayi hai).',
     edition_publisher: 'Dar Hijr',
     publication_city: 'Cairo',
     critical_editor_muhaqqiq: 'Dr. Abd Allah ibn Abd al-Muhsin al-Turki',
     volume_count: 21,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('BIDAYAH-NIYAH-IBNKATHIR-21VOLS').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -477,7 +455,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Ali Muhammad al-Bijawi',
     volume_count: 2,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('SHIFA-QADIIYAD-544AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
 
@@ -496,7 +473,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Markaz al-Buhuth wa-al-Dirasat bi-Dar al-Minhaj',
     volume_count: 10,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('IHYA-GHAZALI-MINHAJ-10VOLS-505AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -511,7 +487,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Faraj Tawfiq al-Walid',
     volume_count: 2,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('GHUNIYAH-JILANI-561AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -526,7 +501,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Anas Muhammad Adnan al-Sharafi',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('QUSHAYRIYYAH-465AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
@@ -541,7 +515,6 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Muhammad Sa\'id Ramadan al-Buti',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    provenance_sha256: crypto.createHash('sha256').update('HIKAM-IBNATAALLAH-709AH').digest('hex'),
     scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
 ];

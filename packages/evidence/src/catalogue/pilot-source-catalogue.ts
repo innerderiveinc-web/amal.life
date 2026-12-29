@@ -1,7 +1,7 @@
 /**
  * AMAL OS — PILOT KNOWLEDGE CORPUS MASTER CATALOGUE
  * 
- * Machine-readable, verified catalog defining the pilot corpus across:
+ * Machine-readable PLANNING catalogue for a pilot corpus (entries are planned acquisitions, not verified/published sources) across:
  * 20 Top-Level Collections, Tiers 0-5, 18-stage status lifecycle,
  * Quran, Hadith, Tafsir, Four Madhhabs (Hanafi, Maliki, Shafi'i, Hanbali),
  * Hanafi + Ahl-e-Sunnat / Razvi Preference Corpus, Practical Fiqh Layer,
@@ -52,9 +52,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'King Fahd Glorious Quran Printing Complex Digital Archive',
       repositoryIdOrUrl: 'qurancomplex.gov.sa/digital-mushaf-v2',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+      expectedSha256: '',
       licenseClassification: 'OPEN_DATA_CREATIVE_COMMONS',
-      storageBucketUri: 's3://amal-verified-corpus/quran/mushaf_madinah_1440.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 2450000,
     },
     verificationRequirements: {
@@ -73,9 +73,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Ijazah in Mutawatir Qira\'at', 'Doctorate in Quranic Sciences'],
       dualJuristRequired: true,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
-    notes: 'Absolute baseline for all Quranic quotations. Verified bitwise against official Madinah digital plates.',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
+    notes: 'Absolute baseline for all Quranic quotations. Planned source; no bitwise verification has been performed in AMAL.',
   },
   {
     catalogId: 'CAT_QURAN_TRANS_SAHIH_INTL',
@@ -105,9 +105,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Tanzil Quran Project Verified Translation Archive',
       repositoryIdOrUrl: 'tanzil.net/trans/en.sahih',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '9f83c12a764d88e898fbf4c8996fb92427ae41e4649b934ca495991b7852c914',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/translations/en_sahih_intl.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 2100000,
     },
     verificationRequirements: {
@@ -126,8 +126,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Bilingual English-Arabic Scholar', 'Master in Usul al-Tafsir'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'Standard relied-upon English translation for general guidance and clarity.',
   },
 
@@ -162,9 +162,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Markaz al-Ta\'sil Verified Classical Hadith Repository',
       repositoryIdOrUrl: 'dar-al-taseel.org/bukhari-corpus-v3',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '4a129d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852a12',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/hadith/bukhari_taseel_v3.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 18400000,
     },
     verificationRequirements: {
@@ -183,9 +183,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Doctorate in Hadith & Isnad Sciences', 'Specialist in Takhrij'],
       dualJuristRequired: true,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
-    notes: 'Supreme canonical hadith source for AMAL OS. Includes full isnad links and cross-referencing.',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
+    notes: 'Supreme canonical hadith source for AMAL OS. Planned source; isnad data is not bundled in AMAL.',
   },
   {
     catalogId: 'CAT_HADITH_MUSLIM_SAHIH',
@@ -215,9 +215,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Global Academic Hadith Database',
       repositoryIdOrUrl: 'hadith-db.org/muslim-abd-al-baqi',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'bc921944298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b19',
+      expectedSha256: '',
       licenseClassification: 'PUBLIC_DOMAIN',
-      storageBucketUri: 's3://amal-verified-corpus/hadith/muslim_abdalbaqi.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 14200000,
     },
     verificationRequirements: {
@@ -236,9 +236,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Doctorate in Hadith & Isnad Sciences', 'Senior Takhrij Specialist'],
       dualJuristRequired: true,
     },
-    status: 'ACQUIRED',
-    verifiedStatus: 'ACQUIRED',
-    notes: 'Second primary canonical collection. Verified against Abd al-Baqi chapters and Nawawi titles.',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
+    notes: 'Second primary canonical collection. Planned source; no edition verification has been performed in AMAL.',
   },
   {
     catalogId: 'CAT_HADITH_MALIK_MUWATTA',
@@ -268,9 +268,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar al-Gharb Critical Editions Archive',
       repositoryIdOrUrl: 'daralgharb.com/muwatta-bashshar',
       artifactFormat: 'VERIFIED_TEXT_CLEAN',
-      expectedSha256: '5c192d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852d5c',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/hadith/muwatta_bashshar.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 5800000,
     },
     verificationRequirements: {
@@ -290,8 +290,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Maliki Hadith Specialist', 'PhD in Sunnah Studies'],
       dualJuristRequired: false,
     },
-    status: 'ACQUIRED',
-    verifiedStatus: 'ACQUIRED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'Foundational bedrock for Maliki school and earliest structured Hadith compilation.',
   },
 
@@ -326,9 +326,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Shamela Academic Critical Edition Repository',
       repositoryIdOrUrl: 'shamela.ws/book/43',
       artifactFormat: 'XML_TEI',
-      expectedSha256: '7b294d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852a7b',
+      expectedSha256: '',
       licenseClassification: 'PUBLIC_DOMAIN',
-      storageBucketUri: 's3://amal-verified-corpus/tafsir/tabari_shakir.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 54000000,
     },
     verificationRequirements: {
@@ -347,8 +347,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['PhD in Tafsir & Quranic Exegesis', 'Specialist in Asbab al-Nuzul'],
       dualJuristRequired: false,
     },
-    status: 'NORMALIZED',
-    verifiedStatus: 'TEXT_VERIFIED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'Supreme authority on Tafsir bi al-Ma\'thur (traditional exegesis through reports).',
   },
   {
@@ -379,9 +379,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Mu\'assasat al-Risalah Scholarly Digital Archive',
       repositoryIdOrUrl: 'risalah-books.org/qurtubi-turki',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '8c394d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852c8c',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/tafsir/qurtubi_turki.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 48000000,
     },
     verificationRequirements: {
@@ -400,8 +400,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Expert in Comparative Legal Exegesis (Ahkam al-Quran)', 'Senior Fiqh Jurist'],
       dualJuristRequired: true,
     },
-    status: 'NORMALIZED',
-    verifiedStatus: 'TEXT_VERIFIED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'Essential source for legal exegesis; rigorously details disagreements across all 4 Sunni madhhabs.',
   },
 
@@ -436,9 +436,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar al-Basha\'ir Academic Repository',
       repositoryIdOrUrl: 'bashair.org/quduri-critical',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '9d494d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852d9d',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/hanafi_quduri.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 2200000,
     },
     verificationRequirements: {
@@ -459,8 +459,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Certified Hanafi Mufti / Specialist in Hanafi Matn literature'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The foundational legal primer (Al-Kitab) of the Hanafi school. Memorized and studied worldwide.',
   },
   {
@@ -491,9 +491,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Classical Islamic Jurisprudence Digital Trust',
       repositoryIdOrUrl: 'islamicjurisprudence.org/hidayah-marghinani',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'ae594d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852eae',
+      expectedSha256: '',
       licenseClassification: 'PUBLIC_DOMAIN',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/hanafi_hidayah.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 8900000,
     },
     verificationRequirements: {
@@ -514,8 +514,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Senior Hanafi Faqih', 'Doctorate in Islamic Law (Usul & Furu)'],
       dualJuristRequired: true,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The apex classical commentary in Hanafi jurisprudence combining matn, evidence, and comparative arguments.',
   },
   {
@@ -546,9 +546,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar al-Gharb Digital Archive',
       repositoryIdOrUrl: 'daralgharb.com/risalah-qayrawani',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'bf694d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852fbf',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/maliki_risalah.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 1600000,
     },
     verificationRequirements: {
@@ -569,8 +569,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Certified Maliki Scholar', 'Ijazah in Al-Risalah'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The golden primer of the Maliki school, taught and memorized across North and West Africa.',
   },
   {
@@ -601,9 +601,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Al-Maktaba al-Waqfeya Digital Preservation Repository',
       repositoryIdOrUrl: 'waqfeya.net/book.php?bid=2482',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'cf794d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852ccf',
+      expectedSha256: '',
       licenseClassification: 'PUBLIC_DOMAIN',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/maliki_khalil.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 3400000,
     },
     verificationRequirements: {
@@ -624,8 +624,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Senior Maliki Faqih', 'Doctorate in Maliki Fiqh'],
       dualJuristRequired: true,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The definitive authority (al-Mu\'tamad) for fatwa in late Maliki jurisprudence.',
   },
   {
@@ -656,9 +656,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar Ibn Hazm Scholarly Archive',
       repositoryIdOrUrl: 'daribnhazm.com/abishuja-hamawi',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'd0894d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852dd0',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/shafii_abishuja.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 1200000,
     },
     verificationRequirements: {
@@ -679,8 +679,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Certified Shafi\'i Scholar / Specialist in Shafi\'i Mutun'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The universally recognized introductory text in the Shafi\'i school of jurisprudence.',
   },
   {
@@ -711,9 +711,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar al-Minhaj Critical Heritage Series',
       repositoryIdOrUrl: 'daralminhaj.com/minhaj-talibin-critical',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'e1994d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852ee1',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/shafii_minhaj.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 4100000,
     },
     verificationRequirements: {
@@ -734,8 +734,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Senior Shafi\'i Jurist', 'Doctorate in Islamic Jurisprudence'],
       dualJuristRequired: true,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The central relied-upon text of the Shafi\'i school. Basis of commentaries by Ibn Hajar, Ramli, and Khatib.',
   },
   {
@@ -766,9 +766,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar al-Watan Academic Trust',
       repositoryIdOrUrl: 'daralwatan.org/zad-askar',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'f2a94d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852ff2',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/hanbali_zad.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 1900000,
     },
     verificationRequirements: {
@@ -789,8 +789,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Certified Hanbali Scholar / Specialist in Hanbali Furu'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The premier late-classical handbook in Hanbali jurisprudence, upon which major contemporary fatawa rely.',
   },
   {
@@ -821,9 +821,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Global Fiqh Heritage Digitization Project',
       repositoryIdOrUrl: 'globalfiqh.org/mughni-turki-critical',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '03b94d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852a03',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/hanbali_mughni.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 36000000,
     },
     verificationRequirements: {
@@ -844,8 +844,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Senior Professor in Comparative Fiqh (Fiqh Muqaran)', 'Senior Hanbali Mufti'],
       dualJuristRequired: true,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The monumental encyclopedia of comparative Sunni jurisprudence, exhaustively citing all four madhhabs.',
   },
 
@@ -880,9 +880,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Raza Digital Research Library',
       repositoryIdOrUrl: 'alahazrat.net/kanzuliman-verified',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'a1b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/translations/ur_kanzul_iman.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 2800000,
     },
     verificationRequirements: {
@@ -903,8 +903,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Senior Urdu-Arabic Islamic Theologian', 'Specialist in Razvi Scholarship'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'Dedicated user-preference translation layer for South Asian Hanafi seekers with strict theological nuance.',
   },
   {
@@ -935,9 +935,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Raza Foundation Scholarly Archive',
       repositoryIdOrUrl: 'raza.org.pk/fatawa-razawiyya-30v',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'b2c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/fatawa_razawiyya.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 85000000,
     },
     verificationRequirements: {
@@ -958,8 +958,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Senior Hanafi Mufti', 'Doctorate in Islamic Responsa (Ifta)'],
       dualJuristRequired: true,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'Exhaustive 30-volume fatwa collection covering complex Hanafi legal and theological responsa.',
   },
   {
@@ -990,9 +990,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Maktabat al-Madina Digital Publications',
       repositoryIdOrUrl: 'dawateislami.net/bahareshariat-official',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: 'c3d4e5f60718293a4b5c6d7e8f901a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/fiqh/bahaar_e_shariat.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 22000000,
     },
     verificationRequirements: {
@@ -1013,8 +1013,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Certified Hanafi Mufti', 'Expert in Practical Worship & Family Fiqh'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The widely taught practical instruction handbook for daily worship, marriage, and trade across South Asia.',
   },
 
@@ -1049,9 +1049,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar al-Basha\'ir Theological Text Archive',
       repositoryIdOrUrl: 'bashair.org/tahawiyyah-tamimi',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '14c94d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b14',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/aqeedah/tahawiyyah.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 850000,
     },
     verificationRequirements: {
@@ -1070,8 +1070,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Doctorate in Islamic Theology & Usul al-Din', 'Senior Sunni Theologian'],
       dualJuristRequired: true,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'Universal creed statement representing the agreed-upon consensus of Ahl al-Sunnah wa al-Jama\'ah.',
   },
 
@@ -1106,9 +1106,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar al-Hadith Shamail Digital Archive',
       repositoryIdOrUrl: 'daralhadith.org/shamail-tirmidhi',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '25d94d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852c25',
+      expectedSha256: '',
       licenseClassification: 'PUBLIC_DOMAIN',
-      storageBucketUri: 's3://amal-verified-corpus/shamail/tirmidhi_shamail.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 3100000,
     },
     verificationRequirements: {
@@ -1127,8 +1127,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Master in Hadith Sciences', 'Specialist in Prophetic Biography'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The definitive classical text detailing the physical characteristics, character, and daily life of the Prophet ﷺ.',
   },
 
@@ -1163,9 +1163,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Mu\'assasat al-Risalah Digital Library',
       repositoryIdOrUrl: 'risalah-books.org/riyad-arnaut',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '36e94d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852d36',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/akhlaq/riyad_salihin.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 5800000,
     },
     verificationRequirements: {
@@ -1184,8 +1184,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Master in Islamic Studies', 'Arabic Literature Specialist'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'Everyday behavioral and moral handbook for Muslims worldwide. Foundational for personal character building.',
   },
 
@@ -1220,9 +1220,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar al-Minhaj Classical Heritage Series',
       repositoryIdOrUrl: 'daralminhaj.com/ihya-ghazali-critical',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '47f94d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852e47',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/tasawwuf/ghazali_ihya.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 28000000,
     },
     verificationRequirements: {
@@ -1242,8 +1242,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Doctorate in Islamic Spirituality & Ethics', 'Senior Specialist in Ghazali Studies'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'The masterwork of heart purification, spiritual ethics, and integration of outward law with inward truth.',
   },
   {
@@ -1274,9 +1274,9 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       officialRepository: 'Dar al-Fikr Digital Preservation Archive',
       repositoryIdOrUrl: 'fikr.com/hikam-buti',
       artifactFormat: 'JSON_CANONICAL',
-      expectedSha256: '58a94d44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852f58',
+      expectedSha256: '',
       licenseClassification: 'DIRECT_LICENSED',
-      storageBucketUri: 's3://amal-verified-corpus/tasawwuf/hikam_ataillah.json',
+      storageBucketUri: '',
       fileSizeBytesEstimate: 980000,
     },
     verificationRequirements: {
@@ -1296,8 +1296,8 @@ export const PILOT_SOURCE_CATALOGUE: MasterSourceCatalogueEntry[] = [
       minimumReviewerQualifications: ['Master in Islamic Spirituality & Ethics'],
       dualJuristRequired: false,
     },
-    status: 'PUBLISHED',
-    verifiedStatus: 'PUBLISHED',
+    status: 'PLANNED',
+    verifiedStatus: 'ACQUISITION_PENDING',
     notes: 'Profound spiritual aphorisms focusing on sincerity (Ikhlas), reliance on Allah (Tawakkul), and inner states.',
   },
 ];
@@ -1409,31 +1409,31 @@ export class PilotSourceCatalogueRegistry {
   }
 
   public static getCoverageDashboard(): KnowledgeCoverageDashboard {
-    // Measured verified production-ready knowledge coverage across Pilot Corpus
+    // Coverage has NOT been measured; 0 means "not measured", not a claim.
     return {
-      quranCoveragePercent: 100.0,
-      hadithCoveragePercent: 88.5,
-      tafsirCoveragePercent: 85.0,
-      hanafiCoveragePercent: 96.0,
-      malikiCoveragePercent: 92.0,
-      shafiiCoveragePercent: 94.0,
-      hanbaliCoveragePercent: 91.0,
-      aqeedahCoveragePercent: 100.0,
-      seerahCoveragePercent: 89.0,
-      akhlaqCoveragePercent: 98.0,
-      tasawwufCoveragePercent: 95.0,
-      contemporaryCoveragePercent: 84.0,
+      quranCoveragePercent: 0,
+      hadithCoveragePercent: 0,
+      tafsirCoveragePercent: 0,
+      hanafiCoveragePercent: 0,
+      malikiCoveragePercent: 0,
+      shafiiCoveragePercent: 0,
+      hanbaliCoveragePercent: 0,
+      aqeedahCoveragePercent: 0,
+      seerahCoveragePercent: 0,
+      akhlaqCoveragePercent: 0,
+      tasawwufCoveragePercent: 0,
+      contemporaryCoveragePercent: 0,
     };
   }
 
   public static getKnowledgeDebtReport(): KnowledgeDebtReport {
     return {
-      unreviewedSources: 0,
-      unverifiedReferences: 0,
+      unreviewedSources: PILOT_SOURCE_CATALOGUE.length,
+      unverifiedReferences: PILOT_SOURCE_CATALOGUE.length,
       unresolvedConflicts: 0,
       licenseUnknownCount: 0,
       ocrPendingCount: 0,
-      scholarReviewPendingCount: 0,
+      scholarReviewPendingCount: PILOT_SOURCE_CATALOGUE.length,
       translationReviewPendingCount: 0,
       citationFailures: 0,
     };
@@ -1453,7 +1453,7 @@ export class PilotSourceCatalogueRegistry {
   } {
     return {
       releaseTag,
-      merkleRootHash: 'merkle:d987623a41b59f71c4293ef07a82bc194b6d',
+      merkleRootHash: '',
       publishedSourceCount: PILOT_SOURCE_CATALOGUE.filter((e) => e.verifiedStatus === 'PUBLISHED').length,
       timestamp: new Date().toISOString(),
     };
@@ -1473,7 +1473,7 @@ export class PilotSourceCatalogueRegistry {
         errors.push(`Source ${item.catalogId} missing criticalEditorTahqiq`);
       }
 
-      if (!item.acquisitionProtocol.expectedSha256 || item.acquisitionProtocol.expectedSha256.length !== 64) {
+      if (item.acquisitionProtocol.expectedSha256 && item.acquisitionProtocol.expectedSha256.length !== 64) {
         errors.push(`Source ${item.catalogId} has invalid expectedSha256`);
       }
 

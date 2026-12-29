@@ -169,14 +169,14 @@ export function SistersHeader({
             }}
           >
             {t(
-              `A referenced collection for Muslim women: ${WOMEN_BOOK_COUNT} classical books, ${SAHABIYYAT_COUNT} Sahabiyyat profiles, a Hanafi purity & fiqh guide, and family prayers — with sources named for each text.`,
-              `خواتینِ اسلام کے لیے ${WOMEN_BOOK_COUNT} کلاسیکی کتب، ${SAHABIYYAT_COUNT} صحابیات کے نقوشِ حیات، احکامِ طہارت اور مسنون دعائیں — ہر متن کے ماخذ کے ذکر کے ساتھ۔`,
-              `مجموعة مرجعية للمرأة المسلمة: ${WOMEN_BOOK_COUNT} كتاباً تراثياً، وسير ${SAHABIYYAT_COUNT} صحابية، وأحكام الطهارة، والأدعية الأسرية — مع ذكر مصادر كل نص.`,
-              `Khawateen-e-Islam ke liye ${WOMEN_BOOK_COUNT} classical kitabein, ${SAHABIYYAT_COUNT} Sahabiyyat ke nuqoosh-e-hayat, ahkam-e-taharah aur masnoon duayein — har matn ke makhaz ke zikr ke sath.`
+              `A referenced collection for Muslim women: ${WOMEN_BOOK_COUNT} women's books (muntakhab asbaaq / khulasa — not complete texts), ${SAHABIYYAT_COUNT} Sahabiyyat profiles, a Hanafi purity & fiqh guide, and family prayers — with sources named for each text.`,
+              `خواتینِ اسلام کے لیے ${WOMEN_BOOK_COUNT} کتب (منتخب اسباق/خلاصہ — مکمل متن نہیں)، ${SAHABIYYAT_COUNT} صحابیات کے نقوشِ حیات، احکامِ طہارت اور مسنون دعائیں — ہر متن کے ماخذ کے ذکر کے ساتھ۔`,
+              `مجموعة مرجعية للمرأة المسلمة: ${WOMEN_BOOK_COUNT} كتاباً (دروس مختارة/خلاصة — ليست نصوصاً كاملة)، وسير ${SAHABIYYAT_COUNT} صحابية، وأحكام الطهارة، والأدعية الأسرية — مع ذكر مصادر كل نص.`,
+              `Khawateen-e-Islam ke liye ${WOMEN_BOOK_COUNT} kitabein (muntakhab asbaaq/khulasa — mukammal matn nahi), ${SAHABIYYAT_COUNT} Sahabiyyat ke nuqoosh-e-hayat, ahkam-e-taharah aur masnoon duayein — har matn ke makhaz ke zikr ke sath.`
             )}
           </p>
 
-          {/* Offline & Authenticity Guarantee Banner */}
+          {/* Offline & source note banner */}
           <div
             style={{
               marginTop: 14,
@@ -244,7 +244,7 @@ export function SistersHeader({
             {
               id: 'library',
               icon: '❦',
-              label: t(`Classical Library (${WOMEN_BOOK_COUNT} Books)`, `کتب خانہ (${WOMEN_BOOK_COUNT} کتب)`, `المكتبة (${WOMEN_BOOK_COUNT} كتاباً)`, `Kutub Khana (${WOMEN_BOOK_COUNT} Kutub)`),
+              label: t(`Women's Library (${WOMEN_BOOK_COUNT} books · khulasa)`, `کتب خانہ (${WOMEN_BOOK_COUNT} کتب · خلاصہ)`, `المكتبة (${WOMEN_BOOK_COUNT} كتاباً · خلاصة)`, `Kutub Khana (${WOMEN_BOOK_COUNT} kitabein · khulasa)`),
             },
             {
               id: 'sahabiyyat',

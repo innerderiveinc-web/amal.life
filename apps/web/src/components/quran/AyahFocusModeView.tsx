@@ -227,17 +227,27 @@ export const AyahFocusModeView: React.FC<AyahFocusModeViewProps> = ({
               {translit && (
                 <div>
                   <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', marginBottom: 4, letterSpacing: 0.5 }}>
-                    {t('Roman Transliteration (Pronunciation):', 'تلفظ (رومن):', 'النطق اللاتيني (تجويد):', 'Roman Transliteration (Pronunciation):')}
+                    {t('Roman Transliteration (pronunciation, not tarjuma):', 'تلفظ (رومن، ترجمہ نہیں):', 'النطق اللاتيني (ليس ترجمة):', 'Roman Transliteration (talaffuz, tarjuma nahi):')}
                   </div>
                   <div style={{ fontSize: 14, color: '#334155', fontStyle: 'italic', lineHeight: 1.75, wordSpacing: '0.08em', overflowWrap: 'break-word' }}>
                     {translit}
                   </div>
                 </div>
               )}
+              {showRomanUrdu && !romanTarjuma && (
+                <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid #E2E8F0', fontSize: 11, color: '#64748B', fontStyle: 'italic' }}>
+                  {t(
+                    'Roman Urdu tarjuma is not available for this ayah yet (curated for 84 of 6,236 ayahs). The Roman text above is transliteration (pronunciation) only, not tarjuma.',
+                    'اس آیت کا رومن اردو ترجمہ ابھی دستیاب نہیں (۶٬۲۳۶ آیات میں سے ۸۴ کا مرتب ہے)۔ اوپر دیا گیا رومن متن صرف تلفظ ہے، ترجمہ نہیں۔',
+                    'الترجمة الأردية بالحروف اللاتينية غير متاحة لهذه الآية بعد (متاحة لـ ٨٤ من ٦٢٣٦ آية). النص اللاتيني أعلاه نطق فقط، وليس ترجمة.',
+                    'Is aayat ka Roman Urdu tarjuma abhi dastiyab nahi (6,236 aayaat mein se 84 ka murattab hai). Upar diya gaya Roman matn sirf talaffuz hai, tarjuma nahi.'
+                  )}
+                </div>
+              )}
               {romanTarjuma && (
                 <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid #E2E8F0', fontSize: 13, color: '#064E3B', fontWeight: 600 }}>
                   <span style={{ fontSize: 10, color: '#047857', textTransform: 'uppercase', marginRight: 6 }}>
-                    {t('Roman Urdu:', 'رومن اردو:', 'الترجمة اللاتينية:', 'Roman Urdu:')}
+                    {t('Roman Urdu Tarjuma (Kanz-ul-Iman):', 'رومن اردو ترجمہ (کنز الایمان):', 'الترجمة الأردية اللاتينية (كنز الإيمان):', 'Roman Urdu Tarjuma (Kanz-ul-Iman):')}
                   </span>
                   {romanTarjuma}
                 </div>

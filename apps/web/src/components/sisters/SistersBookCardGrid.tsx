@@ -69,20 +69,6 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
   };
 
   // Human-readable label for raw data codes (e.g. MAQBOOL_MUTABAR)
-  const getSanadGradeLabel = (grade: string) => {
-    const known: Record<string, string> = {
-      MAQBOOL_MUTABAR: t("Accepted & Trusted (Maqbool o Mu'tabar)", 'مقبول و معتبر', 'مقبول ومعتبر', "Maqbool o Mu'tabar"),
-      SAHIH: t('Sahih (Authentic)', 'صحیح و مستند', 'صحيح ومعتمد', 'Sahih o Mustanad'),
-      CANONICAL: t('Classical Reference', 'کلاسیکی ماخذ', 'مرجع تراثي', 'Classical Makhaz'),
-      SOVEREIGN: t('Trusted Reference', 'معتبر ماخذ', 'مرجع معتبر', "Mu'tabar Makhaz"),
-    };
-    if (known[grade]) return known[grade];
-    return grade
-      .toLowerCase()
-      .split('_')
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(' ');
-  };
 
   const getBookDesc = (book: SanctuaryBook) => {
     if (isUrdu || isArabic) return book.descriptionUrdu;
@@ -232,7 +218,7 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
                     fontWeight: 700,
                   }}
                 >
-                  {getSanadGradeLabel(book.sanadGrade)}
+                  {t('Muntakhab Asbaaq · Khulasa', 'منتخب اسباق · خلاصہ', 'دروس مختارة · خلاصة', 'Muntakhab Asbaaq · Khulasa')}
                 </span>
               </div>
 
@@ -293,7 +279,7 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
                   onOpenSanad(
                     book.titleUrdu,
                     book.authorUrdu,
-                    book.verificationHash,
+                    '',
                     book.authorEra,
                     book.descriptionUrdu,
                     book.descriptionEnglish,

@@ -35,6 +35,25 @@ export interface FastingDayEvaluation {
   hadithReference?: string;
 }
 
+
+export interface IslamicEvent {
+  id: string;
+  hijriMonth: number; // 1-12
+  hijriDayStart: number;
+  hijriDayEnd: number; // inclusive; same as start for single-day events
+  nameEnglish: string;
+  nameUrdu: string;
+  nameArabic: string;
+  nameRomanUrdu: string;
+  descriptionEnglish: string;
+  descriptionUrdu: string;
+  descriptionRomanUrdu: string;
+  /** Scholarly-difference / observance note, where observance differs. */
+  observanceNote?: string;
+  /** Always true: the Gregorian date depends on local moon sighting. */
+  moonSightingDependent: true;
+}
+
 export class HijriFastingEngine {
   public static readonly HIJRI_MONTHS = [
     { number: 1, arabic: 'المحرّم', english: 'Muharram', urdu: 'محرم الحرام', sacred: true },
@@ -50,6 +69,182 @@ export class HijriFastingEngine {
     { number: 11, arabic: 'ذو القعدة', english: 'Dhu al-Qa\'dah', urdu: 'ذی القعدہ', sacred: true },
     { number: 12, arabic: 'ذو الحجة', english: 'Dhu al-Hijjah', urdu: 'ذی الحجہ', sacred: true },
   ];
+
+  /** Islamic events by Hijri month/day. Gregorian dates are moon-sighting dependent. */
+  public static readonly ISLAMIC_EVENTS: IslamicEvent[] = [
+    {
+        "id": "islamic-new-year",
+        "hijriMonth": 1,
+        "hijriDayStart": 1,
+        "hijriDayEnd": 1,
+        "nameEnglish": "Islamic New Year (1 Muharram)",
+        "nameUrdu": "اسلامی نیا سال (یکم محرم)",
+        "nameArabic": "رأس السنة الهجرية",
+        "nameRomanUrdu": "Islami Naya Saal (1 Muharram)",
+        "descriptionEnglish": "Beginning of the Hijri year and the sacred month of Muharram.",
+        "descriptionUrdu": "ہجری سال اور حرمت والے مہینے محرم کا آغاز۔",
+        "descriptionRomanUrdu": "Hijri saal aur hurmat wale mahine Muharram ka aaghaz.",
+        "moonSightingDependent": true
+    },
+    {
+        "id": "ashura",
+        "hijriMonth": 1,
+        "hijriDayStart": 9,
+        "hijriDayEnd": 10,
+        "nameEnglish": "Tasu'a & Ashura (9-10 Muharram)",
+        "nameUrdu": "تاسوعا و عاشورا (۹-۱۰ محرم)",
+        "nameArabic": "تاسوعاء وعاشوراء",
+        "nameRomanUrdu": "Tasua o Ashura (9-10 Muharram)",
+        "descriptionEnglish": "Fasting on 9 and 10 Muharram is recommended; Ashura is a day of gratitude and remembrance, including the martyrdom of Sayyiduna Imam Husayn (radiyallahu anhu) at Karbala.",
+        "descriptionUrdu": "۹ اور ۱۰ محرم کا روزہ مستحب ہے؛ عاشورا شکر اور یاد کا دن ہے، جس میں سیدنا امام حسین رضی اللہ عنہ کی شہادتِ کربلا بھی شامل ہے۔",
+        "descriptionRomanUrdu": "9 aur 10 Muharram ka roza mustahab hai; Ashura shukr aur yaad ka din hai, jis mein Sayyiduna Imam Husayn (radiyallahu anhu) ki shahadat-e-Karbala bhi shamil hai.",
+        "moonSightingDependent": true
+    },
+    {
+        "id": "mawlid",
+        "hijriMonth": 3,
+        "hijriDayStart": 12,
+        "hijriDayEnd": 12,
+        "nameEnglish": "Mawlid al-Nabi ﷺ (12 Rabi al-Awwal)",
+        "nameUrdu": "میلاد النبی ﷺ (۱۲ ربیع الاول)",
+        "nameArabic": "المولد النبوي الشريف",
+        "nameRomanUrdu": "Milad-un-Nabi ﷺ (12 Rabi al-Awwal)",
+        "descriptionEnglish": "Commonly observed date of the birth of the Prophet ﷺ.",
+        "descriptionUrdu": "حضور نبی کریم ﷺ کی ولادت کی معروف تاریخ۔",
+        "descriptionRomanUrdu": "Huzoor Nabi Kareem ﷺ ki wiladat ki maroof tareekh.",
+        "moonSightingDependent": true,
+        "observanceNote": "Scholarly difference: scholars differ on the exact birth date and on forms of Mawlid observance; this entry records the commonly observed date without settling that difference."
+    },
+    {
+        "id": "isra-miraj",
+        "hijriMonth": 7,
+        "hijriDayStart": 27,
+        "hijriDayEnd": 27,
+        "nameEnglish": "Isra & Mi'raj (commonly 27 Rajab)",
+        "nameUrdu": "اسراء و معراج (معروف ۲۷ رجب)",
+        "nameArabic": "الإسراء والمعراج",
+        "nameRomanUrdu": "Isra o Meraj (maroof 27 Rajab)",
+        "descriptionEnglish": "Remembrance of the Night Journey and Ascension of the Prophet ﷺ.",
+        "descriptionUrdu": "حضور ﷺ کے سفرِ اسراء و معراج کی یاد۔",
+        "descriptionRomanUrdu": "Huzoor ﷺ ke safar-e-Isra o Meraj ki yaad.",
+        "moonSightingDependent": true,
+        "observanceNote": "Date/observance difference: the exact date of the Isra and Mi'raj is differed upon by scholars; 27 Rajab is the commonly observed date, and special observances on that night are also differed upon."
+    },
+    {
+        "id": "shab-e-barat",
+        "hijriMonth": 8,
+        "hijriDayStart": 15,
+        "hijriDayEnd": 15,
+        "nameEnglish": "Shab-e-Barat (15 Sha'ban)",
+        "nameUrdu": "شبِ برات (۱۵ شعبان)",
+        "nameArabic": "ليلة النصف من شعبان",
+        "nameRomanUrdu": "Shab-e-Barat (15 Sha'ban)",
+        "descriptionEnglish": "The night of mid-Sha'ban, observed by many with worship, dua and seeking forgiveness.",
+        "descriptionUrdu": "نصف شعبان کی رات، جس میں بہت سے لوگ عبادت، دعا اور طلبِ مغفرت کرتے ہیں۔",
+        "descriptionRomanUrdu": "Nisf Sha'ban ki raat, jis mein bahut se log ibadat, dua aur talab-e-maghfirat karte hain.",
+        "moonSightingDependent": true,
+        "observanceNote": "Observance difference: scholars differ on the virtues and specific observances of this night; this entry records the commonly observed date without settling that difference."
+    },
+    {
+        "id": "ramadan-start",
+        "hijriMonth": 9,
+        "hijriDayStart": 1,
+        "hijriDayEnd": 1,
+        "nameEnglish": "Ramadan Begins (1 Ramadan)",
+        "nameUrdu": "آغازِ رمضان (یکم رمضان)",
+        "nameArabic": "بداية شهر رمضان",
+        "nameRomanUrdu": "Aaghaz-e-Ramadan (1 Ramadan)",
+        "descriptionEnglish": "First fast of Ramadan; the month of fasting, Quran and Taraweeh begins at sunset the evening before.",
+        "descriptionUrdu": "رمضان کا پہلا روزہ؛ روزے، قرآن اور تراویح کا مہینہ پچھلی شام غروبِ آفتاب سے شروع ہوتا ہے۔",
+        "descriptionRomanUrdu": "Ramadan ka pehla roza; rozon, Quran aur Taraweeh ka mahina pichli sham ghuroob-e-aftab se shuru hota hai.",
+        "moonSightingDependent": true
+    },
+    {
+        "id": "laylat-al-qadr",
+        "hijriMonth": 9,
+        "hijriDayStart": 21,
+        "hijriDayEnd": 29,
+        "nameEnglish": "Laylat al-Qadr — Odd Nights of Last Ten (21, 23, 25, 27, 29 Ramadan)",
+        "nameUrdu": "لیلۃ القدر — آخری عشرے کی طاق راتیں (۲۱، ۲۳، ۲۵، ۲۷، ۲۹ رمضان)",
+        "nameArabic": "ليلة القدر في الليالي الوتر من العشر الأواخر",
+        "nameRomanUrdu": "Laylat-ul-Qadr — aakhri ashray ki taaq raatein (21, 23, 25, 27, 29 Ramadan)",
+        "descriptionEnglish": "Seek Laylat al-Qadr in the odd nights of the last ten nights of Ramadan; its exact night is not fixed to one date.",
+        "descriptionUrdu": "لیلۃ القدر کو رمضان کے آخری عشرے کی طاق راتوں میں تلاش کریں؛ اس کی قطعی رات ایک تاریخ پر مقرر نہیں۔",
+        "descriptionRomanUrdu": "Laylat-ul-Qadr ko Ramadan ke aakhri ashray ki taaq raaton mein talash karein; is ki qatai raat ek tareekh par muqarrar nahi.",
+        "moonSightingDependent": true,
+        "observanceNote": "Note: shown across 21-29 Ramadan because the odd nights (21, 23, 25, 27, 29) are sought; no single night is asserted."
+    },
+    {
+        "id": "eid-al-fitr",
+        "hijriMonth": 10,
+        "hijriDayStart": 1,
+        "hijriDayEnd": 1,
+        "nameEnglish": "Eid al-Fitr (1 Shawwal)",
+        "nameUrdu": "عید الفطر (یکم شوال)",
+        "nameArabic": "عيد الفطر",
+        "nameRomanUrdu": "Eid-ul-Fitr (1 Shawwal)",
+        "descriptionEnglish": "Eid prayer, Sadaqat al-Fitr before the prayer, and celebration after Ramadan. Fasting on this day is prohibited.",
+        "descriptionUrdu": "نمازِ عید، نماز سے پہلے صدقۂ فطر، اور رمضان کے بعد خوشی کا دن۔ اس دن روزہ ممنوع ہے۔",
+        "descriptionRomanUrdu": "Namaz-e-Eid, namaz se pehle Sadaqa-e-Fitr, aur Ramadan ke baad khushi ka din. Is din roza mamnoo hai.",
+        "moonSightingDependent": true
+    },
+    {
+        "id": "shawwal-six",
+        "hijriMonth": 10,
+        "hijriDayStart": 2,
+        "hijriDayEnd": 30,
+        "nameEnglish": "Six Fasts of Shawwal (any six days after Eid)",
+        "nameUrdu": "شوال کے چھ روزے (عید کے بعد کوئی سے چھ دن)",
+        "nameArabic": "صيام ستة أيام من شوال",
+        "nameRomanUrdu": "Shawwal ke chhe rozay (Eid ke baad koi se chhe din)",
+        "descriptionEnglish": "Whoever fasts Ramadan and then six days of Shawwal, it is as if they fasted the whole year (general attribution: Sahih Muslim). The six may be kept on any days of Shawwal after Eid al-Fitr.",
+        "descriptionUrdu": "جو رمضان کے روزے رکھے اور پھر شوال کے چھ روزے رکھے، گویا اس نے سارا سال روزے رکھے (ماخذ: صحیح مسلم)۔ یہ چھ روزے عید الفطر کے بعد شوال کے کسی بھی دنوں میں رکھے جا سکتے ہیں۔",
+        "descriptionRomanUrdu": "Jo Ramadan ke rozay rakhe aur phir Shawwal ke chhe rozay rakhe, goya us ne saara saal rozay rakhe (maakhaz: Sahih Muslim). Yeh chhe rozay Eid-ul-Fitr ke baad Shawwal ke kisi bhi dino mein rakhe ja sakte hain.",
+        "moonSightingDependent": true
+    },
+    {
+        "id": "day-of-arafah",
+        "hijriMonth": 12,
+        "hijriDayStart": 9,
+        "hijriDayEnd": 9,
+        "nameEnglish": "Day of Arafah (9 Dhu al-Hijjah)",
+        "nameUrdu": "یومِ عرفہ (۹ ذی الحجہ)",
+        "nameArabic": "يوم عرفة",
+        "nameRomanUrdu": "Yawm-e-Arafah (9 Dhu al-Hijjah)",
+        "descriptionEnglish": "Wuquf at Arafat for pilgrims; fasting is highly recommended for those not performing Hajj.",
+        "descriptionUrdu": "حجاج کے لیے وقوفِ عرفات؛ غیر حاجیوں کے لیے روزہ نہایت مستحب ہے۔",
+        "descriptionRomanUrdu": "Hujjaj ke liye Wuquf-e-Arafat; ghair-hajiyon ke liye roza nihayat mustahab hai.",
+        "moonSightingDependent": true
+    },
+    {
+        "id": "eid-al-adha",
+        "hijriMonth": 12,
+        "hijriDayStart": 10,
+        "hijriDayEnd": 10,
+        "nameEnglish": "Eid al-Adha (10 Dhu al-Hijjah)",
+        "nameUrdu": "عید الاضحیٰ (۱۰ ذی الحجہ)",
+        "nameArabic": "عيد الأضحى",
+        "nameRomanUrdu": "Eid-ul-Adha (10 Dhu al-Hijjah)",
+        "descriptionEnglish": "Eid prayer and Qurbani (sacrifice). Fasting on this day is prohibited.",
+        "descriptionUrdu": "نمازِ عید اور قربانی۔ اس دن روزہ ممنوع ہے۔",
+        "descriptionRomanUrdu": "Namaz-e-Eid aur Qurbani. Is din roza mamnoo hai.",
+        "moonSightingDependent": true
+    },
+    {
+        "id": "tashriq",
+        "hijriMonth": 12,
+        "hijriDayStart": 11,
+        "hijriDayEnd": 13,
+        "nameEnglish": "Days of Tashriq (11-13 Dhu al-Hijjah)",
+        "nameUrdu": "ایامِ تشریق (۱۱-۱۳ ذی الحجہ)",
+        "nameArabic": "أيام التشريق",
+        "nameRomanUrdu": "Ayyam-e-Tashriq (11-13 Dhu al-Hijjah)",
+        "descriptionEnglish": "Days of eating, drinking and remembrance of Allah; fasting is prohibited.",
+        "descriptionUrdu": "کھانے پینے اور ذکرِ الٰہی کے دن؛ روزہ ممنوع ہے۔",
+        "descriptionRomanUrdu": "Khane peene aur zikr-e-Ilahi ke din; roza mamnoo hai.",
+        "moonSightingDependent": true
+    }
+];
 
   public static readonly WEEKDAYS = [
     { english: 'Sunday', arabic: 'الأحد', urdu: 'اتوار' },
@@ -182,6 +377,23 @@ export class HijriFastingEngine {
     };
   }
 
+  /** All Islamic events (Hijri month/day; moon-sighting dependent). */
+  public listIslamicEvents(): IslamicEvent[] {
+    return HijriFastingEngine.ISLAMIC_EVENTS;
+  }
+
+  /**
+   * Events falling on the Hijri date of the given Gregorian date.
+   * The moon-sighting offset is applied exactly as in toHijri(), so the
+   * events shown always match the Hijri date displayed to the user.
+   */
+  public getEventsForDate(gregorianDate: Date = new Date(), moonAdjustment: number = 0): IslamicEvent[] {
+    const hijri = this.toHijri(gregorianDate, moonAdjustment);
+    return HijriFastingEngine.ISLAMIC_EVENTS.filter(
+      (e) => e.hijriMonth === hijri.month && hijri.day >= e.hijriDayStart && hijri.day <= e.hijriDayEnd
+    );
+  }
+
   /**
    * Evaluates if a given date corresponds to a Masnoon fast or a prohibited day
    */
@@ -229,6 +441,20 @@ export class HijriFastingEngine {
         fastNameArabic: `صيام شهر رمضان المبارك (اليوم ${hijri.day})`,
         virtueDescription: 'Whoever fasts Ramadan out of faith and seeking reward, his previous sins will be forgiven.',
         hadithReference: 'Surah al-Baqarah 2:185, Sahih al-Bukhari #38',
+      };
+    }
+
+    // 2b. Six fasts of Shawwal (any six days of Shawwal after Eid al-Fitr)
+    if (hijri.month === 10 && hijri.day >= 2) {
+      return {
+        isFastingDay: true,
+        isProhibited: false,
+        category: 'RECOMMENDED',
+        fastNameEnglish: 'Six Fasts of Shawwal (one of the six may be kept today)',
+        fastNameUrdu: 'شوال کے چھ روزے (آج ان میں سے ایک رکھا جا سکتا ہے)',
+        fastNameArabic: 'صيام ستة أيام من شوال',
+        virtueDescription: 'Whoever fasts Ramadan and then follows it with six days of Shawwal, it is as if they fasted the whole year. The six may be kept on any days of Shawwal after Eid al-Fitr, consecutively or separately.',
+        hadithReference: 'Sahih Muslim (general attribution; exact number not cited here)',
       };
     }
 
@@ -291,7 +517,7 @@ export class HijriFastingEngine {
     // 7. Monday or Thursday Sunnah Fasting
     if (dayOfWeek === 1 || dayOfWeek === 4) {
       const dayName = dayOfWeek === 1 ? 'Monday (Al-Ithnayn)' : 'Thursday (Al-Khamis)';
-      const dayNameUrdu = dayOfWeek === 1 ? 'پیر کا مسnoon روزہ' : 'جمعرات کا مسnoon روزہ';
+      const dayNameUrdu = dayOfWeek === 1 ? 'پیر کا مسنون روزہ' : 'جمعرات کا مسنون روزہ';
       return {
         isFastingDay: true,
         isProhibited: false,

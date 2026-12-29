@@ -86,7 +86,7 @@ export const AdhkarCard: React.FC<AdhkarCardProps> = ({
                 : isUrdu
                 ? item.titleUrdu
                 : isRomanUrdu
-                ? item.titleEnglish || item.titleUrdu
+                ? item.titleRomanUrdu || item.titleEnglish || item.titleUrdu
                 : item.titleEnglish}
             </h3>
             <div style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>
@@ -303,6 +303,31 @@ export const AdhkarCard: React.FC<AdhkarCardProps> = ({
           </strong>
           {item.translationUrdu || item.translationEnglish}
         </div>
+      ) : isRomanUrdu && item.translationRomanUrdu ? (
+        <div
+          style={{
+            fontSize: 14,
+            lineHeight: 1.7,
+            color: '#1E293B',
+            marginBottom: 12,
+            backgroundColor: '#FFFBEB',
+            padding: '12px 18px',
+            borderRadius: 10,
+            border: '1px solid #FEF3C7',
+          }}
+        >
+          <strong
+            style={{
+              color: '#92400E',
+              fontSize: 13,
+              display: 'block',
+              marginBottom: 4,
+            }}
+          >
+            {t('Translation & Meaning:', 'ترجمہ و مفہوم:', 'الترجمة والمعنى:', 'Tarjuma wa Mafhoom (Roman Urdu):')}
+          </strong>
+          {item.translationRomanUrdu}
+        </div>
       ) : (
         <div
           style={{
@@ -324,7 +349,7 @@ export const AdhkarCard: React.FC<AdhkarCardProps> = ({
               marginBottom: 4,
             }}
           >
-            {t('English Meaning:', 'انگریزی ترجمہ:', 'المعنى بالإنجليزية:', 'English Meaning (Roman Urdu tarjuma dastiyab nahi):')}
+            {t('English Meaning:', 'انگریزی ترجمہ:', 'المعنى بالإنجليزية:', 'English Meaning:')}
           </strong>
           {item.translationEnglish}
         </div>
@@ -369,7 +394,7 @@ export const AdhkarCard: React.FC<AdhkarCardProps> = ({
         <span style={{ fontWeight: 800, color: '#065F46' }}>
           {t('✨ Spiritual Merit & Virtue: ', '✨ فضیلت و برکت: ', '✨ الفضيلة والبركة: ', '✨ Fazilat o Barkat: ')}
         </span>
-        <span>{isUrdu || isArabic ? item.virtueUrdu : (item.virtueEnglish || item.virtueUrdu)}</span>
+        <span>{isUrdu || isArabic ? item.virtueUrdu : isRomanUrdu && item.virtueRomanUrdu ? item.virtueRomanUrdu : (item.virtueEnglish || item.virtueUrdu)}</span>
       </div>
 
       {/* Tap Helper Hint */}

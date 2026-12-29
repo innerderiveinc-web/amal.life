@@ -13,9 +13,11 @@ export interface TasbihPreset {
   transliteration: string;
   urduTranslation: string;
   englishTranslation: string;
+  romanUrduTranslation: string;
   targetCount: number;
   fadilahUrdu: string;
   fadilahEnglish: string;
+  fadilahRomanUrdu: string;
   hadithSource: string;
   category: 'POST_SALAH' | 'MORNING_EVENING' | 'REPENTANCE' | 'SALAWAT' | 'GENERAL';
 }
@@ -36,9 +38,11 @@ export class MasnoonTasbihEngine {
       transliteration: 'Subḥān Allāh',
       urduTranslation: 'اللہ ہر عیب اور نقص سے پاک ہے',
       englishTranslation: 'Glory be to Allah, free is He from all imperfections',
+      romanUrduTranslation: 'Allah har aib aur nuqs se Pak hai',
       targetCount: 33,
       fadilahUrdu: 'نماز کے بعد 33 مرتبہ پڑھنا سنتِ نبوی ﷺ ہے۔ میزان میں بھاری ترین کلمات میں سے ہے۔',
       fadilahEnglish: 'Sunnah after every obligatory prayer. Among the heaviest words on the scale.',
+      fadilahRomanUrdu: 'Namaz ke baad 33 martaba parhna Sunnat-e-Nabawi ﷺ hai. Mizaan mein bhaari tareen kalimaat mein se hai.',
       hadithSource: 'Sahih Muslim 597',
       category: 'POST_SALAH',
     },
@@ -48,9 +52,11 @@ export class MasnoonTasbihEngine {
       transliteration: 'Al-ḥamdu lillāh',
       urduTranslation: 'تمام تعریفیں اور شکر صرف اللہ کے لیے ہیں',
       englishTranslation: 'All praise and gratitude belong exclusively to Allah',
+      romanUrduTranslation: 'Tamam tareefain aur shukr sirf Allah ke liye hain',
       targetCount: 33,
       fadilahUrdu: 'الحمد للہ میزان کو نیکیوں سے بھر دیتا ہے۔',
       fadilahEnglish: 'Al-hamdu lillah fills the scale of good deeds.',
+      fadilahRomanUrdu: 'Alhamdulillah Mizaan ko nekiyon se bhar deta hai.',
       hadithSource: 'Sahih Muslim 223',
       category: 'POST_SALAH',
     },
@@ -60,9 +66,11 @@ export class MasnoonTasbihEngine {
       transliteration: 'Allāhu Akbar',
       urduTranslation: 'اللہ سب سے بڑا ہے',
       englishTranslation: 'Allah is the Greatest beyond all comparison',
+      romanUrduTranslation: 'Allah sab se bada hai',
       targetCount: 34,
       fadilahUrdu: 'تسبیحِ فاطمہ کا اختتامی حصہ، جو انسان کو تھکن سے بے نیاز کر دیتا ہے۔',
       fadilahEnglish: 'Concluding part of Tasbih Fatimah, bestows inner strength and barakah.',
+      fadilahRomanUrdu: 'Tasbih-e-Fatimah ka ikhtitami hissa, jo insaan ko thakan se be-niyaz kar deta hai.',
       hadithSource: 'Sahih al-Bukhari 3705',
       category: 'POST_SALAH',
     },
@@ -72,9 +80,11 @@ export class MasnoonTasbihEngine {
       transliteration: 'Subḥān Allāhi wa bi-ḥamdih',
       urduTranslation: 'اللہ پاک ہے اپنی تعریفوں کے ساتھ',
       englishTranslation: 'Glory be to Allah and with His praise',
+      romanUrduTranslation: 'Allah Pak hai apni tareefon ke sath',
       targetCount: 100,
       fadilahUrdu: 'جو شخص دن میں 100 مرتبہ پڑھے، اس کے گناہ مٹا دیے جاتے ہیں اگرچہ سمندر کے جھاگ برابر ہوں۔',
       fadilahEnglish: 'Whoever says it 100 times daily will have their sins forgiven even if like sea foam.',
+      fadilahRomanUrdu: 'Jo shakhs din mein 100 martaba parhe, is ke gunah mita diye jate hain agarchay samandar ke jhaag barabar hon.',
       hadithSource: 'Sahih al-Bukhari 6405',
       category: 'MORNING_EVENING',
     },
@@ -84,9 +94,11 @@ export class MasnoonTasbihEngine {
       transliteration: 'Astaghfirullāha wa atūbu ilayh',
       urduTranslation: 'میں اللہ سے مغفرت طلب کرتا ہوں اور اسی کی طرف رجوع کرتا ہوں',
       englishTranslation: 'I seek the forgiveness of Allah and repent sincerely unto Him',
+      romanUrduTranslation: 'Main Allah se maghfirat talab karta hun aur Usi ki taraf rujoo karta hun',
       targetCount: 100,
       fadilahUrdu: 'رسول اللہ ﷺ نے فرمایا: قسم ہے اللہ کی، میں دن میں 70 سے 100 مرتبہ اللہ سے استغفار کرتا ہوں۔',
       fadilahEnglish: 'The Prophet ﷺ said: By Allah, I seek forgiveness from Allah more than 70 to 100 times a day.',
+      fadilahRomanUrdu: 'Rasool Allah ﷺ ne farmaya: Qasam hai Allah ki, main din mein 70 se 100 martaba Allah se istighfar karta hun.',
       hadithSource: 'Sahih al-Bukhari 6307, Muslim 2702',
       category: 'REPENTANCE',
     },
@@ -96,9 +108,11 @@ export class MasnoonTasbihEngine {
       transliteration: 'Allāhumma ṣalli ‘alā Muḥammad wa ‘alā āli Muḥammad',
       urduTranslation: 'اے اللہ! رحمتیں نازل فرما محمد ﷺ پر اور ان کی آل پر',
       englishTranslation: 'O Allah, bestow peace and blessings upon Muhammad and upon his family',
+      romanUrduTranslation: 'Aye Allah! Rahmatein nazil farma Muhammad ﷺ par aur Un ki Aal par',
       targetCount: 100,
       fadilahUrdu: 'جو مجھ پر ایک مرتبہ درود بھیجے، اللہ اس پر دس رحمتیں نازل فرماتا ہے اور دس درجات بلند فرماتا ہے۔',
       fadilahEnglish: 'Whoever sends blessings upon me once, Allah sends ten blessings upon him and elevates him ten ranks.',
+      fadilahRomanUrdu: 'Jo Mujh par ek martaba durood bheje, Allah is par das rahmatein nazil farmata hai aur das darjaat buland farmata hai.',
       hadithSource: 'Sunan an-Nasa\'i 1297 (Sahih)',
       category: 'SALAWAT',
     },
@@ -108,9 +122,11 @@ export class MasnoonTasbihEngine {
       transliteration: 'Lā ḥawla wa lā quwwata illā billāh',
       urduTranslation: 'گناہوں سے بچنے کی طاقت اور نیکی کرنے کی قوت صرف اللہ کی توفیق سے ہے',
       englishTranslation: 'There is no might nor power except by Allah',
+      romanUrduTranslation: 'Gunahon se bachne ki taqat aur neki karne ki quwwat sirf Allah ki taufeeq se hai',
       targetCount: 100,
       fadilahUrdu: 'یہ کلمہ جنت کے خزانوں میں سے ایک قیمتی خزانہ ہے۔',
       fadilahEnglish: 'This is one of the precious treasures of the gardens of Paradise.',
+      fadilahRomanUrdu: 'Yeh kalma Jannat ke khazanon mein se ek qeemti khazana hai.',
       hadithSource: 'Sahih al-Bukhari 6384',
       category: 'GENERAL',
     },

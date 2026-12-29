@@ -15,6 +15,17 @@ export default function HajjUmrahOfflinePage() {
   const rites = offlineResilienceEngine.getPilgrimageRites();
   const [selectedStage, setSelectedStage] = useState<OfflinePilgrimageRitesPack['stage']>('IHRAM');
   const { playTrack } = useAudioPlayer();
+  const [checkedItems, setCheckedItems] = useState<Record<number, boolean>>({});
+  const checklistItems: Array<[string, string, string, string]> = [
+    ['Passport, visa and travel documents (keep copies separately)', 'پاسپورٹ، ویزا اور سفری دستاویزات (نقلیں الگ رکھیں)', 'جواز السفر والتأشيرة ووثائق السفر (احتفظ بنسخ منفصلة)', 'Passport, visa aur safri dastavezaat (naqlein alag rakhein)'],
+    ['Ihram clothing and belt/pouch for documents', 'احرام کے کپڑے اور دستاویزات کے لیے بیلٹ/تھیلی', 'ملابس الإحرام وحزام/حقيبة للوثائق', 'Ihram ke kapde aur dastavezaat ke liye belt/theli'],
+    ['Unscented toiletries (soap, toothpaste) for Ihram', 'احرام کے لیے بغیر خوشبو کے صابن وغیرہ', 'أدوات نظافة بلا عطر للإحرام', 'Ihram ke liye baghair khushbu ke sabun waghera'],
+    ['Regular medicines with prescription, in hand luggage', 'باقاعدہ دوائیں نسخے کے ساتھ ہینڈ بیگ میں', 'الأدوية المعتادة مع الوصفة في حقيبة اليد', 'Baqaida dawaaiyan nuskhe ke sath hand bag mein'],
+    ['Comfortable sandals/shoes and a small prayer mat', 'آرام دہ چپل/جوتے اور چھوٹی جائے نماز', 'نعال/حذاء مريح وسجادة صلاة صغيرة', 'Aaram-deh chappal/joote aur chhoti jae-namaz'],
+    ['Phone charger, power bank and hotel/group contact details', 'موبائل چارجر، پاور بینک اور ہوٹل/گروپ کے رابطے', 'شاحن الهاتف وبنك الطاقة وبيانات الفندق/المجموعة', 'Mobile charger, power bank aur hotel/group ke rabte'],
+    ['Open this guide once while online before travelling', 'سفر سے پہلے آن لائن ہوتے ہوئے یہ گائیڈ ایک بار کھول لیں', 'افتح هذا الدليل مرة وأنت متصل قبل السفر', 'Safar se pehle online hote hue yeh guide ek baar khol lein'],
+    ['Confirm school-specific rulings with a qualified scholar/guide', 'مسلک کے مطابق مسائل کسی مستند عالم/رہنما سے تصدیق کر لیں', 'تأكد من الأحكام وفق مذهبك من عالم/مرشد مؤهل', 'Maslak ke mutabiq masail kisi mustanad aalim/rehnuma se tasdeeq kar lein'],
+  ];
 
   const activePack = rites.find((r) => r.stage === selectedStage) || rites[0]!;
 
@@ -32,6 +43,12 @@ export default function HajjUmrahOfflinePage() {
         return t('Night Stay at Muzdalifah', 'مزدلفہ میں رات گزارنا', 'المبيت بمزدلفة', 'Muzdalifah Mein Shab Guzarna');
       case 'MINA_RAMY':
         return t('Ramy Jamarat & Mina Days', 'رمیِ جمرات و ایامِ منیٰ', 'رمي الجمرات وأيام منى', 'Ramy-e-Jamarat o Ayyam-e-Mina');
+      case 'UMRAH':
+        return t('Umrah (Summary)', 'عمرہ (خلاصہ)', 'العمرة (ملخص)', 'Umrah (Khulasa)');
+      case 'WADA':
+        return t('Farewell Tawaf (Tawaf al-Wada)', 'طوافِ وداع', 'طواف الوداع', 'Tawaf-e-Wada');
+      case 'MADINAH':
+        return t('Madinah Ziyarat (Summary)', 'مدینہ منورہ کی زیارت (خلاصہ)', 'زيارة المدينة المنورة (ملخص)', 'Madinah Munawwarah Ki Ziyarat (Khulasa)');
       default:
         return t(defaultEn, defaultUr, defaultUr, defaultEn);
     }
@@ -208,17 +225,29 @@ export default function HajjUmrahOfflinePage() {
                     {TALBIYAH_ROMAN}
                   </div>
                 )}
+                {dua.transliteration && (
+                  <div style={{ fontSize: 13, color: '#334155', lineHeight: 1.7, marginBottom: 4, whiteSpace: 'normal', overflowWrap: 'break-word', maxWidth: '100%' }}>
+                    <strong>{t('Transliteration: ', 'تلفظ: ', 'النطق: ', 'Talaffuz: ')}</strong>{dua.transliteration}
+                  </div>
+                )}
+                {(dua.englishMeaning || dua.romanUrduMeaning) && (
+                  <div style={{ fontSize: 13, color: '#475569', lineHeight: 1.7, marginBottom: 4, whiteSpace: 'normal', overflowWrap: 'break-word', maxWidth: '100%' }}>
+                    <strong>{t('Meaning: ', 'معنی: ', 'المعنى: ', 'Maani: ')}</strong>
+                    {language === 'roman' ? (dua.romanUrduMeaning || dua.englishMeaning) : dua.englishMeaning}
+                  </div>
+                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
                   <div style={{ fontSize: 11, color: '#64748B' }}>
                     {t('Source: ', 'ماخذ: ', 'المصدر: ', 'Sanad: ')}{dua.reference}
                   </div>
+                  {dua.audioUrl ? (
                   <button
                     onClick={() =>
                       playTrack({
-                        id: `hajj-dua-${i}`,
+                        id: `hajj-dua-${activePack.stage}-${i}`,
                         title: dua.title,
                         subtitle: `${getStageTitle(activePack.stage, activePack.title, activePack.titleUrdu)} • ${dua.reference}`,
-                        audioUrl: dua.audioUrl || 'https://archive.org/download/talbiyat/Talbiya.mp3',
+                        audioUrl: dua.audioUrl!,
                         reciter: 'Hajj Supplication',
                         arabicSnippet: displayArabic,
                       })
@@ -240,6 +269,27 @@ export default function HajjUmrahOfflinePage() {
                     <span>▶</span>
                     <span>{t('Listen Dua Audio', 'دعا سنیں', 'استمع إلى الدعاء', 'Dua Audio Sunein')}</span>
                   </button>
+                  ) : (
+                  <button
+                    disabled
+                    title={t('Correct audio for this dua is not available yet, so no substitute audio is played.', 'اس دعا کی درست آڈیو ابھی دستیاب نہیں، اس لیے کوئی متبادل آڈیو نہیں چلائی جاتی۔', 'الصوت الصحيح لهذا الدعاء غير متوفر بعد، لذا لا يُشغَّل صوت بديل.', 'Is dua ki durust audio abhi dastiyab nahi, is liye koi mutabadil audio nahi chalayi jati.')}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 4,
+                      padding: '4px 10px',
+                      borderRadius: 6,
+                      backgroundColor: '#F3F4F6',
+                      color: '#6B7280',
+                      border: '1px solid #E5E7EB',
+                      fontSize: 11,
+                      fontWeight: 700,
+                      cursor: 'not-allowed',
+                    }}
+                  >
+                    <span>{t('Audio not available for this dua', 'اس دعا کی آڈیو دستیاب نہیں', 'الصوت غير متوفر لهذا الدعاء', 'Is dua ki audio dastiyab nahi')}</span>
+                  </button>
+                  )}
                 </div>
               </div>
               );
@@ -255,6 +305,24 @@ export default function HajjUmrahOfflinePage() {
               <div key={i} style={{ marginTop: 2 }}>• {err}</div>
             ))}
           </div>
+        </div>
+
+        {/* Travel Checklist */}
+        <div style={{ backgroundColor: '#FFFFFF', borderRadius: 14, padding: 24, border: '1px solid #E5E7EB', marginBottom: 20 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 800, color: '#1E3A8A', margin: '0 0 12px' }}>
+            {t('Hajj / Umrah Travel Checklist', 'حج / عمرہ سفری چیک لسٹ', 'قائمة تجهيزات الحج / العمرة', 'Hajj / Umrah Safri Checklist')}
+          </h2>
+          {checklistItems.map((item, i) => (
+            <label key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14, color: '#374151', marginBottom: 10, cursor: 'pointer', lineHeight: 1.6 }}>
+              <input
+                type="checkbox"
+                checked={!!checkedItems[i]}
+                onChange={() => setCheckedItems((prev) => ({ ...prev, [i]: !prev[i] }))}
+                style={{ marginTop: 4 }}
+              />
+              <span style={{ textDecoration: checkedItems[i] ? 'line-through' : 'none' }}>{t(item[0], item[1], item[2], item[3])}</span>
+            </label>
+          ))}
         </div>
       </main>
     </div>

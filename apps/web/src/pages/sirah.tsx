@@ -70,7 +70,7 @@ export default function SirahPage() {
       const shamailList = sirahEngine.listShamailReports();
       setEvents(timeline.events || []);
       setShamail(shamailList || []);
-      setVariants([]);
+      setVariants(sirahEngine.listReportVariants());
     } catch (err) {
       console.error('Failed to load Sirah timeline from engine', err);
     }
@@ -147,7 +147,7 @@ export default function SirahPage() {
           </Link>
         </div>
 
-        {/* 350 Questions & Answers on Seerah Interactive Module */}
+        {/* Sirah Q&A excerpt module (in-app: 2 chapters, 5 sample questions) */}
         <div
           style={{
             backgroundColor: '#FFFFFF',
@@ -177,15 +177,15 @@ export default function SirahPage() {
                     {t('SIRAH TRIVIA & QUIZ', 'مسابقہ و معلوماتِ سیرت', 'مسابقة السيرة النبوية', 'Seerat Quiz & Maloomat')}
                   </span>
                   <span style={{ fontSize: 11, color: '#64748B' }}>
-                    {t('350 Questions & Answers', '۳۵۰ سوال و جواب', '٣٥٠ سؤال وجواب', '350 Sawal-o-Jawab')}
+                    {t('In-app excerpt: 2 chapters · 5 sample questions below', 'ایپ میں اقتباس: ۲ ابواب · نیچے ۵ منتخب سوالات', 'مقتطف داخل التطبيق: فصلان · ٥ أسئلة مختارة أدناه', 'App mein iqtibas: 2 abwab · neeche 5 muntakhab sawalat')}
                   </span>
                 </div>
                 <h3 style={{ fontSize: 17, fontWeight: 800, color: '#0F172A', margin: '4px 0 2px' }}>
                   {t(
-                    '350 Questions & Answers on the Prophetic Sirah (Abu Huzayfah)',
-                    'سیرت طیبہ پر ۳۵۰ سوال و جواب (ابوحذیفہ) — مطالعہ و خود احتسابی',
-                    '٣٥٠ سؤال وجواب في السيرة النبوية (أبو حذيفة)',
-                    'Seerat-e-Tayyibah Par 350 Sawal-o-Jawab (Abu Huzayfah)'
+                    'Sirah Questions & Answers — Excerpt (Abu Huzayfah)',
+                    'سیرت طیبہ پر سوال و جواب — اقتباس (ابوحذیفہ)، ایپ میں ۲ ابواب',
+                    'أسئلة وأجوبة في السيرة النبوية — مقتطف (أبو حذيفة)',
+                    'Seerat-e-Tayyibah Par Sawal-o-Jawab — Iqtibas (Abu Huzayfah), app mein 2 abwab'
                   )}
                 </h3>
                 <div style={{ fontSize: 12, color: '#64748B' }}>
@@ -235,7 +235,7 @@ export default function SirahPage() {
                     backgroundColor: '#ECFDF5',
                   }}
                 >
-                  📖 {t('Read Full Chapters in Library ➔', 'لائبریری میں مکمل ابواب پڑھیں ➔', 'اقرأ الفصول في المكتبة ➔', 'Library Mein Mukammal Abwab Padhein ➔')}
+                  📖 {t('Read the 2 Excerpt Chapters in Library ➔', 'لائبریری میں اقتباس کے ۲ ابواب پڑھیں ➔', 'اقرأ فصلي المقتطف في المكتبة ➔', 'Library Mein Iqtibas Ke 2 Abwab Padhein ➔')}
                 </Link>
                 <a
                   href="/books/seerat-350-sawal-jawab.pdf"
@@ -251,7 +251,7 @@ export default function SirahPage() {
                     backgroundColor: '#FEF3C7',
                   }}
                 >
-                  📥 {t('Full PDF (2.5 MB) ↗', 'مکمل پی ڈی ایف (2.5 MB) ↗', 'ملف PDF الكامل (٢.٥ ميجابايت) ↗', 'Mukammal PDF (2.5 MB) ↗')}
+                  📥 {t('Linked PDF ↗', 'منسلک پی ڈی ایف ↗', 'ملف PDF المرتبط ↗', 'Munsalik PDF ↗')}
                 </a>
               </div>
 

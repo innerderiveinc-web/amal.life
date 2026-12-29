@@ -48,7 +48,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Spending silently and generously in the path of Allah without ever seeking credit.'
       }
     ],
-    sanadVerificationHash: 'SANAD-KHADIJAH-BUKHARI-SAHIH-001',
 
     lineageAndBackgroundUrdu: 'سیدتنا خدیجہ بنت خویلد بن اسد بن عبد العزیٰ بن قصی القرشیہ الاسدیہ۔ آپ کا شجرۂ نسب رسول اللہ ﷺ سے چوتھی پشت (قصی بن کلاب) پر جا ملتا ہے۔ زمانۂ جاہلیت میں بھی آپ کی پاکبازی، حیا اور عفت کا یہ عالم تھا کہ مکہ کا ہر فرد آپ کو "طاہرہ" (نہایت پاکدامن) اور "سیدۃ قریش" کے نام سے یاد کرتا تھا۔',
     lineageAndBackgroundEnglish: 'Khadijah bint Khuwaylid ibn Asad ibn Abd al-Uzza ibn Qusayy al-Qurashiyyah al-Asadiyyah. Her lineage merges with the Prophet ﷺ at Qusayy ibn Kilab. Even during pre-Islamic Jahiliyyah, her peerless chastity and moral dignity earned her the universal title "At-Tahirah" (The Pure).',
@@ -157,7 +156,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Giving charity to the needy selflessly even when facing personal hardship.'
       }
     ],
-    sanadVerificationHash: 'SANAD-AISHA-TIRMIDHI-SAHIH-002',
 
     lineageAndBackgroundUrdu: 'سیدتنا عائشہ بنت ابی بکر صدیق عبد اللہ بن عثمان التیمیہ القرشیہ۔ آپ کی والدہ ماجدہ ام رومان بنت عامر کنانیہ ہیں۔ آپ کا گھرانہ اسلام کا پہلا وہ مبارک گھرانہ ہے جس کے تمام افراد ایمان کے نور سے منور ہوئے۔ آپ کی پیدائش اسلام کے ابتدائی دور میں ہوئی اور آپ نے آنکھ کھولتے ہی گھر میں توحید اور رسول اللہ ﷺ کا نام سنا۔',
     lineageAndBackgroundEnglish: 'Aisha bint Abi Bakr as-Siddiq Abd Allah ibn Uthman al-Taymiyyah al-Qurashiyyah. Her mother was Umm Ruman bint Amir. Born into the earliest household of Islam, she never breathed the air of idolatry.',
@@ -265,7 +263,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Reciting Tasbih-e-Fatimah before sleeping every night for spiritual and physical strength.'
       }
     ],
-    sanadVerificationHash: 'SANAD-FATIMAH-BUKHARI-SAHIH-003',
 
     lineageAndBackgroundUrdu: 'سیدہ فاطمہ بنت سید الاولین والآخرین محمد بن عبد اللہ ﷺ۔ آپ کی والدہ ماجدہ ام المؤمنین سیدتنا خدیجہ الکبریٰ رضی اللہ عنہا ہیں۔ آپ مکہ مکرمہ میں بعثت کے وقت پیدا ہوئیں اور نورِ نبوت کے سایۂ عاطفت میں پرورش پائی۔ آپ کا لقب "زہراء" (روشن و چمکدار چہرے والی) اور "بتول" (دنیا کی آلائشوں سے کٹ کر خالص اللہ کی عبادت میں مگن رہنے والی) تھا۔',
     lineageAndBackgroundEnglish: 'Fatimah bint Muhammad ﷺ, daughter of the Seal of Prophets and Khadijah al-Kubra. Born in Makkah around the commencement of revelation. Titled Az-Zahra (The Radiant) and Al-Batul (The Ascetic Devotee devoted solely to Allah).',
@@ -369,7 +366,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Offering thoughtful, sincere, and constructive counsel when asked for guidance.'
       }
     ],
-    sanadVerificationHash: 'SANAD-UMM-SALAMAH-BUKHARI-004',
 
     lineageAndBackgroundUrdu: 'ہند بنت ابی امیہ بن المغیرہ بن عبد اللہ بن عمر بن مخزوم القرشیہ المخزومیہ۔ آپ کے والد ابو امیہ مکہ کے اس قدر سخی رئیس تھے کہ انہیں "زاد الرکب" (قافلے والوں کا خرچ اٹھانے والا) کہا جاتا تھا۔ آپ کے پہلے شوہر ابو سلمہ عبد اللہ بن عبد الاسد مخزومی تھے، جو اسلام کے اولین جاں نثاروں میں سے تھے۔',
     lineageAndBackgroundEnglish: 'Hind bint Abi Umayyah ibn al-Mughirah al-Makhzumiyyah. Her father was so famously generous that he was titled Zad al-Rakib (The Provider of Caravans). Her first husband was Abu Salamah, one of the earliest champions of Islam.',
@@ -458,7 +454,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Embracing hard work with dignity, fortitude, and reliance on Allah.'
       }
     ],
-    sanadVerificationHash: 'SANAD-ASMA-BUKHARI-SAHIH-005',
 
     lineageAndBackgroundUrdu: 'اسماء بنت ابی بکر صدیق عبد اللہ بن عثمان التیمیہ القرشیہ۔ آپ حضرت عائشہ صدیقہ سے ۱۰ سال بڑی تھیں۔ اسلام کی اٹھارہویں (۱۸) مسلمان ہونے کا شرف حاصل کیا۔ آپ کا نکاح رسول اللہ ﷺ کے پھوپھی زاد اور جاں نثار صحابی حضرت زبیر بن عوام رضی اللہ عنہ سے ہوا۔',
     lineageAndBackgroundEnglish: 'Asma bint Abi Bakr as-Siddiq. Ten years older than her sister Aisha, she was the 18th person to embrace Islam in Makkah. Married to the Prophet\'s cousin and disciple, Zubayr ibn al-Awwam.',
@@ -547,7 +542,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Supplicating for the Prophet\'s close companionship in Jannat al-Firdaws.'
       }
     ],
-    sanadVerificationHash: 'SANAD-UMM-UMARAH-IBN-SAD-006',
 
     lineageAndBackgroundUrdu: 'نسیبہ بنت کعب بن عمرو بن عوف بن مبذول الانصاریہ النجاریہ۔ آپ مدینہ منورہ کے قبیلہ خزرج کی شاخ بنو مازن سے تھیں۔ آپ نے بیعتِ عقبہ ثانیہ میں مکہ آ کر رات کی تاریکی میں رسول اللہ ﷺ کے دستِ حق پرست پر بیعت فرمائی۔',
     lineageAndBackgroundEnglish: 'Nusaybah bint Ka\'b al-Maziniyyah al-Ansariyyah. From the Banu Mazin of the Khazraj in Madinah. Pledged allegiance to the Prophet ﷺ during the Second Pledge of al-Aqabah.',
@@ -636,7 +630,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Maintaining absolute trust in Allah\'s ultimate justice during times of persecution.'
       }
     ],
-    sanadVerificationHash: 'SANAD-SUMAYYAH-FIRST-MARTYR-007',
 
     lineageAndBackgroundUrdu: 'سمیہ بنت خیاط۔ آپ قبیلہ بنو مخزوم کے حلیف ابو حذیفہ بن المغیرہ کی باندی تھیں، جنہوں نے یاسر بن عامر سے نکاح کیا۔ آپ کا پورا گھرانہ (آلِ یاسر) اسلام قبول کرنے والے ابتدائی سات نفوس میں شامل تھا۔',
     lineageAndBackgroundEnglish: 'Sumayyah bint Khayyat, an emancipated elder of the Banu Makhzum clan who wed Yasir ibn Amir. Her entire household stood among the first seven individuals to proclaim Islam publicly.',
@@ -719,7 +712,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Keeping children connected to righteous company, scholars, and spiritual environments.'
       }
     ],
-    sanadVerificationHash: 'SANAD-UMM-SULAYM-BUKHARI-008',
 
     lineageAndBackgroundUrdu: 'ام سلیم بنت ملحان بن خالد بن زید بن حرام الانصاریہ النجاریہ۔ آپ مدینہ منورہ کے قبیلہ بنو نجار کی معزز خاتون تھیں۔ آپ کی ہمشیرہ ام حرام بنت ملحان بھی جلیل القدر صحابیہ اور سمندری غزوے کی شہید تھیں۔',
     lineageAndBackgroundEnglish: 'Umm Sulaym bint Milhan of the Banu Najjar clan of Madinah. Her sister Umm Haram was also an illustrious companion who achieved martyrdom in the first naval expedition of Islam.',
@@ -808,7 +800,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Cultivating voluntary fasting and regular nocturnal prayer (Tahajjud).'
       }
     ],
-    sanadVerificationHash: 'SANAD-HAFSAH-BUKHARI-SAHIH-009',
 
     lineageAndBackgroundUrdu: 'حفصہ بنت عمر بن الخطاب بن نفیل العدویہ القرشیہ۔ آپ کی والدہ ماجدہ زینب بنت مظعون تھیں جو کبار صحابی عثمان بن مظعون کی ہمشیرہ تھیں۔ آپ نے مکہ میں اسلام قبول کیا اور اپنے پہلے شوہر خنیس بن حذافہ کے ساتھ مدینہ کی طرف ہجرت فرمائی۔ غزوۂ بدر میں شوہر کی شہادت کے بعد حضور ﷺ کے حبالۂ عقد میں آئیں۔',
     lineageAndBackgroundEnglish: 'Hafsah bint Umar ibn al-Khattab al-Adawiyyah. Her mother was Zaynab bint Madh\'un. Migrated to Madinah with her first husband Khunays, who was martyred after the Battle of Badr, after which she wed the Prophet ﷺ.',
@@ -895,7 +886,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Muslim women can contribute fruitfully to community welfare within the boundaries of Haya.'
       }
     ],
-    sanadVerificationHash: 'SANAD-SHIFA-ABI-DAWUD-010',
 
     lineageAndBackgroundUrdu: 'الشفاء بنت عبد اللہ بن عبد شمس بن خلف القرشیہ العدویہ۔ آپ حضرت عمر فاروق کے قبیلے بنو عدی سے تھیں۔ آپ کا اصل نام لیلیٰ تھا مگر شفابخش دم اور ادویات کی مہارت کی وجہ سے "الشفاء" کے لقب سے مشہور ہوئیں۔',
     lineageAndBackgroundEnglish: 'Ash-Shifa bint Abd Allah al-Adawiyyah. From the clan of Banu Adi. Originally named Layla, her skill in therapeutic remedies and literacy earned her the honorific title "Ash-Shifa" (The Healer).',
@@ -980,7 +970,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Responding to unfair slander with quiet dignity and serene trust in divine vindication.'
       }
     ],
-    sanadVerificationHash: 'SANAD-MARYAM-QURAN-BUKHARI-011',
 
     lineageAndBackgroundUrdu: 'مریم بنت عمران بن ماثان بن سلیمان بن داؤد علیہم السلام۔ آپ کا تعلق بنو اسرائیل کے معزز ترین انبیاء کے گھرانے اور آلِ عمران سے ہے۔ آپ کی والدہ کا نام حنہ تھا جنہوں نے نذر مانی تھی کہ جو بچہ پیدا ہوگا اسے بیت المقدس کے لیے آزاد وقف کروں گی۔',
     lineageAndBackgroundEnglish: 'Maryam bint Imran ibn Mathan of the lineage of Prophet Dawud and the noble House of Imran. Her mother Hannah consecrated her before birth to perpetual service of the Holy Sanctuary (Bayt al-Maqdis).',
@@ -1073,7 +1062,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Praying for divine nearness in Paradise rather than ephemeral worldly monuments during distress.'
       }
     ],
-    sanadVerificationHash: 'SANAD-ASIYAH-QURAN-TAHRIM-012',
 
     lineageAndBackgroundUrdu: 'آسیہ بنت مزاحم بن عبید بن الریان۔ آپ کا تعلق مصر کے شاہی خاندان سے تھا۔ فرعونِ مصر نے اپنے اقتدار اور حسن کی بنا پر ان سے شادی کی تھی۔ وہ محلات کی ملکہ تھیں مگر ان کا دل جاہلیت اور تکبر سے بالکل پاک تھا۔',
     lineageAndBackgroundEnglish: 'Asiyah bint Muzahim of ancient Egyptian royal lineage. Married to the Pharaoh who claimed divinity, she lived amidst imperial opulence yet kept her soul unstained by tyranny and arrogance.',
@@ -1156,7 +1144,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Upholding justice, filial loyalty, and high moral standards amidst family conflicts.'
       }
     ],
-    sanadVerificationHash: 'SANAD-ZAYNAB-BUKHARI-SAHIH-013',
 
     lineageAndBackgroundUrdu: 'زینب بنت رسول اللہ محمد بن عبد اللہ بن عبد المطلب القرشیہ الہاشمیہ۔ والدہ ماجدہ سیدتنا خدیجہ الکبریٰ ہیں۔ حضور ﷺ کی عمر مبارک کے تیسویں سال مکہ میں ولادت ہوئی۔ ان کا نکاح حضرت خدیجہ کی بہن ہالہ کے بیٹے حضرت ابو العاص بن الربیع سے ہوا تھا۔',
     lineageAndBackgroundEnglish: 'The eldest daughter of the Prophet Muhammad ﷺ and Sayyidatuna Khadijah, born in Makkah when the Prophet ﷺ was 30 years old. Married prior to Islam to her maternal cousin Abu al-As ibn al-Rabi\'.',
@@ -1239,7 +1226,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Treating the care of a sick spouse or parent as equal to the reward of frontline service.'
       }
     ],
-    sanadVerificationHash: 'SANAD-RUQAYYAH-BUKHARI-SAHIH-014',
 
     lineageAndBackgroundUrdu: 'رقیہ بنت رسول اللہ محمد ﷺ بن عبد اللہ۔ والدہ سیدتنا خدیجہ الکبریٰ ہیں۔ بعثتِ نبوی سے سات سال قبل مکہ میں پیدا ہوئیں۔ ان کا نکاح سیدنا عثمان بن عفان رضی اللہ عنہ سے ہوا جو تاریخ کے سب سے باحیا انسان تھے۔',
     lineageAndBackgroundEnglish: 'Second daughter of the Prophet ﷺ and Khadijah, born 7 years before Prophethood. Wed to Sayyiduna Uthman ibn Affan, forming the most noble and modest household in Madinah.',
@@ -1322,7 +1308,6 @@ export const DETAILED_SAHABIYYAT_PROFILES: SahabiyyatProfile[] = [
         en: 'Transforming one\'s home into an abode of modesty, peace, and regular remembrance.'
       }
     ],
-    sanadVerificationHash: 'SANAD-UMM-KULTHUM-BUKHARI-015',
 
     lineageAndBackgroundUrdu: 'ام کلثوم بنت رسول اللہ محمد ﷺ بن عبد اللہ بن عبد المطلب۔ والدہ ماجدہ سیدتنا خدیجہ الکبریٰ ہیں۔ اپنی چھوٹی بہن سیدہ فاطمۃ الزہراء رضی اللہ عنہا سے عمر میں بڑی تھیں۔ بعثت سے ۶ سال قبل مکہ میں ولادت ہوئی۔',
     lineageAndBackgroundEnglish: 'Third daughter of the Prophet ﷺ and Khadijah. Older than Sayyidatuna Fatimah. Born in Makkah 6 years before the commencement of Prophethood.',

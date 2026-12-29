@@ -117,18 +117,18 @@ export const SanadVerificationModal: React.FC<SanadVerificationModalProps> = ({
               <div>
                 <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800 }}>
                   {t(
-                    'Sanad & Authenticity Certificate',
-                    'سند و حوالہ تصدیقی سرٹیفکیٹ',
-                    'شهادة توثيق السند والاعتماد الشرعي',
-                    'Sanad wa Hawala Tasdeeqi Certificate'
+                    'Source Attribution Note',
+                    'ماخذ و حوالہ نوٹ',
+                    'ملاحظة المصدر والمرجع',
+                    'Makhaz wa Hawala Note'
                   )}
                 </h3>
                 <span style={{ fontSize: 11, color: '#A7F3D0' }}>
                   {t(
-                    'Verified by AMAL Deeni Verification Pipeline',
-                    'امل دینی تفتیش و تخریج انجن سے تصدیق شدہ',
-                    'موثق عبر محرك التوثيق والتخريج الديني لنظام عمل',
-                    'AMAL Deeni Taftish wa Takhreej se Musaddiq'
+                    'Catalogued source — not an AMAL verification certificate',
+                    'درج شدہ ماخذ — یہ AMAL کا تصدیقی سرٹیفکیٹ نہیں',
+                    'مصدر مدرج — ليست شهادة توثيق',
+                    'Darj shuda makhaz — yeh AMAL ka tasdeeqi certificate nahi'
                   )}
                 </span>
               </div>
@@ -155,7 +155,7 @@ export const SanadVerificationModal: React.FC<SanadVerificationModalProps> = ({
 
         {/* Body Content */}
         <div style={{ padding: '24px 24px', maxHeight: '70vh', overflowY: 'auto' }}>
-          {/* Certificate Badge Card */}
+          {/* Grading / source badge card */}
           <div
             style={{
               padding: '14px 18px',
@@ -171,7 +171,7 @@ export const SanadVerificationModal: React.FC<SanadVerificationModalProps> = ({
             <div>
               <div style={{ fontSize: 11, fontWeight: 800, color: '#065F46', textTransform: 'uppercase' }}>
                 {t(
-                  'Authenticity Grading',
+                  'Grading (only where a specific reference is cited)',
                   'صحتِ حدیث و معتبریت',
                   'درجة صحة الحديث والاعتماد',
                   'Sehat-e-Hadith wa Motabariyat'
@@ -180,20 +180,6 @@ export const SanadVerificationModal: React.FC<SanadVerificationModalProps> = ({
               <div style={{ fontSize: 15, fontWeight: 800, color: '#047857', marginTop: 2 }}>
                 {gradingText}
               </div>
-            </div>
-            <div
-              style={{
-                fontSize: 11,
-                fontFamily: 'monospace',
-                backgroundColor: '#FFFFFF',
-                padding: '4px 8px',
-                borderRadius: 6,
-                border: '1px solid #A7F3D0',
-                color: '#065F46',
-                fontWeight: 700,
-              }}
-            >
-              {report.verificationHash}
             </div>
           </div>
 
@@ -230,7 +216,7 @@ export const SanadVerificationModal: React.FC<SanadVerificationModalProps> = ({
 
             <div>
               <span style={{ fontWeight: 700, color: '#6B7280', display: 'block', fontSize: 11 }}>
-                {t('Sanad & Takhrij Audit Notes', 'تحقیقی و اسنادی نوٹ:', 'ملاحظات التحقيق والإسناد:', 'Tehqeeqi wa Isnadi Note:')}
+                {t('Source / Takhrij Notes (as catalogued)', 'تحقیقی و اسنادی نوٹ:', 'ملاحظات التحقيق والإسناد:', 'Tehqeeqi wa Isnadi Note:')}
               </span>
               <p style={{ margin: '4px 0 0 0', color: '#374151', lineHeight: 1.5 }}>
                 {auditNotes}
@@ -247,7 +233,7 @@ export const SanadVerificationModal: React.FC<SanadVerificationModalProps> = ({
             </div>
           </div>
 
-          {/* Guarantee Footer */}
+          {/* Honest disclaimer footer */}
           <div
             style={{
               marginTop: 20,
@@ -265,10 +251,10 @@ export const SanadVerificationModal: React.FC<SanadVerificationModalProps> = ({
             <span>🛡️</span>
             <span>
               {t(
-                '100% Guaranteed: No AI-generated or unverified content enters AMAL OS databases.',
-                '۱۰۰٪ ضمانت: امل او ایس میں کوئی بھی من گھڑت یا غیر مصدقہ روایت شامل نہیں کی جاتی۔',
-                'ضمان ١٠٠٪: لا يتم إدخال أي محتوى مولّد بالذكاء الاصطناعي أو غير موثق إلى قواعد بيانات نظام عمل.',
-                '100% Zamanat: AMAL OS mein koi bhi ghair-musaddiq riwayat shamil nahi ki jati.'
+                'AMAL does not guarantee or certify every narration. Always verify in the original book and consult qualified scholars for fatwa.',
+                'AMAL ہر روایت کی ضمانت یا تصدیق نہیں کرتا۔ ہمیشہ اصل کتاب سے تصدیق کریں اور فتویٰ کے لیے مستند علماء سے رجوع کریں۔',
+                'لا يضمن التطبيق كل رواية ولا يوثقها. تحقق دائماً من الكتاب الأصلي وراجع العلماء المعتمدين للفتوى.',
+                'AMAL har riwayat ki zamanat ya tasdeeq nahi karta. Hamesha asal kitab se tasdeeq karein aur fatwa ke liye mustanad ulema se rujoo karein.'
               )}
             </span>
           </div>

@@ -1,18 +1,23 @@
 import React from 'react';
 import { AmalTheme } from '@amal/ui';
 import { verifyContentCitation, SanadVerificationReport } from '../../lib/authenticity-pipeline';
+import { useLanguage } from '../../context/LanguageContext';
 
 export interface JourneyDayPlan {
   day: number;
   phase: number;
   phaseName: string;
+  phaseNameRomanUrdu?: string;
   title: string;
+  titleRomanUrdu?: string;
   action: string;
+  actionRomanUrdu?: string;
   evidence?: {
     text: string;
     reference: string;
   };
   reflectionPrompt?: string;
+  reflectionPromptRomanUrdu?: string;
 }
 
 export interface JourneyDailyActionCardProps {
@@ -40,6 +45,23 @@ export const JourneyDailyActionCard: React.FC<JourneyDailyActionCardProps> = ({
   onVerifySanad,
   t,
 }) => {
+  const { isRomanUrdu } = useLanguage();
+  const displayPhaseName =
+    isRomanUrdu && selectedDayPlan.phaseNameRomanUrdu
+      ? selectedDayPlan.phaseNameRomanUrdu
+      : selectedDayPlan.phaseName;
+  const displayTitle =
+    isRomanUrdu && selectedDayPlan.titleRomanUrdu
+      ? selectedDayPlan.titleRomanUrdu
+      : selectedDayPlan.title;
+  const displayAction =
+    isRomanUrdu && selectedDayPlan.actionRomanUrdu
+      ? selectedDayPlan.actionRomanUrdu
+      : selectedDayPlan.action;
+  const displayReflection =
+    isRomanUrdu && selectedDayPlan.reflectionPromptRomanUrdu
+      ? selectedDayPlan.reflectionPromptRomanUrdu
+      : selectedDayPlan.reflectionPrompt;
   return (
     <div
       style={{
@@ -69,10 +91,10 @@ export const JourneyDailyActionCard: React.FC<JourneyDailyActionCardProps> = ({
               letterSpacing: 0.5,
             }}
           >
-            {t('DAY', 'دن', 'اليوم', 'Din')} {selectedDay} · {selectedDayPlan.phaseName}
+            {t('DAY', 'دن', 'اليوم', 'Din')} {selectedDay} · {displayPhaseName}
           </span>
           <h4 style={{ fontSize: 17, fontWeight: 800, margin: '4px 0 0', color: '#111827' }}>
-            {selectedDayPlan.title}
+            {displayTitle}
           </h4>
         </div>
 
@@ -111,7 +133,7 @@ export const JourneyDailyActionCard: React.FC<JourneyDailyActionCardProps> = ({
             fontWeight: 500,
           }}
         >
-          {selectedDayPlan.action}
+          {displayAction}
         </p>
       </div>
 
@@ -219,7 +241,7 @@ export const JourneyDailyActionCard: React.FC<JourneyDailyActionCardProps> = ({
               fontStyle: 'italic',
             }}
           >
-            {selectedDayPlan.reflectionPrompt}
+            {displayReflection}
           </p>
           <input
             type="text"
