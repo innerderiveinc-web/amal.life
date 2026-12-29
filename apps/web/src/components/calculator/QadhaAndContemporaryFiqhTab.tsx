@@ -207,7 +207,7 @@ Important: These dispensations apply strictly to clearing massive Qadha backlogs
         </div>
         <p style={{ margin: 0, fontSize: 14, color: '#64748B', lineHeight: 1.6 }}>
           {t(
-            'Deterministic calculator for lifetime missed prayers with classical Hanafi expedited rules (Takhfif) and authoritative guidance for contemporary dilemmas.',
+            'An educational estimator for lifetime missed prayers, based on classical Hanafi expedited rules (Takhfif) — please confirm your situation with a qualified scholar.',
             'سالہا سال کی چھوٹ جانے والی نمازوں کا مکمل تخمینہ، فقہ حنفی کے مطابق آسان تخفیف کا طریقہ، اور جدید مسلم خاندانوں کے سلگتے مسائل (سفر، طبی عوارض، اور دفتری نماز) کے مستند حل۔',
             'حساب دقيق لصلوات العمر الفائتة وفق قواعد التخفيف الحنفية المعتمدة مع حلول موثقة للنوازل المعاصرة.',
             'Salha saal ki chhoot janey wali namazon ka takhmeenah, fiqh Hanafi ke mutabiq aasan takhfeef ka tareeqa.'
@@ -309,7 +309,7 @@ Important: These dispensations apply strictly to clearing massive Qadha backlogs
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
           {[
             { key: 'fajr' as const, nameUrdu: 'فجر (۲ فرض)', nameEn: 'Fajr (2 Fard)', nameAr: 'الفجر (٢ فرض)', nameRoman: 'Fajr (2 Farz)' },
-            { key: 'dhuhr' as const, nameUrdu: 'ظہر (۴ فرض)', nameEn: 'Dhuhr (4 Fard)', nameAr: 'الظهر (٤ فرض)', nameRoman: 'Zohar (4 Farz)' },
+            { key: 'dhuhr' as const, nameUrdu: 'ظہر (۴ فرض)', nameEn: 'Dhuhr (4 Fard)', nameAr: 'الظهر (٤ فرض)', nameRoman: 'Dhuhr (4 Farz)' },
             { key: 'asr' as const, nameUrdu: 'عصر (۴ فرض)', nameEn: 'Asr (4 Fard)', nameAr: 'العصر (٤ فرض)', nameRoman: 'Asr (4 Farz)' },
             { key: 'maghrib' as const, nameUrdu: 'مغرب (۳ فرض)', nameEn: 'Maghrib (3 Fard)', nameAr: 'المغرب (٣ فرض)', nameRoman: 'Maghrib (3 Farz)' },
             { key: 'isha' as const, nameUrdu: 'عشاء (۴ فرض)', nameEn: 'Isha (4 Fard)', nameAr: 'العشاء (٤ فرض)', nameRoman: 'Isha (4 Farz)' },

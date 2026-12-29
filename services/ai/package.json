@@ -4,9 +4,11 @@
   "private": true,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "_comment": "Library package (used in-process by the API); start only smoke-checks that it loads and exits. Run build first. Note: the test script points at dist/test.js, which has no src/test.ts counterpart and will fail until one exists or the script is removed.",
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "start": "node dist/main.js",
     "test": "node dist/test.js"
   },
   "dependencies": {

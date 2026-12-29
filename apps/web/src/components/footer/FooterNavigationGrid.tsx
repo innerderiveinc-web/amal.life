@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
+import { LIBRARY_ENTRY_COUNT, JOURNEY_MIN_DAYS, JOURNEY_MAX_DAYS } from '../../lib/content-counts';
 
 export interface FooterNavigationGridProps {
   isUrdu?: boolean;
@@ -11,11 +12,15 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
 
   return (
     <div
+      className="footer-nav-grid"
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
         gap: 20,
         marginBottom: 36,
+        width: '100%',
+        boxSizing: 'border-box',
+        alignItems: 'stretch', overflowWrap: 'break-word',
       }}
     >
       {/* Column 1: Worship & Quran */}
@@ -32,7 +37,6 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
             gap: 8,
           }}
         >
-          <span>🕋</span>
           <span>{t('Worship & Al-Quran', 'عبادات و کلامِ پاک', 'العبادات والقرآن الكريم', 'Ibadat & Quran Kareem')}</span>
         </h4>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -72,7 +76,7 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
           </li>
           <li>
             <Link href="/prayer" style={{ color: '#D1D5DB', textDecoration: 'none', fontSize: 13 }}>
-              {t('Prayer Times & Qibla Compass', 'اوقاتِ نماز و قبلہ نما', 'مواقيت الصلاة وبوصلة القبلة', 'Namaz ke Auqaat & Qibla')}
+              {t('Prayer Times & Qibla Compass', 'اوقاتِ نماز و قبلہ نما', 'مواقيت الصلاة وبوصلة القبلة', 'Namaz ke Auqat & Qibla')}
             </Link>
           </li>
           <li>
@@ -112,7 +116,6 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
             gap: 8,
           }}
         >
-          <span>📚</span>
           <span>{t('Knowledge & Prophetic Sirah', 'علم و سیرتِ مبارکہ ﷺ', 'العلم والسيرة النبوية الشريفة ﷺ', 'Ilm & Sirat-un-Nabi ﷺ')}</span>
         </h4>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -123,7 +126,7 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
           </li>
           <li>
             <Link href="/library" style={{ color: '#D1D5DB', textDecoration: 'none', fontSize: 13 }}>
-              {t('106-Book Canonical Library', '106 معتمد کتبِ اہل سنت', 'المكتبة المعتمدة (١٠٦ كتب)', 'Classical Library (130 Kitabein)')}
+              {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Library (${LIBRARY_ENTRY_COUNT} Kitabein)`)}
             </Link>
           </li>
           <li>
@@ -143,7 +146,7 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
           </li>
           <li>
             <Link href="/journeys" style={{ color: '#D1D5DB', textDecoration: 'none', fontSize: 13 }}>
-              {t('40-Day Spiritual Journeys', '40 روزہ دینی سفر', 'الرحلات الإيمانية الأربعينية', '14-Day Deeni Journeys')}
+              {t(`Spiritual Journeys (${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} days)`, `دینی سفر (${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} روز)`, `الرحلات الإيمانية (${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} يوماً)`, `Deeni Journeys (${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} din)`)}
             </Link>
           </li>
         </ul>
@@ -163,7 +166,6 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
             gap: 8,
           }}
         >
-          <span>⚖️</span>
           <span>{t('Fiqh Guidance & Family OS', 'فقہی احکام و خاندانی نظام', 'الأحكام الفقهية والنظام الأسري', 'Fiqh & Family Guidance')}</span>
         </h4>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -173,7 +175,7 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
             </Link>
           </li>
           <li>
-            <Link href="/calculator" style={{ color: '#D1D5DB', textDecoration: 'none', fontSize: 13 }}>
+            <Link href="/calculator#miras" style={{ color: '#D1D5DB', textDecoration: 'none', fontSize: 13 }}>
               {t('Miras Quranic Inheritance Shares', 'میراثِ شرعیہ و فرائض کی تقسیم', 'الميراث الشرعي وحساب الفرائض', 'Miras & Property Share Calculator')}
             </Link>
           </li>
@@ -214,8 +216,7 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
             gap: 8,
           }}
         >
-          <span>🛡️</span>
-          <span>{t('Sovereign Trust & Governance', 'پالیسی، شرعی قواعد و امانت', 'السياسة والأمانة الشرعية والحوكمة', 'Privacy & Trust Policies')}</span>
+          <span>{t('Privacy, Terms & Trust', 'پرائیویسی، شرائط و امانت', 'الخصوصية والشروط والأمانة', 'Privacy, Terms & Trust')}</span>
         </h4>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <li>
@@ -231,7 +232,6 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
                 gap: 6,
               }}
             >
-              <span>📜</span>
               <span>{t('Terms of Service & Adab', 'شرائط و شرعی آداب', 'شروط الاستخدام والآداب الشرعية', 'Terms of Service & Rules')}</span>
             </Link>
           </li>
@@ -248,8 +248,7 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
                 gap: 6,
               }}
             >
-              <span>🔒</span>
-              <span>{t('Privacy Policy & Zero-Ad Guarantee', 'پرائیویسی و صفر ٹریکنگ امانت', 'سياسة الخصوصية وضمان عدم التتبع', 'Privacy Policy (100% Zero Ads)')}</span>
+              <span>{t('Privacy Policy & Ad-Free Core', 'پرائیویسی پالیسی', 'سياسة الخصوصية', 'Privacy Policy')}</span>
             </Link>
           </li>
           <li>
@@ -265,7 +264,6 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
                 gap: 6,
               }}
             >
-              <span>⚖️</span>
               <span>{t('Copyright, Waqf & Attribution', 'کاپی رائٹ، وقف و اوپن سورس', 'حقوق التأليف والوقف والمصادر', 'Copyright & Open Source')}</span>
             </Link>
           </li>
@@ -289,7 +287,7 @@ export const FooterNavigationGrid: React.FC<FooterNavigationGridProps> = () => {
                 fontWeight: 700,
               }}
             >
-              ⚙️ {t('System Settings & Control', 'مرکزی ترتیبات', 'إعدادات النظام العامة', 'Settings & Preferences')}
+              {t('System Settings & Control', 'مرکزی ترتیبات', 'إعدادات النظام العامة', 'Settings & Preferences')}
             </Link>
           </li>
         </ul>

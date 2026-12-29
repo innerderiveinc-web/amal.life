@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { Navigation } from '../components/Navigation';
@@ -27,9 +27,9 @@ import { ShimmerCardSkeleton } from '../components/ui/ShimmerSkeleton';
 
 export default function Home() {
   // 1. Niyyah Compiler State
-  const [niyyahInput, setNiyyahInput] = useState(
-    'Main apne walidain ke sath behtar aur narm rawayya rakhna chahta hoon'
-  );
+  // Empty by default: the example belongs in the placeholder, not as a
+  // prefilled personal intention for a fresh user.
+  const [niyyahInput, setNiyyahInput] = useState('');
   const [compiledPlan, setCompiledPlan] = useState<CompiledAmalPlan | null>(null);
   const [showWhyRec, setShowWhyRec] = useState(false);
   const [recExplanation, setRecExplanation] = useState<WhyRecommendationExplanation | null>(null);
@@ -39,9 +39,7 @@ export default function Home() {
   const [activePassport, setActivePassport] = useState<EvidencePassport | null>(null);
 
   // 3. Prophetic Context State
-  const [struggleQuery, setStruggleQuery] = useState(
-    'Office mein mujhe unfair treatment mila aur mere kaam ka credit kisi aur ko de diya gaya.'
-  );
+  const [struggleQuery, setStruggleQuery] = useState('');
   const [propheticContext, setPropheticContext] = useState<PropheticContextResult | null>(null);
 
   // 4. Life OS Mode State
@@ -50,9 +48,11 @@ export default function Home() {
     signatureCapabilitiesEngine.getLifeOsProfile('STANDARD')
   );
 
-  // 5. Sakinah Focus Mode State (Tranquility vs Full Suite) - Defaults to Full Suite (false) so all 24 modules & signature engines are open
+  // 5. Sakinah Focus Mode State (Tranquility vs Full Suite) - Defaults to Full Suite (false) so all modules & signature engines are open
   const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const { t, isUrdu } = useLanguage();
+  const [isNight, setIsNight] = useState(false);
+  useEffect(() => { const h = new Date().getHours(); setIsNight(h >= 19 || h < 5); }, []);
 
   React.useEffect(() => {
     try {
@@ -79,7 +79,8 @@ export default function Home() {
   };
 
   const handleCompileNiyyah = (overrideInput?: string) => {
-    const textToUse = overrideInput || niyyahInput;
+    const textToUse = (overrideInput || niyyahInput).trim();
+    if (!textToUse) return;
     if (overrideInput) setNiyyahInput(overrideInput);
     const plan = signatureCapabilitiesEngine.compileNiyyahToAmal({
       userId: 'usr_seeker_1',
@@ -105,6 +106,7 @@ export default function Home() {
   };
 
   const handlePropheticContext = () => {
+    if (!struggleQuery.trim()) return;
     const res = signatureCapabilitiesEngine.getPropheticContext(struggleQuery);
     setPropheticContext(res);
   };
@@ -119,11 +121,44 @@ export default function Home() {
       <Head>
         <title>{t('AMAL OS by Qsura India Pvt Ltd — From Niyyah to Amal', 'امل آپریٹنگ سسٹم — نیت سے عمل تک', 'نظام أمل — من النية إلى العمل', 'Amal OS — Niyyah se Amal tak')}</title>
         <meta name="author" content="Qsura India Pvt Ltd" />
-        <meta name="description" content="AMAL OS by Qsura India Pvt Ltd: Ad-free, zero-tracking sovereign Muslim life operating system grounded in Sawad al-A'zam orthodoxy." />
+        <meta name="description" content="AMAL OS by Qsura India Pvt Ltd: Prayer times, Quran, adhkar and a classical library with named sources. Core features are free and ad-free; optional paid plans are available. Educational only — not a fatwa service." />
       </Head>
       <Navigation />
 
       <main style={{ maxWidth: 960, margin: '0 auto', padding: '0 20px' }}>
+        {/* Hero: clear starting path */}
+        <section style={{ padding: '10px 4px 14px', marginBottom: 4 }}>
+          <h1 style={{ margin: '0 0 6px', fontSize: 28, fontWeight: 900, color: '#1B4332', lineHeight: 1.2 }}>
+            {t('Start your day with AMAL', 'اپنے دن کا آغاز عمل کے ساتھ کریں', 'ابدأ يومك مع أمل', 'Apne din ka aaghaz AMAL ke sath karein')}
+          </h1>
+          <p style={{ margin: '0 0 12px', fontSize: 15, color: '#475569', lineHeight: 1.6, maxWidth: 640 }}>
+            {t(
+              'Begin with prayer times, read the Quran, or explore the classical library — one step at a time.',
+              'نماز کے اوقات سے آغاز کریں، قرآن پڑھیں، یا کلاسیکی کتب خانہ دیکھیں — ایک قدم بہ قدم۔',
+              'ابدأ بمواقيت الصلاة، أو اقرأ القرآن، أو استكشف المكتبة التراثية — خطوة بخطوة.',
+              'Namaz ke auqat se aaghaz karein, Quran parhein, ya classical library dekhein — ek qadam ba qadam.'
+            )}
+          </p>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <Link href="/prayer" style={{ textDecoration: 'none', padding: '10px 18px', borderRadius: 10, backgroundColor: '#065F46', color: '#FFFFFF', fontWeight: 800, fontSize: 14 }}>
+              {t('Prayer Times ➔', 'نماز کے اوقات ➔', 'مواقيت الصلاة ➔', 'Namaz ke Auqat ➔')}
+            </Link>
+            <Link href="/quran" style={{ textDecoration: 'none', padding: '10px 18px', borderRadius: 10, backgroundColor: '#FFFFFF', color: '#065F46', border: '1px solid #065F46', fontWeight: 800, fontSize: 14 }}>
+              {t('Read Quran', 'قرآن پڑھیں', 'اقرأ القرآن', 'Quran Parhein')}
+            </Link>
+            <Link href="/library" style={{ textDecoration: 'none', padding: '10px 18px', borderRadius: 10, backgroundColor: '#FFFFFF', color: '#065F46', border: '1px solid #065F46', fontWeight: 800, fontSize: 14 }}>
+              {t('Classical Library', 'کلاسیکی کتب خانہ', 'المكتبة التراثية', 'Classical Library')}
+            </Link>
+          </div>
+        </section>
+
+        {isNight && (
+          <Link href="/prayer" style={{ display: 'block', textDecoration: 'none', marginBottom: 16, padding: '16px 18px', borderRadius: 14, background: 'linear-gradient(135deg,#064E3B,#022C22)', color: '#FFFFFF' }}>
+            <div style={{ fontSize: 17, fontWeight: 900 }}>☾ {t('Tahajjud — Last Third of the Night','تہجد — رات کا آخری تہائی حصہ','التهجد — الثلث الأخير من الليل','Tahajjud — Raat ka Aakhri Tehai Hissa')}</div>
+            <div style={{ fontSize: 13, opacity: 0.9, marginTop: 4 }}>{t('See tonight’s Tahajjud countdown and qiyam time ➔','آج رات تہجد کا کاؤنٹ ڈاؤن اور قیام کا وقت دیکھیں ➔','عرض العد التنازلي لتهجد الليلة ووقت القيام ➔','Aaj raat Tahajjud countdown aur qiyam ka waqt dekhein ➔')}</div>
+          </Link>
+        )}
+
         {/* Sakinah / Focus Mode Toggle Bar */}
         <div
           style={{
@@ -140,16 +175,16 @@ export default function Home() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 16 }}>{isFocusMode ? '🌿' : '🧭'}</span>
+            <span style={{ fontSize: 16 }}>{isFocusMode ? '❧' : '◎'}</span>
             <span style={{ fontSize: 13, fontWeight: 700, color: '#1B4332' }}>
               {isFocusMode
                 ? t('Sakinah Focus Mode', 'سکینہ موڈ', 'وضع السكينة والتركيز', 'Sakinah Focus Mode')
                 : t('Full AMAL OS Suite', 'مکمل دینی نظام', 'منظومة أمل الكاملة', 'Mukammal Deeni Nizam')}
             </span>
-            <span style={{ fontSize: 11, color: '#64748B' }}>
+            <span style={{ fontSize: 11.5, color: '#475569' }}>
               {isFocusMode
                 ? t('— Calm Daily Essentials', '— پرسکون روزمرہ معمول', '— الأساسيات اليومية الهادئة', '— Pur-sukoon rozmarrah ma\'mool')
-                : t('— All 24 Modules & Tools', '— تمام ۲۴ ماڈیولز و احکام', '— جميع الأدوات والوحدات الـ ٢٤', '— Tamam 24 modules wa ahkam')}
+                : t('— All Modules & Tools', '— تمام ماڈیولز و احکام', '— جميع الأدوات والوحدات', '— Tamam modules wa ahkam')}
             </span>
           </div>
 
@@ -167,6 +202,7 @@ export default function Home() {
               onClick={() => toggleFocusMode(true)}
               style={{
                 padding: '5px 12px',
+                minHeight: 36,
                 borderRadius: 6,
                 fontSize: 12,
                 fontWeight: isFocusMode ? 800 : 600,
@@ -177,12 +213,13 @@ export default function Home() {
                 transition: 'all 0.15s ease',
               }}
             >
-              🌿 {t('Sakinah', 'سکینہ', 'السكينة', 'Sakinah')}
+              ❧ {t('Sakinah', 'سکینہ', 'السكينة', 'Sakinah')}
             </button>
             <button
               onClick={() => toggleFocusMode(false)}
               style={{
                 padding: '5px 12px',
+                minHeight: 36,
                 borderRadius: 6,
                 fontSize: 12,
                 fontWeight: !isFocusMode ? 800 : 600,
@@ -193,7 +230,7 @@ export default function Home() {
                 transition: 'all 0.15s ease',
               }}
             >
-              🧭 {t('Full Suite', 'مکمل نظام', 'المنظومة الكاملة', 'Mukammal Nizam')}
+              ◎ {t('Full Suite', 'مکمل نظام', 'المنظومة الكاملة', 'Mukammal Nizam')}
             </button>
           </div>
         </div>
@@ -203,36 +240,46 @@ export default function Home() {
           <DailyMamoolBar />
         </ClientOnly>
 
-        {/* Daily Practical Sunnah Checklist & Routine Tracker */}
-        <div style={{ marginTop: 16 }}>
-          <ClientOnly fallback={<ShimmerCardSkeleton rows={3} />}>
-            <DailySunnahChecklistCard />
+        {/* Daily checklist + knowledge broadcast: one collapsible block so
+            the homepage does not repeat several daily cards at full height */}
+        <details style={{ marginTop: 16, marginBottom: 4 }}>
+          <summary style={{ cursor: 'pointer', fontSize: 14, fontWeight: 800, color: '#1B4332', padding: '10px 4px' }}>
+            {t('Daily Sunnah Checklist & Knowledge', 'روزمرہ سنت چیک لسٹ و علمی نکات', 'قائمة السنن اليومية والمعرفة', 'Rozmarrah Sunnah Checklist & Ilmi Nukaat')}
+          </summary>
+          <div style={{ marginTop: 8 }}>
+            <ClientOnly fallback={<ShimmerCardSkeleton rows={3} />}>
+              <DailySunnahChecklistCard />
+            </ClientOnly>
+          </div>
+          <ClientOnly fallback={<ShimmerCardSkeleton rows={2} />}>
+            <DailyKnowledgeBroadcastCard />
           </ClientOnly>
-        </div>
-
-        {/* Automated Daily Knowledge Broadcast Stream */}
-        <ClientOnly fallback={<ShimmerCardSkeleton rows={2} />}>
-          <DailyKnowledgeBroadcastCard />
-        </ClientOnly>
+        </details>
 
         {/* 4 SACRED PILLARS MATRIX - EXECUTIVE ARCHITECTURAL GATEWAY */}
-        <div style={{ marginTop: 24, marginBottom: 28 }}>
+        <div style={{ marginTop: 16, marginBottom: 20 }}>
           <SacredPillarsMatrix />
         </div>
 
-        {/* Smart Spiritual Coach Hub & Muhasabah Agent */}
-        <div style={{ marginBottom: 28 }}>
-          <ClientOnly fallback={<ShimmerCardSkeleton rows={3} />}>
-            <SpiritualCoachHub />
-          </ClientOnly>
-        </div>
+        {/* Spiritual Coach: collapsible, kept available without adding
+            another full-height block above the signature tools */}
+        <details style={{ marginBottom: 20 }}>
+          <summary style={{ cursor: 'pointer', fontSize: 14, fontWeight: 800, color: '#1B4332', padding: '10px 4px' }}>
+            {t('Spiritual Coach & Muhasabah', 'روحانی رہنمائی و محاسبہ', 'المرشد الروحي والمحاسبة', 'Ruhani Rahnumai & Muhasabah')}
+          </summary>
+          <div style={{ marginTop: 8 }}>
+            <ClientOnly fallback={<ShimmerCardSkeleton rows={3} />}>
+              <SpiritualCoachHub />
+            </ClientOnly>
+          </div>
+        </details>
 
         {/* SIGNATURE CAPABILITIES: LIFE OS MODES, NIYYAH COMPILER & PROPHETIC CONTEXT */}
         {!isFocusMode ? (
           <div
             className="amal-ambient-card"
             style={{
-              padding: '26px 26px',
+              padding: 'clamp(16px, 5vw, 26px)',
               marginBottom: 32,
             }}
           >
@@ -263,7 +310,7 @@ export default function Home() {
                   >
                     {t('DAILY GUIDANCE', 'روزمرہ رہنمائی', 'الإرشاد اليومي', 'Rozmarrah Rahnumai')}
                   </span>
-                  <span style={{ fontSize: 12, color: '#64748B', fontWeight: 600 }}>
+                  <span style={{ fontSize: 12, color: '#475569', fontWeight: 600 }}>
                     {t(
                       'Intention, Life Context & Prophetic Guidance',
                       'نیت، طرزِ زندگی اور نبوی حکمت',
@@ -287,6 +334,8 @@ export default function Home() {
                 style={{
                   textDecoration: 'none',
                   padding: '8px 16px',
+                  minHeight: 40,
+                  boxSizing: 'border-box',
                   borderRadius: 8,
                   backgroundColor: '#065F46',
                   color: '#FFFFFF',
@@ -298,19 +347,25 @@ export default function Home() {
                   boxShadow: '0 2px 4px rgba(6, 95, 70, 0.2)',
                 }}
               >
-                <span>⚖️</span>
+                <span>⚖</span>
                 <span>{t('Open Decision Room ➔', 'فیصلہ روم کھولیں ➔', 'فتح غرفة القرارات الشرعية ➔', 'Decision Room Kholein ➔')}</span>
               </Link>
             </div>
 
-            {/* Life OS Mode Switcher Bar */}
-            <div style={{ marginBottom: 20 }}>
-              <LifeOsModeBar
-                currentMode={currentMode}
-                modeProfile={modeProfile}
-                onSwitchMode={handleSwitchMode}
-              />
-            </div>
+            {/* Daily mode switcher: secondary, collapsed by default so the
+                intention and guidance cards stay the focus of this section */}
+            <details style={{ marginBottom: 20 }}>
+              <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 800, color: '#1B4332', padding: '8px 4px' }}>
+                {t('Daily mode (optional)', 'روزمرہ موڈ (اختیاری)', 'الوضع اليومي (اختياري)', 'Rozmarrah mode (ikhtiyari)')}
+              </summary>
+              <div style={{ marginTop: 8 }}>
+                <LifeOsModeBar
+                  currentMode={currentMode}
+                  modeProfile={modeProfile}
+                  onSwitchMode={handleSwitchMode}
+                />
+              </div>
+            </details>
 
             {/* FEATURE 1: NIYYAH → AMAL COMPILER */}
             <NiyyahCompilerCard
@@ -333,7 +388,8 @@ export default function Home() {
                 propheticContext={propheticContext}
                 onSearchPropheticContext={(override) => {
                   if (override) setStruggleQuery(override);
-                  const query = override || struggleQuery;
+                  const query = (override || struggleQuery).trim();
+                  if (!query) return;
                   const res = signatureCapabilitiesEngine.getPropheticContext(query);
                   setPropheticContext(res);
                 }}
@@ -356,22 +412,22 @@ export default function Home() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontSize: 20 }}>⚡</span>
+              <span style={{ fontSize: 20 }}>✦</span>
               <div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#334155' }}>
                   {t(
-                    'Advanced Signature Engines Available',
-                    'نیت کمپائلر، حالاتِ زندگی اور نبوی حکمت انجن',
-                    'محركات أمل المتقدمة متاحة',
-                    'Advanced Signature Engines Dastyab Hain'
+                    'More guidance tools available',
+                    'مزید رہنمائی کے اوزار دستیاب ہیں',
+                    'تتوفر أدوات إرشاد إضافية',
+                    'Mazeed rahnumai ke auzaar dastyab hain'
                   )}
                 </div>
-                <div style={{ fontSize: 12, color: '#64748B' }}>
+                <div style={{ fontSize: 12, color: '#475569' }}>
                   {t(
-                    'Switch to Full Suite to interact with Niyyah Compiler, Life OS Modes & Prophetic Context.',
-                    'مکمل نظام موڈ فعال کر کے نیت اور حالات کے مطابق رہنمائی حاصل کریں۔',
-                    'انتقل إلى المنظومة الكاملة للتفاعل مع محرك النوايا وأوضاع الحياة.',
-                    'Mukammal nizam mode fa\'al karke niyyah aur halat ke mutabiq rahnumai hasil karein.'
+                    'Switch to Full Suite for intention-to-action planning and Prophetic guidance.',
+                    'مکمل نظام موڈ فعال کر کے نیت سے عمل کی منصوبہ بندی اور نبوی رہنمائی حاصل کریں۔',
+                    'انتقل إلى المنظومة الكاملة لتخطيط العمل من النية والإرشاد النبوي.',
+                    'Mukammal nizam mode fa\'al karke niyyah se amal ki mansooba-bandi aur nabawi rahnumai hasil karein.'
                   )}
                 </div>
               </div>
@@ -381,6 +437,7 @@ export default function Home() {
               onClick={() => toggleFocusMode(false)}
               style={{
                 padding: '7px 14px',
+                minHeight: 40,
                 borderRadius: 8,
                 backgroundColor: '#065F46',
                 color: '#FFFFFF',

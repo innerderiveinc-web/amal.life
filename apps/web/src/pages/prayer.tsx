@@ -49,6 +49,8 @@ export default function PrayerTimesPage() {
   const [selectedCity, setSelectedCity] = useState<GlobalCity>(() => {
     return detectDefaultCityFromTimezone();
   });
+  // True until the user picks/saves a location (or a saved one is loaded)
+  const [isDefaultLocation, setIsDefaultLocation] = useState<boolean>(true);
   const [madhhab, setMadhhab] = useState<MadhhabAsr>('HANAFI');
   const [method, setMethod] = useState<CalculationMethod>('KARACHI');
 
@@ -85,9 +87,15 @@ export default function PrayerTimesPage() {
   };
 
   // Local Mosque Profile State
-  const [mosqueSettings, setMosqueSettings] = useState<LocalMosqueSettings>(() => getSavedMosqueSettings());
+  // Start unconfigured (no Jama'at times shown) and load any saved
+  // user-configured mosque settings after mount.
+  const [mosqueSettings, setMosqueSettings] = useState<LocalMosqueSettings>({
+    name: '',
+    configured: false,
+    iqamahOffsets: { fajr: 25, dhuhr: 30, asr: 20, maghrib: 7, isha: 30, jumuah: '13:30' },
+  });
   const [isMosqueModalOpen, setIsMosqueModalOpen] = useState(false);
-  const [editMosqueName, setEditMosqueName] = useState('Mohalla Jamia Masjid');
+  const [editMosqueName, setEditMosqueName] = useState('');
   const [editIqamahOffsets, setEditIqamahOffsets] = useState({
     fajr: 25,
     dhuhr: 30,
@@ -120,6 +128,7 @@ export default function PrayerTimesPage() {
         const parsed = JSON.parse(savedCityJson);
         if (parsed && parsed.name && typeof parsed.lat === 'number') {
           setSelectedCity(parsed);
+          setIsDefaultLocation(false);
           setManualCityName(parsed.name);
           setManualLat(parsed.lat);
           setManualLon(parsed.lon);
@@ -130,6 +139,7 @@ export default function PrayerTimesPage() {
 
     const savedOffsets = getSavedOffsets();
     setOffsets(savedOffsets);
+    setMosqueSettings(getSavedMosqueSettings());
 
     const savedMadhhab = localStorage.getItem('amal_user_madhhab') as MadhhabAsr;
     if (savedMadhhab === 'HANAFI' || savedMadhhab === 'STANDARD_JUMHUR') {
@@ -145,6 +155,7 @@ export default function PrayerTimesPage() {
   const handleSelectCity = (city: GlobalCity) => {
     triggerHaptic('selection');
     setSelectedCity(city);
+    setIsDefaultLocation(false);
     setManualCityName(city.name);
     setManualLat(city.lat);
     setManualLon(city.lon);
@@ -252,13 +263,14 @@ export default function PrayerTimesPage() {
   const handleSaveMosque = () => {
     triggerHaptic('success');
     const updated: LocalMosqueSettings = {
-      name: editMosqueName.trim() || 'Mohalla Jamia Masjid',
+      name: editMosqueName.trim(),
+      configured: true,
       iqamahOffsets: editIqamahOffsets,
     };
     setMosqueSettings(updated);
     saveMosqueSettings(updated);
     setIsMosqueModalOpen(false);
-    showAmalToast(t(`Local Mosque updated to: ${updated.name}`, `مقامی مسجد کا ریکارڈ اپ ڈیٹ: ${updated.name}`, `تم تحديث المسجد المحلي: ${updated.name}`, `Local Mosque update ho gayi: ${updated.name}`), 'success');
+    showAmalToast(t(`Your mosque Jama'at settings have been saved${updated.name ? `: ${updated.name}` : ''}`, `آپ کی مسجد کی جماعت کی ترتیبات محفوظ ہو گئیں${updated.name ? `: ${updated.name}` : ''}`, `تم حفظ إعدادات جماعة مسجدك${updated.name ? `: ${updated.name}` : ''}`, `Aap ki masjid ki Jama'at settings save ho gayin${updated.name ? `: ${updated.name}` : ''}`), 'success');
   };
 
   // Browser Geolocation / GPS Auto-Detection
@@ -386,13 +398,20 @@ export default function PrayerTimesPage() {
   }, [selectedCity]);
 
   const prayerList = [
-    { key: 'fajr', name: 'Fajr', nameUrdu: 'فجر', nameArabic: 'الفجر', time: prayerTimes.fajr, icon: '🌅' },
-    { key: 'sunrise', name: 'Sunrise', nameUrdu: 'طلوعِ آفتاب', nameArabic: 'الشروق', time: prayerTimes.sunrise, icon: '☀️' },
-    { key: 'dhuhr', name: 'Dhuhr', nameUrdu: 'ظہر', nameArabic: 'الظهر', time: prayerTimes.dhuhr, icon: '🌞' },
-    { key: 'asr', name: 'Asr', nameUrdu: 'عصر', nameArabic: 'العصر', time: prayerTimes.asr, icon: '🌤️' },
-    { key: 'maghrib', name: 'Maghrib', nameUrdu: 'مغرب', nameArabic: 'المغرب', time: prayerTimes.maghrib, icon: '🌇' },
-    { key: 'isha', name: 'Isha', nameUrdu: 'عشاء', nameArabic: 'العشاء', time: prayerTimes.isha, icon: '🌙' },
+    { key: 'fajr', name: 'Fajr', nameUrdu: 'فجر', nameArabic: 'الفجر', time: prayerTimes.fajr, icon: '☀' },
+    { key: 'sunrise', name: 'Sunrise', nameUrdu: 'طلوعِ آفتاب', nameArabic: 'الشروق', time: prayerTimes.sunrise, icon: '◎' },
+    { key: 'dhuhr', name: 'Dhuhr', nameUrdu: 'ظہر', nameArabic: 'الظهر', time: prayerTimes.dhuhr, icon: '☀' },
+    { key: 'asr', name: 'Asr', nameUrdu: 'عصر', nameArabic: 'العصر', time: prayerTimes.asr, icon: '◐' },
+    { key: 'maghrib', name: 'Maghrib', nameUrdu: 'مغرب', nameArabic: 'المغرب', time: prayerTimes.maghrib, icon: '◑' },
+    { key: 'isha', name: 'Isha', nameUrdu: 'عشاء', nameArabic: 'العشاء', time: prayerTimes.isha, icon: '☾' },
   ];
+
+  const isNight = (() => {
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const toMins = (x: string) => { const p = (x || '00:00').split(':').map(Number); return (p[0] ?? 0) * 60 + (p[1] ?? 0); };
+    const mag = toMins(prayerTimes.maghrib); const faj = toMins(prayerTimes.fajr);
+    return mag > faj ? mins >= mag || mins < faj : mins >= mag && mins < faj;
+  })();
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#FDFBF7' }}>
@@ -411,13 +430,47 @@ export default function PrayerTimesPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
             <IconCompass size={30} color="#166534" />
             <h1 style={{ fontSize: 28, fontWeight: 800, color: '#1B4332', margin: 0 }}>
-              Precision Prayer Times & Qibla Compass
+              {t('Precision Prayer Times & Qibla Direction', 'درست نماز کے اوقات و سمتِ قبلہ', 'مواقيت الصلاة الدقيقة واتجاه القبلة', 'Durust Namaz ke Auqat & Qibla Direction')}
             </h1>
           </div>
           <p style={{ color: '#4B5563', margin: 0, fontSize: 14 }}>
-            Deterministic astronomical calculations verified with classical Fiqh parameters (Subh Sadiq, Zawal buffer, Mislayn vs Misl al-Awwal Asr).
+            {t(
+              'Astronomical calculations using classical fiqh parameters (Subh Sadiq, Zawal buffer, Mislayn vs Misl al-Awwal Asr). Please confirm with your local masjid timetable.',
+              'کلاسیکی فقہی اصولوں (صبحِ صادق، زوال بفر، مثلین بمقابلہ مثلِ اول عصر) کے مطابق فلکیاتی حسابات۔',
+              'حسابات فلكية دقيقة وفق المعايير الفقهية التراثية (الصبح الصادق، واحتياط الزوال، والمثلين مقابل المثل الأول للعصر).',
+              'Classical Fiqh usoolon (Subh Sadiq, Zawal buffer, Mislayn vs Misl al-Awwal Asr) ke mutabiq falakiyati hisaabaat.'
+            )}
           </p>
+          {isDefaultLocation && (
+            <div style={{ marginTop: 14, padding: '12px 16px', borderRadius: 12, backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+              <span style={{ fontSize: 13, fontWeight: 700, color: '#92400E' }}>
+                {t(
+                  `Default location: ${selectedCity.name} — please set your own location for accurate times.`,
+                  `طے شدہ مقام: ${selectedCity.name} — درست اوقات کے لیے اپنا مقام مقرر کریں۔`,
+                  `الموقع الافتراضي: ${selectedCity.name} — يرجى تعيين موقعك الخاص لمواقيت دقيقة.`,
+                  `Default location: ${selectedCity.name} — durust auqat ke liye apni location set karein.`
+                )}
+              </span>
+              <button
+                onClick={() => setIsSearchOpen(true)}
+                style={{ padding: '7px 14px', borderRadius: 8, backgroundColor: '#065F46', color: '#FFFFFF', border: 'none', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+              >
+                {t('Set my location', 'میرا مقام مقرر کریں', 'تعيين موقعي', 'Meri location set karein')}
+              </button>
+            </div>
+          )}
         </div>
+
+        {/* Raat ko Tahajjud countdown sab se numayan */}
+        {isNight && (
+        <TahajjudSmartHub
+          maghribTime={prayerTimes.maghrib}
+          fajrTime={prayerTimes.fajr}
+          qiyamThirdTime={prayerTimes.qiyamThird}
+          midnightTime={prayerTimes.midnight}
+          cityName={selectedCity.name}
+        />
+        )}
 
         {/* 1. ACTIVE LOCATION STATUS & ACTION BAR */}
         <PrayerActionBar
@@ -489,6 +542,7 @@ export default function PrayerTimesPage() {
             prayerTimes={prayerTimes}
             nextPrayer={nextPrayer}
             makroohTimes={makroohTimes}
+            now={now}
             selectedCityName={selectedCity.name}
             isUrdu={isUrdu}
             t={t}
@@ -499,8 +553,17 @@ export default function PrayerTimesPage() {
             selectedCityName={selectedCity.name}
           />
         </div>
+        <p style={{ color: '#64748B', margin: '10px 0 0', fontSize: 12 }}>
+          {t(
+            'Qibla direction above is calculated from your selected city. This page does not measure your device compass heading, so it cannot confirm which way you are currently facing.',
+            'اوپر سمتِ قبلہ آپ کے منتخب شہر سے حساب کی گئی ہے۔ یہ صفحہ آپ کے آلے کی کمپاس سمت نہیں ناپتا، لہٰذا یہ تصدیق نہیں کر سکتا کہ آپ اس وقت کس طرف رخ کیے ہوئے ہیں۔',
+            'اتجاه القبلة أعلاه محسوب من مدينتك المختارة. هذه الصفحة لا تقيس اتجاه بوصلة جهازك، لذا لا يمكنها تأكيد الجهة التي تواجهها حالياً.',
+            'Upar Qibla direction aap ke muntakhab sheher se hisaab ki gayi hai. Yeh safah aap ke device ki compass simt nahi naapta, is liye yeh tasdeeq nahi kar sakta ke aap is waqt kis taraf rukh kiye hue hain.'
+          )}
+        </p>
 
-        {/* 7. TAHAJJUD & SACRED LAST THIRD OF NIGHT (SULUS AL-AKHIR) SMART HUB */}
+        {/* 7. TAHAJJUD HUB (din mein yahan; raat ko upar numayan) */}
+        {!isNight && (
         <TahajjudSmartHub
           maghribTime={prayerTimes.maghrib}
           fajrTime={prayerTimes.fajr}
@@ -508,6 +571,7 @@ export default function PrayerTimesPage() {
           midnightTime={prayerTimes.midnight}
           cityName={selectedCity.name}
         />
+        )}
 
         {/* 8. LOCAL MOSQUE IQAMAH SYNC & JANAZAH SECTION */}
         <PrayerMosqueJanazahSection

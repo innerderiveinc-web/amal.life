@@ -85,6 +85,11 @@ export function PrayerActionBar({
         <button
           onClick={handleUseGPS}
           disabled={isLocating}
+          title={
+            isLocating
+              ? t('GPS location is being detected — please wait', 'جی پی ایس مقام تلاش ہو رہا ہے — براہ کرم انتظار کریں', 'جارٍ تحديد الموقع — يرجى الانتظار', 'GPS muqam talash ho raha hai — barah-e-karam intezar karein')
+              : t('Use this device GPS location', 'اس آلے کا جی پی ایس مقام استعمال کریں', 'استخدام موقع GPS لهذا الجهاز', 'Is device ka GPS muqam istemal karein')
+          }
           style={{
             display: 'flex',
             alignItems: 'center',

@@ -1,4 +1,6 @@
-# Multi-stage production build for AMAL OS on Railway
+# AMAL OS — production image (Next.js SERVER, owner decision 2026-12-26)
+# Builds the web app and the API service; scripts/serve-railway.mjs starts
+# the Next.js server (SERVICE=web, default) or the API (SERVICE=api).
 FROM node:20-alpine AS builder
 
 WORKDIR /app
@@ -12,7 +14,9 @@ COPY services/api/ ./services/api/
 COPY scripts/ ./scripts/
 
 RUN pnpm install --frozen-lockfile || pnpm install
-RUN pnpm build
+# Build only what this image runs (web + api and their workspace deps),
+# not the whole turbo workspace (admin/scholar/other services are not copied).
+RUN pnpm --filter @amal/app-web... run build && pnpm --filter @amal/service-api... run build
 
 FROM node:20-alpine AS runner
 WORKDIR /app
@@ -20,12 +24,9 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/scripts ./scripts
-COPY --from=builder /app/apps/web/out ./apps/web/out
-COPY --from=builder /app/services/api/dist ./services/api/dist
-COPY --from=builder /app/packages ./packages
-COPY --from=builder /app/node_modules ./node_modules
+# Copy the full built workspace: pnpm node_modules are symlinks into
+# packages/, and the Next.js server needs apps/web/.next plus its config.
+COPY --from=builder /app ./
 
 EXPOSE 3000
 

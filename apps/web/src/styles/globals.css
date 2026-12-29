@@ -307,7 +307,7 @@ img, video, iframe, svg {
   /* Top Ribbon compact layout */
   .nav-ribbon {
     padding: 6px 12px !important;
-    font-size: 10px !important;
+    font-size: 11px !important;
   }
 
   /* Table / cards horizontal scroll safety */
@@ -5656,6 +5656,128 @@ body.theme-damascus .amal-waqf-modal-content,
 body.theme-damascus .amal-waqf-modal-content h2 {
   color: #5C381E !important;
 }
+
+/* ==========================================================================
+   LAYOUT OVERFLOW & RESPONSIVE NAV/FOOTER FIXES (2026-12-26)
+   Root cause: header nav children were flexShrink:0 + nowrap while
+   .desktop-only only hides at <=768px, so 769-1400px clipped on the right.
+   ========================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+header, footer, main, section { max-width: 100%; }
+pre { max-width: 100%; overflow-x: auto; }
+table { max-width: 100%; }
+.table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+[role="tablist"] { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+
+/* Header nav may wrap instead of clipping; pillars become a full-width
+   scrollable second row on narrower desktop/tablet widths. */
+header nav.amal-main-nav { flex-wrap: wrap; row-gap: 6px; width: 100%; box-sizing: border-box; }
+.nav-brand, .nav-tools { min-width: 0; }
+.nav-pillars { min-width: 0; }
+@media (max-width: 1400px) {
+  .nav-brand-badge { display: none !important; }
+  header nav.amal-main-nav { padding-left: 14px !important; padding-right: 14px !important; gap: 8px !important; }
+}
+@media (max-width: 1240px) {
+  .nav-pillars {
+    order: 3;
+    flex: 1 1 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 2px;
+    padding-bottom: 2px;
+    /* no overflow-x:auto here: it would clip the pillar dropdowns */
+  }
+  .nav-search-label, .nav-waqf-label { display: none !important; }
+}
+@media (max-width: 900px) {
+  .nav-ribbon-tools { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+/* Footer: equal columns, no empty right space, even stacking */
+.footer-nav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; align-items: stretch; }
+.footer-nav-grid > div { min-width: 0; height: 100%; box-sizing: border-box; }
+@media (max-width: 1024px) {
+  .footer-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 600px) {
+  .footer-nav-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Toasts: bottom-right corner, above mobile bottom nav, never wider than
+   viewport, and never blocking clicks/text underneath (pointer-events none). */
+.amal-toast-container { width: max-content; max-width: min(92vw, 420px); box-sizing: border-box; left: auto !important; right: 16px !important; transform: none !important; align-items: flex-end !important; pointer-events: none !important; }
+.amal-toast-item { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; pointer-events: none !important; }
+@media (max-width: 768px) {
+  .amal-toast-container { bottom: 92px !important; right: 12px !important; max-width: calc(100vw - 24px); }
+}
+
+/* Saved-duas side tab / drawer trigger (wherever rendered): keep it
+   inside the viewport and off the content on small screens.
+   The button carries inline display:flex, so hiding needs !important
+   here (the .desktop-only rule alone is too easy to lose in a refactor). */
+.amal-saved-duas-tab { max-width: calc(100vw - 16px); box-sizing: border-box; z-index: 8500; opacity: 0.88; }
+.amal-saved-duas-tab:hover, .amal-saved-duas-tab:focus-visible { opacity: 1; }
+/* Below 1500px the centred content column reaches the right edge, so the
+   fixed tab would sit on card edges/text. Hide it there (Cmd+B and the
+   bookmarks drawer remain available); show it only on wide screens. */
+@media (max-width: 1500px) {
+  .amal-saved-duas-tab { display: none !important; }
+}
+
+/* Small muted text contrast floor on light surfaces.
+   Set on body (not :root): the theme token blocks set --amal-text-muted
+   on body, which would otherwise shadow a :root value for all content. */
+body:not(.theme-kiswah):not(.theme-lapis):not(.theme-damascus):not(.theme-tahajjud) {
+  --amal-text-muted: #475569;
+  --theme-text-muted: #475569;
+}
+
+/* ==========================================================================
+   UI POLISH: TOUCH TARGETS, TEXT OVERFLOW, REDUCED MOTION (2026-12-26)
+   ========================================================================== */
+/* Pillar nav links/buttons were ~30px tall; dropdowns could run past the
+   right edge on narrower desktop widths. */
+.nav-pillars > a,
+.nav-pillars > div > button { min-height: 38px; box-sizing: border-box; }
+.nav-pillars > div > div { max-width: calc(100vw - 24px); box-sizing: border-box; }
+.nav-pillars > div > div a { min-height: 36px; box-sizing: border-box; }
+/* Decorative dropdown chevron was 9px at 60% opacity. */
+.nav-pillars > div > button > span:last-child { font-size: 11px !important; opacity: 0.75 !important; }
+
+/* Utility ribbon tools (theme/tahajjud/account/settings/language) were
+   ~22px tall. 32px keeps the ribbon compact but clickable. */
+.nav-ribbon-tools button,
+.nav-ribbon-tools a { min-height: 32px; box-sizing: border-box; }
+
+/* Footer sitemap links and bottom pill links: taller touch targets,
+   long Urdu/Roman labels wrap instead of overflowing their column. */
+.footer-nav-grid a { display: inline-flex; align-items: center; min-height: 32px; overflow-wrap: anywhere; }
+.footer-bottom-pills a,
+.footer-bottom-pills button { display: inline-flex; align-items: center; min-height: 36px; box-sizing: border-box; }
+
+/* Card text (long URLs / unbroken Urdu-Roman strings) wraps inside cards. */
+.amal-card-hover, .amal-ambient-card, .amal-glass-card, .amal-islamic-card {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Respect reduced-motion: no hover lift / scale / smooth scroll. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  button:active, a:active, .amal-card-hover:hover, .amal-ambient-card:hover {
+    transform: none !important;
+  }
+}
+
 
 
 

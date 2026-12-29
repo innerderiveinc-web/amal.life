@@ -1,15 +1,14 @@
+# AMAL OS web — Next.js SERVER deployment (owner decision 2026-12-26).
+# The web app uses server API routes and /api/v1/* rewrites, so it must
+# NOT be deployed as a static export. The Netlify Next.js runtime plugin
+# serves the Next.js server output.
 [build]
   command = "pnpm --filter @amal/app-web... run build"
-  publish = "apps/web/out"
+  publish = "apps/web/.next"
 
 [build.environment]
   NODE_VERSION = "20"
   PNPM_VERSION = "9"
-  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-  force = false
-
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

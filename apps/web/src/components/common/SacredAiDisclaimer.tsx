@@ -36,7 +36,7 @@ export const SacredAiDisclaimer: React.FC<SacredAiDisclaimerProps> = ({
         <span style={{ fontSize: 13, flexShrink: 0 }}>🛡️</span>
         <span>
           {t(
-            'AI Research Synthesis · Grounded in verified classical Sunni texts · Not a binding Shar\'i Fatwa.',
+            'AI Research Synthesis · References from classical Sunni texts, source named where available · Not a binding Shar\'i Fatwa.',
             'مصنوعی ذہانت برائے علمی تحقیق · مستند اہل سنت کتب پر مبنی · خود مختار شرعی فتویٰ نہیں ہے۔',
             'مساعد بحث بالذكاء الاصطناعي مؤصل على أمهات كتب أهل السنة · ليس فتوى شرعية ملزمة.',
             'AI Research Synthesis · Mustanad Sunni kutub par mabni · Shari Fatwa nahi hai.'
@@ -72,10 +72,10 @@ export const SacredAiDisclaimer: React.FC<SacredAiDisclaimerProps> = ({
           <span style={{ fontSize: 14, flexShrink: 0 }}>⚖️</span>
           <span style={{ fontWeight: 600 }}>
             {t(
-              'AI Canonical Research Tool · Educational & Evidence Synthesis Only',
+              'AI Research Tool · Educational references only — please verify in the original source',
               'مصنوعی ذہانت برائے علمی مطالعہ · صرف شواہد و مراجع کی فراہمی',
               'أداة بحث وتحقيق بالذكاء الاصطناعي · للأغراض العلمية والتعليمية فقط',
-              'AI Canonical Research Tool · Sirf ilmi shawahid o references ke liye'
+              'AI Research Tool · Sirf ilmi references ke liye — asal kitab se tasdeeq karein'
             )}
           </span>
         </div>
@@ -186,7 +186,7 @@ export const SacredAiDisclaimer: React.FC<SacredAiDisclaimerProps> = ({
 
           <p style={{ fontSize: 13, color: '#78350F', margin: '6px 0 0', lineHeight: 1.6 }}>
             {t(
-              'AMAL OS utilizes artificial intelligence to index and cross-reference verified classical texts (Holy Quran, Prophetic Sunnah, and authoritative Fiqh mutun across the 4 Madhhabs). It does NOT formulate new rulings or issue binding religious decrees (fatwas). For personal legal litigation, marriage, divorce, or oaths, consult a qualified, living human Mufti.',
+              'AMAL OS uses AI-assisted search to find references in classical texts (Holy Quran, Prophetic Sunnah, and Fiqh works of the 4 Madhhabs). Results can be incomplete, so please check the original source. It does NOT issue fatwas. For personal matters such as marriage, divorce, or oaths, consult a qualified Mufti.',
               'عمل او ایس مصنوعی ذہانت کی مدد سے معتبر کلاسیکی کتب (قرآنِ مجید، سنتِ نبویہ، اور فقہائے اربعہ کے مستند متون) کے مراجع تلاش کرتا ہے۔ یہ نیا حکم یا خود مختار فتویٰ نہیں بناتا۔ نکاح و طلاق، قسم و کفارہ، یا متنازعہ وراثت کے ذاتی مسائل کے لیے ہمیشہ کسی معتمد دار الافتاء اور جید مفتی سے رجوع فرمائیں۔',
               'يستخدم نظام عمل تقنيات الذكاء الاصطناعي لفهرسة أمهات الكتب المعتمدة والبحث فيها (القرآن الكريم، السنة النبوية، ومتون المذاهب الأربعة). النظام لا يستحدث أحكاماً ولا يصدر فتاوى شرعية مستقلة.',
               'AMAL OS AI ki madad se Quran, Sunnat aur 4 Madhahib ki mustanad kutub se references talash karta hai. Yeh fatwa nahi deta. Zati, afradi ya khandani masael ke liye hamesha kisi motabar Dar-ul-Ifta se ruju karein.'
@@ -207,11 +207,11 @@ export const SacredAiDisclaimer: React.FC<SacredAiDisclaimerProps> = ({
               flexWrap: 'wrap',
             }}
           >
-            <span>📖 {t('Source-Bound RAG', 'صرف کتبِ معتمدہ سے استخراج', 'استخراج منضبط بالنصوص التراثية', 'Source-Bound RAG')}</span>
+            <span>📖 {t('References with named sources', 'صرف کتبِ معتمدہ سے استخراج', 'استخراج منضبط بالنصوص التراثية', 'Hawala-jaat source ke naam ke saath')}</span>
             <span>•</span>
-            <span>🚫 {t('Zero Fabricated Rulings', 'خود ساختہ فتووں کی ممانعت', 'حظر الفتاوى المستقلة', 'Zero Fabricated Rulings')}</span>
+            <span>🚫 {t('No fatwa — educational only', 'خود ساختہ فتووں کی ممانعت', 'حظر الفتاوى المستقلة', 'Fatwa nahi — sirf ilmi rehnumai')}</span>
             <span>•</span>
-            <span>👥 {t('Human Scholar Escalation', 'ضرورت پر علماء سے رجوع', 'الإحالة للعلماء المعتمدين', 'Human Scholar Escalation')}</span>
+            <span>👥 {t('Consult a qualified scholar', 'ضرورت پر علماء سے رجوع', 'الإحالة للعلماء المعتمدين', 'Muqami aalim/mufti se rujoo karein')}</span>
           </div>
         </div>
       </div>

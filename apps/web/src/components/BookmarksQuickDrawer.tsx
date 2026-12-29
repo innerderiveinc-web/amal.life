@@ -83,7 +83,9 @@ export const BookmarksQuickDrawer: React.FC<BookmarksQuickDrawerProps> = ({ isOp
         className="drawer-slide-in"
         style={{
           width: '100%',
-          maxWidth: 480,
+          maxWidth: 'min(480px, 100vw)',
+          boxSizing: 'border-box',
+          minWidth: 0,
           height: '100%',
           backgroundColor: '#FFFFFF',
           boxShadow: '-8px 0 32px rgba(0, 0, 0, 0.25)',
@@ -164,7 +166,7 @@ export const BookmarksQuickDrawer: React.FC<BookmarksQuickDrawerProps> = ({ isOp
             }}
           />
 
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', maxWidth: '100%' }}>
             {(['ALL', 'DUA', 'AYAH', 'ADHKAR'] as const).map((cat) => (
               <button
                 key={cat}
@@ -196,7 +198,7 @@ export const BookmarksQuickDrawer: React.FC<BookmarksQuickDrawerProps> = ({ isOp
         {/* Bookmarks List */}
         <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: 14 }}>
           {filteredBookmarks.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94A3B8' }}>
+            <div style={{ textAlign: 'center', padding: '40px 20px', color: '#475569' }}>
               <div style={{ fontSize: 36, marginBottom: 8 }}>📿</div>
               <div style={{ fontSize: 14, fontWeight: 600 }}>{t('No saved duas found', 'کوئی محفوظ دعا نہیں ملی', 'لم يتم العثور على أدعية محفوظة', 'Koi mehfooz dua nahi mili')}</div>
               <div style={{ fontSize: 12, marginTop: 4 }}>{t('Change search filter or add a new bookmark', 'تلاش تبدیل کریں یا نئی دعا شامل کریں', 'غيّر معايير البحث أو أضف إشارة مرجعية جديدة', 'Talash tabdeel karein ya nayi dua shamil karein')}</div>
@@ -221,7 +223,8 @@ export const BookmarksQuickDrawer: React.FC<BookmarksQuickDrawerProps> = ({ isOp
             borderTop: '1px solid #E2E8F0',
             backgroundColor: '#F8FAFC',
             fontSize: 11,
-            color: '#64748B',
+            color: '#475569',
+            lineHeight: 1.6,
             textAlign: 'center',
           }}
         >

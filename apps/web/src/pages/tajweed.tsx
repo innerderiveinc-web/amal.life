@@ -92,10 +92,15 @@ export default function TajweedPage() {
             TAJWEED & MAKHAARIJ MASTERY
           </span>
           <h1 style={{ fontSize: 26, fontWeight: 900, margin: '6px 0 4px' }}>
-            Word-by-Word Slow Recitation Guide
+            {t('Word-by-Word Slow Recitation Guide', 'لفظ بہ لفظ سست تلاوت رہنما', 'دليل التلاوة البطيئة كلمة بكلمة', 'Lafz ba Lafz Sust Tilawat Guide')}
           </h1>
           <p style={{ margin: 0, fontSize: 14, color: '#D1FAE5', maxWidth: 640 }}>
-            Master the authentic articulation points of sacred Arabic letters (Makharij). Practice at 0.75x slow speed with interactive word highlighting and classical phonetic guidance.
+            {t(
+              'Master the authentic articulation points of sacred Arabic letters (Makharij). Practice at 0.75x slow speed with interactive word highlighting and classical phonetic guidance.',
+              'عربی حروف کے مستند مخارج سیکھیں۔ 0.75x سست رفتار پر لفظ کی نشاندہی اور کلاسیکی صوتی رہنمائی کے ساتھ مشق کریں۔',
+              'أتقن مخارج الحروف العربية الأصيلة. تدرّب بسرعة بطيئة 0.75x مع تمييز الكلمات والإرشاد الصوتي التراثي.',
+              'Arabi huroof ke motabar makharij seekhein. 0.75x sust raftaar par lafz ki nishandahi aur classical sauti rahnumai ke sath mashq karein.'
+            )}
           </p>
         </div>
 

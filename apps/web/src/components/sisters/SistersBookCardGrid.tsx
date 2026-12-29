@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { SanctuaryBook } from '../../lib/women-sanctuary-data';
+import { WOMEN_BOOK_COUNT } from '../../lib/content-counts';
 
 export interface SistersBookCardGridProps {
   isUrdu: boolean;
@@ -67,6 +68,22 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
     return book.authorEnglish;
   };
 
+  // Human-readable label for raw data codes (e.g. MAQBOOL_MUTABAR)
+  const getSanadGradeLabel = (grade: string) => {
+    const known: Record<string, string> = {
+      MAQBOOL_MUTABAR: t("Accepted & Trusted (Maqbool o Mu'tabar)", 'مقبول و معتبر', 'مقبول ومعتبر', "Maqbool o Mu'tabar"),
+      SAHIH: t('Sahih (Authentic)', 'صحیح و مستند', 'صحيح ومعتمد', 'Sahih o Mustanad'),
+      CANONICAL: t('Classical Reference', 'کلاسیکی ماخذ', 'مرجع تراثي', 'Classical Makhaz'),
+      SOVEREIGN: t('Trusted Reference', 'معتبر ماخذ', 'مرجع معتبر', "Mu'tabar Makhaz"),
+    };
+    if (known[grade]) return known[grade];
+    return grade
+      .toLowerCase()
+      .split('_')
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
+  };
+
   const getBookDesc = (book: SanctuaryBook) => {
     if (isUrdu || isArabic) return book.descriptionUrdu;
     return book.descriptionEnglish;
@@ -93,7 +110,7 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
           {[
             {
               id: 'all',
-              label: t('All 21 Books', 'تمام کتب (۲۱)', 'جميع الكتب (٢١)', 'Tamam Kutub (21)'),
+              label: t(`All ${WOMEN_BOOK_COUNT} Books`, `تمام کتب (${WOMEN_BOOK_COUNT})`, `جميع الكتب (${WOMEN_BOOK_COUNT})`, `Tamam Kutub (${WOMEN_BOOK_COUNT})`),
             },
             {
               id: 'fiqh_taharah',
@@ -138,11 +155,12 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
         {/* Search Input */}
         <input
           type="text"
+          aria-label={t('Search books or authors', 'کتاب یا مصنف تلاش کریں', 'ابحث عن الكتب أو المؤلفين', 'Kitab ya musannif talash karein')}
           placeholder={t(
-            'Search books or authors...',
-            'کتاب یا مصنف کا نام تلاش کریں...',
-            'ابحث عن الكتب أو المؤلفين...',
-            'Kitab ya musannif ka naam talash karein...'
+            'Search books or authors…',
+            'کتاب یا مصنف تلاش کریں…',
+            'ابحث عن كتاب أو مؤلف…',
+            'Kitab ya musannif talash karein…'
           )}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -151,7 +169,11 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
             borderRadius: 10,
             border: '1px solid #D1D5DB',
             fontSize: 13,
-            minWidth: 220,
+            flex: '1 1 260px',
+            minWidth: 0,
+            maxWidth: 440,
+            width: '100%',
+            boxSizing: 'border-box',
           }}
         />
       </div>
@@ -210,7 +232,7 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
                     fontWeight: 700,
                   }}
                 >
-                  {book.sanadGrade}
+                  {getSanadGradeLabel(book.sanadGrade)}
                 </span>
               </div>
 
@@ -251,10 +273,6 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
                   color: '#475569',
                   lineHeight: 1.65,
                   marginBottom: 16,
-                  display: '-webkit-box',
-                  WebkitLineClamp: 3,
-                  WebkitBoxOrient: 'vertical',
-                  overflow: 'hidden',
                 }}
               >
                 {getBookDesc(book)}
@@ -343,7 +361,7 @@ export const SistersBookCardGrid: React.FC<SistersBookCardGridProps> = ({
                     cursor: 'pointer',
                   }}
                 >
-                  {t('Read Book', 'مطالعہ کریں', 'قراءة الكتاب', 'Mutala\'ah Karein')}
+                  {t('Study Chapters & Synopsis', 'مطالعۂ ابواب و خلاصہ', 'مطالعة الفصول والخلاصة', 'Abwab o Khulasa ka Mutala')}
                 </button>
               </div>
             </div>

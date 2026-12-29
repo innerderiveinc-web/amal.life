@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export interface AuthRegisterTabProps {
   username: string;
@@ -29,22 +30,23 @@ export const AuthRegisterTab: React.FC<AuthRegisterTabProps> = ({
   isSubmitting,
   onSubmit,
 }) => {
+  const { t } = useLanguage();
+  const [showPassword, setShowPassword] = useState(false);
   return (
     <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-          <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
-            Username (Unique ID)
+          <label htmlFor="auth-register-username" style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
+            {t('Username (Unique ID)', 'صارف کا شناختی نام (لاگ ان کے لیے)', 'اسم المستخدم (المعرف الفريد)', 'Sarif ka Naam (Username — Unique ID)')}
           </label>
-          <span style={{ fontSize: 12, color: '#6B7280' }}>
-            صارف کا شناختی نام (لاگ ان کے لیے)
-          </span>
         </div>
         <input
+          id="auth-register-username"
           type="text"
+          autoComplete="username"
           value={username}
           onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_.-]/g, ''))}
-          placeholder="ashraf786 (حروف و ہندسے)"
+          placeholder={t('e.g. yourname (letters & numbers)', 'مثال: yourname (حروف و ہندسے)', 'مثال: yourname (أحرف وأرقام)', 'maslan: yourname (letters o numbers)')}
           required
           style={{
             width: '100%',
@@ -59,18 +61,17 @@ export const AuthRegisterTab: React.FC<AuthRegisterTabProps> = ({
 
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-          <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
-            Full Name / Title
+          <label htmlFor="auth-register-name" style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
+            {t('Full Name / Title', 'پورا نام', 'الاسم الكامل / اللقب', 'Pura Naam (Full Name)')}
           </label>
-          <span style={{ fontSize: 12, color: '#6B7280' }}>
-            پورا نام
-          </span>
         </div>
         <input
+          id="auth-register-name"
           type="text"
+          autoComplete="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Muhammad Ashraf"
+          placeholder={t('e.g. Your Full Name', 'مثال: آپ کا پورا نام', 'مثال: اسمك الكامل', 'maslan: Aapka Pura Naam')}
           required
           style={{
             width: '100%',
@@ -85,38 +86,58 @@ export const AuthRegisterTab: React.FC<AuthRegisterTabProps> = ({
 
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-          <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
-            Password
+          <label htmlFor="auth-register-password" style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
+            {t('Password', 'پاسورڈ / خفیہ پن', 'كلمة المرور', 'Password (Khufia Code)')}
           </label>
-          <span style={{ fontSize: 12, color: '#6B7280' }}>
-            پاسورڈ / خفیہ پن
-          </span>
         </div>
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="•••••••• (کم از کم ۴ حروف یا ہندسے)"
-          required
-          style={{
-            width: '100%',
-            padding: '10px 14px',
-            borderRadius: 10,
-            border: '1.5px solid #D1D5DB',
-            fontSize: 14,
-            boxSizing: 'border-box',
-          }}
-        />
+        <div style={{ position: 'relative' }}>
+          <input
+            id="auth-register-password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder={t('Choose a password (minimum 4 characters)', 'پاسورڈ منتخب کریں (کم از کم ۴ حروف)', 'اختر كلمة مرور (٤ أحرف على الأقل)', 'Password chunein (kam az kam 4 characters)')}
+            required
+            style={{
+              width: '100%',
+              padding: '10px 128px 10px 14px',
+              borderRadius: 10,
+              border: '1.5px solid #D1D5DB',
+              fontSize: 14,
+              boxSizing: 'border-box',
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            aria-pressed={showPassword}
+            aria-label={showPassword ? t('Hide password', 'پاسورڈ چھپائیں', 'إخفاء كلمة المرور', 'Password chhupayein (Hide password)') : t('Show password', 'پاسورڈ دکھائیں', 'إظهار كلمة المرور', 'Password dikhayein (Show password)')}
+            style={{
+              position: 'absolute',
+              top: '50%',
+              right: 6,
+              transform: 'translateY(-50%)',
+              background: 'none',
+              border: 'none',
+              color: '#065F46',
+              fontSize: 12,
+              fontWeight: 700,
+              cursor: 'pointer',
+              padding: '6px 8px',
+              minHeight: 32,
+            }}
+          >
+            {showPassword ? t('Hide', 'چھپائیں', 'إخفاء', 'Chhupayein (Hide)') : t('Show', 'دکھائیں', 'إظهار', 'Dikhayein (Show)')}
+          </button>
+        </div>
       </div>
 
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
           <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
-            Primary Fiqh School (Madhhab)
+            {t('Primary Fiqh School (Madhhab)', 'فقہی مسلک', 'المذهب الفقهي المعتمد', 'Fiqhi Maslak (Madhhab)')}
           </label>
-          <span style={{ fontSize: 12, color: '#6B7280' }}>
-            فقہی مسلک
-          </span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
           {(['Hanafi', 'Shafi\'i', 'Maliki', 'Hanbali'] as const).map((m) => (
@@ -143,15 +164,14 @@ export const AuthRegisterTab: React.FC<AuthRegisterTabProps> = ({
 
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-          <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
-            City &amp; Country (Prayer Times)
+          <label htmlFor="auth-register-city" style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
+            {t('City & Country (Prayer Times)', 'شہر و ملک', 'المدينة والدولة (لمواقيت الصلاة)', 'Shehr wa Mulk (City & Country)')}
           </label>
-          <span style={{ fontSize: 12, color: '#6B7280' }}>
-            شہر و ملک
-          </span>
         </div>
         <input
+          id="auth-register-city"
           type="text"
+          autoComplete="address-level2"
           value={city}
           onChange={(e) => setCity(e.target.value)}
           placeholder="Delhi / Mumbai / Lucknow / Bareilly, India"
@@ -169,6 +189,7 @@ export const AuthRegisterTab: React.FC<AuthRegisterTabProps> = ({
       <button
         type="submit"
         disabled={isSubmitting}
+        title={isSubmitting ? t('Creating your account, please wait', 'اکاؤنٹ بن رہا ہے، براہ کرم انتظار کریں', 'جارٍ إنشاء الحساب، يرجى الانتظار', 'Account ban raha hai, baraye meharbani intezar karein') : undefined}
         style={{
           backgroundColor: '#065F46',
           color: '#FFFFFF',
@@ -185,7 +206,7 @@ export const AuthRegisterTab: React.FC<AuthRegisterTabProps> = ({
           marginTop: 6,
         }}
       >
-        <span>{isSubmitting ? 'اکاؤنٹ بن رہا ہے...' : 'نیا اکاؤنٹ بنائیں · Create Account'}</span>
+        <span>{isSubmitting ? t('Creating account...', 'اکاؤنٹ بن رہا ہے...', 'جارٍ إنشاء الحساب...', 'Account ban raha hai... (Creating account...)') : t('Create Account', 'نیا اکاؤنٹ بنائیں', 'إنشاء حساب جديد', 'Naya Account Banayein (Create Account)')}</span>
         <span>✓</span>
       </button>
     </form>

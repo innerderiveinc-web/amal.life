@@ -23,7 +23,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [madhhab, setMadhhab] = useState<'Hanafi' | 'Shafi\'i' | 'Maliki' | 'Hanbali'>('Hanafi');
-  const [city, setCity] = useState('Delhi, India');
+  const [city, setCity] = useState(''); // no prefilled city for a fresh user
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   React.useEffect(() => {
@@ -90,6 +90,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         alignItems: 'center',
         justifyContent: 'center',
         padding: 16,
+        boxSizing: 'border-box',
       }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -100,7 +101,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           backgroundColor: '#FFFFFF',
           borderRadius: 20,
           width: '100%',
-          maxWidth: 480,
+          maxWidth: 'min(480px, calc(100vw - 32px))',
+          boxSizing: 'border-box',
+          minWidth: 0,
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
           border: '1px solid #E5E7EB',
           overflow: 'hidden',
@@ -113,7 +116,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
         <div
           style={{
             background: 'linear-gradient(135deg, #064E3B 0%, #0F291E 100%)',
-            padding: '24px 28px',
+            padding: '24px clamp(16px, 6vw, 28px)',
+            boxSizing: 'border-box',
+            minWidth: 0,
             color: '#FFFFFF',
             position: 'relative',
           }}
@@ -121,7 +126,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t('Close', 'بند کریں', 'إغلاق', 'Band karein (Close)')}
             style={{
               position: 'absolute',
               top: 18,
@@ -143,25 +148,29 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-            <span style={{ fontSize: 24 }}>👤</span>
+            <span style={{ fontSize: 24 }}>◎</span>
             <div>
               <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0, letterSpacing: -0.3 }}>
                 {t('AMAL OS Account & Identity', 'عمل او ایس اکاؤنٹ و شناخت', 'حساب وهوية AMAL OS', 'AMAL OS Account o Shanakht')}
               </h2>
               <div style={{ fontSize: 11, color: '#A7F3D0', fontWeight: 600 }}>
-                {t('Sovereign Identity & Cross-Device Cloud Sync', 'خود مختار شناخت اور کلاؤڈ سنک', 'هوية سيادية ومزامنة سحابية عبر الأجهزة', 'Sovereign Identity & Cloud Sync')}
+                {t(
+                  'Your account in this browser · Guest mode available',
+                  'اس براؤزر میں آپ کا اکاؤنٹ · مہمان موڈ دستیاب',
+                  'حسابك في هذا المتصفح · وضع الضيف متاح',
+                  'Is browser mein aap ka account · Guest mode dastyab'
+                )}
               </div>
             </div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6, margin: '8px 0 0', fontSize: 11, color: '#A7F3D0', fontWeight: 600, flexWrap: 'wrap' }}>
-            <span>{t('🔒 100% Private', '🔒 ۱۰۰٪ نجی', '🔒 ١٠٠٪ خاص', '🔒 100% Private')}</span>
-            <span>•</span>
-            <span>{t('Zero Tracking', 'بغیر ٹریکنگ', 'بدون أي تتبع', 'Baghair Tracking')}</span>
-            <span>•</span>
-            <span>{t('Ad-Free', 'اشتہارات سے پاک', 'خالٍ من الإعلانات', 'Ad-Free')}</span>
-            <span>•</span>
-            <span>{t('Encrypted Cloud Sync', 'محفوظ نجی کلاؤڈ سنک', 'مزامنة مشفرة', 'Encrypted Cloud Sync')}</span>
-          </div>
+          <p style={{ margin: '8px 0 0', fontSize: 11, lineHeight: 1.5, color: '#A7F3D0', fontWeight: 600 }}>
+            {t(
+              'Guest mode keeps your data in this browser. With an account, your profile is saved in this browser, and sync happens only if server sign-in succeeds.',
+              'مہمان موڈ میں آپ کا ڈیٹا اسی براؤزر میں رہتا ہے۔ اکاؤنٹ کے ساتھ پروفائل اسی براؤزر میں محفوظ ہوتی ہے، اور سنک صرف اسی وقت ہوتا ہے جب سرور سائن ان کامیاب ہو۔',
+              'في وضع الضيف تبقى بياناتك في هذا المتصفح. ومع الحساب يُحفظ ملفك في هذا المتصفح، ولا تحدث المزامنة إلا إذا نجح تسجيل الدخول إلى الخادم.',
+              'Guest mode mein aap ka data isi browser mein rehta hai. Account ke saath profile isi browser mein save hoti hai, aur sync sirf usi waqt hota hai jab server sign-in kamyab ho.'
+            )}
+          </p>
         </div>
 
         {/* Tab Switcher */}
@@ -179,7 +188,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               onClick={() => setActiveTab('PROFILE')}
               style={{
                 flex: 1,
-                padding: '10px 12px',
+                minWidth: 0,
+                padding: '10px 8px',
                 border: 'none',
                 borderRadius: 8,
                 fontSize: 13,
@@ -190,7 +200,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 cursor: 'pointer',
               }}
             >
-              My Profile · پروفائل
+              {t('My Profile', 'میری پروفائل', 'ملفي الشخصي', 'Meri Profile (My Profile)')}
             </button>
           ) : (
             <>
@@ -198,7 +208,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => setActiveTab('SIGNIN')}
                 style={{
                   flex: 1,
-                  padding: '10px 12px',
+                  minWidth: 0,
+                  padding: '10px 8px',
                   border: 'none',
                   borderRadius: 8,
                   fontSize: 13,
@@ -209,13 +220,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   cursor: 'pointer',
                 }}
               >
-                Sign In · لاگ ان
+                {t('Sign In', 'لاگ ان', 'تسجيل الدخول', 'Login (Sign In)')}
               </button>
               <button
                 onClick={() => setActiveTab('REGISTER')}
                 style={{
                   flex: 1,
-                  padding: '10px 12px',
+                  minWidth: 0,
+                  padding: '10px 8px',
                   border: 'none',
                   borderRadius: 8,
                   fontSize: 13,
@@ -226,14 +238,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   cursor: 'pointer',
                 }}
               >
-                Register · نیا اکاؤنٹ
+                {t('Register', 'نیا اکاؤنٹ', 'حساب جديد', 'Naya Account (Register)')}
               </button>
             </>
           )}
         </div>
 
         {/* Content Body */}
-        <div style={{ padding: '24px 28px', overflowY: 'auto' }}>
+        <div style={{ padding: '24px clamp(16px, 6vw, 28px)', overflowY: 'auto', boxSizing: 'border-box', minWidth: 0 }}>
           {activeTab === 'SIGNIN' && (
             <AuthSignInTab
               username={username}

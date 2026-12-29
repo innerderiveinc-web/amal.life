@@ -1,11 +1,13 @@
 import React from 'react';
 import { SafetyClassification } from '../../lib/safety';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface AskCrisisBannerProps {
   safetyResult: SafetyClassification;
 }
 
 export const AskCrisisBanner: React.FC<AskCrisisBannerProps> = ({ safetyResult }) => {
+  const { t } = useLanguage();
   return (
     <div
       style={{
@@ -22,10 +24,15 @@ export const AskCrisisBanner: React.FC<AskCrisisBannerProps> = ({ safetyResult }
         <span style={{ fontSize: 26 }}>🤲</span>
         <div>
           <h3 style={{ fontSize: 20, fontWeight: 800, margin: 0, color: '#B91C1C' }}>
-            آپ تنہا نہیں ہیں — اللہ تعالیٰ کی رحمت ہر شے پر وسیع ہے
+            {t(
+              'You are not alone — Allah\'s mercy encompasses all things',
+              'آپ تنہا نہیں ہیں — اللہ تعالیٰ کی رحمت ہر شے پر وسیع ہے',
+              'لست وحدك — رحمة الله وسعت كل شيء',
+              'Aap tanha nahi hain — Allah ki rahmat har cheez par wasee hai'
+            )}
           </h3>
           <div style={{ fontSize: 13, color: '#7F1D1D', fontWeight: 600 }}>
-            Immediate Crisis &amp; Emotional Safety Protocol (Class E Intercept)
+            {t('Immediate support & safety', 'فوری مدد و حفاظت', 'الدعم والسلامة الفورية', 'Fori madad o hifazat')}
           </div>
         </div>
       </div>

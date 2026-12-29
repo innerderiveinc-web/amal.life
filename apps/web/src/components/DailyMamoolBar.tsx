@@ -144,8 +144,11 @@ export const DailyMamoolBar: React.FC = () => {
         backgroundColor: '#FFFFFF',
         borderRadius: 18,
         border: '1px solid rgba(226, 232, 240, 0.85)',
-        padding: '22px 26px',
+        padding: '22px clamp(14px, 3vw, 26px)',
         marginBottom: 24,
+        maxWidth: '100%',
+        boxSizing: 'border-box',
+        minWidth: 0,
         boxShadow: '0 4px 20px -2px rgba(0, 0, 0, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02)',
       }}
     >

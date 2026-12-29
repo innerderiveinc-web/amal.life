@@ -233,6 +233,27 @@ export class ApiRouter {
         };
       }
 
+      // Password reset is intentionally not faked: there is no email
+      // delivery provider configured yet, and accounts also exist as
+      // local (browser) profiles. Until a mail provider and a durable
+      // user store are wired, these endpoints answer honestly instead
+      // of pretending a reset link was sent.
+      if (
+        (path === '/api/v1/auth/password-reset/request' ||
+          path === '/api/v1/auth/password-reset/confirm') &&
+        method === 'POST'
+      ) {
+        return {
+          success: false,
+          error: {
+            code: 'PASSWORD_RESET_NOT_AVAILABLE',
+            message:
+              'Online password reset is not available yet. Please double-check your password, or continue as guest.',
+          },
+          metadata: { timestamp, request_id: requestId, version },
+        };
+      }
+
       if (path === '/api/v1/auth/logout' && method === 'POST') {
         return {
           success: true,
@@ -1870,32 +1891,66 @@ export class ApiRouter {
       }
 
       if (path === '/api/v1/billing/subscription' && method === 'GET') {
+        if (!ctx.userId) {
+          return { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required to view subscription.' }, metadata: { timestamp, request_id: requestId, version } };
+        }
         const sub = billingService.getUserSubscription(ctx.userId);
-        return { success: true, data: sub, metadata: { timestamp, request_id: requestId, version } };
+        const entitlements = billingService.getEntitlementsForPlan(sub.planId);
+        return { success: true, data: { ...sub, entitlements }, metadata: { timestamp, request_id: requestId, version } };
+      }
+
+      if (path === '/api/v1/billing/invoices' && method === 'GET') {
+        if (!ctx.userId) {
+          return { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required to view invoices.' }, metadata: { timestamp, request_id: requestId, version } };
+        }
+        const invoices = billingService.getUserInvoices(ctx.userId);
+        return { success: true, data: invoices, metadata: { timestamp, request_id: requestId, version } };
       }
 
       if (path.startsWith('/api/v1/billing/entitlements/') && method === 'GET') {
         const featureKey = path.split('/')[5];
-        const allowed = billingService.can(ctx.userId, featureKey);
+        const allowed = billingService.can(ctx.userId || 'anon', featureKey);
         return { success: true, data: { featureKey, allowed }, metadata: { timestamp, request_id: requestId, version } };
       }
 
       if (path === '/api/v1/billing/checkout' && method === 'POST') {
-        const checkout = billingService.createCheckout(ctx.userId, body.planCode);
+        if (!ctx.userId) {
+          return { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required to start checkout.' }, metadata: { timestamp, request_id: requestId, version } };
+        }
+        const checkout = await billingService.createCheckout(ctx.userId, body.planCode, body.originUrl);
         return { success: true, data: checkout, metadata: { timestamp, request_id: requestId, version } };
       }
 
       if (path === '/api/v1/billing/activate' && method === 'POST') {
+        if (!ctx.userId) {
+          return { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required to activate subscription.' }, metadata: { timestamp, request_id: requestId, version } };
+        }
+        if (body.planCode !== 'FREE' && !process.env.STRIPE_SECRET_KEY) {
+          return {
+            success: false,
+            error: {
+              code: 'PAYMENT_GATEWAY_UNCONFIGURED',
+              message: 'Paid plans require live STRIPE_SECRET_KEY verification before activation.',
+            },
+            metadata: { timestamp, request_id: requestId, version },
+          };
+        }
         const sub = billingService.activateSubscription(ctx.userId, body.planCode, body.providerSubscriptionId);
         return { success: true, data: sub, metadata: { timestamp, request_id: requestId, version } };
       }
 
       if (path === '/api/v1/billing/cancel' && method === 'POST') {
+        if (!ctx.userId) {
+          return { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required to cancel subscription.' }, metadata: { timestamp, request_id: requestId, version } };
+        }
         const sub = billingService.cancelSubscription(ctx.userId, body.reason);
         return { success: true, data: sub, metadata: { timestamp, request_id: requestId, version } };
       }
 
       if (path === '/api/v1/billing/pause' && method === 'POST') {
+        if (!ctx.userId) {
+          return { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required to pause subscription.' }, metadata: { timestamp, request_id: requestId, version } };
+        }
         const sub = billingService.pauseSubscription(ctx.userId);
         return { success: true, data: sub, metadata: { timestamp, request_id: requestId, version } };
       }
@@ -1915,9 +1970,25 @@ export class ApiRouter {
         return { success: !!res?.success, data: res, metadata: { timestamp, request_id: requestId, version } };
       }
 
+      if (path === '/api/v1/tenants' && method === 'GET') {
+        if (!ctx.userId) {
+          return { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required to list workspaces.' }, metadata: { timestamp, request_id: requestId, version } };
+        }
+        const tenants = tenancyService.getUserTenants(ctx.userId);
+        return { success: true, data: tenants, metadata: { timestamp, request_id: requestId, version } };
+      }
+
       if (path === '/api/v1/tenants' && method === 'POST') {
-        const tenant = tenancyService.createTenant(body.tenantId, body.name, body.type, ctx.userId);
-        return { success: true, data: tenant, metadata: { timestamp, request_id: requestId, version } };
+        if (!ctx.userId) {
+          return { success: false, error: { code: 'UNAUTHORIZED', message: 'Authentication required to create a workspace.' }, metadata: { timestamp, request_id: requestId, version } };
+        }
+        const tenantId = body.tenantId || `tnt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        const tenant = tenancyService.createTenant(tenantId, body.name, body.type || 'ORGANIZATION', ctx.userId);
+        return {
+          success: true,
+          data: { ...tenant, memberUserIds: Array.from(tenant.memberUserIds) },
+          metadata: { timestamp, request_id: requestId, version },
+        };
       }
 
       if (path.startsWith('/api/v1/tenants/') && path.endsWith('/assert') && method === 'POST') {
@@ -1937,6 +2008,8 @@ export class ApiRouter {
           paths: {
             '/api/v1/auth/register': { post: { summary: 'Register User' } },
             '/api/v1/auth/login': { post: { summary: 'Authenticate User' } },
+            '/api/v1/auth/password-reset/request': { post: { summary: 'Request Password Reset (not available yet — no email provider configured)' } },
+            '/api/v1/auth/password-reset/confirm': { post: { summary: 'Confirm Password Reset (not available yet — no email provider configured)' } },
             '/api/v1/today': { get: { summary: 'Deterministic Today Schedule' } },
             '/api/v1/amal/complete': { post: { summary: 'Idempotent Amal Completion' } },
             '/api/v1/reflections': { post: { summary: 'Muhasabah Reflection' } },
@@ -2126,6 +2199,7 @@ export class ApiRouter {
 
       if ((path === '/api/v1/health' || path === '/health') && method === 'GET') {
         const hasDbUrl = Boolean(process.env.DATABASE_URL || process.env.PGHOST);
+        const snapshotEnabled = Boolean(process.env.AMAL_STORAGE_PATH || process.env.AMAL_PERSIST_SNAPSHOT === 'true');
         return {
           success: true,
           data: {
@@ -2134,10 +2208,16 @@ export class ApiRouter {
             uptime: process.uptime(),
             timestamp: new Date().toISOString(),
             database: {
-              driver: hasDbUrl ? 'postgresql' : 'in-memory-dev',
-              connected: hasDbUrl,
-              persistent: hasDbUrl,
-              warning: hasDbUrl ? undefined : 'Running in ephemeral in-memory dev mode. Provide DATABASE_URL for durable PostgreSQL persistence.'
+              // Honest runtime store: this API serves from the in-memory
+              // database (@amal/database) with a local JSON snapshot.
+              // No PostgreSQL client is integrated yet, so DATABASE_URL
+              // being set does not mean PostgreSQL is connected or used.
+              driver: snapshotEnabled ? 'in-memory+local-json-snapshot' : 'in-memory-dev',
+              connected: false,
+              postgresConnected: false,
+              databaseUrlConfigured: hasDbUrl,
+              persistent: snapshotEnabled,
+              warning: 'Active store is in-memory (local JSON snapshot only when AMAL_PERSIST_SNAPSHOT=true or AMAL_STORAGE_PATH is set). DATABASE_URL, the Prisma schema and the SQL migrations are not wired to a live PostgreSQL connection in this runtime.'
             }
           },
           metadata: { timestamp, request_id: requestId, version }

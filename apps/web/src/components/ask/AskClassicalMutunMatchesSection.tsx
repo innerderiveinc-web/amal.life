@@ -15,7 +15,13 @@ export function AskClassicalMutunMatchesSection({
   isUrdu,
 }: AskClassicalMutunMatchesSectionProps) {
   const { t } = useLanguage();
-  if (!matches || matches.length === 0) return null;
+  const displayable = (matches || []).filter(
+    (m) =>
+      (m.chapter?.arabicMatn || '').trim().length >= 3 ||
+      (m.chapter?.urduTranslation || '').trim().length >= 3 ||
+      (m.chapter?.englishSynopsis || '').trim().length >= 3
+  );
+  if (displayable.length === 0) return null;
 
   return (
     <section style={{ marginBottom: 32 }}>
@@ -34,8 +40,8 @@ export function AskClassicalMutunMatchesSection({
             }}
           >
             <span style={{ fontSize: 14 }}>🏛️</span>
-            <span>{t('CANONICAL SUNNI AUTHORITIES', 'نصوصِ کتبِ معتمدہ (اہلِ سنت)', 'نصوص الكتب المعتمدة عند أهل السنة', 'Canonical Sunni Mutun & Authorities')}</span>
-            <ProBadge featureName="Canonical Sunni Authorities RAG" />
+            <span>{t('CLASSICAL BOOKS (AHL AL-SUNNAH)', 'کتبِ معتمدہ (اہلِ سنت)', 'الكتب التراثية المعتمدة عند أهل السنة', 'Kutub-e-Motabara (Ahl-e-Sunnat)')}</span>
+            <ProBadge featureName="Classical book references" />
           </span>
           <h2
             style={{
@@ -46,10 +52,10 @@ export function AskClassicalMutunMatchesSection({
             }}
           >
             {t(
-              'Direct Classical Scholarly Evidences',
-              'کتبِ معتبرہ کے براہ راست دلائل و متون',
-              'أدلة ونصوص أمهات الكتب المعتمدة',
-              'Kutub-e-Motabara Ke Barah-e-Rast Dalael o Mutoon'
+              'Passages from Classical Books',
+              'کتبِ معتبرہ کے اقتباسات',
+              'نصوص من الكتب التراثية',
+              'Kutub-e-Motabara Ke Iqtibasat'
             )}
           </h2>
         </div>
@@ -64,12 +70,12 @@ export function AskClassicalMutunMatchesSection({
             border: '1px solid #F6E05E',
           }}
         >
-          {matches.length} {matches.length === 1 ? 'Authority Match' : 'Authority Matches'}
+          {displayable.length} {t(displayable.length === 1 ? 'passage' : 'passages', 'اقتباس', 'نص', 'iqtibas')}
         </span>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-        {matches.map((item, idx) => (
+        {displayable.map((item, idx) => (
           <article
             key={`${item.workId}-${item.chapterIndex}-${idx}`}
             style={{
@@ -106,7 +112,10 @@ export function AskClassicalMutunMatchesSection({
                     marginBottom: 2,
                   }}
                 >
-                  {item.discipline.replace(/_/g, ' ')} · {item.authorName} ({item.authorDeathHijri > 0 ? `${item.authorDeathHijri} AH` : 'Classical'})
+                  {[item.discipline ? item.discipline.replace(/_/g, ' ') : '', item.authorName || '']
+                    .filter(Boolean)
+                    .join(' · ')}
+                  {item.authorDeathHijri > 0 ? ` (${item.authorDeathHijri} AH)` : ''}
                 </span>
                 <h3
                   style={{
@@ -208,7 +217,7 @@ export function AskClassicalMutunMatchesSection({
                       marginBottom: 3,
                     }}
                   >
-                    {t('Core Takeaway:', 'خلاصۂ مسئلہ:', 'الخلاصة الفقهية:', 'Ahem Nuktah (Khulasa):')}
+                    {t('Summary (please check the original):', 'خلاصہ (اصل کتاب ضرور دیکھیں):', 'الخلاصة (يرجى مراجعة الأصل):', 'Khulasa (asal kitab zaroor dekhein):')}
                   </span>
                   <p style={{ margin: 0, fontSize: 13, color: '#1F2937', lineHeight: 1.5 }}>
                     {item.chapter.englishSynopsis || item.chapter.chapterTitleEnglish}
@@ -239,7 +248,7 @@ export function AskClassicalMutunMatchesSection({
                     textAlign: 'left',
                   }}
                 >
-                  {t('CANONICAL ARABIC MATN:', 'نَصُّ الْكِتَابِ (عربی متن):', 'نص المتن الأصلي:', 'CANONICAL ARABIC MATN:')}
+                  {t('ARABIC TEXT:', 'عربی متن:', 'النص العربي:', 'Arabi Matn:')}
                 </span>
                 <p
                   style={{
@@ -277,7 +286,7 @@ export function AskClassicalMutunMatchesSection({
                     textAlign: 'left',
                   }}
                 >
-                  {t('SCHOLARLY URDU TRANSLATION:', 'اردو ترجمہ و تحقیق:', 'الترجمة الأردية المعتمدة:', 'Scholarly Urdu Tarjuma:')}
+                  {t('URDU TRANSLATION:', 'اردو ترجمہ:', 'الترجمة الأردية:', 'Urdu Tarjuma:')}
                 </span>
                 <p
                   style={{
@@ -305,7 +314,7 @@ export function AskClassicalMutunMatchesSection({
                 <strong style={{ color: '#2D3748' }}>{t('Contextual Synopsis:', 'سیاقی خلاصہ:', 'الخلاصة السياقية:', 'Contextual Synopsis:')}</strong> {item.chapter.englishSynopsis}
                 {item.chapter.scholarlyNotes && (
                   <p style={{ margin: '6px 0 0', fontSize: 12, color: '#718096', fontStyle: 'italic' }}>
-                    <strong>{t('Scholarly Provenance:', 'علمی سند و استناد:', 'الأصل والسند العلمي:', 'Scholarly Provenance:')}</strong> {item.chapter.scholarlyNotes}
+                    <strong>{t('Source note:', 'ماخذ کی تفصیل:', 'ملاحظة المصدر:', 'Hawala ki tafseel:')}</strong> {item.chapter.scholarlyNotes}
                   </p>
                 )}
               </div>

@@ -49,8 +49,9 @@ export function normalizeQuery(str: string): string {
 }
 
 /**
- * Classical Sunni Authority Matcher
- * Matches inquiries strictly against classical verified texts with zero synthetic text.
+ * Classical book matcher.
+ * Finds chapters whose title/text matches the query tokens. Results are
+ * keyword matches only — they are not a fatwa and may be incomplete.
  */
 export function findClassicalAuthorities(query: string, maxResults = 3): ClassicalAuthorityMatch[] {
   const normQuery = normalizeQuery(query);
@@ -78,6 +79,12 @@ export function findClassicalAuthorities(query: string, maxResults = 3): Classic
     const normAuthor = normalizeQuery(meta?.author_name || '');
 
     book.chapters.forEach((chapter, chapterIdx) => {
+      // Never surface an empty chapter as a reference.
+      const hasText =
+        (chapter.arabicMatn || '').trim().length >= 3 ||
+        (chapter.urduTranslation || '').trim().length >= 3 ||
+        (chapter.englishSynopsis || '').trim().length >= 3;
+      if (!hasText) return;
       let score = 0;
 
       const normTitleAr = normalizeQuery(chapter.chapterTitleArabic);
@@ -136,14 +143,17 @@ export function findClassicalAuthorities(query: string, maxResults = 3): Classic
         }
       }
 
-      if (score >= 25) {
+      // Require a real token/phrase hit, not only a book-title coincidence,
+      // and at least half the query tokens for multi-token queries.
+      const minMatchedTokens = Math.max(1, Math.ceil(queryTokens.length / 2));
+      if (score >= 25 && matchedTokens >= minMatchedTokens) {
         matches.push({
           workId,
           bookTitleArabic: meta?.title_arabic || book.verifiedExternalName,
-          bookTitleTransliterated: meta?.title_transliterated || workId,
-          authorName: meta?.author_name || 'Classical Sunni Scholar',
+          bookTitleTransliterated: meta?.title_transliterated || book.verifiedExternalName || workId,
+          authorName: meta?.author_name || '',
           authorDeathHijri: meta?.author_death_hijri || 0,
-          discipline: meta?.discipline || 'CLASSICAL_ISLAMIC_SCIENCES',
+          discipline: meta?.discipline || '',
           chapterIndex: chapterIdx,
           chapter,
           relevanceScore: score,

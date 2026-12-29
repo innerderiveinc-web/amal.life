@@ -4,9 +4,11 @@
   "private": true,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "_comment": "Library package (used in-process by the API); start only smoke-checks that it loads and exits. Run build first.",
   "scripts": {
     "build": "tsc",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/main.js"
   },
   "dependencies": {
     "@amal/types": "workspace:*",

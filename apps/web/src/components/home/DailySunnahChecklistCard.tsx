@@ -273,7 +273,7 @@ const DailySunnahChecklistCardInner: React.FC = () => {
       className="amal-ambient-card"
       style={{
         position: 'relative',
-        padding: '22px 24px',
+        padding: 'clamp(16px, 5vw, 22px) clamp(14px, 5vw, 24px)',
         marginBottom: 28,
         overflow: 'hidden',
       }}
@@ -309,7 +309,7 @@ const DailySunnahChecklistCardInner: React.FC = () => {
             >
               🌿 {t('DAILY SUNNAH LIFESTYLE', 'روزمرہ مسنون معمولات', 'المعمولات النبوية اليومية', 'Rozmarrah Masnoon Mamoolat')}
             </span>
-            <span style={{ fontSize: 12, color: '#64748B', fontWeight: 600 }}>
+            <span style={{ fontSize: 12, color: '#475569', fontWeight: 600 }}>
               {t('12 Authentic Sunnah Actions Today', '۱۲ مسنون اعمال کی لائیو چیک لسٹ', 'قائمة تدقيق لـ ١٢ عملاً نبوياً', '12 Masnoon Aamal ki Live Checklist')}
             </span>
           </div>
@@ -321,7 +321,7 @@ const DailySunnahChecklistCardInner: React.FC = () => {
               style={{
                 fontSize: 11,
                 fontWeight: 700,
-                color: isExpanded ? '#475569' : '#059669',
+                color: isExpanded ? '#475569' : '#047857',
                 backgroundColor: isExpanded ? '#F1F5F9' : '#DCFCE7',
                 padding: '2px 8px',
                 borderRadius: 12,
@@ -342,7 +342,7 @@ const DailySunnahChecklistCardInner: React.FC = () => {
             </div>
             <div
               style={{
-                width: 130,
+                width: 'min(130px, 38vw)',
                 height: 6,
                 backgroundColor: '#E2E8F0',
                 borderRadius: 3,
@@ -400,8 +400,11 @@ const DailySunnahChecklistCardInner: React.FC = () => {
             justifyContent: 'space-between',
             alignItems: 'center',
             fontSize: 12.5,
-            color: '#64748B',
+            color: '#475569',
             cursor: 'pointer',
+            gap: 10,
+            flexWrap: 'wrap',
+            minHeight: 36,
           }}
         >
           <span>
@@ -412,7 +415,7 @@ const DailySunnahChecklistCardInner: React.FC = () => {
               `Subah, dopahar, shaam aur raat ke masnoon mamoolat par amal karein (${completedCount} az ${totalCount} mukammal)`
             )}
           </span>
-          <span style={{ color: '#059669', fontWeight: 700 }}>
+          <span style={{ color: '#047857', fontWeight: 700 }}>
             {t('Expand Checklist ➔', 'فہرست کھولیں ➔', 'فتح القائمة ➔', 'Fehrist Kholain ➔')}
           </span>
         </div>
@@ -470,8 +473,11 @@ const DailySunnahChecklistCardInner: React.FC = () => {
               <select
                 value={selectedSlotFilter}
                 onChange={(e) => setSelectedSlotFilter(e.target.value)}
+                aria-label={t('Filter by time slot', 'وقت کے مطابق فلٹر', 'تصفية حسب الوقت', 'Waqt ke mutabiq filter')}
                 style={{
                   padding: '6px 12px',
+                  minHeight: 40,
+                  maxWidth: '100%',
                   borderRadius: 8,
                   border: '1.5px solid #CBD5E1',
                   backgroundColor: '#FFFFFF',
@@ -479,7 +485,6 @@ const DailySunnahChecklistCardInner: React.FC = () => {
                   fontSize: 13,
                   fontWeight: 700,
                   cursor: 'pointer',
-                  outline: 'none',
                 }}
               >
                 <option value="ALL">{t('All 12 Sunnahs', 'تمام ۱۲ معمولات', 'جميع الـ ١٢ سنّة', 'Tamam 12 Mamoolat')}</option>
@@ -491,7 +496,7 @@ const DailySunnahChecklistCardInner: React.FC = () => {
             </div>
 
             {/* Quick Pills */}
-            <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2 }}>
+            <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2, maxWidth: '100%', WebkitOverflowScrolling: 'touch' }}>
               {[
                 { key: 'ALL', en: 'All', ur: 'تمام', ar: 'الكل', roman: 'Tamam' },
                 { key: 'MORNING', en: 'Morning', ur: 'صبح', ar: 'الصباح', roman: 'Subah' },
@@ -503,9 +508,11 @@ const DailySunnahChecklistCardInner: React.FC = () => {
                   key={slot.key}
                   onClick={() => setSelectedSlotFilter(slot.key)}
                   style={{
-                    padding: '4px 10px',
+                    padding: '4px 12px',
+                    minHeight: 36,
+                    flexShrink: 0,
                     borderRadius: 16,
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 700,
                     border: selectedSlotFilter === slot.key ? '1px solid #065F46' : '1px solid #E2E8F0',
                     backgroundColor: selectedSlotFilter === slot.key ? '#065F46' : '#F8FAFC',
@@ -522,7 +529,7 @@ const DailySunnahChecklistCardInner: React.FC = () => {
           </div>
 
           {/* Checklist Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 10 }}>
             {filteredTasks.map((task) => {
               const isDone = !!completedTasks[task.id];
               const taskTitle = t(task.titleEnglish, task.titleUrdu, task.titleArabic, task.titleRoman);
@@ -531,6 +538,11 @@ const DailySunnahChecklistCardInner: React.FC = () => {
                 <div
                   key={task.id}
                   onClick={() => toggleTask(task.id, taskTitle)}
+                  role="checkbox"
+                  aria-checked={isDone}
+                  aria-label={taskTitle}
+                  tabIndex={0}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTask(task.id, taskTitle); } }}
                   className="amal-pressable"
                   style={{
                     display: 'flex',
@@ -548,8 +560,8 @@ const DailySunnahChecklistCardInner: React.FC = () => {
                   {/* Checkbox Icon */}
                   <div
                     style={{
-                      width: 22,
-                      height: 22,
+                      width: 24,
+                      height: 24,
                       borderRadius: 6,
                       backgroundColor: isDone ? '#059669' : '#FFFFFF',
                       border: isDone ? '1px solid #059669' : '1px solid #CBD5E1',
@@ -567,8 +579,8 @@ const DailySunnahChecklistCardInner: React.FC = () => {
                   </div>
 
                   {/* Task Content */}
-                  <div style={{ flex: 1 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                       <span
                         style={{
                           fontSize: 14,
@@ -579,12 +591,12 @@ const DailySunnahChecklistCardInner: React.FC = () => {
                       >
                         {task.icon} {taskTitle}
                       </span>
-                      <span style={{ fontSize: 10, color: '#64748B', fontWeight: 600 }}>{task.hadithRef}</span>
+                      <span style={{ fontSize: 11, color: '#475569', fontWeight: 600 }}>{task.hadithRef}</span>
                     </div>
                     <div
                       style={{
                         fontSize: 12,
-                        color: isDone ? '#15803D' : '#64748B',
+                        color: isDone ? '#15803D' : '#475569',
                         marginTop: 3,
                         lineHeight: 1.4,
                       }}

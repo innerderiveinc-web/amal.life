@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
 
 export interface FooterBottomBarProps {
@@ -23,10 +22,10 @@ export const FooterBottomBar: React.FC<FooterBottomBarProps> = () => {
         color: '#CBD5E1',
       }}
     >
-      <div>
+      <div style={{ flex: '1 1 320px', minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           <span style={{ fontWeight: 800, color: '#FFFFFF' }}>© 2026 AMAL OS by Qsura India Pvt Ltd.</span>
-          <span style={{ color: '#94A3B8' }}>
+          <span style={{ color: '#CBD5E1' }}>
             {t(
               'All Rights Reserved.',
               'تمام حقوق شرعی اغراض کے لیے محفوظ ہیں۔',
@@ -43,119 +42,19 @@ export const FooterBottomBar: React.FC<FooterBottomBarProps> = () => {
             )}
           </span>
         </div>
-        <div style={{ fontSize: 11, color: '#CBD5E1', marginTop: 2 }}>
-          Crafted &amp; Stewarded by Qsura India Pvt Ltd · Founder &amp; Chief Architect: Dr. Irfan Ashraf · Sadaqah Jariyah Lil-Ummah · 100% Ad-Free Sovereign Deen OS
+        <div style={{ fontSize: 11, color: '#CBD5E1', marginTop: 2, lineHeight: 1.6, overflowWrap: 'break-word', maxWidth: 720 }}>
+          Crafted &amp; Stewarded by Qsura India Pvt Ltd · Founder &amp; Chief Architect: Dr. Irfan Ashraf · Sadaqah Jariyah Lil-Ummah · Core features free and ad-free; optional paid plans available
         </div>
       </div>
 
-      {/* Quick Legal Pill Links */}
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-        <Link
-          href="/terms"
-          style={{
-            color: '#E2E8F0',
-            textDecoration: 'none',
-            backgroundColor: 'rgba(255,255,255,0.06)',
-            padding: '6px 14px',
-            borderRadius: 20,
-            border: '1px solid rgba(255,255,255,0.12)',
-            fontSize: 12,
-            fontWeight: 600,
-            transition: 'all 0.15s ease',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.12)';
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.06)';
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
-          }}
-        >
-          {t('Terms & Conditions', 'شرائط و ضوابط', 'الشروط والأحكام', 'Terms & Conditions')}
-        </Link>
-
-        <Link
-          href="/privacy"
-          style={{
-            color: '#34D399',
-            textDecoration: 'none',
-            backgroundColor: 'rgba(16, 185, 129, 0.12)',
-            padding: '6px 14px',
-            borderRadius: 20,
-            border: '1px solid rgba(52, 211, 153, 0.3)',
-            fontSize: 12,
-            fontWeight: 700,
-            transition: 'all 0.15s ease',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(16, 185, 129, 0.22)';
-            e.currentTarget.style.borderColor = 'rgba(52, 211, 153, 0.5)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(16, 185, 129, 0.12)';
-            e.currentTarget.style.borderColor = 'rgba(52, 211, 153, 0.3)';
-          }}
-        >
-          {t('Privacy Policy', 'پرائیویسی پالیسی', 'سياسة الخصوصية', 'Privacy Policy')}
-        </Link>
-
-        <Link
-          href="/copyright"
-          style={{
-            color: '#E2E8F0',
-            textDecoration: 'none',
-            backgroundColor: 'rgba(255,255,255,0.06)',
-            padding: '6px 14px',
-            borderRadius: 20,
-            border: '1px solid rgba(255,255,255,0.12)',
-            fontSize: 12,
-            fontWeight: 600,
-            transition: 'all 0.15s ease',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.12)';
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.06)';
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
-          }}
-        >
-          {t('Copyright & Waqf', 'کاپی رائٹ و وقف', 'حقوق النشر والوقف', 'Copyright & Waqf')}
-        </Link>
-
-        <Link
-          href="/contact"
-          style={{
-            color: '#E2E8F0',
-            textDecoration: 'none',
-            backgroundColor: 'rgba(255,255,255,0.06)',
-            padding: '6px 14px',
-            borderRadius: 20,
-            border: '1px solid rgba(255,255,255,0.12)',
-            fontSize: 12,
-            fontWeight: 600,
-            transition: 'all 0.15s ease',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.12)';
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.06)';
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)';
-          }}
-        >
-          {t('Contact & Support', 'رابطہ و تعاون', 'التواصل والدعم', 'Contact & Help')}
-        </Link>
-
+      {/* Share action (legal links live in the navigation grid above) */}
+      <div className="footer-bottom-pills" style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
         <button
           type="button"
           onClick={async () => {
             const text =
-              `✨ *AMAL OS — نیت سے عمل تک (Sovereign Islamic Life OS)*\n\n` +
-              `100% اشتہارات اور ٹریکنگ سے پاک، خود مختار دینی نظام:\n` +
+              `*AMAL OS — نیت سے عمل تک*\n\n` +
+              `بنیادی سہولات اشتہارات کے بغیر، کلاسیکی کتب کے حوالوں کے ساتھ:\n` +
               `📖 قرآن مجید مع تلاوت، کنز الایمان و تفسیری بصیرت\n` +
               `🕌 فلکیاتی اوقاتِ نماز مع سحری و افطار کیلنڈر\n` +
               `🧭 لائیو قبلہ کمپاس و سولر آرک سینسرز\n` +
@@ -164,7 +63,7 @@ export const FooterBottomBar: React.FC<FooterBottomBarProps> = () => {
             if (typeof navigator !== 'undefined' && navigator.share) {
               try {
                 await navigator.share({
-                  title: 'AMAL OS — Sovereign Islamic Life Operating System',
+                  title: 'AMAL OS — Niyyah se Amal tak',
                   text,
                 });
                 return;

@@ -98,6 +98,23 @@ export default function QuranWisdomPage() {
   } | null>(null);
 
   const isInitialResumeChecked = useRef(false);
+  // Skip the first persist run (page load) so a last-read position is only
+  // saved after the user actually reads/navigates — never as demo state.
+  const skipFirstPersistRef = useRef(true);
+  // A position is only persisted after a real user interaction on this page,
+  // so page load / restore / audio sync can never create a demo last-read.
+  const hasUserInteractedRef = useRef(false);
+  useEffect(() => {
+    const markInteracted = () => {
+      hasUserInteractedRef.current = true;
+    };
+    window.addEventListener('pointerdown', markInteracted);
+    window.addEventListener('keydown', markInteracted);
+    return () => {
+      window.removeEventListener('pointerdown', markInteracted);
+      window.removeEventListener('keydown', markInteracted);
+    };
+  }, []);
 
   // Modular Surah Dataset & Cache Loader Hook
   const [playingAyahNumberState, setPlayingAyahNumberState] = useState<number | null>(null);
@@ -179,11 +196,20 @@ export default function QuranWisdomPage() {
         const saved = localStorage.getItem('amal_last_read_quran');
         if (saved) {
           const parsed = JSON.parse(saved);
+          const storedSurahMeta =
+            parsed && Number.isInteger(parsed.surahNumber)
+              ? ALL_114_SURAHS.find((s) => s.number === parsed.surahNumber)
+              : undefined;
           if (
             parsed &&
-            typeof parsed.surahNumber === 'number' &&
-            parsed.surahNumber >= 1 &&
-            parsed.surahNumber <= 114
+            storedSurahMeta &&
+            Number.isInteger(parsed.ayahNumber) &&
+            parsed.ayahNumber >= 1 &&
+            parsed.ayahNumber <= storedSurahMeta.ayahsCount &&
+            typeof parsed.timestamp === 'number' &&
+            parsed.timestamp > 0 &&
+            typeof parsed.surahNameTransliterated === 'string' &&
+            parsed.surahNameTransliterated.trim().length > 0
           ) {
             setLastReadPosition(parsed);
             handleSelectSurah(parsed.surahNumber, parsed.ayahNumber || 1);
@@ -191,7 +217,12 @@ export default function QuranWisdomPage() {
               setViewModeState(parsed.viewMode);
             }
             showAmalToast(
-              `✨ آخری تلاوت بحال کر دی گئی: ${parsed.surahNameUrdu || parsed.surahNameTransliterated || 'سورۃ'} (آیت ${parsed.ayahNumber || 1})`,
+              t(
+                `Resumed your last reading: ${parsed.surahNameTransliterated} (verse ${parsed.ayahNumber})`,
+                `آخری تلاوت بحال کر دی گئی: ${parsed.surahNameUrdu || parsed.surahNameTransliterated} (آیت ${parsed.ayahNumber})`,
+                `تم استئناف تلاوتك الأخيرة: ${parsed.surahNameTransliterated} (الآية ${parsed.ayahNumber})`,
+                `Aakhri tilawat bahal kar di gayi: ${parsed.surahNameTransliterated} (ayah ${parsed.ayahNumber})`
+              ),
               'info'
             );
           }
@@ -238,6 +269,11 @@ export default function QuranWisdomPage() {
   // Persist Last Read Position to LocalStorage for Smart Resume
   useEffect(() => {
     if (typeof window === 'undefined' || !isInitialResumeChecked.current) return;
+    if (skipFirstPersistRef.current) {
+      skipFirstPersistRef.current = false;
+      return;
+    }
+    if (!hasUserInteractedRef.current) return;
     try {
       const meta = ALL_114_SURAHS.find((s) => s.number === selectedSurahNumber);
       const payload = {
@@ -322,7 +358,7 @@ export default function QuranWisdomPage() {
         </title>
         <meta
           name="description"
-          content="AMAL Quran Wisdom & Listening Experience with Kanz-ul-Iman Tarjuma, Khaza'in-ul-Irfan Tafsir, 100% Real Human Voice Recitation, and 2-Minute Quick Wisdom."
+          content="AMAL Quran Wisdom & Listening Experience with Kanz-ul-Iman Tarjuma, Khaza'in-ul-Irfan Tafsir, Human voice recitation, and 2-Minute Quick Wisdom."
         />
       </Head>
 

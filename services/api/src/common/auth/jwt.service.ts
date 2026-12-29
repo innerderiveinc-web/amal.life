@@ -4,9 +4,42 @@
  * Strictly enforces token signature verification, expiration, and password security.
  */
 
+import fs from 'fs';
+import path from 'path';
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'crypto';
 
-const JWT_SECRET = process.env.AMAL_JWT_SECRET || 'amal-secure-jwt-secret-key-prod-2026';
+function resolveJwtSecret(): string {
+  // AMAL_JWT_SECRET is this service's name; JWT_SECRET is the name used by
+  // @amal/config and the compose files. Accept either (see .env.example).
+  const configured = process.env.AMAL_JWT_SECRET || process.env.JWT_SECRET;
+  if (configured && configured.length >= 32) {
+    return configured;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    // No generated-file fallback in production: fail fast instead of
+    // silently signing tokens with an unmanaged secret.
+    throw new Error('[FATAL] AMAL_JWT_SECRET or JWT_SECRET (>= 32 chars) must be set in production.');
+  }
+  console.warn(
+    '[AMAL auth] DEV ONLY: no AMAL_JWT_SECRET/JWT_SECRET configured; using a generated local secret file under .amal-data/. Set a real secret via .env for any shared or production use.',
+  );
+  try {
+    const secretPath = path.join(process.cwd(), '.amal-data', '.jwt-secret');
+    if (fs.existsSync(secretPath)) {
+      const existing = fs.readFileSync(secretPath, 'utf-8').trim();
+      if (existing.length >= 32) return existing;
+    }
+    const dir = path.dirname(secretPath);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const generated = randomBytes(48).toString('hex');
+    fs.writeFileSync(secretPath, generated, { mode: 0o600 });
+    return generated;
+  } catch {
+    return randomBytes(48).toString('hex');
+  }
+}
+
+const JWT_SECRET = resolveJwtSecret();
 const ISSUER = 'amal.life';
 const AUDIENCE = 'amal.os';
 

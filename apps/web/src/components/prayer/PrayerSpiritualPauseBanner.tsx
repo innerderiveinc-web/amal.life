@@ -66,7 +66,7 @@ export function PrayerSpiritualPauseBanner({
               'Prayer alerts are gently silenced. Prayer windows are transformed into blessed Dhikr, Istighfar, and Salawat opportunities.',
               'نماز کے اوقات کو ذکر، استغفار، اور درود شریف کے پاکیزہ ورد میں بدل دیا گیا ہے۔ آپ کے تمام معمولات محفوظ ہیں۔',
               'تم تحويل أوقات الصلاة إلى فرص مباركة للذكر والاستغفار والصلاة على النبي ﷺ. سجلاتك واستمراريتك محفوظة.',
-              'Namaz ke auqat ko zikr, istighfar, aur Durood Sharif ke pakeeza wird mein badal diya gaya hai. Aapke tamam mamoolat mehfooz hain.'
+              'Namaz ke auqat ko zikr, istighfar, aur Durood Sharif ke pakeeza wird mein badal diya gaya hai. Aapke tamam Ma\'moolat mehfooz hain.'
             )}
           </p>
 

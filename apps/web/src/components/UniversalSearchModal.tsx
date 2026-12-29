@@ -342,7 +342,7 @@ const UniversalSearchModalInner: React.FC<UniversalSearchModalProps> = ({ isOpen
                             cursor: 'pointer',
                           }}
                         >
-                          {t('Read in Library →', 'کتاب میں مطالعہ کریں →', 'اقرأ في المكتبة ←', 'Kitab me Padhein →')}
+                          {t('Open in Library →', 'کتب خانے میں ملاحظہ کریں →', 'عرض في المكتبة ←', 'Library mein Dekhein →')}
                         </button>
                       )}
                     </div>

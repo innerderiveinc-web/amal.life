@@ -6,7 +6,11 @@ export { ReciprocalRankFusionEngine } from './ranking/index.js';
 export { HybridRetrievalEngine } from './index.js';
 
 export async function bootstrap() {
-  console.log('AMAL Governed Islamic Retrieval Service online.');
+  // Honest status: library used in-process (via @amal/service-ai / API);
+  // no standalone HTTP server exists in this package yet, so `start`
+  // only verifies the module loads and then exits.
+  console.log('AMAL Governed Islamic Retrieval library loaded (in-process use).');
+  console.log('No standalone retrieval server exists in this package yet; exiting.');
   return true;
 }
 

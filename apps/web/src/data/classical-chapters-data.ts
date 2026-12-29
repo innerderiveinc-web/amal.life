@@ -283,6 +283,11 @@ export const CANONICAL_REPOSITORIES_MAP: Record<string, { url: string; name: str
   'CANON-HADITH-HIFZ-001': { url: "/books/sahihayn-muntakhab-ahadith-hifz.pdf", name: "AMAL Local Repository (Sahihayn Se Muntakhab Ahadees Baraye Hifz)" },
   'CANON-SIRAH-350-QA': { url: "/books/seerat-350-sawal-jawab.pdf", name: "AMAL Local Repository (Seerat-e-Tayyibah Par 350 Sawal o Jawab)" },
   'CANON-SIRAH-HAMARE-HUZOOR': { url: "/books/hamare-huzoor-sallallahu-alayhi-wasallam.pdf", name: "AMAL Local Repository (Hamare Huzoor ﷺ - Child Tarbiyah Seerah)" },
+  'CANON-AQD-AFZAL-SIDDIQ': { url: "/books/afzal-ul-siddiqeen.pdf", name: "AMAL Local Repository (Afzal-ul-Siddiqeen - Sayyiduna Abu Bakr)" },
+  'CANON-AQD-BUKHARI-SUNNAT': { url: "/books/bukhari-sharif-aqaid-ahl-e-sunnat.pdf", name: "AMAL Local Repository (Bukhari Sharif aur Aqa'id Ahl-e-Sunnat)" },
+  'CANON-DEV-50-JAMI-DUAS': { url: "/books/50-jami-duas-prophetic-prayers.pdf", name: "AMAL Local Repository (50 Jami' Duas of the Prophet ﷺ)" },
+  'CANON-DEV-FORTRESS-MUSLIM': { url: "/books/fortress-of-the-muslim.pdf", name: "AMAL Local Repository (Fortress of the Muslim / Hisn al-Muslim)" },
+  'CANON-TAR-STORIES-OF-IMAN': { url: "/books/stories-of-iman-print-edition.pdf", name: "AMAL Local Repository (Stories of Iman Overhauled Print Edition)" },
 };
 
 /**
@@ -349,11 +354,11 @@ export const LOCAL_CANONICAL_PDFS: Record<string, LocalPdfRecord> = {
   },
   'CANON-FIQ-HAN-006': {
     workId: 'CANON-FIQ-HAN-006',
-    pdfUrl: 'https://archive.org/details/FP79717',
-    pdfTitle: 'Fath al-Qadir Sharh al-Hidayah (فتح القدير للعاجز الفقير - 10 مجلدات)',
-    fileSizeBytes: '143 MB (Complete Bulaq Edition / Archive.org)',
+    pdfUrl: '/books/fath-al-qadeer-sharh-al-hidayah.pdf',
+    pdfTitle: 'Fath al-Qadir Sharh al-Hidayah (فتح القدير للعاجز الفقير - كمال الدين ابن الهمام)',
+    fileSizeBytes: '136.4 MB',
     language: 'Arabic (Vocalized Matn & Critical Commentary)',
-    descriptionUrdu: 'امام کمال الدین ابن الہمام کی شہرۂ آفاق دس جلدوں پر مشتمل فتح القدیر شرح الہدایہ کا مکمل عربی نسخہ',
+    descriptionUrdu: 'امام کمال الدین ابن الہمام کی شہرۂ آفاق فتح القدیر شرح الہدایہ کا مکمل عربی نسخہ',
   },
   'CANON-HADITH-JAME-ASHRAF': {
     workId: 'CANON-HADITH-JAME-ASHRAF',
@@ -362,6 +367,102 @@ export const LOCAL_CANONICAL_PDFS: Record<string, LocalPdfRecord> = {
     fileSizeBytes: '84.8 MB',
     language: 'Arabic / Urdu',
     descriptionUrdu: 'الجامعۃ الاشرفیہ مبارکپور کا مستند نصابی و درسی مجموعہ برائے درس نظامی و مطالعہ حدیث',
+  },
+  'CANON-TAF-004': {
+    workId: 'CANON-TAF-004',
+    pdfUrl: '/books/tafsir-al-baydawi-anwar-al-tanzil.pdf',
+    pdfTitle: 'Anwar al-Tanzil wa-Asrar al-Ta\'wil (تفسير البيضاوي)',
+    fileSizeBytes: '19.5 MB',
+    language: 'Arabic',
+    descriptionUrdu: 'قاضی ناصر الدین بیضاوی کی معرکہ آرا بلاغتی و کلامی تفسیر انوار التنزیل و اسرار التاویل',
+  },
+  'CANON-TAF-005': {
+    workId: 'CANON-TAF-005',
+    pdfUrl: '/books/tafsir-jalalayn-al-mufassal-arabic.pdf',
+    pdfTitle: 'Tafsir al-Jalalayn al-Mufassal (المفصل في تفسير القرآن الكريم - جلال الدين السيوطي والمحلي)',
+    fileSizeBytes: '62.6 MB',
+    language: 'Arabic',
+    descriptionUrdu: 'امام جلال الدین محلی و امام سیوطی کی شہرۂ آفاق تفسیر جلالین کا مکمل مفصل عربی نسخہ مع حواشی',
+  },
+  'CANON-TAF-007': {
+    workId: 'CANON-TAF-007',
+    pdfUrl: '/books/tafsir-kabir-fazl-e-qadeer-urdu.pdf',
+    pdfTitle: 'Fazl-e-Qadeer: Urdu Translation of Tafsir al-Kabir (فضل قدیر - تفسیر کبیر امام فخر الدین رازی)',
+    fileSizeBytes: '32.8 MB',
+    language: 'Urdu',
+    descriptionUrdu: 'امام فخر الدین رازی کی عظیم الشان تفسیر کبیر (مفاتیح الغیب) کا مستند اردو ترجمہ و تشریح',
+  },
+  'CANON-HAD-001': {
+    workId: 'CANON-HAD-001',
+    pdfUrl: '/books/tuhfat-al-qari-sharh-bukhari.pdf',
+    pdfTitle: 'Tuhfat al-Qari Sharh Sahih al-Bukhari (تحفۃ القاری شرح صحیح البخاری مکمل)',
+    fileSizeBytes: '113.0 MB',
+    language: 'Urdu',
+    descriptionUrdu: 'مفتی سعید احمد پالن پوری کی عظیم الشان مکمل اردو شرح صحیح بخاری مع اسناد و فقہی تحقیقات',
+  },
+  'CANON-HAD-002': {
+    workId: 'CANON-HAD-002',
+    pdfUrl: '/books/sahih-muslim-siyanah-ibn-salah.pdf',
+    pdfTitle: 'Sahih Muslim wa Siyanat Sahih Muslim (صحیح مسلم مع صيانة صحيح مسلم لابن الصلاح)',
+    fileSizeBytes: '43.6 MB',
+    language: 'Arabic',
+    descriptionUrdu: 'امام مسلم بن الحجاج کا صحیح مسلم مع کتاب صیانۃ صحیح مسلم و علل احادیث از امام ابن الصلاح',
+  },
+  'CANON-HAD-005': {
+    workId: 'CANON-HAD-005',
+    pdfUrl: '/books/sunan-nasai-urdu-vol1.pdf',
+    pdfTitle: 'Sunan al-Nasa\'i (سنن نسائی شریف ۳ جلدیں مکمل اردو ترجمہ و شرح)',
+    fileSizeBytes: '36.8 MB (3 Volumes)',
+    language: 'Urdu / Arabic',
+    descriptionUrdu: 'امام احمد بن شعیب نسائی کی سنن صغریٰ کا مکمل ۳ جلدوں پر مشتمل اردو ایڈیشن',
+  },
+  'CANON-HAD-007': {
+    workId: 'CANON-HAD-007',
+    pdfUrl: '/books/muwatta-imam-malik-urdu-vol1.pdf',
+    pdfTitle: 'Muwatta Imam Malik (مؤطا امام مالک ۳ جلدیں مکمل اردو ترجمہ و حواشی)',
+    fileSizeBytes: '35.9 MB (3 Volumes)',
+    language: 'Urdu / Arabic',
+    descriptionUrdu: 'امام دار الہجرۃ مالک بن انس کا مؤطا مع مکمل اردو ترجمہ و فقہی فوائد',
+  },
+  'CANON-AQD-AFZAL-SIDDIQ': {
+    workId: 'CANON-AQD-AFZAL-SIDDIQ',
+    pdfUrl: '/books/afzal-ul-siddiqeen.pdf',
+    pdfTitle: 'Afzal-ul-Siddiqeen (افضل الصدیقین فی مناقب ابی بکر الصدیق)',
+    fileSizeBytes: '4.7 MB',
+    language: 'Urdu',
+    descriptionUrdu: 'خلیفہ بلا فصل سیدنا ابوبکر صدیق رضی اللہ عنہ کی افضلیت و فضائل پر مستند علمی و کلامی کتاب',
+  },
+  'CANON-AQD-BUKHARI-SUNNAT': {
+    workId: 'CANON-AQD-BUKHARI-SUNNAT',
+    pdfUrl: '/books/bukhari-sharif-aqaid-ahl-e-sunnat.pdf',
+    pdfTitle: 'Bukhari Sharif aur Aqa\'id Ahl-e-Sunnat (بخاری شریف اور عقائد اہل سنت)',
+    fileSizeBytes: '91.2 MB',
+    language: 'Urdu',
+    descriptionUrdu: 'صحیح بخاری کی متصل روایات سے سواد اعظم اہل سنت کے اساسی عقائد کا تفصیلی اثبات',
+  },
+  'CANON-DEV-50-JAMI-DUAS': {
+    workId: 'CANON-DEV-50-JAMI-DUAS',
+    pdfUrl: '/books/50-jami-duas-prophetic-prayers.pdf',
+    pdfTitle: '50 Jami\' Duas of the Prophet ﷺ (نبی ﷺ کی ۵۰ جامع دعائیں اردو)',
+    fileSizeBytes: '9.2 MB',
+    language: 'Arabic / Urdu',
+    descriptionUrdu: 'حضور نبی کریم ﷺ کی ۵۰ جامع اور بابرکت دعائیں مع اعراب، اردو ترجمہ اور مسنون فضائل',
+  },
+  'CANON-DEV-FORTRESS-MUSLIM': {
+    workId: 'CANON-DEV-FORTRESS-MUSLIM',
+    pdfUrl: '/books/fortress-of-the-muslim.pdf',
+    pdfTitle: 'Fortress of the Muslim (Hisn al-Muslim — حصن المسلم)',
+    fileSizeBytes: '0.6 MB',
+    language: 'English / Arabic',
+    descriptionUrdu: 'قرآن و سنت سے ماخوذ مسنون اذکار و دعاؤں کا مشہور و معروف مجموعہ',
+  },
+  'CANON-TAR-STORIES-OF-IMAN': {
+    workId: 'CANON-TAR-STORIES-OF-IMAN',
+    pdfUrl: '/books/stories-of-iman-print-edition.pdf',
+    pdfTitle: 'Stories of Iman (Overhauled Complete Print Edition — بچوں و نوجوانوں کی ایمانی کہانیاں)',
+    fileSizeBytes: '8.1 MB',
+    language: 'Urdu / English',
+    descriptionUrdu: 'نئی نسل کی ایمانی، اخلاقی اور روحانی تربیت کے لیے منتخب سچے اور سبق آموز واقعات',
   },
 };
 
@@ -378,6 +479,27 @@ export function getLocalPdfForWork(workId: string): LocalPdfRecord | null {
   }
   if (workId === 'CANON-SIR-MADARIJ') {
     return LOCAL_CANONICAL_PDFS['CANON-SIRAH-MADARIJ'] || null;
+  }
+  if (workId === 'CANON-TAF-001' || workId === 'CANON-TAF-JALALAYN') {
+    return LOCAL_CANONICAL_PDFS['CANON-TAF-005'] || null;
+  }
+  if (workId === 'CANON-TAF-004' || workId === 'CANON-TAF-BAYDAWI') {
+    return LOCAL_CANONICAL_PDFS['CANON-TAF-004'] || null;
+  }
+  if (workId === 'CANON-TAF-007' || workId === 'CANON-TAF-RAZI' || workId === 'CANON-TAF-KABIR') {
+    return LOCAL_CANONICAL_PDFS['CANON-TAF-007'] || null;
+  }
+  if (workId === 'CANON-HAD-001' || workId === 'CANON-HAD-BUKHARI') {
+    return LOCAL_CANONICAL_PDFS['CANON-HAD-001'] || null;
+  }
+  if (workId === 'CANON-HAD-002' || workId === 'CANON-HAD-MUSLIM') {
+    return LOCAL_CANONICAL_PDFS['CANON-HAD-002'] || null;
+  }
+  if (workId === 'CANON-HAD-005' || workId === 'CANON-HAD-NASAI') {
+    return LOCAL_CANONICAL_PDFS['CANON-HAD-005'] || null;
+  }
+  if (workId === 'CANON-HAD-007' || workId === 'CANON-HAD-MALIK' || workId === 'CANON-HAD-MUWATTA') {
+    return LOCAL_CANONICAL_PDFS['CANON-HAD-007'] || null;
   }
   return null;
 }

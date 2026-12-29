@@ -1,11 +1,21 @@
 /**
- * AMAL OS — Production Railway Runtime Server
- * Supports both Web App static export & API service dynamically based on SERVICE env var.
+ * AMAL OS — Production runtime server (Railway / Docker / Procfile)
+ *
+ * Owner decision (2026-12-26): the web app runs as a Next.js SERVER
+ * (`next start`), not a static export, because it uses server API routes
+ * (apps/web/src/pages/api/*) and a /api/v1/* rewrite to the API service.
+ *
+ * SERVICE=api  -> starts the API service (services/api/dist/index.js)
+ * SERVICE=web  -> starts the Next.js server for apps/web (default)
+ *
+ * For the web service, set AMAL_API_INTERNAL_URL to the API service's
+ * internal URL so the /api/v1/* rewrite reaches it
+ * (default http://127.0.0.1:4000, for local/single-host runs).
  */
 
-import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -16,98 +26,48 @@ const targetService = (process.env.SERVICE || process.env.RAILWAY_SERVICE_NAME |
 const port = parseInt(process.env.PORT || (targetService.includes('api') ? '4000' : '3000'), 10);
 
 if (targetService.includes('api')) {
-  console.log(`[Railway] Starting AMAL OS API Service on port ${port}...`);
+  console.log(`[AMAL] Starting API service on port ${port}...`);
   process.env.PORT = String(port);
   const apiPath = path.join(rootDir, 'services/api/dist/index.js');
   if (fs.existsSync(apiPath)) {
     await import(apiPath);
   } else {
-    console.error(`[Railway Error] API dist not found at ${apiPath}. Please ensure build ran first.`);
+    console.error(`[AMAL Error] API dist not found at ${apiPath}. Run the build first: pnpm --filter @amal/service-api... run build`);
     process.exit(1);
   }
 } else {
-  // Web Application Server (Serving apps/web/out)
-  const webOutDir = path.join(rootDir, 'apps/web/out');
+  const webDir = path.join(rootDir, 'apps/web');
+  const nextBuildDir = path.join(webDir, '.next');
+  const nextBin = path.join(rootDir, 'node_modules/next/dist/bin/next');
 
-  const MIME_TYPES = {
-    '.html': 'text/html; charset=utf-8',
-    '.css': 'text/css; charset=utf-8',
-    '.js': 'application/javascript; charset=utf-8',
-    '.json': 'application/json; charset=utf-8',
-    '.png': 'image/png',
-    '.jpg': 'image/jpeg',
-    '.jpeg': 'image/jpeg',
-    '.gif': 'image/gif',
-    '.svg': 'image/svg+xml',
-    '.ico': 'image/x-icon',
-    '.webp': 'image/webp',
-    '.woff': 'font/woff',
-    '.woff2': 'font/woff2',
-    '.ttf': 'font/ttf',
-    '.txt': 'text/plain; charset=utf-8',
-    '.mp3': 'audio/mpeg',
-  };
+  if (!fs.existsSync(nextBuildDir)) {
+    console.error(`[AMAL Error] Next.js build not found at ${nextBuildDir}. Run the build first: pnpm --filter @amal/app-web... run build`);
+    process.exit(1);
+  }
+  if (!fs.existsSync(nextBin)) {
+    console.error(`[AMAL Error] Next.js binary not found at ${nextBin}. Run pnpm install first.`);
+    process.exit(1);
+  }
 
-  const server = http.createServer((req, res) => {
-    // Healthcheck endpoint for Railway
-    if (req.url === '/health' || req.url === '/healthz') {
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ status: 'ok', service: 'amal-web', uptime: process.uptime() }));
-      return;
-    }
-
-    const safeUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-    let reqPath = decodeURIComponent(safeUrl.pathname);
-
-    let filePath = path.join(webOutDir, reqPath);
-
-    // If directory or no extension, check for exact html or index.html
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-      filePath = path.join(filePath, 'index.html');
-    } else if (!fs.existsSync(filePath)) {
-      if (fs.existsSync(filePath + '.html')) {
-        filePath = filePath + '.html';
-      } else if (fs.existsSync(path.join(filePath, 'index.html'))) {
-        filePath = path.join(filePath, 'index.html');
-      }
-    }
-
-    // Serve file if found
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
-      const ext = path.extname(filePath).toLowerCase();
-      const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-      
-      const headers = {
-        'Content-Type': contentType,
-        'X-Content-Type-Options': 'nosniff',
-        'X-Frame-Options': 'SAMEORIGIN',
-      };
-
-      // Immutable cache for Next.js static chunks
-      if (reqPath.startsWith('/_next/static/')) {
-        headers['Cache-Control'] = 'public, max-age=31536000, immutable';
-      } else {
-        headers['Cache-Control'] = 'public, max-age=0, must-revalidate';
-      }
-
-      res.writeHead(200, headers);
-      fs.createReadStream(filePath).pipe(res);
-      return;
-    }
-
-    // Fallback to 404 or index.html
-    const notFoundPath = path.join(webOutDir, '404.html');
-    if (fs.existsSync(notFoundPath)) {
-      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      fs.createReadStream(notFoundPath).pipe(res);
-    } else {
-      res.writeHead(404, { 'Content-Type': 'text/plain' });
-      res.end('404 Not Found');
-    }
+  console.log(`[AMAL] Starting Next.js web server on http://0.0.0.0:${port} (apps/web)`);
+  const child = spawn(process.execPath, [nextBin, 'start', '-H', '0.0.0.0', '-p', String(port)], {
+    cwd: webDir,
+    stdio: 'inherit',
+    env: { ...process.env, PORT: String(port), NODE_ENV: process.env.NODE_ENV || 'production' },
   });
 
-  server.listen(port, '0.0.0.0', () => {
-    console.log(`[Railway] AMAL OS Web App running on http://0.0.0.0:${port}`);
-    console.log(`[Railway] Serving files from: ${webOutDir}`);
+  for (const signal of ['SIGTERM', 'SIGINT']) {
+    process.on(signal, () => child.kill(signal));
+  }
+  child.on('error', (err) => {
+    console.error(`[AMAL Error] Failed to start Next.js server: ${err.message}`);
+    process.exit(1);
+  });
+  child.on('exit', (code, signal) => {
+    if (signal) {
+      process.kill(process.pid, signal);
+    } else {
+      process.exit(code ?? 1);
+    }
   });
 }

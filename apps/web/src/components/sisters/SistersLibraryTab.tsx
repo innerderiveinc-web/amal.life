@@ -101,7 +101,7 @@ export function SistersLibraryTab({
           onOpenSanad={onOpenSanad}
         />
       ) : (
-        /* 3. Main 20 Books Grid */
+        /* 3. Main books grid (count from WOMEN_CLASSICAL_CANON) */
         <SistersBookCardGrid
           isUrdu={isUrdu}
           filteredBooks={filteredBooks}

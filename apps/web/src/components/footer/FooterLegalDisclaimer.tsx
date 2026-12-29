@@ -32,7 +32,6 @@ export const FooterLegalDisclaimer: React.FC<FooterLegalDisclaimerProps> = () =>
           fontSize: 13,
         }}
       >
-        <span>⚠️</span>
         <span>
           {t(
             'Shar\'i & AI Non-Fatwa Advisory (عدم الإفتاء المستقل):',
@@ -44,7 +43,7 @@ export const FooterLegalDisclaimer: React.FC<FooterLegalDisclaimerProps> = () =>
       </div>
       <div>
         {t(
-          'AMAL OS is an AI-assisted educational habit and lifestyle intelligence platform adhering strictly to traditional Sunni orthodoxy (Sawad al-A\'zam). It uses AI to index and cross-reference classical texts, but does NOT issue autonomous religious decrees (fatwas). Complex personal litigation, marriage disputes, oaths, and probate inheritance must be submitted to qualified, living human scholars and accredited Dar-ul-Ifta institutions.',
+          'AMAL OS is an AI-assisted educational platform that presents material with references to classical Sunni texts (Ahl al-Sunnah / Sawad al-A\'zam tradition). It helps index and cross-reference those texts, but it does NOT issue fatwas and is not a substitute for a qualified scholar. Complex personal matters — marriage disputes, oaths, and inheritance — must be taken to qualified, living human scholars and accredited Dar-ul-Ifta institutions.',
           'عمل او ایس مصنوعی ذہانت سے لیس ایک تعلیمی، تدبری اور روزمرہ حیاتِ مسلم کا رہنمائی نظام ہے جو سوادِ اعظم کے متفقہ منہج پر قائم ہے۔ یہ کتبِ معتمدہ کے مراجع تلاش کرنے میں مدد دیتا ہے، لیکن کوئی خودکار یا خود ساختہ فتویٰ جاری نہیں کرتا۔ طلاق، نکاح کے نزاعات، قسم و کفارہ اور پیچیدہ وراثت جیسے معاملات میں اپنے قریبی مستند مفتی صاحب یا دار الافتاء سے رجوع فرمائیں۔',
           'منصة نظام عمل التعليمية والروحية المدعومة بالذكاء الاصطناعي لفهرسة نصوص أمهات الكتب التراثية وفق منهج أهل السنة والجماعة لا تصدر فتاوى شرعية مستقلة. النزاعات الأسرية وقضايا النكاح والأيمان والمواريث المعقدة يجب عرضها على العلماء المعتمدين ودور الإفتاء الرسمية.',
           'Amal OS AI-assisted educational platform hai jo classical Sunni kutub se references pesh karta hai. Yeh fatwa nahi deta. Talaq, nikah ke disputes aur complex wirasat jaise mamlat mein apne local mufti sahib ya Dar-ul-Ifta se ruju karein.'

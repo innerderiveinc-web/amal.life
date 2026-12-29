@@ -37,7 +37,7 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
       style={{
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
-        padding: 26,
+        padding: 'clamp(16px, 5vw, 26px)',
         border: '1px solid #E2E8F0',
         marginBottom: 24,
         boxShadow: '0 4px 16px -2px rgba(0, 0, 0, 0.04)',
@@ -58,19 +58,24 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
             flexShrink: 0,
           }}
         >
-          ⭐
+          ✦
         </div>
         <div>
           <h2 style={{ fontSize: 19, fontWeight: 800, color: '#0F172A', margin: 0 }}>
-            نیت سے عمل تک · Intention to Action
+            {t('Intention to Action', 'نیت سے عمل تک', 'من النية إلى العمل', 'Niyyah se Amal tak')}
           </h2>
-          <p style={{ color: '#64748B', fontSize: 13, margin: '2px 0 0' }}>
-            اپنی نیک نیت درج کیجیے — نظامِ عمل اسے مستند نبوی احادیث کی روشنی میں ایک آسان، مستقل اور روزمرہ معمول میں ڈھال دے گا۔
+          <p style={{ color: '#475569', fontSize: 13, margin: '2px 0 0', lineHeight: 1.6 }}>
+            {t(
+              'Write a good intention — AMAL will suggest a small daily step, with references to check in the original sources.',
+              'اپنی نیک نیت درج کیجیے — امل ایک آسان روزمرہ قدم تجویز کرے گا، حوالہ جات کے ساتھ جنہیں اصل کتب میں دیکھا جا سکتا ہے۔',
+              'اكتب نية صالحة — سيقترح أمل خطوة يومية صغيرة مع مراجع يمكن التحقق منها في المصادر الأصلية.',
+              'Apni naik niyyah likhein — AMAL ek aasan rozmarrah qadam tajweez karega, hawala-jaat ke saath jinhein asal kutub mein dekha ja sakta hai.'
+            )}
           </p>
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 10, marginTop: 16, marginBottom: 14 }}>
+      <div style={{ display: 'flex', gap: 10, marginTop: 16, marginBottom: 14, flexWrap: 'wrap' }}>
         <input
           type="text"
           value={niyyahInput}
@@ -78,15 +83,22 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
           onKeyDown={(e) => {
             if (e.key === 'Enter') onCompileNiyyah();
           }}
-          placeholder="مثلاً: والدین کے ساتھ نرم رویہ رکھنا، غصے پر قابو، یا روزانہ تلاوتِ قرآن..."
+          placeholder={t(
+            'e.g. Be gentler with my parents, control my anger, or read Quran daily...',
+            'مثلاً: والدین کے ساتھ نرم رویہ رکھنا، غصے پر قابو، یا روزانہ تلاوتِ قرآن...',
+            'مثلاً: الرفق بالوالدين، أو ضبط الغضب، أو قراءة القرآن يومياً...',
+            'Maslan: Walidain ke saath narm rawayya, ghusse par qabu, ya rozana tilawat-e-Quran...'
+          )}
           aria-label="Enter your spiritual intention"
           style={{
-            flex: 1,
+            flex: '1 1 220px',
+            minWidth: 0,
+            minHeight: 48,
+            boxSizing: 'border-box',
             padding: '13px 16px',
             borderRadius: 10,
             border: '1.5px solid #CBD5E1',
             fontSize: 14,
-            outline: 'none',
             color: '#0F172A',
             backgroundColor: '#F8FAFC',
             transition: 'border-color 0.2s ease',
@@ -94,9 +106,17 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
         />
         <button
           onClick={() => onCompileNiyyah()}
-          aria-label="Compile Niyyah to Amal Plan"
+          disabled={!niyyahInput.trim()}
+          title={
+            !niyyahInput.trim()
+              ? t('Write your intention first', 'پہلے اپنی نیت لکھیں', 'اكتب نيتك أولاً', 'Pehle apni niyyah likhein')
+              : undefined
+          }
+          aria-label="Make an action plan from my intention"
           style={{
             padding: '13px 24px',
+            minHeight: 48,
+            justifyContent: 'center',
             borderRadius: 10,
             backgroundColor: '#064E3B',
             color: '#FFFFFF',
@@ -110,20 +130,30 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
             gap: 6,
           }}
         >
-          <span>عمل کا منصوبہ بنائیں ➔</span>
+          <span>{t('Make my action plan ➔', 'عمل کا منصوبہ بنائیں ←', 'اصنع خطة عملي ←', 'Amal ka mansooba banayein ➔')}</span>
         </button>
       </div>
 
       {/* Suggestion Chips */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
-        <span style={{ fontSize: 11, fontWeight: 700, color: '#94A3B8', alignSelf: 'center', marginRight: 4 }}>
-          تجویز کردہ نیتیں:
+        <span style={{ fontSize: 11, fontWeight: 700, color: '#475569', alignSelf: 'center', marginRight: 4 }}>
+          {t('Suggested intentions:', 'تجویز کردہ نیتیں:', 'نيات مقترحة:', 'Tajweez kardah niyyatein:')}
         </span>
         <button
-          onClick={() => onCompileNiyyah('Main apne walidain ke sath narm rawayya rakhna chahta hoon')}
+          onClick={() =>
+            onCompileNiyyah(
+              t(
+                'I want to be gentler with my parents',
+                'میں اپنے والدین کے ساتھ نرم رویہ رکھنا چاہتا ہوں',
+                'أريد أن أكون أرفق بوالديّ',
+                'Main apne walidain ke sath narm rawayya rakhna chahta hoon'
+              )
+            )
+          }
           style={{
             fontSize: 12,
-            padding: '5px 12px',
+            padding: '7px 12px',
+            minHeight: 36,
             borderRadius: 20,
             border: '1px solid #E2E8F0',
             backgroundColor: '#F8FAFC',
@@ -132,13 +162,23 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
             fontWeight: 600,
           }}
         >
-          🌿 والدین کے ساتھ حسنِ سلوک
+          {t('Kindness to parents', 'والدین کے ساتھ حسنِ سلوک', 'الرفق بالوالدين', 'Walidain ke saath husn-e-sulook')}
         </button>
         <button
-          onClick={() => onCompileNiyyah('Ghusse aur impatience par control pana chahta hoon')}
+          onClick={() =>
+            onCompileNiyyah(
+              t(
+                'I want to control my anger and impatience',
+                'میں غصے اور بے صبری پر قابو پانا چاہتا ہوں',
+                'أريد ضبط الغضب وقلة الصبر',
+                'Ghusse aur impatience par control pana chahta hoon'
+              )
+            )
+          }
           style={{
             fontSize: 12,
-            padding: '5px 12px',
+            padding: '7px 12px',
+            minHeight: 36,
             borderRadius: 20,
             border: '1px solid #E2E8F0',
             backgroundColor: '#F8FAFC',
@@ -147,13 +187,23 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
             fontWeight: 600,
           }}
         >
-          🕊️ غصے پر قابو اور صبر
+          {t('Patience and controlling anger', 'غصے پر قابو اور صبر', 'الصبر وضبط الغضب', 'Ghusse par qabu aur sabr')}
         </button>
         <button
-          onClick={() => onCompileNiyyah('Quran-e-Majeed ki rozana tilawat par pabandi chahta hoon')}
+          onClick={() =>
+            onCompileNiyyah(
+              t(
+                'I want to read the Quran every day',
+                'میں روزانہ تلاوتِ قرآن کی پابندی چاہتا ہوں',
+                'أريد قراءة القرآن كل يوم',
+                'Quran-e-Majeed ki rozana tilawat par pabandi chahta hoon'
+              )
+            )
+          }
           style={{
             fontSize: 12,
-            padding: '5px 12px',
+            padding: '7px 12px',
+            minHeight: 36,
             borderRadius: 20,
             border: '1px solid #E2E8F0',
             backgroundColor: '#F8FAFC',
@@ -162,7 +212,7 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
             fontWeight: 600,
           }}
         >
-          📖 روزانہ تلاوتِ قرآن میں استقامت
+          {t('Daily Quran reading', 'روزانہ تلاوتِ قرآن میں استقامت', 'قراءة القرآن يومياً', 'Rozana tilawat-e-Quran mein istiqamah')}
         </button>
       </div>
 
@@ -171,7 +221,7 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
         <div style={{ marginTop: 20, padding: 20, borderRadius: 10, backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
             <span style={{ fontSize: 12, fontWeight: 800, color: '#047857', backgroundColor: '#ECFDF5', padding: '3px 8px', borderRadius: 4 }}>
-              دینی عنوان: {compiledPlan.spiritualDomain}
+              {t('Topic:', 'دینی عنوان:', 'الموضوع:', 'Deeni unwan:')} {compiledPlan.spiritualDomain}
             </span>
 
             <button
@@ -183,12 +233,13 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
                 border: 'none',
                 borderRadius: 6,
                 padding: '6px 12px',
+                minHeight: 36,
                 fontSize: 12,
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
             >
-              {t('📜 View Scholarly Proofs', '📜 شرعی دلائل و مراجع', '📜 الأدلة والمراجع الشرعية', '📜 Shar\'i Dalail o Maraji')}
+              {t('View references', 'حوالہ جات دیکھیں', 'عرض المراجع', 'Hawala-jaat dekhein')}
             </button>
           </div>
 
@@ -206,20 +257,23 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
                   backgroundColor: '#ECFDF5',
                   color: '#065F46',
                   borderRadius: 6,
-                  padding: '4px 8px',
-                  fontSize: 11,
+                  padding: '6px 10px',
+                  minHeight: 36,
+                  fontSize: 11.5,
                   fontWeight: 700,
                   cursor: 'pointer',
                 }}
               >
-                {showWhyRec ? 'حکمت چھپائیں ▲' : 'یہ عمل کیوں منتخب ہوا؟ ▼'}
+                {showWhyRec
+                  ? t('Hide explanation ▲', 'حکمت چھپائیں ▲', 'إخفاء الشرح ▲', 'Hikmat chhupayein ▲')
+                  : t('Why this step? ▼', 'یہ عمل کیوں منتخب ہوا؟ ▼', 'لماذا هذه الخطوة؟ ▼', 'Yeh amal kyun muntakhab hua? ▼')}
               </button>
             </div>
             <div style={{ fontSize: 16, fontWeight: 700, color: '#111827', margin: '6px 0 2px' }}>
               {compiledPlan.microAmal.concreteAction}
             </div>
             <div style={{ fontSize: 12, color: '#6B7280' }}>
-              مناسب وقت: {compiledPlan.microAmal.timing} • آسانی: {compiledPlan.microAmal.frictionFailsafe}
+              {t('Suggested time:', 'مناسب وقت:', 'الوقت المقترح:', 'Munasib waqt:')} {compiledPlan.microAmal.timing} • {t('If it feels hard:', 'مشکل لگے تو:', 'إذا صعب عليك:', 'Mushkil lage to:')} {compiledPlan.microAmal.frictionFailsafe}
             </div>
           </div>
 
@@ -231,7 +285,7 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
               </div>
               <div style={{ fontSize: 12, color: '#166534', lineHeight: 1.6 }}>
                 <div>✓ <strong>{t('Matches Goal:', 'ہدف سے مطابقت:', 'يطابق الهدف:', 'Hadaf se mutabiqat:')}</strong> {recExplanation.whyIncluded.goalAlignmentRationale}</div>
-                <div>✓ <strong>{t('Canonical Support:', 'مستند شرعی تائید:', 'تأييد أصيل:', 'Mustanad shar\'i tayeed:')}</strong> {recExplanation.whyIncluded.sourceCanonicalSummary}</div>
+                <div>✓ <strong>{t('Reference:', 'حوالہ:', 'المرجع:', 'Hawala:')}</strong> {recExplanation.whyIncluded.sourceCanonicalSummary}</div>
                 <div>✓ <strong>{t('Fits Available Time:', 'دستیاب وقت کے مطابق:', 'يناسب الوقت المتاح:', 'Dastyab waqt ke mutabiq:')}</strong> {recExplanation.whyIncluded.timeFeasibility}</div>
                 <div>✓ <strong>{t('Current Context:', 'حالیہ سیاق و سباق:', 'السياق الحالي:', 'Mawjooda Context:')}</strong> {recExplanation.whyIncluded.journeyAlignment}</div>
                 <div>✓ <strong>{t('Low Friction:', 'کم ترین رکاوٹ:', 'سهل التنفيذ:', 'Aasan o kam mushaqqat:')}</strong> {recExplanation.whyIncluded.complexityRationale}</div>
@@ -257,12 +311,14 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
 
           {/* Friction Detector */}
           <div style={{ backgroundColor: '#FEF3C7', padding: 12, borderRadius: 8, border: '1px solid #FDE68A', fontSize: 12, marginBottom: 14 }}>
-            <span style={{ fontWeight: 800, color: '#92400E' }}>⚠️ ممکنہ سستی یا غفلت اور اس کا نبوی علاج:</span>
+            <span style={{ fontWeight: 800, color: '#92400E' }}>
+              {t('A possible obstacle, and a Prophetic remedy:', 'ممکنہ سستی یا غفلت اور اس کا نبوی علاج:', 'عائق محتمل وعلاج نبوي:', 'Mumkina susti ya ghaflat aur is ka nabawi ilaj:')}
+            </span>
             <div style={{ color: '#78350F', marginTop: 2 }}>
               {compiledPlan.frictionDetector.anticipatedFailureMode}
             </div>
             <div style={{ color: '#92400E', fontWeight: 700, marginTop: 4 }}>
-              نبوی تدبیر: {compiledPlan.frictionDetector.counterMeasure}
+              {t('Prophetic remedy:', 'نبوی تدبیر:', 'التدبير النبوي:', 'Nabawi tadbeer:')} {compiledPlan.frictionDetector.counterMeasure}
             </div>
           </div>
 
@@ -271,20 +327,20 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
             <div style={{ backgroundColor: '#FFFFFF', padding: 14, borderRadius: 8, border: '1px solid #CBD5E1', fontSize: 12 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                 <span style={{ fontSize: 11, fontWeight: 800, color: '#1B4332', letterSpacing: 0.5 }}>
-                  🛡️ سند اور فقہی تحقیق (SCHOLARLY HADITH &amp; FIQH VERIFICATION)
+                  {t('Sources & notes', 'حوالہ جات و نوٹس', 'المصادر والملاحظات', 'Hawala-jaat o notes')}
                 </span>
-                <span style={{ fontSize: 10, backgroundColor: '#E0F2FE', color: '#0369A1', padding: '2px 6px', borderRadius: 4, fontWeight: 700 }}>
-                  Ahl al-Sunnah Verification
+                <span style={{ fontSize: 11, backgroundColor: '#E0F2FE', color: '#0369A1', padding: '2px 6px', borderRadius: 4, fontWeight: 700 }}>
+                  {t('Please check the original sources', 'اصل کتب میں ضرور دیکھیں', 'يرجى مراجعة المصادر الأصلية', 'Asal kutub mein zaroor dekhein')}
                 </span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, color: '#334155', fontSize: 11 }}>
-                <div><strong>حدیث کی اسناد:</strong> {trustLayer.evidence.gradingOrIsnadQuality}</div>
-                <div><strong>اجماع و اتفاق:</strong> {trustLayer.interpretation.classicalConsensusLevel}</div>
-                <div><strong>حکم کا درجہ:</strong> {trustLayer.uncertainty.whatIsClearAndDefinite}</div>
-                <div><strong>فقہی مکاتب:</strong> {trustLayer.scholarship.participatingTraditions.join(', ')}</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))', gap: 8, color: '#334155', fontSize: 11 }}>
+                <div><strong>{t('Hadith grading:', 'حدیث کا درجہ:', 'درجة الحديث:', 'Hadith ka darja:')}</strong> {trustLayer.evidence.gradingOrIsnadQuality}</div>
+                <div><strong>{t('Scholarly agreement:', 'علماء کا اتفاق:', 'اتفاق العلماء:', 'Ulama ka ittefaq:')}</strong> {trustLayer.interpretation.classicalConsensusLevel}</div>
+                <div><strong>{t('How clear is this:', 'بات کتنی واضح ہے:', 'مدى وضوح الحكم:', 'Baat kitni wazeh hai:')}</strong> {trustLayer.uncertainty.whatIsClearAndDefinite}</div>
+                <div><strong>{t('Schools mentioned:', 'فقہی مکاتب:', 'المذاهب المذكورة:', 'Fiqhi makatib:')}</strong> {trustLayer.scholarship.participatingTraditions.join(', ')}</div>
               </div>
-              <div style={{ marginTop: 6, fontSize: 11, color: '#64748B', fontStyle: 'italic' }}>
-                احتیاط: {trustLayer.recommendation.cautionOrBoundary}
+              <div style={{ marginTop: 6, fontSize: 11, color: '#475569', fontStyle: 'italic' }}>
+                {t('Caution:', 'احتیاط:', 'تنبيه:', 'Ehtiyat:')} {trustLayer.recommendation.cautionOrBoundary}
               </div>
             </div>
           )}

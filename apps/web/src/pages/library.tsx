@@ -99,8 +99,20 @@ export default function LibraryPage() {
       const saved = localStorage.getItem('amal_last_read_library');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && parsed.workId) {
-          setLibraryLastRead(parsed);
+        const knownWork =
+          parsed && parsed.workId
+            ? ALL_CANONICAL_WORKS.find((w) => w.work_id === parsed.workId)
+            : undefined;
+        if (knownWork) {
+          // Titles come from the catalogue, not from storage, so a stale
+          // or seeded value can never display a book that was not read.
+          setLibraryLastRead({
+            ...parsed,
+            workTitleArabic: knownWork.title_arabic,
+            workTitleTransliterated: knownWork.title_transliterated,
+          });
+        } else {
+          localStorage.removeItem('amal_last_read_library');
         }
       }
     } catch (e) {
@@ -110,7 +122,7 @@ export default function LibraryPage() {
 
   const filterCategories = [
     { key: 'ALL', label: `${t('All Works', 'تمام کتب', 'جميع الكتب', 'Tamam Kutub')} (${ALL_CANONICAL_WORKS.length})` },
-    { key: 'SISTERS', label: t('Women\'s Canon & Sahabiyyat', 'گوشۂ خواتین و صحابیات', 'كتب النساء والصحابيات', 'Kutub-e-Khawateen o Sahabiyyat') },
+    { key: 'SISTERS', label: `${t('Women\'s Books & Sahabiyyat', 'گوشۂ خواتین و صحابیات', 'كتب النساء والصحابيات', 'Kutub-e-Khawateen o Sahabiyyat')} (${WOMEN_CLASSICAL_CANON.length + 1})` },
     { key: 'DUA', label: t('Duas & Liturgies', 'ادعیہ و اوراد', 'الأدعية والأوراد', 'Duas & Liturgies') },
     { key: 'HADITH', label: t('Hadith & Commentaries', 'حدیث و شروحات', 'الحديث والشروح', 'Hadith o Shurooh') },
     { key: 'TAFSIR', label: t('Tafsir', 'تفسیر قرآن', 'التفسير', 'Tafsir') },
@@ -381,8 +393,8 @@ export default function LibraryPage() {
   return (
     <div style={{ backgroundColor: AmalTheme.colors.surface.backgroundLight, minHeight: '100vh', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <Head>
-        <title>{t('AMAL OS — Canonical Heritage Library & Reader', 'عمل او ایس — مکتبہ کتبِ معتمدہ', 'نظام عمل — المكتبة التراثية المعتمدة', 'AMAL OS — Canonical Heritage Library & Reader')}</title>
-        <meta name="description" content="The 117-Volume Classical Sunni Library: Kanz-ul-Iman, Bahar-e-Shariat, Sahih Hadith, and Islamic Jurisprudence." />
+        <title>{t('AMAL OS — Classical Library & Reader', 'عمل او ایس — کلاسیکی لائبریری', 'نظام عمل — المكتبة التراثية', 'AMAL OS — Classical Library & Reader')}</title>
+        <meta name="description" content={`Classical Sunni library with ${ALL_CANONICAL_WORKS.length} catalogue entries: Kanz-ul-Iman, Bahar-e-Shariat, Hadith collections and Islamic jurisprudence, each listed with author and source.`} />
       </Head>
 
       <Navigation />
@@ -393,10 +405,10 @@ export default function LibraryPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#666' }}>
             <Link href="/" style={{ color: AmalTheme.colors.primary, textDecoration: 'none' }}>Home</Link>
             <span>/</span>
-            <span>{t('Canonical Heritage Library', 'مکتبہ کتبِ معتمدہ', 'المكتبة التراثية المعتمدة', 'Canonical Heritage Library')}</span>
+            <span>{t('Classical Library', 'کلاسیکی لائبریری', 'المكتبة التراثية', 'Classical Library')}</span>
           </div>
           <div style={{ fontSize: 12, color: '#888' }}>
-            {ALL_CANONICAL_WORKS.length} {t('Classical Masterworks Registered · Zero Synthetic Fiqh', 'معتبر کتب · بغیر کسی اختراع کے', 'كتاباً معتمداً مسجلاً · دون أي تلفيق', 'Classical Masterworks Registered · Zero Synthetic Fiqh')}
+            {ALL_CANONICAL_WORKS.length} {t('Classical Works · Sources Named for Each Text', 'معتبر کتب · بغیر کسی اختراع کے', 'كتاباً معتمداً مسجلاً · دون أي تلفيق', 'Classical Works · Sources Named for Each Text')}
           </div>
         </div>
 
@@ -442,10 +454,10 @@ export default function LibraryPage() {
               </div>
               <p style={{ fontSize: 14, color: '#475569', maxWidth: 740, lineHeight: 1.6, margin: 0 }}>
                 {t(
-                  'Explore 106 verified classical masterworks across 14 sacred disciplines. Featuring authentic curated pedagogical chapters, comprehensive scholarly biographies, and direct access to complete multi-volume digital manuscripts.',
-                  '۱۴ شرعی و دینی علوم پر ۱۰۶ معتبر کلاسیکی کتب کا جائزہ لیں۔ منتخب اسباق، تفصیلی علمی سوانح اور اصل عربی و اردو نسخہ جات تک براہِ راست رسائی حاصل کریں۔',
-                  'استكشف ١٠٦ مؤلفات معتمدة عبر ١٤ علماً شرعياً. تشمل فصولاً دراسية منتقاة، وتراجم علمية شاملة، ووصولاً مباشراً إلى المخطوطات الكاملة.',
-                  '14 sharai uloom par 106 motabar kutub ka jaiza lein. Muntakhab asbaq, tafseeli ilmi sawaneh aur asal nuskho tak direct rasai hasil karein.'
+                  `Explore ${ALL_CANONICAL_WORKS.length} classical works across the sacred disciplines, each listed with its author and source. Selected chapters, scholarly biographies, and links to digital editions where available.`,
+                  `شرعی و دینی علوم پر ${ALL_CANONICAL_WORKS.length} معتبر کلاسیکی کتب کا جائزہ لیں۔ منتخب اسباق، تفصیلی علمی سوانح اور اصل عربی و اردو نسخہ جات تک براہِ راست رسائی حاصل کریں۔`,
+                  `استكشف ${ALL_CANONICAL_WORKS.length} مؤلفات معتمدة عبر العلوم الشرعية. تشمل فصولاً دراسية منتقاة، وتراجم علمية شاملة، ووصولاً مباشراً إلى المخطوطات الكاملة.`,
+                  `Sharai uloom par ${ALL_CANONICAL_WORKS.length} motabar kutub ka jaiza lein. Muntakhab asbaq, tafseeli ilmi sawaneh aur asal nuskho tak direct rasai hasil karein.`
                 )}
               </p>
             </div>
@@ -460,10 +472,10 @@ export default function LibraryPage() {
                 color: '#2E7D32',
                 fontWeight: 700,
               }}>
-                100% VERIFIED AUTHENTIC
+                SOURCES NAMED FOR EACH TEXT
               </span>
               <div style={{ fontSize: 11, color: '#777', marginTop: 4 }}>
-                Zero Fabrications · Two-Scholar Protocol
+                Author &amp; source shown per book · Report any error via Contact
               </div>
             </div>
           </div>
@@ -516,7 +528,7 @@ export default function LibraryPage() {
           </Link>
         </div>
 
-        {/* Dedicated Sisters Sanctuary & 20-Book Women's Canon Banner */}
+        {/* Dedicated Sisters Sanctuary banner (count derived from WOMEN_CLASSICAL_CANON) */}
         <div
           style={{
             backgroundColor: '#FDF2F8',
@@ -532,14 +544,14 @@ export default function LibraryPage() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <span style={{ fontSize: 24 }}>🌸</span>
+            <span style={{ fontSize: 24 }}>✿</span>
             <div>
               <div style={{ fontSize: 14, fontWeight: 800, color: '#9D174D' }}>
                 {t(
-                  'The Sisters Sanctuary: 20 Classical Books on Women & Sahabiyyat',
-                  'گوشۂ خواتین: خواتین و صحابیات پر ۲۰ معتبر کتب',
-                  'جناح الأخوات: ٢٠ كتاباً في فقه المرأة والصحابيات',
-                  'Gosha-e-Khawateen: 20 Classical Books on Women & Sahabiyyat'
+                  `The Sisters Sanctuary: ${WOMEN_CLASSICAL_CANON.length} Classical Books on Women & Sahabiyyat`,
+                  `گوشۂ خواتین: خواتین و صحابیات پر ${WOMEN_CLASSICAL_CANON.length} معتبر کتب`,
+                  `جناح الأخوات: ${WOMEN_CLASSICAL_CANON.length} كتاباً في فقه المرأة والصحابيات`,
+                  `Gosha-e-Khawateen: ${WOMEN_CLASSICAL_CANON.length} Classical Books on Women & Sahabiyyat`
                 )}
               </div>
               <div style={{ fontSize: 12, color: '#4B5563' }}>
@@ -645,7 +657,7 @@ export default function LibraryPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search 129 Classical Masterworks by title (Arabic/English), author, publisher, or muhaqqiq..."
+                placeholder={`Search ${ALL_CANONICAL_WORKS.length} Classical Masterworks by title (Arabic/English), author, publisher, or muhaqqiq...`}
                 style={{
                   width: '100%',
                   padding: '12px 16px',
@@ -761,6 +773,15 @@ export default function LibraryPage() {
             ))}
           </div>
         </section>
+
+        <p style={{ fontSize: 12.5, color: '#64748B', lineHeight: 1.6, margin: '0 0 16px' }}>
+          {t(
+            'Categories overlap: one book can appear on more than one shelf, so shelf counts add up to more than the total. For example, Al-Bidayah wan-Nihayah is listed under both Sirah and History, and the Women\'s shelf shows 22 entries — 21 women\'s books plus one Sahabiyyat compilation from the main catalogue.',
+            'زمرے ایک دوسرے سے ملتے ہیں: ایک کتاب ایک سے زیادہ شیلف پر آ سکتی ہے، اس لیے شیلفوں کا مجموعہ کل تعداد سے زیادہ ہوتا ہے۔ مثلاً البدایہ والنہایہ سیرت اور تاریخ دونوں میں درج ہے، اور خواتین کے شیلف پر ۲۲ اندراجات ہیں — ۲۱ خواتین کی کتب اور مرکزی فہرست سے صحابیات کی ایک کتاب۔',
+            'تتداخل التصنيفات: قد يظهر الكتاب الواحد على أكثر من رف، لذا يتجاوز مجموع الرفوف العدد الكلي. فالبداية والنهاية مدرجة في السيرة والتاريخ معاً، ورف النساء يعرض ٢٢ مدخلاً — ٢١ كتاباً للنساء وكتاباً عن الصحابيات من الفهرس الرئيسي.',
+            'Categories overlap ho sakti hain: ek kitab ek se zyada shelf par aa sakti hai, is liye shelf counts ka majmua kul tadaad se zyada hota hai. Maslan Al-Bidayah wan-Nihayah Sirah aur Tareekh dono mein darj hai, aur khawateen shelf par 22 entries hain — 21 khawateen ki kitabein aur markazi fehrist se Sahabiyyat ki ek kitab.'
+          )}
+        </p>
 
         {/* View Mode 1: Bookshelves (رفوف العلوم) — Organized by discipline without endless scroll */}
         {viewMode === 'SHELVES' && (

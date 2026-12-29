@@ -5,7 +5,7 @@ import { Navigation } from '../components/Navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { AmalTheme } from '@amal/ui';
 
-type TermsSection = 'OVERVIEW' | 'DISCLAIMER' | 'ADAB' | 'IP' | 'LIABILITY';
+type TermsSection = 'OVERVIEW' | 'DISCLAIMER' | 'ADAB' | 'IP' | 'PRICING' | 'LIABILITY';
 
 export default function TermsPage() {
   const { t } = useLanguage();
@@ -15,7 +15,7 @@ export default function TermsPage() {
     <div style={{ backgroundColor: '#F8F9FA', minHeight: '100vh', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <Head>
         <title>Terms of Service & Spiritual Adab | AMAL OS</title>
-        <meta name="description" content="Terms of Service, Religious Disclaimer, and Sacred Adab Charter for AMAL OS." />
+        <meta name="description" content="AMAL OS Terms of Service: educational use, non-fatwa disclaimer, acceptable use, pricing and accounts, and limitation of liability." />
       </Head>
 
       <Navigation />
@@ -25,17 +25,17 @@ export default function TermsPage() {
         <div style={{ marginBottom: 32 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
             <span style={{ fontSize: 11, fontWeight: 800, color: '#1B4332', letterSpacing: 1, textTransform: 'uppercase' }}>
-              {t('LEGAL & THEOLOGICAL GOVERNANCE', 'قانونی اور دینی نظم و ضبط', 'الحوكمة القانونية والشرعية', 'LEGAL & THEOLOGICAL GOVERNANCE')}
+              {t('TERMS OF SERVICE', 'شرائطِ استعمال', 'شروط الخدمة', 'TERMS OF SERVICE')}
             </span>
             <span style={{ fontSize: 11, backgroundColor: '#D1FAE5', color: '#065F46', padding: '2px 8px', borderRadius: 12, fontWeight: 700 }}>
-              {t('Version 1.5 (Muharram 1448 AH)', 'ورژن ۱.۵ (محرم ۱۴۴۸ ھ)', 'الإصدار ١.٥ (محرم ١٤٤٨ هـ)', 'Version 1.5 (Muharram 1448 AH)')}
+              {t('Last updated: 29 December 2026', 'آخری تازہ کاری: 29 دسمبر 2026', 'آخر تحديث: 29 ديسمبر 2026', 'Last updated: 29 December 2026')}
             </span>
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 800, color: '#1B4332', margin: '0 0 10px' }}>
-            {t('Terms of Service & Shar\'i Adab Charter', 'شرائطِ استعمال و شرعی ادب نامہ', 'شروط الخدمة وميثاق الآداب الشرعية', 'Terms of Service & Shar\'i Adab Charter')}
+            {t('Terms of Service', 'شرائطِ استعمال', 'شروط الخدمة', 'Terms of Service')}
           </h1>
           <p style={{ color: '#4B5563', fontSize: 15, margin: 0, lineHeight: 1.6 }}>
-            Bismillahir Rahmanir Raheem. AMAL OS is the proprietary intellectual property of <strong>Qsura India Pvt Ltd</strong>, founded and architected by <strong>Dr. Irfan Ashraf</strong>, developed as a sovereign spiritual operating system dedicated to the worship of Allah ﷻ and the service of the Ummah. By utilizing AMAL OS, you agree to these legal and ethical terms.
+            Bismillahir Rahmanir Raheem. AMAL OS is provided by <strong>Qsura India Pvt Ltd</strong>, founded by <strong>Dr. Irfan Ashraf</strong>, as an educational companion for daily worship and classical references. By using AMAL OS, you agree to these terms. If you do not agree, please do not use the service.
           </p>
         </div>
 
@@ -53,7 +53,8 @@ export default function TermsPage() {
             { id: 'DISCLAIMER', label: t('2. Non-Fatwa & Shar\'i Disclaimer', '۲. شرعی تنبیہ و عدمِ فتویٰ', '٢. إخلاء المسؤولية الفقهية', '2. Shar\'i Tanbeeh o Adam-e-Fatwa') },
             { id: 'ADAB', label: t('3. Sacred Decorum (Adab)', '۳. ادب و احترامِ شعائر', '٣. الآداب الشرعية', '3. Adab o Ehtiram') },
             { id: 'IP', label: t('4. Copyright & Waqf Charter', '۴. حقوقِ ملکیت و وقف', '٤. ميثاق حقوق الملكية والوقف', '4. Huqooq o Waqf Charter') },
-            { id: 'LIABILITY', label: t('5. Limitation of Liability', '۵. تحدیدِ ذمہ داری', '٥. حدود المسؤولية القانونية', '5. Limitation of Liability') },
+            { id: 'PRICING', label: t('5. Pricing & Accounts', '۵. قیمتیں اور اکاؤنٹ', '٥. الأسعار والحسابات', '5. Qeematein aur Account') },
+            { id: 'LIABILITY', label: t('6. Limitation of Liability', '۶. تحدیدِ ذمہ داری', '٦. حدود المسؤولية القانونية', '6. Limitation of Liability') },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -82,14 +83,14 @@ export default function TermsPage() {
           {/* Section 1 */}
           <section style={{ marginBottom: 40 }}>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: '#111827', marginBottom: 14 }}>
-              1. Core Agreement & Divine Purpose (النية والميثاق)
+              1. About these terms
             </h2>
             <p style={{ fontSize: 14, color: '#374151', lineHeight: 1.7 }}>
               AMAL OS is built with the sole objective of cultivating <em>Ikhlas</em> (sincerity), deepening knowledge of the Quran and authentic Sunnah, and organizing daily life according to Islamic jurisprudence. By accessing or using AMAL OS through web, desktop, mobile, or offline interfaces, you enter into a covenant governed by both applicable statutory laws and sacred Islamic ethics (<em>Amanah</em>).
             </p>
             <div style={{ backgroundColor: '#F0FDF4', borderLeft: '4px solid #10B981', padding: '14px 18px', borderRadius: '0 8px 8px 0', marginTop: 14 }}>
               <span style={{ fontSize: 13, fontWeight: 700, color: '#065F46' }}>
-                Quranic Foundational Invariant (Surah Al-Ma'idah 5:1):
+                Quranic principle (Surah Al-Ma'idah 5:1):
               </span>
               <p style={{ fontSize: 13, color: '#047857', margin: '4px 0 0', fontStyle: 'italic' }}>
                 "O you who have believed, fulfill all contracts and covenants."
@@ -100,7 +101,7 @@ export default function TermsPage() {
           {/* Section 2 */}
           <section style={{ marginBottom: 40 }}>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: '#991B1B', marginBottom: 14 }}>
-              2. Absolute Non-Fatwa & Epistemic Disclaimer (عدم الإفتاء المستقل)
+              2. Educational use only — not a fatwa
             </h2>
             <div style={{ backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: 12, padding: 20, marginBottom: 16 }}>
               <strong style={{ color: '#991B1B', fontSize: 14, display: 'block', marginBottom: 6 }}>
@@ -126,7 +127,7 @@ export default function TermsPage() {
           {/* Section 3 */}
           <section style={{ marginBottom: 40 }}>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: '#111827', marginBottom: 14 }}>
-              3. Sacred Decorum & Acceptable Use
+              3. Acceptable use (Adab)
             </h2>
             <p style={{ fontSize: 14, color: '#374151', lineHeight: 1.7 }}>
               Users pledge to interact with AMAL OS within the bounds of Islamic decorum (<em>Adab al-Mu'amalat</em>). You expressly agree NOT to:
@@ -142,28 +143,67 @@ export default function TermsPage() {
           {/* Section 4 */}
           <section style={{ marginBottom: 40 }}>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: '#111827', marginBottom: 14 }}>
-              4. Intellectual Property & Sacred Waqf Charter (حقوق النشر والوقف)
+              4. Copyright and content
             </h2>
             <ul style={{ fontSize: 14, color: '#374151', lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
               <li>
                 <strong>{t('The Noble Quran & Hadith Texts:', 'قرآن مجید اور احادیثِ مبارکہ:', 'القرآن الكريم ونصوص الحديث الشريف:', 'The Noble Quran & Hadith Texts:')}</strong> The Holy Quran, classical Ahadith, and Islamic jurisprudence texts are the eternal, non-monetizable spiritual heritage of the Muslim Ummah (<em>Waqf 'Aam</em>). No copyright is claimed over divine revelation or Prophetic tradition.
               </li>
               <li>
-                <strong>{t('Audio Recitations:', 'صوتی تلاوتیں:', 'التلاوات الصوتية:', 'Audio Recitations:')}</strong> Master recitations by Shaykh Al-Husary, Shaykh Al-Minshawi, Shaykh Abdul Basit, and Shaykh Mishary Rashid Alafasy are hosted under non-commercial spiritual listening licenses courtesy of open Quranic repositories.
+                <strong>{t('Audio Recitations:', 'صوتی تلاوتیں:', 'التلاوات الصوتية:', 'Audio Recitations:')}</strong> Recitations remain the property of the reciters and their rights holders. If you are a rights holder and believe any audio or text should be corrected or removed, please contact us through the Contact page.
               </li>
               <li>
-                <strong>{t('Software & Design:', 'سافٹ ویئر اور ڈیزائن:', 'البرمجيات والتصميم:', 'Software & Design:')}</strong> The AMAL OS proprietary software architecture, design system, algorithms, and compilation engines are the intellectual property of Qsura India Pvt Ltd, founded and architected by Dr. Irfan Ashraf, protected by applicable copyright and intellectual property laws. Code modules released under open-source licenses carry MIT/Apache 2.0 governance.
+                <strong>{t('Software & Design:', 'سافٹ ویئر اور ڈیزائن:', 'البرمجيات والتصميم:', 'Software & Design:')}</strong> The AMAL OS software, design and original compilation are the intellectual property of Qsura India Pvt Ltd, founded by Dr. Irfan Ashraf, protected by applicable copyright and intellectual property laws. Any component released under an open-source licence remains under that licence as stated in its own notice.
               </li>
             </ul>
           </section>
 
           {/* Section 5 */}
+          <section style={{ marginBottom: 40 }}>
+            <h2 style={{ fontSize: 20, fontWeight: 800, color: '#111827', marginBottom: 14 }}>
+              5. Pricing, accounts and changes
+            </h2>
+            <ul style={{ fontSize: 14, color: '#374151', lineHeight: 1.8, paddingLeft: 20, margin: 0 }}>
+              <li>
+                <strong>Free core, optional paid plans.</strong> Core features such as
+                Quran reading, prayer times, Qibla and tasbih are free to use today.
+                AMAL OS is <strong>not</strong> promised free of charge forever for
+                every feature: optional paid plans may be offered for extra services
+                such as cloud sync, family circles and mosque or madrasah workspaces.
+                Current prices, if any, are shown on the{' '}
+                <Link href="/pricing" style={{ color: '#1B4332', fontWeight: 700 }}>
+                  pricing page
+                </Link>{' '}
+                before you subscribe, and you will not be charged without choosing a
+                paid plan.
+              </li>
+              <li>
+                <strong>Accounts.</strong> If you create an account, keep your
+                password private and tell us through the Contact page if you believe
+                your account has been used without permission. You may stop using
+                AMAL OS at any time and delete your data as described in the{' '}
+                <Link href="/privacy" style={{ color: '#1B4332', fontWeight: 700 }}>
+                  Privacy Policy
+                </Link>
+                .
+              </li>
+              <li>
+                <strong>Changes.</strong> Features, prices and these terms may change.
+                Material changes will be shown here with a new “Last updated” date,
+                and price changes will apply only from the next billing period for
+                existing subscribers. Continuing to use AMAL OS after a change means
+                you accept the updated terms.
+              </li>
+            </ul>
+          </section>
+
+          {/* Section 6 */}
           <section>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: '#111827', marginBottom: 14 }}>
-              5. Limitation of Liability & Warranty Disclaimer
+              6. Limitation of liability and warranty disclaimer
             </h2>
             <p style={{ fontSize: 14, color: '#374151', lineHeight: 1.7 }}>
-              AMAL OS is provided on an "AS IS" and "AS AVAILABLE" basis. While our astronomical calculation engines and fiqh rules have been validated against certified benchmarks, AMAL OS makes no warranties regarding absolute precision for edge astronomical cases (e.g., extreme high-latitude midnight sun conditions) and encourages local mosque iqamah alignment. To the fullest extent permitted by applicable law, the contributors of AMAL OS shall not be liable for any direct, indirect, incidental, or consequential damages resulting from the use or inability to use this platform.
+              AMAL OS is provided on an "AS IS" and "AS AVAILABLE" basis. Prayer-time and other calculations follow published astronomical methods and the settings you choose, but AMAL OS makes no warranty of absolute precision for every place and circumstance (for example extreme high-latitude conditions). Please follow your local mosque for iqamah times, check live gold and silver rates before paying Zakat, and confirm personal religious matters with a qualified scholar. To the fullest extent permitted by applicable law, the contributors of AMAL OS shall not be liable for any direct, indirect, incidental, or consequential damages resulting from the use or inability to use this platform.
             </p>
           </section>
         </div>
@@ -179,7 +219,7 @@ export default function TermsPage() {
             </Link>
           </div>
           <span style={{ fontSize: 12, color: '#6B7280' }}>
-            {t('Questions regarding governance? Contact the AMAL Scholarly Council.', 'نظم و ضبط سے متعلق سوالات؟ عمل علمی کونسل سے رجوع کریں۔', 'هل لديك أسئلة حول الحوكمة؟ تواصل مع المجلس العلمي لـ AMAL.', 'Governance se mutalliq sawalat? Amal Scholarly Council se rabta karein.')}
+            {t('Questions about these terms? Please use the Contact page.', 'ان شرائط سے متعلق سوالات؟ رابطہ صفحہ استعمال کریں۔', 'أسئلة حول هذه الشروط؟ يرجى استخدام صفحة الاتصال.', 'In sharait se mutalliq sawalat? Contact page istemal karein.')}
           </span>
         </div>
       </main>

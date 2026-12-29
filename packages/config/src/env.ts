@@ -16,21 +16,31 @@ export function validateEnv(env: Record<string, string | undefined> = process.en
   const nodeEnv = (env.NODE_ENV || 'development') as EnvSchema['NODE_ENV'];
   const appEnv = (env.APP_ENV || 'local') as EnvSchema['APP_ENV'];
   const port = parseInt(env.PORT || '4000', 10);
-  const databaseUrl = env.DATABASE_URL || 'postgresql://amal_user:amal_password@localhost:5432/amal_db?schema=public';
-  const redisUrl = env.REDIS_URL || 'redis://localhost:6379';
-  const jwtSecret = env.JWT_SECRET || 'amal-os-development-secret-key-change-in-prod-masvs-compliant';
+  // No hardcoded fallback credentials: unset values stay empty.
+  // Copy .env.example to .env and set your own values.
+  const databaseUrl = env.DATABASE_URL || '';
+  const redisUrl = env.REDIS_URL || '';
+  const jwtSecret = env.JWT_SECRET || env.AMAL_JWT_SECRET || '';
 
   // Fail-fast rule in production: no fallback credentials permitted
   if (nodeEnv === 'production' || appEnv === 'production') {
     if (!env.DATABASE_URL) {
       throw new Error('[FATAL] DATABASE_URL must be explicitly configured in production.');
     }
-    if (!env.JWT_SECRET || env.JWT_SECRET.includes('development-secret')) {
-      throw new Error('[FATAL] Secure JWT_SECRET must be explicitly provided in production.');
+    if (!jwtSecret || jwtSecret.includes('development-secret')) {
+      throw new Error('[FATAL] Secure JWT_SECRET (or AMAL_JWT_SECRET) must be explicitly provided in production.');
     }
     if (!env.REDIS_URL) {
       throw new Error('[FATAL] REDIS_URL must be explicitly configured in production.');
     }
+  } else if (!databaseUrl || !jwtSecret || !redisUrl) {
+    // Development-only warning: empty values are deliberate (no embedded
+    // credentials). The runtime store is in-memory + local JSON snapshot
+    // until a PostgreSQL/Redis client is integrated.
+    console.warn(
+      '[AMAL config] DEV ONLY: DATABASE_URL, REDIS_URL and/or JWT_SECRET are unset and have no hardcoded fallback. ' +
+        'Copy .env.example to .env and set your own values. Do not use empty/default credentials in production.',
+    );
   }
 
   return {

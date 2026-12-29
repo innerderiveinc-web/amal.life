@@ -1,4 +1,5 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
+import { JwtService } from '../auth/jwt.service.js';
 
 export interface AuthUser {
   id: string;
@@ -15,16 +16,20 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException('Missing Authorization header');
     }
 
-    const token = authHeader.replace(/^Bearer\s+/i, '');
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
     if (!token) {
       throw new UnauthorizedException('Invalid Bearer token');
     }
 
-    // In testing/dev, user ID can be parsed from token or mocked
+    const verified = JwtService.verifyToken(token);
+    if (!verified) {
+      throw new UnauthorizedException('Invalid or expired JWT token');
+    }
+
     const user: AuthUser = {
-      id: request.headers['x-user-id'] || token || 'usr_test_default',
-      email: request.headers['x-user-email'] || 'user@amal.app',
-      roles: (request.headers['x-user-roles']?.split(',') as string[]) || ['USER'],
+      id: verified.sub,
+      email: verified.email,
+      roles: [verified.role || 'USER'],
     };
 
     request.user = user;

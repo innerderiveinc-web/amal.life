@@ -87,8 +87,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const parsed = JSON.parse(saved);
           setUser(parsed);
           if (!parsed.isGuest) {
-            const token = localStorage.getItem('amal_token') || `token_${parsed.id}`;
-            AmalApiClient.setAuthToken(token);
+            const token = localStorage.getItem('amal_token');
+            if (token) {
+              AmalApiClient.setAuthToken(token);
+            }
           }
         } else {
           // Default to Sovereign Guest Mode
@@ -102,14 +104,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const saveUser = (u: AuthUser) => {
+  const saveUser = (u: AuthUser, realJwtToken?: string) => {
     setUser(u);
     if (typeof window !== 'undefined') {
       localStorage.setItem('amal_auth_user', JSON.stringify(u));
-      if (!u.isGuest) {
-        const token = `token_${u.id}_${Date.now()}`;
-        AmalApiClient.setAuthToken(token);
-      } else {
+      if (!u.isGuest && realJwtToken) {
+        AmalApiClient.setAuthToken(realJwtToken);
+      } else if (u.isGuest) {
         AmalApiClient.setAuthToken('');
       }
       window.dispatchEvent(new CustomEvent('amal_auth_changed', { detail: u }));
@@ -159,26 +160,52 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       }
 
-      // Restore existing profile for this username, or create a fresh one
       const savedProfileRaw = localStorage.getItem(`amal_profile_${cleanUsername}`);
       const savedProfile = savedProfileRaw ? (JSON.parse(savedProfileRaw) as Partial<AuthUser>) : null;
+      const loginEmail = cleanUsername.includes('@') ? cleanUsername : (savedProfile?.email || `${cleanUsername}@amal.life`);
+
+      const apiRes = await api.login(loginEmail, password?.trim());
+      if (!apiRes.isLocalOnly) {
+        if (!apiRes.success) {
+          showAmalToast(apiRes.error?.message || 'Invalid email or password.', 'warning');
+          return false;
+        }
+        const realToken = apiRes.data?.access_token;
+        const realUserId = apiRes.data?.user_id || getOrCreateLocalUserId(cleanUsername);
+        const existingUser: AuthUser = {
+          id: realUserId,
+          username: cleanUsername,
+          name: savedProfile?.name || (cleanUsername.charAt(0).toUpperCase() + cleanUsername.slice(1)),
+          email: loginEmail,
+          role: savedProfile?.role || 'USER',
+          madhhab: savedProfile?.madhhab || 'Hanafi',
+          city: savedProfile?.city || 'Delhi, India',
+          isGuest: false,
+          cloudSyncEnabled: true,
+          lastSyncedAt: new Date().toISOString(),
+          createdAt: savedProfile?.createdAt || new Date().toISOString(),
+        };
+        saveUser(existingUser, realToken);
+        localStorage.setItem(`amal_profile_${cleanUsername}`, JSON.stringify(existingUser));
+        showAmalToast(`Welcome back, @${existingUser.username}! Cloud Sync active.`, 'success');
+        return true;
+      }
 
       const stableId = getOrCreateLocalUserId(cleanUsername);
       const existingUser: AuthUser = {
         id: stableId,
         username: cleanUsername,
         name: savedProfile?.name || (cleanUsername.charAt(0).toUpperCase() + cleanUsername.slice(1)),
-        email: savedProfile?.email || `${cleanUsername}@amal.vault`,
+        email: loginEmail,
         role: (savedProfile?.role) || (cleanUsername.includes('scholar') ? 'SCHOLAR' : 'USER'),
         madhhab: savedProfile?.madhhab || 'Hanafi',
         city: savedProfile?.city || 'Delhi, India',
         isGuest: false,
-        cloudSyncEnabled: false,         // Honest: local-only until backend is configured
+        cloudSyncEnabled: false,
         lastSyncedAt: undefined,
         createdAt: savedProfile?.createdAt || new Date().toISOString(),
       };
       saveUser(existingUser);
-      // Persist profile so it's restored next sign-in
       localStorage.setItem(`amal_profile_${cleanUsername}`, JSON.stringify(existingUser));
 
       const lang = getLang();
@@ -232,21 +259,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         localStorage.setItem(userKey.pwdHash(cleanUsername), hash);
       }
 
-      const stableId = getOrCreateLocalUserId(cleanUsername);
+      const regEmail = data.email?.trim() || (cleanUsername.includes('@') ? cleanUsername : `${cleanUsername}@amal.life`);
+      const apiRes = await api.register(regEmail, data.name.trim(), data.password?.trim());
+
+      if (!apiRes.isLocalOnly && !apiRes.success) {
+        showAmalToast(apiRes.error?.message || 'Registration failed.', 'warning');
+        return false;
+      }
+
+      const realToken = apiRes.data?.access_token;
+      const stableId = apiRes.data?.user_id || getOrCreateLocalUserId(cleanUsername);
       const newUser: AuthUser = {
         id: stableId,
         username: cleanUsername,
         name: data.name.trim(),
-        email: data.email?.trim() || `${cleanUsername}@amal.vault`,
+        email: regEmail,
         role: 'USER',
         madhhab: data.madhhab,
         city: data.city,
         isGuest: false,
-        cloudSyncEnabled: false,         // Honest: local-only until backend is configured
-        lastSyncedAt: undefined,
+        cloudSyncEnabled: !apiRes.isLocalOnly && !!realToken,
+        lastSyncedAt: !apiRes.isLocalOnly && !!realToken ? new Date().toISOString() : undefined,
         createdAt: new Date().toISOString(),
       };
-      saveUser(newUser);
+      saveUser(newUser, realToken);
       // Persist full profile so sign-in can restore it
       localStorage.setItem(`amal_profile_${cleanUsername}`, JSON.stringify(newUser));
 

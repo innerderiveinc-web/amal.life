@@ -18,7 +18,7 @@ export const LifeOsModeBar: React.FC<LifeOsModeBarProps> = ({
   const getModeLabel = (m: LifeOsMode) => {
     switch (m) {
       case 'STANDARD':
-        return t('Daily Routine', 'معمولِ حیات', 'الروتين اليومي', 'Rozmarrah Mamool');
+        return t('Daily Routine', 'معمولِ حیات', 'الروتين اليومي', 'Rozmarrah Ma\'mool');
       case 'TRAVEL':
         return t('✈️ Travel', '✈️ حالتِ سفر', '✈️ وضع السفر', '✈️ Safar Mode');
       case 'EXAMS_WORK_CRUNCH':
@@ -46,13 +46,15 @@ export const LifeOsModeBar: React.FC<LifeOsModeBarProps> = ({
           boxShadow: '0 2px 6px rgba(0, 0, 0, 0.02)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', minWidth: 0, maxWidth: '100%' }}>
           <span style={{ fontSize: 13, fontWeight: 700, color: '#475569' }}>
-            حالتِ زندگی · Life Context:
+            {t('Life Context:', 'حالتِ زندگی:', 'سياق الحياة:', 'Halat-e-Zindagi:')}
           </span>
           <div
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
+              maxWidth: '100%',
               gap: 4,
               backgroundColor: '#F1F5F9',
               padding: 3,
@@ -64,16 +66,18 @@ export const LifeOsModeBar: React.FC<LifeOsModeBarProps> = ({
               <button
                 key={m}
                 onClick={() => onSwitchMode(m)}
-                aria-label={`Switch to ${m} mode`}
+                aria-label={t(`Switch to ${getModeLabel(m).replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\s*/u, '')} mode`, `${getModeLabel(m)} پر جائیں`, `التبديل إلى ${getModeLabel(m)}`, `${getModeLabel(m)} par jayein`)}
+                aria-pressed={currentMode === m}
                 style={{
                   padding: '6px 14px',
+                  minHeight: 36,
                   borderRadius: 8,
                   fontSize: 12,
                   fontWeight: currentMode === m ? 700 : 500,
                   cursor: 'pointer',
                   border: 'none',
                   backgroundColor: currentMode === m ? '#FFFFFF' : 'transparent',
-                  color: currentMode === m ? '#064E3B' : '#64748B',
+                  color: currentMode === m ? '#064E3B' : '#475569',
                   boxShadow: currentMode === m ? '0 2px 4px rgba(0, 0, 0, 0.06)' : 'none',
                   transition: 'all 0.15s ease',
                 }}
@@ -108,7 +112,7 @@ export const LifeOsModeBar: React.FC<LifeOsModeBarProps> = ({
             }}
           />
           <span>
-            {modeProfile.modeDisplayNameUrdu} · {modeProfile.modeDisplayName}
+            {t(modeProfile.modeDisplayName, modeProfile.modeDisplayNameUrdu, modeProfile.modeDisplayNameUrdu, modeProfile.modeDisplayName)}
           </span>
         </div>
       </div>
@@ -125,7 +129,7 @@ export const LifeOsModeBar: React.FC<LifeOsModeBarProps> = ({
           }}
         >
           <div style={{ fontWeight: 700, fontSize: 14, color: '#166534', marginBottom: 4 }}>
-            Active Life Dispensations &amp; Focus ({modeProfile.modeDisplayName})
+            {t(`Active Life Dispensations & Focus (${modeProfile.modeDisplayName})`, `فعال سہولتیں و توجہ (${modeProfile.modeDisplayNameUrdu})`, `التيسيرات والتركيز (${modeProfile.modeDisplayNameUrdu})`, `Fa'al sahulatain o tawajjoh (${modeProfile.modeDisplayName})`)}
           </div>
           <p style={{ margin: '0 0 8px', fontSize: 13, color: '#14532D' }}>
             {modeProfile.activeGuidanceNote}

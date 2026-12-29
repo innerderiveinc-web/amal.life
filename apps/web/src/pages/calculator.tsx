@@ -70,20 +70,20 @@ export default function CalculatorPage() {
     }
   }, [currency, goldPrice, silverPrice]);
 
-  const [cash, setCash] = useState(250000);
-  const [goldGrams, setGoldGrams] = useState(25);
-  const [silverGrams, setSilverGrams] = useState(100);
+  const [cash, setCash] = useState(0);
+  const [goldGrams, setGoldGrams] = useState(0);
+  const [silverGrams, setSilverGrams] = useState(0);
   // Women's Personal Gold Jewelry & Karat Converter State
   const [jewelryTolas, setJewelryTolas] = useState<number>(0);
   const [jewelryGrams, setJewelryGrams] = useState<number>(0);
   const [jewelryKarat, setJewelryKarat] = useState<number>(22);
-  const [businessStock, setBusinessStock] = useState(150000);
-  const [receivables, setReceivables] = useState(50000);
+  const [businessStock, setBusinessStock] = useState(0);
+  const [receivables, setReceivables] = useState(0);
   const [tradingShares, setTradingShares] = useState(0);
   const [longTermShares, setLongTermShares] = useState(0);
   const [retirementAccessible, setRetirementAccessible] = useState(0);
   const [cryptoAssets, setCryptoAssets] = useState(0);
-  const [debts, setDebts] = useState(30000);
+  const [debts, setDebts] = useState(0);
 
   const zakatResult = useMemo(() => {
     const zakatableInvestments =
@@ -128,12 +128,12 @@ export default function CalculatorPage() {
   ]);
 
   // Miras Form State
-  const [estateValue, setEstateValue] = useState(10000000);
+  const [estateValue, setEstateValue] = useState(0);
   const [deceasedGender, setDeceasedGender] = useState<'MALE' | 'FEMALE'>('MALE');
   const [wivesCount, setWivesCount] = useState(1);
   const [hasHusband, setHasHusband] = useState(false);
-  const [sonsCount, setSonsCount] = useState(2);
-  const [daughtersCount, setDaughtersCount] = useState(2);
+  const [sonsCount, setSonsCount] = useState(0);
+  const [daughtersCount, setDaughtersCount] = useState(0);
   const [hasFather, setHasFather] = useState(true);
   const [hasMother, setHasMother] = useState(true);
   const [fullBrothersCount, setFullBrothersCount] = useState(0);
@@ -198,6 +198,9 @@ export default function CalculatorPage() {
           </div>
           <p style={{ color: '#4B5563', margin: 0, fontSize: 14 }}>
             {t('Deterministic Islamic financial mathematics. Zero guessing, fully verified against classical Fiqh benchmarks.', 'مستند اسلامی مالیاتی حسابات۔ سو فیصد مصدقہ اور فقہی اصولوں کے عین مطابق۔', 'حسابات فقهية مالية دقيقة ومحققة وفق المذاهب الفقهية المعتمدة.', 'Deterministic Islamic financial calculations. Classical Fiqh ke ain mutabiq.')}
+          </p>
+          <p style={{ color: '#065F46', margin: '8px 0 0', fontSize: 13, fontWeight: 600 }}>
+            {t('All amount fields start at zero — enter your own figures to calculate.', 'تمام رقوم صفر سے شروع ہوتی ہیں — حساب کے لیے اپنی رقوم درج کریں۔', 'تبدأ جميع خانات المبالغ من الصفر — أدخل أرقامك الخاصة للحساب.', 'Tamam raqoom zero se shuru hoti hain — hisaab ke liye apni raqoom darj karein.')}
           </p>
         </div>
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { showAmalToast } from '../Toast';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -24,6 +24,14 @@ export interface ZakatGoldSilverNisabCardProps {
   jewelryKarat: number;
   setJewelryKarat: (k: number) => void;
   isUrdu?: boolean;
+  /** Reports rate loading/source state so the verdict and PDF summary
+   *  never use a stale nisab threshold before rates have settled. */
+  onRatesStatusChange?: (status: {
+    settled: boolean;
+    source: 'live' | 'preset' | 'manual';
+    sourceLabel: string | null;
+    updatedAt: string | null;
+  }) => void;
 }
 
 export const REGIONAL_BULLION_PRESETS: Record<string, { gold: number; silver: number }> = {
@@ -56,21 +64,125 @@ export const ZakatGoldSilverNisabCard: React.FC<ZakatGoldSilverNisabCardProps> =
   setJewelryGrams,
   jewelryKarat,
   setJewelryKarat,
+  onRatesStatusChange,
 }) => {
   const { t } = useLanguage();
+  const [liveRates, setLiveRates] = useState<Record<string, { gold: number; silver: number }> | null>(null);
+  const [rateSource, setRateSource] = useState<'live' | 'preset' | 'manual'>('preset');
+  const [rateSourceLabel, setRateSourceLabel] = useState<string | null>(null);
+  const [ratesUpdatedAt, setRatesUpdatedAt] = useState<string | null>(null);
+  const [isFetchingRates, setIsFetchingRates] = useState(true);
+  const [ratesSettled, setRatesSettled] = useState(false);
+
+  useEffect(() => {
+    onRatesStatusChange?.({
+      settled: ratesSettled,
+      source: rateSource,
+      sourceLabel: rateSourceLabel,
+      updatedAt: ratesUpdatedAt,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ratesSettled, rateSource, rateSourceLabel, ratesUpdatedAt]);
+
+  const fetchLiveMarketRates = async (targetCurrency: string, notify: boolean = false) => {
+    setIsFetchingRates(true);
+    try {
+      const res = await fetch('/api/nisab-rates');
+      const json = await res.json();
+      if (json?.success && json?.rates) {
+        setLiveRates(json.rates);
+        setRateSource(json.source === 'live' ? 'live' : 'preset');
+        setRateSourceLabel(typeof json.sourceLabel === 'string' ? json.sourceLabel : null);
+        setRatesUpdatedAt(json.source === 'live' && json.updatedAt ? String(json.updatedAt) : null);
+        const rate = json.rates[targetCurrency];
+        if (rate) {
+          setGoldPrice(rate.gold);
+          setSilverPrice(rate.silver);
+        }
+        if (notify) {
+          showAmalToast(
+            json.source === 'live'
+              ? t(`Live ${targetCurrency} gold & silver market rates applied`, `${targetCurrency} سونے اور چاندی کے تازہ مارکیٹ ریٹ لاگو ہو گئے`, `تم تطبيق أسعار الذهب والفضة المباشرة (${targetCurrency})`, `Live ${targetCurrency} sone chandi ke rate apply ho gaye`)
+              : t(`${targetCurrency} baseline rates applied (offline fallback)`, `${targetCurrency} کے بنیادی نرخ لاگو ہو گئے`, `تم تطبيق الأسعار التقديرية (${targetCurrency})`, `${targetCurrency} baseline rates apply ho gaye`),
+            'success'
+          );
+        }
+      }
+    } catch {
+      const fallback = REGIONAL_BULLION_PRESETS[targetCurrency];
+      if (fallback) {
+        setGoldPrice(fallback.gold);
+        setSilverPrice(fallback.silver);
+      }
+      setRateSource('preset');
+      setRateSourceLabel(
+        'Indicative fallback rates built into AMAL OS — not live market rates. Please check today\'s local rate and edit if needed.'
+      );
+      setRatesUpdatedAt(null);
+      if (notify) {
+        showAmalToast(t('Unable to reach live bullion feed; using regional baseline.', 'مارکیٹ ریٹ دستیاب نہیں، بنیادی نرخ استعمال ہو رہے ہیں۔', 'تعذر الاتصال بخدمة الأسعار المباشرة.', 'Live market feed unreachable; baseline rates active.'), 'info');
+      }
+    } finally {
+      setIsFetchingRates(false);
+      setRatesSettled(true);
+    }
+  };
+
+  useEffect(() => {
+    fetchLiveMarketRates(currency, false);
+  }, []);
 
   const handleCurrencyChange = (newCurr: string) => {
     setCurrency(newCurr);
-    const preset = REGIONAL_BULLION_PRESETS[newCurr];
-    if (preset) {
-      setGoldPrice(preset.gold);
-      setSilverPrice(preset.silver);
-      showAmalToast(`${newCurr} gold & silver rates applied · نصاب کے نرخ بحال ہو گئے`, 'info');
+    const rate = liveRates?.[newCurr] || REGIONAL_BULLION_PRESETS[newCurr];
+    if (rate) {
+      setGoldPrice(rate.gold);
+      setSilverPrice(rate.silver);
+      showAmalToast(
+        `${newCurr} ${!ratesSettled ? t('Loading current gold & silver rates…','موجودہ سونے چاندی کے نرخ لوڈ ہو رہے ہیں…','جارٍ تحميل أسعار الذهب والفضة الحالية…','Maujooda sone chandi ke rate load ho rahe hain…') : rateSource === 'live' ? 'live market' : 'baseline'} gold & silver rates applied · نصاب کے نرخ بحال ہو گئے`,
+        'info'
+      );
     }
   };
 
   return (
     <>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, padding: '6px 10px', borderRadius: 8, backgroundColor: rateSource === 'live' ? '#ECFDF5' : '#F8FAFC', border: `1px solid ${rateSource === 'live' && ratesSettled ? '#A7F3D0' : '#E2E8F0'}` }}>
+        <span style={{ fontSize: 11.5, fontWeight: 700, color: rateSource === 'live' ? '#065F46' : '#475569' }}>
+          {!ratesSettled
+            ? t('Loading current gold & silver rates…', 'موجودہ سونے چاندی کے نرخ لوڈ ہو رہے ہیں…', 'جارٍ تحميل أسعار الذهب والفضة الحالية…', 'Maujooda sone chandi ke rate load ho rahe hain…')
+            : rateSource === 'live'
+            ? t('Live gold & silver rates', 'سونے چاندی کے لائیو ریٹ', 'أسعار الذهب والفضة المباشرة', 'Live sone chandi ke rate')
+            : rateSource === 'manual'
+            ? t('Rates edited by you', 'نرخ آپ نے خود بدلے ہیں', 'أسعار عدّلتها بنفسك', 'Rate aap ne khud badle hain')
+            : t('Indicative fallback rates — not live', 'تخمینی بنیادی نرخ — لائیو نہیں', 'أسعار تقديرية — ليست مباشرة', 'Takhmeeni rate — live nahi')}
+          {ratesSettled && rateSourceLabel ? (
+            <span style={{ display: 'block', fontWeight: 500, color: '#64748B', marginTop: 2 }}>
+              {t('Source:', 'ماخذ:', 'المصدر:', 'Source:')} {rateSourceLabel}
+              {ratesUpdatedAt
+                ? ` · ${t('Updated:', 'آخری تازہ کاری:', 'آخر تحديث:', 'Updated:')} ${new Date(ratesUpdatedAt).toLocaleString()}`
+                : ''}
+            </span>
+          ) : null}
+        </span>
+        <button
+          type="button"
+          onClick={() => fetchLiveMarketRates(currency, true)}
+          disabled={isFetchingRates}
+          style={{
+            padding: '4px 10px',
+            borderRadius: 6,
+            border: '1px solid #065F46',
+            backgroundColor: '#FFFFFF',
+            color: '#065F46',
+            fontSize: 11,
+            fontWeight: 700,
+            cursor: isFetchingRates ? 'wait' : 'pointer',
+          }}
+        >
+          {isFetchingRates ? t('Syncing...', 'تازہ ہو رہا ہے...', 'جاري التحديث...', 'Syncing...') : t('↻ Sync Live Rates', '↻ تازہ ریٹ لائیں', '↻ تحديث الأسعار', '↻ Sync Live Rates')}
+        </button>
+      </div>
       <div className="calc-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
         <div>
           <label style={{ fontSize: 12, fontWeight: 700, color: '#4B5563', display: 'block', marginBottom: 4 }}>
@@ -134,8 +246,9 @@ export const ZakatGoldSilverNisabCard: React.FC<ZakatGoldSilverNisabCardProps> =
           <input
             type="number"
             min="0"
-            value={goldPrice}
-            onChange={(e) => setGoldPrice(Math.max(0, Number(e.target.value) || 0))}
+            value={ratesSettled ? goldPrice : ''}
+            placeholder={ratesSettled ? undefined : t('Loading rate…', 'نرخ لوڈ ہو رہا ہے…', 'جارٍ تحميل السعر…', 'Rate load ho raha hai…')}
+            onChange={(e) => { setGoldPrice(Math.max(0, Number(e.target.value) || 0)); if (ratesSettled) { setRateSource('manual'); setRateSourceLabel(null); setRatesUpdatedAt(null); } }}
             style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid #D1D5DB', boxSizing: 'border-box' }}
           />
         </div>
@@ -146,8 +259,9 @@ export const ZakatGoldSilverNisabCard: React.FC<ZakatGoldSilverNisabCardProps> =
           <input
             type="number"
             min="0"
-            value={silverPrice}
-            onChange={(e) => setSilverPrice(Math.max(0, Number(e.target.value) || 0))}
+            value={ratesSettled ? silverPrice : ''}
+            placeholder={ratesSettled ? undefined : t('Loading rate…', 'نرخ لوڈ ہو رہا ہے…', 'جارٍ تحميل السعر…', 'Rate load ho raha hai…')}
+            onChange={(e) => { setSilverPrice(Math.max(0, Number(e.target.value) || 0)); if (ratesSettled) { setRateSource('manual'); setRateSourceLabel(null); setRatesUpdatedAt(null); } }}
             style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid #D1D5DB', boxSizing: 'border-box' }}
           />
         </div>
@@ -155,7 +269,7 @@ export const ZakatGoldSilverNisabCard: React.FC<ZakatGoldSilverNisabCardProps> =
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: -6, marginBottom: 8 }}>
         <button
           type="button"
-          onClick={() => handleCurrencyChange(currency)}
+          onClick={() => fetchLiveMarketRates(currency, true)}
           style={{
             fontSize: 11,
             fontWeight: 700,

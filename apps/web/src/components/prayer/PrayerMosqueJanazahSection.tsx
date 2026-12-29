@@ -5,7 +5,7 @@ interface PrayerMosqueJanazahSectionProps {
   mosqueSettings: LocalMosqueSettings;
   prayerTimes: any;
   onOpenMosqueModal: () => void;
-  t: (en: string, ur: string) => string;
+  t: (en: string, ur?: string, ar?: string, roman?: string) => string;
 }
 
 export function PrayerMosqueJanazahSection({
@@ -59,7 +59,7 @@ export function PrayerMosqueJanazahSection({
       prayer: "Jumu'ah",
       adhanTime: prayerTimes.dhuhr,
       iqamahTime: mosqueSettings.iqamahOffsets.jumuah || '13:30',
-      offset: 'Fixed',
+      offset: t('your set time', 'آپ کا مقرر کردہ وقت', 'وقتك المضبوط', 'aap ka set kiya waqt'),
     },
   ];
 
@@ -85,10 +85,12 @@ export function PrayerMosqueJanazahSection({
                 textTransform: 'uppercase',
               }}
             >
-              CONGREGATIONAL SYNC
+              {t("JAMA'AT TIMES", 'جماعت کے اوقات', 'أوقات الجماعة', "JAMA'AT KE AUQAT")}
             </span>
             <h3 style={{ fontSize: 17, fontWeight: 800, color: '#1B4332', margin: '2px 0 0' }}>
-              🕌 {mosqueSettings.name}
+              {mosqueSettings.configured && mosqueSettings.name
+                ? mosqueSettings.name
+                : t("Your Local Masjid Jama'at", 'آپ کی مقامی مسجد کی جماعت', 'جماعة مسجدك المحلي', 'Aap ki Muqami Masjid ki Jama\'at')}
             </h3>
           </div>
           <button
@@ -109,20 +111,34 @@ export function PrayerMosqueJanazahSection({
           >
             <span>✏️</span>
             <span>
-              {t('Customize Mosque', 'مسجد کی ترتیبات', 'تخصيص المسجد', 'Masjid ki Tarteebat')}
+              {mosqueSettings.configured
+                ? t('Customize Mosque', 'مسجد کی ترتیبات', 'تخصيص المسجد', 'Masjid ki Tarteebat')
+                : t('Set My Masjid Times', 'میری مسجد کے اوقات سیٹ کریں', 'ضبط أوقات مسجدي', 'Meri Masjid ke Auqat Set Karein')}
             </span>
           </button>
         </div>
 
-        <p style={{ fontSize: 13, color: '#4B5563', margin: '0 0 16px' }}>
-          {t(
-            "Real-life Jama'at & Iqamah times calibrated to your Mohalla mosque:",
-            'آپ کی محلے کی مسجد کے مطابق باجماعت نماز اور اقامت کے حقیقی اوقات:',
-            'مواقيت صلاة الجماعة والإقامة الفعلية لحيكم:',
-            "Aap ki mohalle ki masjid ke mutabiq ba-jama'at namaz aur iqamah ke haqeeqi auqat:"
-          )}
-        </p>
+        {mosqueSettings.configured ? (
+          <p style={{ fontSize: 13, color: '#4B5563', margin: '0 0 16px' }}>
+            {t(
+              "Jama'at (Iqamah) times below use the offsets you set for your masjid. Please confirm them against your masjid's own timetable, as Jama'at times follow the local masjid.",
+              'نیچے جماعت (اقامت) کے اوقات آپ کے مقرر کردہ وقفوں سے بنے ہیں۔ براہ کرم اپنی مسجد کے نقشہ اوقات سے تصدیق کر لیں، کیونکہ جماعت کے اوقات مقامی مسجد کے مطابق ہوتے ہیں۔',
+              'أوقات الجماعة (الإقامة) أدناه مبنية على الفوارق التي ضبطتها لمسجدك. يرجى التأكد منها من جدول مسجدك، فأوقات الجماعة تتبع المسجد المحلي.',
+              "Neeche Jama'at (Iqamah) ke auqat aap ke set kiye hue waqfon se bane hain. Barah-e-karam apni masjid ke naqsha-e-auqat se tasdeeq kar lein, kyunke Jama'at ke auqat local masjid ke mutabiq hote hain."
+            )}
+          </p>
+        ) : (
+          <div style={{ padding: 14, borderRadius: 8, backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', fontSize: 13, color: '#92400E', lineHeight: 1.6 }}>
+            {t(
+              "Jama'at times follow your local masjid, so no Jama'at/Iqamah times are shown until you set them. Tap 'Set My Masjid Times' and enter the offsets from your masjid's timetable.",
+              "جماعت کے اوقات آپ کی مقامی مسجد کے مطابق ہوتے ہیں، اس لیے جب تک آپ خود سیٹ نہ کریں کوئی جماعت/اقامت وقت نہیں دکھایا جاتا۔ 'میری مسجد کے اوقات سیٹ کریں' دبائیں اور اپنی مسجد کے نقشہ اوقات کے مطابق وقفے درج کریں۔",
+              "أوقات الجماعة تتبع مسجدك المحلي، لذا لا تُعرض أي أوقات جماعة/إقامة حتى تضبطها بنفسك. اضغط 'ضبط أوقات مسجدي' وأدخل الفوارق من جدول مسجدك.",
+              "Jama'at ke auqat aap ki local masjid ke mutabiq hote hain, is liye jab tak aap khud set na karein koi Jama'at/Iqamah waqt nahi dikhaya jata. 'Meri Masjid ke Auqat Set Karein' dabayein aur apni masjid ke naqsha-e-auqat ke mutabiq waqfay darj karein."
+            )}
+          </div>
+        )}
 
+        {mosqueSettings.configured && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {mosquePrayerList.map((item, idx) => (
             <div
@@ -151,6 +167,7 @@ export function PrayerMosqueJanazahSection({
             </div>
           ))}
         </div>
+        )}
       </div>
     </div>
   );

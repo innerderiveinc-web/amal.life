@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
+import { LIBRARY_ENTRY_COUNT } from '../../lib/content-counts';
 
 export interface FooterTrustBannerProps {
   isUrdu?: boolean;
@@ -18,8 +19,11 @@ export const FooterTrustBanner: React.FC<FooterTrustBannerProps> = () => {
     >
       <div
         style={{
-          maxWidth: 1200,
+          maxWidth: 1240,
+          width: '100%',
+          boxSizing: 'border-box',
           margin: '0 auto',
+          rowGap: 12,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -27,8 +31,8 @@ export const FooterTrustBanner: React.FC<FooterTrustBannerProps> = () => {
           gap: 16,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <span style={{ fontSize: 32 }}>🕌</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, flex: '1 1 320px', minWidth: 0 }}>
+          <span style={{ fontSize: 32 }}>☾</span>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <span
@@ -48,7 +52,7 @@ export const FooterTrustBanner: React.FC<FooterTrustBannerProps> = () => {
               </span>
               <span
                 style={{
-                  fontSize: 10,
+                  fontSize: 11,
                   backgroundColor: 'rgba(16, 185, 129, 0.2)',
                   color: '#34D399',
                   padding: '3px 10px',
@@ -59,15 +63,15 @@ export const FooterTrustBanner: React.FC<FooterTrustBannerProps> = () => {
                   border: '1px solid rgba(52, 211, 153, 0.3)',
                 }}
               >
-                {t('VERIFIED CANON', 'مستند شرعی منہج', 'منهج شرعي موثق', 'Verified Shar\'i Manhaj')}
+                {t('SOURCED FROM CLASSICAL TEXTS', 'کلاسیکی کتب سے ماخوذ', 'مستمد من كتب التراث', 'Classical Kitabon se Makhooz')}
               </span>
             </div>
-            <p style={{ margin: '4px 0 0', fontSize: 13, color: '#CBD5E1', lineHeight: 1.5 }}>
+            <p style={{ margin: '4px 0 0', fontSize: 13, color: '#CBD5E1', lineHeight: 1.5, overflowWrap: 'break-word' }}>
               {t(
-                '100% Authentic Sunni Orthodox Practice · 106 Classical Masterworks across Hanafi, Shafi\'i, Maliki & Hanbali Heritage',
-                '100% مستند سنی عقائد و معمولات · فقہ حنفی، شافعی، مالکی و حنبلی کی 106 معتبر کتب کا تحقیقی پلیٹ فارم',
-                '١٠٠٪ عقائد وممارسات سنية معتمدة · ١٠٦ أمهات الكتب عبر الفقه الحنفي والشافعي والمالكي والحنبلي',
-                '100% Authentic Sunni Practice · Hanafi, Shafi\'i, Maliki aur Hanbali ki classical kitabein'
+                `Sunni practice presented with references to classical texts · ${LIBRARY_ENTRY_COUNT} books across Hanafi, Shafi'i, Maliki & Hanbali heritage`,
+                `سنی معمولات کلاسیکی کتب کے حوالوں کے ساتھ · فقہ حنفی، شافعی، مالکی و حنبلی کی ${LIBRARY_ENTRY_COUNT} کتب`,
+                `ممارسات سنية مع الإحالة إلى كتب التراث · ${LIBRARY_ENTRY_COUNT} كتاباً عبر الفقه الحنفي والشافعي والمالكي والحنبلي`,
+                `Sunni ma'moolat classical kitabon ke hawalon ke sath · Hanafi, Shafi'i, Maliki aur Hanbali ki ${LIBRARY_ENTRY_COUNT} kitabein`
               )}
             </p>
           </div>
@@ -103,7 +107,7 @@ export const FooterTrustBanner: React.FC<FooterTrustBannerProps> = () => {
                 'Sadaqah Jariyah Lil-Ummah · Sacred Public Trust',
                 'وقف لوجہ اللہ تعالیٰ · صدقہ جاریہ برائے امت',
                 'وقف لوجه الله تعالى · صدقة جارية للأمة',
-                'Ummat ke liye Sadaqah Jariyah · 100% Free & No Ads'
+                'Ummat ke liye Sadaqah Jariyah · Bunyadi sahulatein free, ads ke baghair'
               )}
             </span>
           </div>

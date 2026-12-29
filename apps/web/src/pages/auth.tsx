@@ -8,15 +8,16 @@ import { useLanguage } from '../context/LanguageContext';
 
 export default function AuthPage() {
   const { user, signIn, register, continueAsGuest, signOut, exportSovereignData } = useAuth();
-  const { t, isUrdu } = useLanguage();
+  const { t, isUrdu, language } = useLanguage();
   const [mode, setMode] = useState<'SIGNIN' | 'REGISTER'>('SIGNIN');
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [madhhab, setMadhhab] = useState<'Hanafi' | 'Shafi\'i' | 'Maliki' | 'Hanbali'>('Hanafi');
-  const [city, setCity] = useState('Delhi, India');
+  const [city, setCity] = useState(''); // no prefilled city for a fresh user
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,13 +46,13 @@ export default function AuthPage() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#F8F9FA' }}>
       <Head>
-        <title>Account, Sign In &amp; Sovereign Identity | AMAL OS</title>
-        <meta name="description" content="AMAL OS Sovereign Identity, Private Account Access, and Cross-Device Cloud Sync." />
+        <title>Account &amp; Sign In | AMAL OS</title>
+        <meta name="description" content="Sign in to AMAL OS or continue as guest. Guest data stays in this browser; server sync happens only when server sign-in succeeds." />
       </Head>
 
       <Navigation />
 
-      <main style={{ maxWidth: 540, margin: '40px auto', padding: '0 20px' }}>
+      <main style={{ width: '100%', maxWidth: 540, margin: '40px auto', padding: '0 clamp(12px, 4vw, 20px)', boxSizing: 'border-box', minWidth: 0 }}>
         <div
           style={{
             backgroundColor: '#FFFFFF',
@@ -65,21 +66,28 @@ export default function AuthPage() {
           <div
             style={{
               background: 'linear-gradient(135deg, #064E3B 0%, #0F291E 100%)',
-              padding: '28px 32px',
+              padding: '28px clamp(16px, 6vw, 32px)',
+              boxSizing: 'border-box',
+              minWidth: 0,
               color: '#FFFFFF',
               textAlign: 'center',
             }}
           >
-            <span style={{ fontSize: 36, display: 'block', marginBottom: 8 }}>👤</span>
+            <span style={{ fontSize: 36, display: 'block', marginBottom: 8 }}>◎</span>
             <h1 style={{ fontSize: 24, fontWeight: 900, margin: 0, letterSpacing: -0.3 }}>
-              {t('AMAL OS Account & Cloud Sync', 'AMAL OS اکاؤنٹ و کلاؤڈ سنک', 'حساب نظام عمل والمزامنة السحابية', 'AMAL OS Account o Cloud Sync')}
+              {t('AMAL OS Account', 'AMAL OS اکاؤنٹ', 'حساب نظام عمل', 'AMAL OS Account')}
             </h1>
             <p style={{ margin: '8px 0 0', fontSize: 13, color: '#A7F3D0' }}>
-              {t('Sovereign Identity · Multi-Device Cloud Sync · Zero-Ad Architecture', 'خود مختار شناخت · کثیر آلات کلاؤڈ سنک · بلاتشہیری ساخت', 'هوية سيادية · مزامنة سحابية متعددة الأجهزة · خالية من الإعلانات', 'Sovereign Identity · Multi-Device Cloud Sync · Zero-Ad')}
+              {t(
+                'Guest mode keeps your data in this browser. With an account, your profile is saved in this browser, and sync happens only if server sign-in succeeds.',
+                'مہمان موڈ میں آپ کا ڈیٹا اسی براؤزر میں رہتا ہے۔ اکاؤنٹ کے ساتھ پروفائل اسی براؤزر میں محفوظ ہوتی ہے، اور سنک صرف اسی وقت ہوتا ہے جب سرور سائن ان کامیاب ہو۔',
+                'في وضع الضيف تبقى بياناتك في هذا المتصفح. ومع الحساب يُحفظ ملفك في هذا المتصفح، ولا تحدث المزامنة إلا إذا نجح تسجيل الدخول إلى الخادم.',
+                'Guest mode mein aap ka data isi browser mein rehta hai. Account ke saath profile isi browser mein save hoti hai, aur sync sirf usi waqt hota hai jab server sign-in kamyab ho.'
+              )}
             </p>
           </div>
 
-          <div style={{ padding: '28px 32px' }}>
+          <div style={{ padding: '28px clamp(16px, 6vw, 32px)', boxSizing: 'border-box', minWidth: 0 }}>
             {!isGuest && user ? (
               /* Already Signed In View */
               <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -134,7 +142,7 @@ export default function AuthPage() {
                       cursor: 'pointer',
                     }}
                   >
-                    {t('📥 Export All Data (.json)', '📥 تمام ڈیٹا برآمد کریں (.json)', '📥 تصدير جميع البيانات (.json)', '📥 Saara Data Export Karein (.json)')}
+                    {t('Export my data (.json)', 'میرا ڈیٹا ایکسپورٹ کریں (.json)', 'تصدير بياناتي (.json)', 'Mera data export karein (.json)')}
                   </button>
 
                   <button
@@ -150,7 +158,7 @@ export default function AuthPage() {
                       cursor: 'pointer',
                     }}
                   >
-                    {t('🚪 Sign Out', '🚪 سائن آؤٹ کریں', '🚪 تسجيل الخروج', '🚪 Sign Out Karein')}
+                    {t('Sign Out', 'سائن آؤٹ کریں', 'تسجيل الخروج', 'Sign Out Karein')}
                   </button>
 
                   <Link
@@ -188,7 +196,7 @@ export default function AuthPage() {
                       cursor: 'pointer',
                     }}
                   >
-                    {t('Sign In', 'لاگ ان', 'تسجيل الدخول', 'Sign In')}
+                    {t('Sign In', 'لاگ ان', 'تسجيل الدخول', 'Login (Sign In)')}
                   </button>
                   <button
                     onClick={() => setMode('REGISTER')}
@@ -204,7 +212,7 @@ export default function AuthPage() {
                       cursor: 'pointer',
                     }}
                   >
-                    {t('Register', 'نیا اکاؤنٹ', 'حساب جديد', 'Register')}
+                    {t('Register', 'نیا اکاؤنٹ', 'حساب جديد', 'Naya Account (Register)')}
                   </button>
                 </div>
 
@@ -212,38 +220,62 @@ export default function AuthPage() {
                   <form onSubmit={handleSignIn} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                        <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
-                          {t('Username', 'صارف کا نام', 'اسم المستخدم', 'Username')}
+                        <label htmlFor="auth-page-signin-username" style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
+                          {t('Username', 'صارف کا نام', 'اسم المستخدم', 'Sarif ka Naam (Username)')}
                         </label>
                       </div>
                       <input
+                        id="auth-page-signin-username"
                         type="text"
+                        autoComplete="username"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
-                        placeholder="ashraf786"
+                        placeholder={t('e.g. yourname', 'مثال: yourname', 'مثال: yourname', 'maslan: yourname')}
                         required
                         style={{ width: '100%', padding: '12px 14px', borderRadius: 10, border: '1.5px solid #D1D5DB', fontSize: 14, boxSizing: 'border-box' }}
                       />
                     </div>
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                        <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
-                          {t('Password', 'پاسورڈ', 'كلمة المرور', 'Password')}
+                        <label htmlFor="auth-page-signin-password" style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
+                          {t('Password', 'پاسورڈ', 'كلمة المرور', 'Password (Khufia Code)')}
                         </label>
                       </div>
-                      <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••"
-                        required
-                        style={{ width: '100%', padding: '12px 14px', borderRadius: 10, border: '1.5px solid #D1D5DB', fontSize: 14, boxSizing: 'border-box' }}
-                      />
+                      <div style={{ position: 'relative' }}>
+                        <input
+                          id="auth-page-signin-password"
+                          type={showPassword ? 'text' : 'password'}
+                          autoComplete="current-password"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          placeholder={t('Enter your password', 'اپنا پاسورڈ درج کریں', 'أدخل كلمة المرور', 'Apna password darj karein')}
+                          required
+                          style={{ width: '100%', padding: '12px 128px 12px 14px', borderRadius: 10, border: '1.5px solid #D1D5DB', fontSize: 14, boxSizing: 'border-box' }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((v) => !v)}
+                          aria-pressed={showPassword}
+                          aria-label={showPassword ? t('Hide password', 'پاسورڈ چھپائیں', 'إخفاء كلمة المرور', 'Password chhupayein (Hide password)') : t('Show password', 'پاسورڈ دکھائیں', 'إظهار كلمة المرور', 'Password dikhayein (Show password)')}
+                          style={{ position: 'absolute', top: '50%', right: 6, transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#065F46', fontSize: 12, fontWeight: 700, cursor: 'pointer', padding: '6px 8px', minHeight: 32 }}
+                        >
+                          {showPassword ? t('Hide', 'چھپائیں', 'إخفاء', 'Chhupayein (Hide)') : t('Show', 'دکھائیں', 'إظهار', 'Dikhayein (Show)')}
+                        </button>
+                      </div>
+                      <p style={{ margin: '8px 0 0', fontSize: 12, lineHeight: 1.5, color: '#6B7280' }}>
+                        {t(
+                          'Forgot your password? Online password reset is not available yet. Please double-check your password, or continue as guest below.',
+                          'پاسورڈ بھول گئے؟ آن لائن پاسورڈ ری سیٹ ابھی دستیاب نہیں ہے۔ براہ کرم پاسورڈ دوبارہ چیک کریں، یا نیچے مہمان کے طور پر جاری رکھیں۔',
+                          'نسيت كلمة المرور؟ إعادة تعيين كلمة المرور عبر الإنترنت غير متاحة بعد. يرجى التحقق من كلمة المرور، أو المتابعة كضيف أدناه.',
+                          'Password bhool gaye? (Forgot password?) Online password reset abhi available nahi hai. Baraye meharbani password dobara check karein, ya neeche guest ke tor par jari rakhein.'
+                        )}
+                      </p>
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
+                      title={isSubmitting ? t('Please wait', 'براہ کرم انتظار کریں', 'يرجى الانتظار', 'Baraye meharbani intezar karein') : undefined}
                       style={{
                         backgroundColor: '#065F46',
                         color: '#FFFFFF',
@@ -257,19 +289,19 @@ export default function AuthPage() {
                     >
                       {isSubmitting
                         ? t('Signing In...', 'تصدیق ہو رہی ہے...', 'جارٍ تسجيل الدخول...', 'Signing In...')
-                        : t('Sign In', 'لاگ ان کریں', 'تسجيل الدخول', 'Sign In Karein')}
+                        : t('Sign In', 'لاگ ان کریں', 'تسجيل الدخول', 'Login Karein (Sign In)')}
                     </button>
                   </form>
                 ) : (
                   <form onSubmit={handleRegister} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                        <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
+                        <label htmlFor="auth-page-register-username" style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
                           {t(
                             'Username (Unique ID)',
                             'صارف کا شناختی نام',
                             'اسم المستخدم (المعرف الفريد)',
-                            'Username (Unique ID)'
+                            'Sarif ka Naam (Username — Unique ID)'
                           )}
                         </label>
                         {isUrdu && (
@@ -279,14 +311,16 @@ export default function AuthPage() {
                         )}
                       </div>
                       <input
+                        id="auth-page-register-username"
                         type="text"
+                        autoComplete="username"
                         value={username}
                         onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_.-]/g, ''))}
                         placeholder={t(
-                          'e.g. ashraf786 (letters & numbers)',
-                          'ashraf786 (حروف و ہندسے)',
-                          'مثال: ashraf786 (أحرف وأرقام)',
-                          'maslan: ashraf786 (letters o numbers)'
+                          'e.g. yourname (letters & numbers)',
+                          'مثال: yourname (حروف و ہندسے)',
+                          'مثال: yourname (أحرف وأرقام)',
+                          'maslan: yourname (letters o numbers)'
                         )}
                         required
                         style={{ width: '100%', padding: '12px 14px', borderRadius: 10, border: '1.5px solid #D1D5DB', fontSize: 14, boxSizing: 'border-box' }}
@@ -294,23 +328,25 @@ export default function AuthPage() {
                     </div>
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                        <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
-                          {t('Full Name / Title', 'پورا نام', 'الاسم الكامل / اللقب', 'Pura Naam / Title')}
+                        <label htmlFor="auth-page-register-name" style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
+                          {t('Full Name / Title', 'پورا نام', 'الاسم الكامل / اللقب', 'Pura Naam (Full Name)')}
                         </label>
                       </div>
                       <input
+                        id="auth-page-register-name"
                         type="text"
+                        autoComplete="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Muhammad Ashraf"
+                        placeholder={t('e.g. Your Full Name', 'مثال: آپ کا پورا نام', 'مثال: اسمك الكامل', 'maslan: Aapka Pura Naam')}
                         required
                         style={{ width: '100%', padding: '12px 14px', borderRadius: 10, border: '1.5px solid #D1D5DB', fontSize: 14, boxSizing: 'border-box' }}
                       />
                     </div>
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                        <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
-                          {t('Password', 'پاسورڈ', 'كلمة المرور', 'Password')}
+                        <label htmlFor="auth-page-register-password" style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>
+                          {t('Password', 'پاسورڈ', 'كلمة المرور', 'Password (Khufia Code)')}
                         </label>
                         {isUrdu && (
                           <span style={{ fontSize: 12, color: '#6B7280' }}>
@@ -318,19 +354,32 @@ export default function AuthPage() {
                           </span>
                         )}
                       </div>
-                      <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder={t(
-                          '•••••••• (minimum 4 characters)',
-                          '•••••••• (کم از کم ۴ حروف یا ہندسے)',
-                          '•••••••• (٤ أحرف على الأقل)',
-                          '•••••••• (kam az kam 4 characters)'
-                        )}
-                        required
-                        style={{ width: '100%', padding: '12px 14px', borderRadius: 10, border: '1.5px solid #D1D5DB', fontSize: 14, boxSizing: 'border-box' }}
-                      />
+                      <div style={{ position: 'relative' }}>
+                        <input
+                          id="auth-page-register-password"
+                          type={showPassword ? 'text' : 'password'}
+                          autoComplete="new-password"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          placeholder={t(
+                            'Choose a password (minimum 4 characters)',
+                            'پاسورڈ منتخب کریں (کم از کم ۴ حروف)',
+                            'اختر كلمة مرور (٤ أحرف على الأقل)',
+                            'Password chunein (kam az kam 4 characters)'
+                          )}
+                          required
+                          style={{ width: '100%', padding: '12px 128px 12px 14px', borderRadius: 10, border: '1.5px solid #D1D5DB', fontSize: 14, boxSizing: 'border-box' }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword((v) => !v)}
+                          aria-pressed={showPassword}
+                          aria-label={showPassword ? t('Hide password', 'پاسورڈ چھپائیں', 'إخفاء كلمة المرور', 'Password chhupayein (Hide password)') : t('Show password', 'پاسورڈ دکھائیں', 'إظهار كلمة المرور', 'Password dikhayein (Show password)')}
+                          style={{ position: 'absolute', top: '50%', right: 6, transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#065F46', fontSize: 12, fontWeight: 700, cursor: 'pointer', padding: '6px 8px', minHeight: 32 }}
+                        >
+                          {showPassword ? t('Hide', 'چھپائیں', 'إخفاء', 'Chhupayein (Hide)') : t('Show', 'دکھائیں', 'إظهار', 'Dikhayein (Show)')}
+                        </button>
+                      </div>
                     </div>
 
                     <div>
@@ -394,6 +443,7 @@ export default function AuthPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
+                      title={isSubmitting ? t('Please wait', 'براہ کرم انتظار کریں', 'يرجى الانتظار', 'Baraye meharbani intezar karein') : undefined}
                       style={{
                         backgroundColor: '#065F46',
                         color: '#FFFFFF',
@@ -407,7 +457,7 @@ export default function AuthPage() {
                     >
                       {isSubmitting
                         ? t('Creating account...', 'اکاؤنٹ بن رہا ہے...', 'جارٍ إنشاء الحساب...', 'Account ban raha hai...')
-                        : t('Create Account', 'نیا اکاؤنٹ بنائیں', 'إنشاء حساب جديد', 'Naya Account Banayein')}
+                        : t('Create Account', 'نیا اکاؤنٹ بنائیں', 'إنشاء حساب جديد', 'Naya Account Banayein (Create Account)')}
                     </button>
                   </form>
                 )}

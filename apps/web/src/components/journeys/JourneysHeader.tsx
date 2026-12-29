@@ -2,7 +2,7 @@ import React from 'react';
 import { AmalTheme } from '@amal/ui';
 
 interface JourneysHeaderProps {
-  t: (en: string, ur: string) => string;
+  t: (en: string, ur?: string, ar?: string, roman?: string) => string;
   statusMsg: string | null;
   onClearStatus: () => void;
 }

@@ -7,6 +7,8 @@ export interface TahajjudCalculationData {
   diffMinutes: number;
   formattedDiff: string;
   formattedDiffEn: string;
+  formattedDiffAr?: string;
+  formattedDiffRoman?: string;
   nightDurationHours: string;
   qiyam12h: string;
   fajr12h: string;
@@ -80,7 +82,12 @@ export const TahajjudCalculationGrid: React.FC<TahajjudCalculationGridProps> = (
             marginTop: 4,
           }}
         >
-          {calculation.formattedDiff}
+          {t(
+            calculation.formattedDiffEn,
+            calculation.formattedDiff,
+            calculation.formattedDiffAr || calculation.formattedDiffEn,
+            calculation.formattedDiffRoman || calculation.formattedDiffEn
+          )}
         </div>
         <div style={{ fontSize: 11, color: '#A7F3D0', marginTop: 2 }}>
           {calculation.isActive

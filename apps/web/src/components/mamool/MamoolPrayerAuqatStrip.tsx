@@ -239,7 +239,7 @@ export const MamoolPrayerAuqatStrip: React.FC<MamoolPrayerAuqatStripProps> = ({
               },
               {
                 key: 'dhuhr',
-                label: t('Dhuhr', 'ظہر', 'الظهر', 'Zohar'),
+                label: t('Dhuhr', 'ظہر', 'الظهر', 'Dhuhr'),
                 time: fullPrayerTimes.dhuhr,
               },
               {

@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { NavAppItem } from './AppsLauncherPopover';
+import { WOMEN_BOOK_COUNT } from '../../lib/content-counts';
 
 export interface NavigationMobileMenuProps {
   isOpen: boolean;
@@ -70,7 +71,7 @@ export const NavigationMobileMenu: React.FC<NavigationMobileMenuProps> = ({
             boxShadow: '0 2px 6px rgba(6, 78, 59, 0.2)',
           }}
         >
-          <span>📲</span>
+          <span>↓</span>
           <span>
             {currentLang === 'ur'
               ? 'ہوم اسکرین پر انسٹال کریں'
@@ -78,7 +79,7 @@ export const NavigationMobileMenu: React.FC<NavigationMobileMenuProps> = ({
               ? 'تثبيت التطبيق على الشاشة الرئيسية'
               : currentLang === 'roman'
               ? 'Home Screen par Install karein'
-              : 'Install App (100% Offline)'}
+              : 'Install App (Offline Access)'}
           </span>
         </button>
 
@@ -107,7 +108,7 @@ export const NavigationMobileMenu: React.FC<NavigationMobileMenuProps> = ({
             boxShadow: '0 2px 6px rgba(217, 119, 6, 0.08)',
           }}
         >
-          <span>🤲</span>
+          <span>♡</span>
           <span>
             {currentLang === 'ur'
               ? 'وقفِ امل میں رضاکارانہ معاونت (صدقۂ جاریہ)'
@@ -236,12 +237,10 @@ export const NavigationMobileMenu: React.FC<NavigationMobileMenuProps> = ({
           </div>
           <span style={{ fontSize: 10, backgroundColor: '#9D174D', color: '#FFFFFF', padding: '2px 6px', borderRadius: 4, fontWeight: 700 }}>
             {currentLang === 'ur'
-              ? '۲۰ کتب'
+              ? `${WOMEN_BOOK_COUNT} کتب`
               : currentLang === 'ar'
-              ? '٢٠ كتاباً'
-              : currentLang === 'roman'
-              ? '20 Books'
-              : '20 Books'}
+              ? `${WOMEN_BOOK_COUNT} كتاباً`
+              : `${WOMEN_BOOK_COUNT} Books`}
           </span>
         </Link>
 

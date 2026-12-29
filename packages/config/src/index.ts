@@ -50,11 +50,12 @@ export const loadConfig = (): AppConfig => {
   return {
     env: (process.env.NODE_ENV as AppConfig['env']) || 'development',
     port: parseInt(process.env.PORT || '4000', 10),
-    databaseUrl:
-      process.env.DATABASE_URL ||
-      'postgresql://amal_user:amal_password@localhost:5432/amal_db?schema=public',
-    redisUrl: process.env.REDIS_URL || 'redis://localhost:6379',
-    jwtSecret: process.env.JWT_SECRET || 'amal-os-development-secret-key-change-in-prod-masvs-compliant',
+    // No hardcoded fallback credentials: unset values stay empty.
+    // Copy .env.example to .env and set your own values. In production,
+    // validateEnv() (env.ts) fails fast when these are missing.
+    databaseUrl: process.env.DATABASE_URL || '',
+    redisUrl: process.env.REDIS_URL || '',
+    jwtSecret: process.env.JWT_SECRET || process.env.AMAL_JWT_SECRET || '',
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
     quranApiBaseUrl: process.env.QURAN_API_BASE_URL || 'https://api.quran.com/api/v4',
     aiGateway: {

@@ -113,7 +113,7 @@ export const AyahFocusModeView: React.FC<AyahFocusModeViewProps> = ({
                 alignItems: 'center',
                 gap: 6,
               }}
-              title={t('Go to previous Ayah', 'پچھلی آیت پر جائیں', 'الانتقال للآية السابقة', 'Pichhli Ayah par jayein')}
+              title={currentAyah.ayahNumber <= 1 ? t('This is the first Ayah of the Surah', 'یہ سورت کی پہلی آیت ہے', 'هذه أول آية في السورة', 'Yeh Surah ki pehli Ayah hai') : t('Go to previous Ayah', 'پچھلی آیت پر جائیں', 'الانتقال للآية السابقة', 'Pichhli Ayah par jayein')}
             >
               <span>⬅️</span>
               <span>{t('Previous', 'پچھلی آیت', 'السابقة', 'Pichhli')}</span>
@@ -137,7 +137,7 @@ export const AyahFocusModeView: React.FC<AyahFocusModeViewProps> = ({
                 gap: 6,
                 boxShadow: currentAyah.ayahNumber >= totalVerses ? 'none' : '0 2px 6px rgba(6,78,59,0.3)',
               }}
-              title={t('Go to next Ayah', 'اگلی آیت پر جائیں', 'الانتقال للآية التالية', 'Agli Ayah par jayein')}
+              title={currentAyah.ayahNumber >= totalVerses ? t('This is the last Ayah of the Surah — choose the next Surah from the directory', 'یہ سورت کی آخری آیت ہے — اگلی سورت فہرست سے منتخب کریں', 'هذه آخر آية في السورة — اختر السورة التالية من الفهرس', 'Yeh Surah ki aakhri Ayah hai — agli Surah fehrist se muntakhab karein') : t('Go to next Ayah', 'اگلی آیت پر جائیں', 'الانتقال للآية التالية', 'Agli Ayah par jayein')}
             >
               <span>{t('Next', 'اگلی آیت', 'التالية', 'Agli')}</span>
               <span>➔</span>
@@ -229,7 +229,7 @@ export const AyahFocusModeView: React.FC<AyahFocusModeViewProps> = ({
                   <div style={{ fontSize: 11, fontWeight: 700, color: '#64748B', marginBottom: 4, letterSpacing: 0.5 }}>
                     {t('Roman Transliteration (Pronunciation):', 'تلفظ (رومن):', 'النطق اللاتيني (تجويد):', 'Roman Transliteration (Pronunciation):')}
                   </div>
-                  <div style={{ fontSize: 14, color: '#334155', fontStyle: 'italic', lineHeight: 1.6 }}>
+                  <div style={{ fontSize: 14, color: '#334155', fontStyle: 'italic', lineHeight: 1.75, wordSpacing: '0.08em', overflowWrap: 'break-word' }}>
                     {translit}
                   </div>
                 </div>
@@ -265,10 +265,15 @@ export const AyahFocusModeView: React.FC<AyahFocusModeViewProps> = ({
           </div>
         </div>
 
-        {/* English Translation */}
+        {/* English Translation: Saheeh International (en.sahih) */}
         {currentAyah.textEnglish && (
-          <div style={{ textAlign: 'center', fontSize: 14, color: '#475569', lineHeight: 1.7, marginBottom: 28, maxWidth: 720, margin: '0 auto 28px' }}>
-            &ldquo;{currentAyah.textEnglish}&rdquo;
+          <div style={{ textAlign: 'center', marginBottom: 28, maxWidth: 720, margin: '0 auto 28px' }}>
+            <div style={{ fontSize: 11, fontWeight: 800, color: '#5B21B6', marginBottom: 6, letterSpacing: 0.5 }}>
+              {t('Saheeh International (English Translation):', 'انگریزی ترجمہ: صحیح انٹرنیشنل', 'الترجمة الإنجليزية: صحيح إنترناشيونال', 'English Tarjuma: Saheeh International')}
+            </div>
+            <div style={{ fontSize: 14, color: '#475569', lineHeight: 1.7 }}>
+              &ldquo;{currentAyah.textEnglish}&rdquo;
+            </div>
           </div>
         )}
 
@@ -387,6 +392,7 @@ export const AyahFocusModeView: React.FC<AyahFocusModeViewProps> = ({
           type="button"
           onClick={handlePrevAyah}
           disabled={currentAyah.ayahNumber <= 1}
+          title={currentAyah.ayahNumber <= 1 ? t('This is the first Ayah of the Surah', 'یہ سورت کی پہلی آیت ہے', 'هذه أول آية في السورة', 'Yeh Surah ki pehli Ayah hai') : t('Go to previous Ayah', 'پچھلی آیت پر جائیں', 'الانتقال للآية السابقة', 'Pichhli Ayah par jayein')}
           style={{
             flex: 1,
             padding: '14px 20px',
@@ -412,6 +418,7 @@ export const AyahFocusModeView: React.FC<AyahFocusModeViewProps> = ({
           type="button"
           onClick={handleNextAyah}
           disabled={currentAyah.ayahNumber >= totalVerses}
+          title={currentAyah.ayahNumber >= totalVerses ? t('This is the last Ayah of the Surah — choose the next Surah from the directory', 'یہ سورت کی آخری آیت ہے — اگلی سورت فہرست سے منتخب کریں', 'هذه آخر آية في السورة — اختر السورة التالية من الفهرس', 'Yeh Surah ki aakhri Ayah hai — agli Surah fehrist se muntakhab karein') : t('Go to next Ayah', 'اگلی آیت پر جائیں', 'الانتقال للآية التالية', 'Agli Ayah par jayein')}
           style={{
             flex: 1,
             padding: '14px 20px',
@@ -433,6 +440,12 @@ export const AyahFocusModeView: React.FC<AyahFocusModeViewProps> = ({
           <span>➔</span>
         </button>
       </div>
+
+      {currentAyah.ayahNumber >= totalVerses && (
+        <div style={{ textAlign: 'center', fontSize: 12, color: '#64748B' }}>
+          {t('Last Ayah of this Surah — “Next Ayah” is unavailable here; choose the next Surah from the directory.', 'اس سورت کی آخری آیت — یہاں ”اگلی آیت“ دستیاب نہیں؛ اگلی سورت فہرست سے منتخب کریں۔', 'آخر آية في هذه السورة — «الآية التالية» غير متاحة هنا؛ اختر السورة التالية من الفهرس.', 'Is Surah ki aakhri Ayah — yahan “Agli Ayah” dastiyab nahi; agli Surah fehrist se muntakhab karein.')}
+        </div>
+      )}
 
       {/* Serene Guidance Note */}
       <div style={{ textAlign: 'center', fontSize: 12, color: '#64748B', lineHeight: 1.6 }}>

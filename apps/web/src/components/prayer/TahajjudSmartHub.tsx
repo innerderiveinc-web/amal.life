@@ -61,34 +61,29 @@ const TahajjudSmartHubInner: React.FC<TahajjudSmartHubProps> = ({
     let isUpcoming = false;
     let diffMinutes = 0;
 
-    if (qiyamMins < fajrMins) {
-      if (currentMins >= qiyamMins && currentMins < fajrMins) {
-        isActive = true;
-        diffMinutes = fajrMins - currentMins;
-      } else if (currentMins >= maghribMins || currentMins < qiyamMins) {
-        isUpcoming = true;
-        diffMinutes =
-          currentMins >= maghribMins
-            ? qiyamMins + 1440 - currentMins
-            : qiyamMins - currentMins;
-      }
+    // The Tahajjud window runs from qiyam (last third of the night) to
+    // Fajr and may cross midnight. Outside the window the countdown is
+    // always to the NEXT occurrence of qiyam — including daytime hours
+    // after Fajr (e.g. 11:38 AM with qiyam at 1:23 AM counts to tonight,
+    // never 0).
+    const windowCrossesMidnight = qiyamMins >= fajrMins;
+    const inWindow = windowCrossesMidnight
+      ? currentMins >= qiyamMins || currentMins < fajrMins
+      : currentMins >= qiyamMins && currentMins < fajrMins;
+    if (inWindow) {
+      isActive = true;
+      diffMinutes = (fajrMins - currentMins + 1440) % 1440;
     } else {
-      if (currentMins >= qiyamMins || currentMins < fajrMins) {
-        isActive = true;
-        diffMinutes =
-          currentMins >= qiyamMins
-            ? fajrMins + 1440 - currentMins
-            : fajrMins - currentMins;
-      } else {
-        isUpcoming = true;
-        diffMinutes = (qiyamMins - currentMins + 1440) % 1440;
-      }
+      isUpcoming = true;
+      diffMinutes = (qiyamMins - currentMins + 1440) % 1440;
     }
 
     const diffHours = Math.floor(diffMinutes / 60);
     const diffMinsRemainder = diffMinutes % 60;
     const formattedDiff = `${diffHours > 0 ? `${diffHours} گھنٹے ` : ''}${diffMinsRemainder} منٹ`;
     const formattedDiffEn = `${diffHours > 0 ? `${diffHours}h ` : ''}${diffMinsRemainder}m`;
+    const formattedDiffAr = `${diffHours > 0 ? `${diffHours} ساعة ` : ''}${diffMinsRemainder} دقيقة`;
+    const formattedDiffRoman = `${diffHours > 0 ? `${diffHours} ghante ` : ''}${diffMinsRemainder} minute`;
 
     return {
       isActive,
@@ -96,6 +91,8 @@ const TahajjudSmartHubInner: React.FC<TahajjudSmartHubProps> = ({
       diffMinutes,
       formattedDiff,
       formattedDiffEn,
+      formattedDiffAr,
+      formattedDiffRoman,
       nightDurationHours: (nightDurationMins / 60).toFixed(1),
       qiyam12h: formatMinutesTo12Hour(qiyamMins),
       fajr12h: formatMinutesTo12Hour(fajrMins),
@@ -137,21 +134,25 @@ const TahajjudSmartHubInner: React.FC<TahajjudSmartHubProps> = ({
   const handleDownloadICS = () => {
     const [qH, qM] = (qiyamThirdTime || '02:30').split(':').map(Number);
     const d = new Date();
-    if (now.getHours() > (qH ?? 2)) {
+    d.setHours(qH ?? 2, qM ?? 30, 0, 0);
+    // Next occurrence: if today's qiyam time has already passed, use tomorrow.
+    if (d.getTime() <= now.getTime()) {
       d.setDate(d.getDate() + 1);
     }
-    d.setHours(qH ?? 2, qM ?? 30, 0, 0);
+    const end = new Date(d.getTime() + 60 * 60 * 1000);
 
     const pad = (n: number) => String(n).padStart(2, '0');
-    const startStr = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-    const endStr = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours() + 1)}${pad(d.getMinutes())}00`;
+    const fmt = (x: Date) =>
+      `${x.getFullYear()}${pad(x.getMonth() + 1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
+    const startStr = fmt(d);
+    const endStr = fmt(end);
 
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       'PRODID:-//AMAL OS//Tahajjud Calculator//EN',
       'BEGIN:VEVENT',
-      `SUMMARY:🌙 Tahajjud & Sulus al-Akhir (${cityName})`,
+      `SUMMARY:Tahajjud & Sulus al-Akhir (${cityName})`,
       `DESCRIPTION:Sacred Last Third of the Night has begun in ${cityName}. Hadith Qudsi: Allah descends to the lowest heaven offering forgiveness and answering prayers (Sahih al-Bukhari 1145).`,
       `DTSTART:${startStr}`,
       `DTEND:${endStr}`,
@@ -280,7 +281,11 @@ const TahajjudSmartHubInner: React.FC<TahajjudSmartHubProps> = ({
               alignItems: 'center',
               gap: 5,
             }}
-            title="Play gentle morning wake-up chime"
+            title={
+              isPlayingAlarmTest
+                ? t('Chime is already playing', 'چائم پہلے سے بج رہا ہے', 'التنبيه يعمل بالفعل', 'Chime pehle se baj raha hai')
+                : t('Play gentle wake-up chime', 'دھیمی چائم سنیں', 'تشغيل تنبيه لطيف', 'Dheemi chime sunein')
+            }
           >
             <span>{isPlayingAlarmTest ? '🔊' : '🔔'}</span>
             <span>

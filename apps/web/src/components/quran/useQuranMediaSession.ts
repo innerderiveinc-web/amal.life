@@ -12,7 +12,7 @@ export interface UseQuranMediaSessionOptions {
   currentSurah: QuranSurahData;
   currentSurahMeta: QuranSurahMeta;
   isUrdu: boolean;
-  t: (en: string, ur: string, ar?: string) => string;
+  t: (en: string, ur?: string, ar?: string, roman?: string) => string;
   setIsPlayingPaused: (val: boolean) => void;
   setSelectedSurahNumber: (num: number) => void;
   onSelectSurah: (surahNum: number, targetAyahNumber?: number) => void;

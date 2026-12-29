@@ -7,7 +7,7 @@ export interface JourneyStepperGridProps {
   currentDay: number;
   selectedDay: number;
   onSelectDay: (dayNum: number) => void;
-  t: (en: string, ur: string) => string;
+  t: (en: string, ur?: string, ar?: string, roman?: string) => string;
 }
 
 export const JourneyStepperGrid: React.FC<JourneyStepperGridProps> = ({

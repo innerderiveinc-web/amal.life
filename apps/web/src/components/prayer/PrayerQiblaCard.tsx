@@ -94,8 +94,14 @@ export function PrayerQiblaCard({ qibla, selectedCityName }: PrayerQiblaCardProp
 
   const diffFromKaaba = deviceHeading !== null
     ? Math.abs((deviceHeading - qibla.bearingDegrees + 360) % 360)
-    : 999;
-  const isAlignedWithKaaba = diffFromKaaba <= 3.5 || diffFromKaaba >= 356.5;
+    : null;
+  // Alignment can only be claimed with a real device heading. Without one
+  // (desktop / no sensor) only the calculated direction is shown.
+  const isAlignedWithKaaba =
+    deviceHeading !== null &&
+    isSensorActive &&
+    diffFromKaaba !== null &&
+    (diffFromKaaba <= 3.5 || diffFromKaaba >= 356.5);
 
   return (
     <div
@@ -125,7 +131,7 @@ export function PrayerQiblaCard({ qibla, selectedCityName }: PrayerQiblaCardProp
             }}
           >
             {isAlignedWithKaaba
-              ? t('ALIGNED', 'کعبہ رخ', 'مواجه للقبلة', 'ALIGNED')
+              ? t('HEADING ALIGNED', 'رخ ہم آہنگ', 'الاتجاه متوافق', 'HEADING ALIGNED')
               : t('LIVE SENSOR', 'لائیو سینسر', 'مستشعر حي', 'LIVE SENSOR')}
           </span>
         )}
@@ -218,7 +224,7 @@ export function PrayerQiblaCard({ qibla, selectedCityName }: PrayerQiblaCardProp
             display: 'inline-block',
           }}
         >
-          {t('✓ Facing Kaaba directly', '✓ قبلہ رخ سیدھا سامنے ہے', '✓ مواجه للكعبة المشرفة مباشرة', '✓ Facing Kaaba directly')}
+          {t('✓ Device heading aligns with the calculated Qibla direction', '✓ ڈیوائس کا رخ حسابی سمتِ قبلہ سے ہم آہنگ ہے', '✓ اتجاه الجهاز متوافق مع اتجاه القبلة المحسوب', '✓ Device heading calculated Qibla direction se align hai')}
         </div>
       )}
 

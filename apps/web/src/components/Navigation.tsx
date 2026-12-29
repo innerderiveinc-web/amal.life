@@ -72,6 +72,19 @@ export const Navigation: React.FC = () => {
     setActiveDropdown(null);
   }, [router.asPath]);
 
+  // Escape closes open menus
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsAppsMenuOpen(false);
+        setActiveDropdown(null);
+        setIsMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   // Close dropdowns on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -93,7 +106,7 @@ export const Navigation: React.FC = () => {
         WebkitBackdropFilter: 'blur(16px)',
         borderBottom: '1px solid rgba(212, 175, 55, 0.22)',
         boxShadow: '0 4px 20px -2px rgba(6, 78, 59, 0.05)',
-        marginBottom: 24,
+        marginBottom: 12,
         position: 'sticky',
         top: 0,
         zIndex: 1000,
@@ -110,30 +123,36 @@ export const Navigation: React.FC = () => {
         user={user}
         currentPath={router.pathname}
         switchLanguage={switchLanguage}
+        onOpenBookmarks={() => setIsBookmarksOpen(true)}
       />
 
       {/* 2. MAIN NAVIGATION BAR */}
       <nav
+        className="amal-main-nav"
         style={{
           maxWidth: 1380,
+          width: '100%',
+          boxSizing: 'border-box',
+          flexWrap: 'wrap',
+          rowGap: 6,
           margin: '0 auto',
-          padding: '10px 20px',
+          padding: '8px clamp(10px, 3vw, 20px)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: 12,
+          gap: 'clamp(6px, 2vw, 12px)',
         }}
       >
         {/* Brand & Identity */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+        <div className="nav-brand" style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 1, minWidth: 0 }}>
           <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
             <AmalLogo size={38} variant="full" />
           </Link>
 
           <span
-            className="desktop-only"
+            className="desktop-only nav-brand-badge"
             style={{
-              fontSize: 10,
+              fontSize: 11,
               padding: '3px 8px',
               borderRadius: 12,
               backgroundColor: '#F0FDF4',
@@ -147,7 +166,7 @@ export const Navigation: React.FC = () => {
               flexShrink: 0,
             }}
           >
-            <span style={{ color: '#059669', fontSize: 10 }}>✓</span>
+            <span style={{ color: '#047857', fontSize: 11 }}>✓</span>
             <span>{t('Ahl al-Sunnah', 'اہلِ سنت', 'أهل السنة', 'Ahl al-Sunnah')}</span>
           </span>
         </div>
@@ -162,7 +181,7 @@ export const Navigation: React.FC = () => {
         />
 
         {/* Right Tools: Sleek Search & Apps Launcher */}
-        <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexShrink: 0 }}>
+        <div className="nav-tools" style={{ display: 'flex', gap: 6, alignItems: 'center', flexShrink: 1, minWidth: 0, flexWrap: 'nowrap', justifyContent: 'flex-end' }}>
           {/* Quick Action: Search (Cmd+K) - Desktop */}
           <button
             onClick={() => {
@@ -177,8 +196,9 @@ export const Navigation: React.FC = () => {
               border: '1px solid #E2E8F0',
               borderRadius: 8,
               padding: '6px 10px',
+              minHeight: 38,
               backgroundColor: '#F8FAFC',
-              color: '#64748B',
+              color: '#475569',
               fontSize: 12,
               fontWeight: 600,
               cursor: 'pointer',
@@ -187,69 +207,14 @@ export const Navigation: React.FC = () => {
             }}
             title={currentLang === 'ur' ? 'ہمہ جہت تلاش (Cmd+K)' : currentLang === 'roman' ? 'Instant Search (Cmd+K)' : 'Universal Instant Search (Cmd+K)'}
           >
-            <span>🔍</span>
-            <span style={{ fontSize: 12 }}>{currentLang === 'ur' ? 'تلاش' : currentLang === 'roman' ? 'Search' : 'Search'}</span>
-            <kbd style={{ fontSize: 10, backgroundColor: '#E2E8F0', color: '#475569', padding: '1px 5px', borderRadius: 4, fontWeight: 700 }}>⌘K</kbd>
+            <span>⌕</span>
+            <span className="nav-search-label" style={{ fontSize: 12 }}>{currentLang === 'ur' ? 'تلاش' : currentLang === 'roman' ? 'Search' : 'Search'}</span>
+            <kbd style={{ fontSize: 11, backgroundColor: '#E2E8F0', color: '#334155', padding: '1px 5px', borderRadius: 4, fontWeight: 700 }}>⌘K</kbd>
           </button>
 
-          {/* Bookmarks & Reading History Quick Action */}
-          <button
-            onClick={() => setIsBookmarksOpen(true)}
-            aria-label="Open Saved Bookmarks & History"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              border: '1px solid #E2E8F0',
-              borderRadius: 8,
-              padding: '6px 9px',
-              backgroundColor: '#F8FAFC',
-              color: '#1B4332',
-              fontSize: 13,
-              fontWeight: 700,
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-              transition: 'all 0.15s ease',
-            }}
-            title={currentLang === 'ur' ? 'محفوظ شدہ اسباق و نشانات' : currentLang === 'roman' ? 'Mehfoozat (Bookmarks)' : 'Saved Bookmarks & Reading History'}
-          >
-            <span>🔖</span>
-          </button>
+          {/* Bookmarks & Support moved into the Profile & Settings menu (top ribbon) */}
 
-          {/* Voluntary Support Waqf Quick Action (Desktop) */}
-          <button
-            onClick={() => {
-              if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('amal-open-waqf'));
-            }}
-            aria-label="Support Amal Sovereign Waqf"
-            className="desktop-only"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 5,
-              border: '1px solid rgba(212, 175, 55, 0.45)',
-              borderRadius: 8,
-              padding: '6px 10px',
-              backgroundColor: 'rgba(217, 119, 6, 0.08)',
-              color: '#92400E',
-              fontSize: 12,
-              fontWeight: 800,
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-              transition: 'all 0.15s ease',
-            }}
-            title={t(
-              'Support the Amal Sovereign Waqf (Perpetual Sadaqah Jariyah)',
-              'وقفِ امل میں رضاکارانہ حصہ ملائیں (صدقۂ جاریہ)',
-              'دعم وقف أمل السيادي (صدقة جارية)',
-              'Support Amal Sovereign Waqf (Sadaqah Jariyah)'
-            )}
-          >
-            <span style={{ fontSize: 13 }}>🤲</span>
-            <span>{t('Support Waqf', 'وقف', 'الوقف', 'Waqf')}</span>
-          </button>
-
-          {/* 9-Dots All 15 Apps Launcher */}
+          {/* All Apps launcher (count derived from allApps) */}
           <AppsLauncherPopover
             isOpen={isAppsMenuOpen}
             onToggle={() => setIsAppsMenuOpen(!isAppsMenuOpen)}
@@ -275,8 +240,8 @@ export const Navigation: React.FC = () => {
               fontSize: 18,
               fontWeight: 700,
               cursor: 'pointer',
-              minHeight: 38,
-              minWidth: 42,
+              minHeight: 44,
+              minWidth: 44,
             }}
             aria-label="Toggle Mobile Navigation Menu"
           >

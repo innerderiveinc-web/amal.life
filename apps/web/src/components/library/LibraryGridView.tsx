@@ -137,7 +137,7 @@ export const LibraryGridView: React.FC<LibraryGridViewProps> = ({
       >
         <div style={{ fontSize: 13, fontWeight: 700, color: '#334155' }}>
           {t(
-            `Showing ${startIndex + 1}–${Math.min(startIndex + pageSize, works.length)} of ${works.length} Masterworks`,
+            `Showing ${startIndex + 1}–${Math.min(startIndex + pageSize, works.length)} of ${works.length} books`,
             `کل ${works.length} کتب میں سے ${startIndex + 1}–${Math.min(startIndex + pageSize, works.length)} ظاہر ہیں`,
             `عرض ${startIndex + 1}–${Math.min(startIndex + pageSize, works.length)} من أصل ${works.length} مصنفاً`,
             `${works.length} kutub mein se ${startIndex + 1}–${Math.min(startIndex + pageSize, works.length)} zahir hain`

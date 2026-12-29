@@ -1,4 +1,4 @@
-import React, { useState, memo } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import { CanonicalEditionRecord } from '@amal/evidence';
 import {
   ClassicalBookWithChapters,
@@ -39,6 +39,34 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
   const [readerMode, setReaderMode] = useState<'CURATED' | 'FULL_PDF'>(
     bookChaptersData && currentChapter ? 'CURATED' : 'FULL_PDF'
   );
+  const [archiveDocs, setArchiveDocs] = useState<Array<{ identifier: string; title: string; embedUrl: string; detailsUrl: string }>>([]);
+  const [activeArchiveIndex, setActiveArchiveIndex] = useState(0);
+  const [isLoadingArchive, setIsLoadingArchive] = useState(false);
+
+  useEffect(() => {
+    if (readerMode !== 'FULL_PDF' || localPdf) return;
+    let cancelled = false;
+    setIsLoadingArchive(true);
+    setArchiveDocs([]);
+    setActiveArchiveIndex(0);
+
+    const searchTitle = selectedWork.title_transliterated || selectedWork.title_arabic;
+    fetch(`/api/book-archive?title=${encodeURIComponent(searchTitle)}`)
+      .then((r) => r.json())
+      .then((json) => {
+        if (!cancelled && json?.success && Array.isArray(json.docs)) {
+          setArchiveDocs(json.docs);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setIsLoadingArchive(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [readerMode, localPdf, selectedWork.work_id, selectedWork.title_transliterated, selectedWork.title_arabic]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -708,61 +736,118 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
               </div>
             </div>
           ) : (
-            /* B) AUTHENTIC WAQF REPOSITORY (SHAMELA / ARCHIVE.ORG) FOR CLASSICAL CANON */
-            <div
-              style={{
-                padding: '30px 24px',
-                backgroundColor: readerTheme === 'DARK' ? '#0F172A' : '#F8FAFC',
-                borderRadius: 14,
-                border: `1px solid ${readerTheme === 'DARK' ? '#334155' : '#E2E8F0'}`,
-                textAlign: 'center',
-              }}
-            >
-              <div style={{ fontSize: 44, marginBottom: 12 }}>🏛️</div>
-              <h3 style={{ fontSize: 19, fontWeight: 800, margin: '0 0 6px', color: '#0F172A' }}>
-                {t('Authentic Waqf Repository', 'مستند اوقافی کتب خانہ', 'المكتبة الوقفية المعتمدة', 'Mustanad Awqaf Library')} — {selectedWork.title_transliterated} ({selectedWork.title_arabic})
-              </h3>
-              <p
-                style={{
-                  fontSize: 14,
-                  color: '#475569',
-                  maxWidth: 620,
-                  margin: '0 auto 18px',
-                  lineHeight: 1.7,
-                }}
-              >
-                {t(
-                  `This classical work (${selectedWork.volume_count} volumes) is preserved in verified Islamic endowments. You can examine the authenticated manuscript page by page directly from the archive.`,
-                  `یہ کلاسیکی کتاب (${selectedWork.volume_count} جلدیں) تمام صفحات، اسانید اور متون سمیت اوقافی اسلامی ذخیرے میں مکمل طور پر محفوظ ہے۔ آپ براہِ راست تصدیق شدہ آرکائیو سے اصل نسخہ ورق بہ ورق ملاحظہ فرما سکتے ہیں۔`,
-                  `هذا السفر الجليل (${selectedWork.volume_count} مجلدات) محفوظ في المستودعات الوقفية بجميع أسانيده ومتونه. يمكنكم مطالعته صفحة بصفحة من الأرشيف المعتمد.`,
-                  `Yeh classical kitab (${selectedWork.volume_count} jildain) awqafi zakheerey mein mehfooz hai. Aap tasdeeq shuda archive se asal nuskha dekh sakte hain.`
-                )}
-              </p>
+            /* B) LIVE IN-APP DIGITIZED ARCHIVE.ORG BOOKREADER + WAQF REPOSITORY */
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {isLoadingArchive && (
+                <div style={{ padding: '28px 20px', textAlign: 'center', backgroundColor: readerTheme === 'DARK' ? '#0F172A' : '#F8FAFC', borderRadius: 14, border: `1px solid ${readerTheme === 'DARK' ? '#334155' : '#E2E8F0'}`, color: readerTheme === 'DARK' ? '#CBD5E1' : '#475569', fontSize: 14, fontWeight: 600 }}>
+                  📚 {t('Loading digitized full manuscript from Archive.org...', 'ڈیجیٹل لائبریری سے مکمل اصل کتاب لوڈ ہو رہی ہے...', 'جاري تحميل المخطوطة الكاملة من الأرشيف...', 'Archive.org se mukammal kitab load ho rahi hai...')}
+                </div>
+              )}
+
+              {!isLoadingArchive && archiveDocs.length > 0 && archiveDocs[activeArchiveIndex] && (
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, padding: '10px 14px', borderRadius: 10, backgroundColor: readerTheme === 'DARK' ? '#0F172A' : '#ECFDF5', border: `1px solid ${readerTheme === 'DARK' ? '#334155' : '#A7F3D0'}`, marginBottom: 10 }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: readerTheme === 'DARK' ? '#34D399' : '#065F46' }}>
+                      🏛️ {archiveDocs[activeArchiveIndex]!.title}
+                    </div>
+                    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                      {archiveDocs.slice(0, 3).map((doc, idx) => (
+                        <button
+                          key={doc.identifier}
+                          type="button"
+                          onClick={() => setActiveArchiveIndex(idx)}
+                          style={{
+                            padding: '4px 10px',
+                            borderRadius: 6,
+                            fontSize: 11.5,
+                            fontWeight: 700,
+                            border: 'none',
+                            cursor: 'pointer',
+                            backgroundColor: idx === activeArchiveIndex ? '#065F46' : '#FFFFFF',
+                            color: idx === activeArchiveIndex ? '#FFFFFF' : '#334155',
+                          }}
+                        >
+                          {t(`Edition ${idx + 1}`, `نسخہ ${idx + 1}`, `طبعة ${idx + 1}`, `Edition ${idx + 1}`)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div style={{ fontSize: 11, color: '#92400E', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 8, padding: '8px 12px', lineHeight: 1.5, marginBottom: 10 }}>
+                    {t(
+                      'Note: This edition loads from an external archive (Archive.org). Its file size is not shown here and data use may be significant on metered connections.',
+                      'نوٹ: یہ نسخہ بیرونی آرکائیو (Archive.org) سے لوڈ ہوتا ہے۔ اس کا فائل سائز یہاں ظاہر نہیں ہوتا اور محدود ڈیٹا کنکشن پر زیادہ ڈیٹا استعمال ہو سکتا ہے۔',
+                      'ملاحظة: تُحمَّل هذه الطبعة من أرشيف خارجي (Archive.org). لا يظهر حجم الملف هنا وقد يكون استهلاك البيانات كبيراً على الاتصالات المحدودة.',
+                      'Note: Yeh edition external archive (Archive.org) se load hota hai. Iska file size yahan show nahi hota aur limited data connection par zyada data use ho sakta hai.'
+                    )}
+                  </div>
+                  <div style={{ position: 'relative', width: '100%', height: '720px', borderRadius: 14, overflow: 'hidden', border: '1px solid #CBD5E1', backgroundColor: '#1E293B' }}>
+                    <iframe
+                      src={archiveDocs[activeArchiveIndex]!.embedUrl}
+                      width="100%"
+                      height="100%"
+                      style={{ border: 'none' }}
+                      allowFullScreen
+                      title={archiveDocs[activeArchiveIndex]!.title}
+                    />
+                  </div>
+                </div>
+              )}
 
               <div
                 style={{
-                  display: 'inline-flex',
-                  flexDirection: 'column',
-                  gap: 12,
-                  alignItems: 'center',
+                  padding: '24px 20px',
+                  backgroundColor: readerTheme === 'DARK' ? '#0F172A' : '#F8FAFC',
+                  borderRadius: 14,
+                  border: `1px solid ${readerTheme === 'DARK' ? '#334155' : '#E2E8F0'}`,
+                  textAlign: 'center',
                 }}
               >
-                <a
-                  href={verifiedSource.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <div style={{ fontSize: 34, marginBottom: 8 }}>🏛️</div>
+                <h3 style={{ fontSize: 17, fontWeight: 800, margin: '0 0 6px', color: readerTheme === 'DARK' ? '#F8FAFC' : '#0F172A' }}>
+                  {t('Authentic Waqf Repository', 'مستند اوقافی کتب خانہ', 'المكتبة الوقفية المعتمدة', 'Mustanad Awqaf Library')} — {selectedWork.title_transliterated} ({selectedWork.title_arabic})
+                </h3>
+                <p
+                  style={{
+                    fontSize: 13,
+                    color: readerTheme === 'DARK' ? '#94A3B8' : '#475569',
+                    maxWidth: 620,
+                    margin: '0 auto 14px',
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {t(
+                    `This classical work (${selectedWork.volume_count} volumes) is preserved in verified Islamic endowments. You can also open the direct Shamela / Waqf source in a new tab.`,
+                    `یہ کلاسیکی کتاب (${selectedWork.volume_count} جلدیں) اوقافی اسلامی ذخیرے میں محفوظ ہے۔ آپ شاملہ یا مستند اوقافی لنک بھی کھول سکتے ہیں۔`,
+                    `هذا السفر الجليل (${selectedWork.volume_count} مجلدات) محفوظ في المستودعات الوقفية المعتمدة.`,
+                    `Yeh classical kitab (${selectedWork.volume_count} jildain) awqafi zakheerey mein mehfooz hai.`
+                  )}
+                </p>
+
+                <div
                   style={{
                     display: 'inline-flex',
+                    flexDirection: 'column',
+                    gap: 10,
                     alignItems: 'center',
-                    gap: 8,
-                    padding: '12px 24px',
-                    borderRadius: 10,
-                    backgroundColor: '#065F46',
-                    color: '#FFFFFF',
-                    fontSize: 14,
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    boxShadow: '0 2px 6px rgba(6, 95, 70, 0.25)',
+                  }}
+                >
+                  <a
+                    href={verifiedSource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      padding: '10px 20px',
+                      borderRadius: 10,
+                      backgroundColor: '#065F46',
+                      color: '#FFFFFF',
+                      fontSize: 13.5,
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                      boxShadow: '0 2px 6px rgba(6, 95, 70, 0.25)',
                   }}
                 >
                   <span>🏛️</span>
@@ -781,6 +866,7 @@ const LibraryClassicalBookReaderViewInner: React.FC<LibraryClassicalBookReaderVi
                 >
                   SHA-256 Provenance: {selectedWork.provenance_sha256.slice(0, 24)}...
                 </div>
+              </div>
               </div>
             </div>
           )}

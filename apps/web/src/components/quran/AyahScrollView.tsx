@@ -270,7 +270,7 @@ export const AyahScrollView: React.FC<AyahScrollViewProps> = ({
               const translit = getAyahRomanTransliteration(selectedSurahNumber, verse.ayahNumber, verse.textArabic);
               if (!translit) return null;
               return (
-                <div style={{ marginBottom: 10, fontSize: 13, color: '#334155', fontStyle: 'italic', lineHeight: 1.6 }}>
+                <div style={{ marginBottom: 10, fontSize: 13, color: '#334155', fontStyle: 'italic', lineHeight: 1.75, wordSpacing: '0.08em', overflowWrap: 'break-word' }}>
                   <span style={{ fontSize: 11, fontWeight: 700, color: '#64748B', fontStyle: 'normal', marginRight: 6 }}>
                     {t('Pronunciation (Transliteration):', 'تلفظ:', 'النطق الصوتي:', 'Talaffuz (Transliteration):')}
                   </span>
@@ -378,10 +378,15 @@ export const AyahScrollView: React.FC<AyahScrollViewProps> = ({
                 );
               })()}
 
-            {/* English Translation */}
+            {/* English Translation: Saheeh International (en.sahih) */}
             {verse.textEnglish && (
-              <div style={{ fontSize: Math.max(12, fontSize - 11), color: '#475569', lineHeight: 1.6 }}>
-                {verse.textEnglish}
+              <div style={{ marginTop: 8 }}>
+                <div style={{ fontSize: 10, fontWeight: 700, color: '#5B21B6', marginBottom: 2 }}>
+                  {t('Saheeh International (English Translation):', 'انگریزی ترجمہ: صحیح انٹرنیشنل', 'الترجمة الإنجليزية: صحيح إنترناشيونال', 'English Tarjuma: Saheeh International')}
+                </div>
+                <div style={{ fontSize: Math.max(12, fontSize - 11), color: '#475569', lineHeight: 1.6 }}>
+                  {verse.textEnglish}
+                </div>
               </div>
             )}
           </div>

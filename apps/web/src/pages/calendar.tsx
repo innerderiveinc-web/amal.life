@@ -6,24 +6,28 @@ import { getSavedHijriOffset, setSavedHijriOffset } from '../lib/prayer-utils';
 import { showAmalToast } from '../components/Toast';
 import { useLanguage } from '../context/LanguageContext';
 
+function formatLocalDate(d: Date): string {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function parseLocalDate(value: string): Date {
+  // Parse at local noon so the Gregorian weekday never shifts with timezone
+  // (new Date('YYYY-MM-DD') is UTC midnight and can be the previous local day).
+  const d = new Date(`${value}T12:00:00`);
+  return isNaN(d.getTime()) ? new Date() : d;
+}
+
 export default function CalendarPage() {
   const { t, language } = useLanguage();
   const [moonAdjustment, setMoonAdjustment] = useState<number>(0);
-  const [selectedDate, setSelectedDate] = useState<string>(() => {
-    const d = new Date();
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-  });
+  const [selectedDate, setSelectedDate] = useState<string>(() => formatLocalDate(new Date()));
 
   useEffect(() => {
     setMoonAdjustment(getSavedHijriOffset());
-    const d = new Date();
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    setSelectedDate(`${year}-${month}-${day}`);
+    setSelectedDate(formatLocalDate(new Date()));
   }, []);
 
   const handleMoonAdjustmentChange = (val: number) => {
@@ -32,7 +36,7 @@ export default function CalendarPage() {
     showAmalToast(`Ru'yat-e-Hilal moon adjustment saved: ${val > 0 ? `+${val}` : val} day(s)`, 'success');
   };
 
-  const dateObj = useMemo(() => new Date(selectedDate), [selectedDate]);
+  const dateObj = useMemo(() => parseLocalDate(selectedDate), [selectedDate]);
 
   const hijriDate: HijriDate = useMemo(() => {
     return hijriFastingEngine.toHijri(dateObj, moonAdjustment);
@@ -54,7 +58,7 @@ export default function CalendarPage() {
         {/* Header */}
         <div style={{ marginBottom: 24 }}>
           <h1 style={{ fontSize: 26, fontWeight: 800, color: '#1B4332', marginBottom: 6 }}>
-            {t('🌙 Islamic Hijri Calendar & Sunnah Fasting', '🌙 اسلامی ہجری کیلنڈر و مسنون روزے', '🌙 التقويم الهجري الإسلامي وصيام السنة', '🌙 Islamic Hijri Calendar & Sunnah Rozey')}
+            {t('Islamic Hijri Calendar & Sunnah Fasting', 'اسلامی ہجری کیلنڈر و مسنون روزے', 'التقويم الهجري الإسلامي وصيام السنة', 'Islamic Hijri Calendar & Sunnah Rozey')}
           </h1>
           <p style={{ color: '#4B5563', margin: 0, fontSize: 14 }}>
             {t('Astronomical lunar calendar synchronization with sacred months (Ashhur al-Hurum), Ayyam al-Bid, and Sunnah fasting scheduler.', 'قمری تقویم، اشہرِ حرم، ایامِ بیض اور مسنون و نفلی روزوں کا مستند شیڈول۔', 'تقويم قمري فلكي يوضح الأشهر الحرم وأيام البيض وجدول صيام السنة.', 'Qamri calendar, Ashhur-al-Hurum, Ayyam-e-Beez aur Sunnah rozon ka schedule.')}
@@ -78,9 +82,9 @@ export default function CalendarPage() {
             <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>{t('Date:', 'تاریخ:', 'التاريخ:', 'Tareekh:')}</label>
             <button
               onClick={() => {
-                const d = new Date(selectedDate);
+                const d = parseLocalDate(selectedDate);
                 d.setDate(d.getDate() - 1);
-                setSelectedDate(d.toISOString().split('T')[0]!);
+                setSelectedDate(formatLocalDate(d));
               }}
               style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #D1D5DB', backgroundColor: '#F3F4F6', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
             >
@@ -94,16 +98,16 @@ export default function CalendarPage() {
             />
             <button
               onClick={() => {
-                const d = new Date(selectedDate);
+                const d = parseLocalDate(selectedDate);
                 d.setDate(d.getDate() + 1);
-                setSelectedDate(d.toISOString().split('T')[0]!);
+                setSelectedDate(formatLocalDate(d));
               }}
               style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #D1D5DB', backgroundColor: '#F3F4F6', cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
             >
               {t('Next ▶', 'اگلا دن ▶', 'التالي ▶', 'Agla Din ▶')}
             </button>
             <button
-              onClick={() => setSelectedDate(new Date().toISOString().split('T')[0]!)}
+              onClick={() => setSelectedDate(formatLocalDate(new Date()))}
               style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #1B4332', backgroundColor: '#1B4332', color: '#FFF', cursor: 'pointer', fontSize: 12, fontWeight: 700 }}
             >
               {t('Today', 'آج', 'اليوم', 'Aaj')}
@@ -111,7 +115,7 @@ export default function CalendarPage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>{t('🌙 Ru\'yat-e-Hilal Sighting Offset:', '🌙 رویت ہلال ایڈجسٹمنٹ:', '🌙 تعديل رؤية الهلال:', '🌙 Chand Dekhne ka Offset:')}</label>
+            <label style={{ fontSize: 13, fontWeight: 700, color: '#374151' }}>{t('Ru\'yat-e-Hilal Sighting Offset:', 'رویت ہلال ایڈجسٹمنٹ:', 'تعديل رؤية الهلال:', 'Chand Dekhne ka Offset:')}</label>
             <select
               value={moonAdjustment}
               onChange={(e) => handleMoonAdjustmentChange(Number(e.target.value))}
@@ -212,7 +216,7 @@ export default function CalendarPage() {
         {/* 12 Months Summary Table */}
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: 12, padding: 24, border: '1px solid #E5E7EB' }}>
           <h2 style={{ fontSize: 18, fontWeight: 700, color: '#1B4332', marginBottom: 16 }}>
-            {t('The 12 Canonical Hijri Months', 'اسلامی سال کے ۱۲ ہجری مہینے', 'الأشهر الهجرية الاثنا عشر', '12 Canonical Hijri Months')}
+            {t('The 12 Hijri Months', 'اسلامی سال کے ۱۲ ہجری مہینے', 'الأشهر الهجرية الاثنا عشر', '12 Hijri Months')}
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
             {hijriFastingEngine.constructor && (HijriFastingEngine.HIJRI_MONTHS.map(m => (

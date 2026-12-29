@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { showAmalToast } from '../Toast';
+import { getDayWindowStatus, formatCountdown } from '../../lib/prayer-utils';
 
 interface PrayerItem {
   key: string;
@@ -16,6 +17,7 @@ interface PrayerScheduleCardProps {
   prayerTimes: any;
   nextPrayer: any;
   makroohTimes: any;
+  now?: Date;
   selectedCityName: string;
   isUrdu?: boolean;
   t?: (en: string, ur?: string, ar?: string, roman?: string) => string;
@@ -26,6 +28,7 @@ function PrayerScheduleCardInner({
   prayerTimes,
   nextPrayer,
   makroohTimes,
+  now,
   selectedCityName,
 }: PrayerScheduleCardProps) {
   const { language, t } = useLanguage();
@@ -55,7 +58,7 @@ function PrayerScheduleCardInner({
       `🌙 تہجد / ثلثِ اخیر (Tahajjud): ${prayerTimes.tahajjud || prayerTimes.qiyamThird || '03:15'}\n` +
       `-----------------------------\n` +
       `⚠️ اوقاتِ مکروہہ (نماز ممنوع): طلوع (${makroohTimes?.sunrise?.start || ''}-${makroohTimes?.sunrise?.end || ''}), استواء (${makroohTimes?.zawal?.start || ''}-${makroohTimes?.zawal?.end || ''}), غروب (${makroohTimes?.sunset?.start || ''}-${makroohTimes?.sunset?.end || ''})\n\n` +
-      `✨ حاصل کریں 100% اشتہارات سے پاک AMAL OS پر:\nhttps://amal.life/prayer`;
+      `AMAL OS پر دیکھیں (بنیادی سہولات اشتہارات کے بغیر):\nhttps://amal.life/prayer`;
 
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
@@ -91,7 +94,7 @@ function PrayerScheduleCardInner({
             {t('Daily Auqat-e-Namaz', 'اوقاتِ نماز برائے آج', 'مواقيت الصلاة اليومية', 'Daily Auqat-e-Namaz')} ({prayerTimes.date})
           </h2>
           <span style={{ fontSize: 12, color: '#6B7280' }}>
-            📍 {selectedCityName}
+            ⌖ {selectedCityName}
           </span>
         </div>
         <button
@@ -114,7 +117,7 @@ function PrayerScheduleCardInner({
           }}
           title={t('Share today’s prayer times to WhatsApp or family group', 'آج کے اوقاتِ نماز واٹس ایپ یا فیملی گروپ میں شیئر کریں', 'مشاركة مواقيت الصلاة اليومية', 'Share schedule to WhatsApp')}
         >
-          <span>📲</span>
+          <span>↗</span>
           <span>{t('Share Schedule', 'شیئر اوقات', 'مشاركة المواقيت', 'Share Schedule')}</span>
         </button>
       </div>
@@ -122,7 +125,7 @@ function PrayerScheduleCardInner({
       {/* Main 5 Prayers Grid */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {prayerList.map((p) => {
-          const isNext = nextPrayer && nextPrayer.name === p.name;
+          const isNext = !!nextPrayer && (nextPrayer.key === p.key || nextPrayer.nameEnglish === p.name);
           return (
             <div
               key={p.key}
@@ -230,7 +233,7 @@ function PrayerScheduleCardInner({
               letterSpacing: 0.5,
             }}
           >
-            {t('🌙 Imsak / Sehri Cutoff (Precautionary)', '🌙 سحری کا احتیاطی وقت', '🌙 وقت الإمساك الاحتياطي', '🌙 Sehri Ka Ihtiyati Waqt')}
+            {t('☾ Imsak / Sehri Cutoff (Precautionary)', '☾ سحری کا احتیاطی وقت', '☾ وقت الإمساك الاحتياطي', '☾ Sehri Ka Ihtiyati Waqt')}
           </span>
           <div style={{ fontSize: 15, fontWeight: 800, color: '#065F46', marginTop: 2 }}>
             {sehriCutoff}
@@ -250,7 +253,7 @@ function PrayerScheduleCardInner({
               letterSpacing: 0.5,
             }}
           >
-            {t('🌅 Iftar / Sunset', '🌅 افطار کا وقت', '🌅 موعد الإفطار / الغروب', '🌅 Iftar Ka Waqt')}
+            {t('☀ Iftar / Sunset', '☀ افطار کا وقت', '☀ موعد الإفطار / الغروب', '☀ Iftar Ka Waqt')}
           </span>
           <div style={{ fontSize: 15, fontWeight: 800, color: '#92400E', marginTop: 2 }}>
             {prayerTimes.maghrib}
@@ -260,6 +263,44 @@ function PrayerScheduleCardInner({
           </div>
         </div>
       </div>
+
+      {/* Ishraq & Chasht live window status */}
+      {(() => {
+        const w = getDayWindowStatus(prayerTimes, now || new Date());
+        const cd = formatCountdown(w.chashtMinutes);
+        return (
+          <div
+            suppressHydrationWarning
+            style={{
+              marginTop: 16,
+              padding: '12px 16px',
+              borderRadius: 10,
+              backgroundColor: '#FFFBEB',
+              border: '1px solid #FDE68A',
+              fontSize: 12,
+              color: '#92400E',
+              display: 'flex',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: 8,
+            }}
+          >
+            <span>
+              {t(
+                `Ishraq from ${w.ishraqStart} · Chasht ${w.chashtStart} — ${w.chashtEnd}`,
+                `اشراق ${w.ishraqStart} سے · چاشت ${w.chashtStart} — ${w.chashtEnd}`,
+                `الإشراق من ${w.ishraqStart} · الضحى ${w.chashtStart} — ${w.chashtEnd}`,
+                `Ishraq ${w.ishraqStart} se · Chasht ${w.chashtStart} — ${w.chashtEnd}`
+              )}
+            </span>
+            <strong suppressHydrationWarning>
+              {w.chashtState === 'active'
+                ? t(`Chasht now · ends in ${cd.english.replace(' left', '')}`, `چاشت کا وقت ہے · ختم ہونے میں ${cd.urdu}`, `وقت الضحى الآن · ينتهي بعد ${cd.english.replace(' left', '')}`, `Chasht ka waqt hai · khatam hone mein ${cd.english.replace(' left', '')}`)
+                : t(`Chasht in ${cd.english.replace(' left', '')}${w.chashtState === 'passed' ? ' (tomorrow)' : ''}`, `چاشت میں باقی ${cd.urdu}${w.chashtState === 'passed' ? ' (کل)' : ''}`, `الضحى بعد ${cd.english.replace(' left', '')}`, `Chasht mein baqi ${cd.english.replace(' left', '')}${w.chashtState === 'passed' ? ' (kal)' : ''}`)}
+            </strong>
+          </div>
+        );
+      })()}
 
       {/* Auqat-e-Makrooha (Prohibited Prayer Windows) */}
       <div
@@ -273,7 +314,7 @@ function PrayerScheduleCardInner({
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span>⚠️</span>
+            <span>⚠</span>
             <span style={{ fontWeight: 800, color: '#991B1B', fontSize: 13 }}>
               {t('Prohibited Prayer Times (Auqat-e-Makrooha)', 'مکروہ اوقات (نماز ممنوع ہے)', 'الأوقات المكروهة تحريماً للصلوات', 'Auqat-e-Makrooha')}
             </span>
@@ -283,6 +324,33 @@ function PrayerScheduleCardInner({
           </span>
         </div>
         <div style={{ fontSize: 12, color: '#7F1D1D', display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {(() => {
+            const w = getDayWindowStatus(prayerTimes, now || new Date());
+            const active = w.makrooh.find((m) => m.state === 'active');
+            const next = w.makrooh
+              .filter((m) => m.state !== 'active')
+              .sort((a, b) => a.minutes - b.minutes)[0];
+            const fmt = (mins: number) => formatCountdown(mins).english.replace(' left', '');
+            return (
+              <div suppressHydrationWarning style={{ fontWeight: 700 }}>
+                {active
+                  ? t(
+                      `Makrooh window now (${active.key}) · ends in ${fmt(active.minutes)}`,
+                      `اس وقت مکروہ وقت ہے (${active.key}) · ختم ہونے میں ${formatCountdown(active.minutes).urdu}`,
+                      `الوقت المكروه الآن · ينتهي بعد ${fmt(active.minutes)}`,
+                      `Is waqt makrooh waqt hai (${active.key}) · khatam hone mein ${fmt(active.minutes)}`
+                    )
+                  : next
+                  ? t(
+                      `Next makrooh window (${next.key}) in ${fmt(next.minutes)}${next.state === 'passed' ? ' (tomorrow)' : ''}`,
+                      `اگلا مکروہ وقت (${next.key}) ${formatCountdown(next.minutes).urdu} میں${next.state === 'passed' ? ' (کل)' : ''}`,
+                      `الوقت المكروه التالي بعد ${fmt(next.minutes)}`,
+                      `Agla makrooh waqt (${next.key}) ${fmt(next.minutes)} mein${next.state === 'passed' ? ' (kal)' : ''}`
+                    )
+                  : null}
+              </div>
+            );
+          })()}
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span>{t('Sunrise to Ishraq Window:', 'طلوعِ آفتاب تا اشراق:', 'شروق الشمس إلى الإشراق:', 'Tulu-e-Aftab ta Ishraq:')}</span>
             <strong>{makroohTimes.sunrise.start} — {makroohTimes.sunrise.end}</strong>

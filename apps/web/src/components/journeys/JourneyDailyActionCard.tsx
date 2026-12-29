@@ -25,7 +25,7 @@ export interface JourneyDailyActionCardProps {
   onToggleDayComplete: (dayNum: number) => void;
   onSelectDay: (dayNum: number) => void;
   onVerifySanad: (report: SanadVerificationReport) => void;
-  t: (en: string, ur: string) => string;
+  t: (en: string, ur?: string, ar?: string, roman?: string) => string;
 }
 
 export const JourneyDailyActionCard: React.FC<JourneyDailyActionCardProps> = ({

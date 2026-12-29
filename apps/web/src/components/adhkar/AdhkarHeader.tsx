@@ -324,7 +324,7 @@ export const AdhkarHeader: React.FC<AdhkarHeaderProps> = ({
                     "🎉 Complete! Today's adhkar routine finished",
                     '🎉 مبارک! آج کا پورا معمول مکمل ہو گیا',
                     '🎉 ما شاء الله! اكتمل ورد اليوم بنجاح',
-                    '🎉 Mubarak! Aaj ka pura mamool mukammal ho gaya'
+                    '🎉 Mubarak! Aaj ka pura ma\'mool mukammal ho gaya'
                   )
                 : t(
                     `${totalCount - completedCount} remaining`,

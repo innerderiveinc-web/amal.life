@@ -58,17 +58,22 @@ export const ToastContainer: React.FC = () => {
   if (toasts.length === 0) return null;
 
   return (
-    <div style={{
+    <div className="amal-toast-container" role="status" aria-live="polite" style={{
       position: 'fixed',
-      bottom: 24,
+      // Sit above the floating Quran audio controls / bottom bars so a
+      // toast never covers them.
+      bottom: 'calc(104px + env(safe-area-inset-bottom, 0px))',
       left: '50%',
       transform: 'translateX(-50%)',
       display: 'flex',
       flexDirection: 'column',
+      alignItems: 'center',
       gap: 8,
       zIndex: 10000,
       pointerEvents: 'none',
-      maxWidth: '90vw',
+      width: 'max-content',
+      maxWidth: 'min(92vw, 560px)',
+      boxSizing: 'border-box',
     }}>
       {toasts.map((t) => {
         const isSuccess = t.type === 'success';
@@ -77,7 +82,14 @@ export const ToastContainer: React.FC = () => {
         return (
           <div
             key={t.id}
+            className="amal-toast-item"
             style={{
+              maxWidth: '100%',
+              boxSizing: 'border-box',
+              overflowWrap: 'anywhere',
+              textAlign: 'center',
+              justifyContent: 'center',
+              lineHeight: 1.45,
               display: 'flex',
               alignItems: 'center',
               gap: 10,
@@ -93,8 +105,16 @@ export const ToastContainer: React.FC = () => {
               pointerEvents: 'auto',
             }}
           >
-            <span>{isSuccess ? '✓' : isWarning ? '⚠' : 'ℹ'}</span>
-            <span>{t.message}</span>
+            <span aria-hidden="true">{isSuccess ? '✓' : isWarning ? '⚠' : 'ℹ'}</span>
+            <span dir="auto">{t.message}</span>
+            <button
+              type="button"
+              aria-label="Dismiss notification"
+              onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
+              style={{ border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: 14, lineHeight: 1, padding: 2 }}
+            >
+              ✕
+            </button>
           </div>
         );
       })}

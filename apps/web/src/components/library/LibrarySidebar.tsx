@@ -111,7 +111,7 @@ export function LibrarySidebar({
           }}
         >
           <span style={{ fontSize: 13, fontWeight: 700, color: '#444' }}>
-            {t(`Showing ${filteredWorks.length} Classical Masterworks`, `${filteredWorks.length} معتمد کتب دستیاب ہیں`, `عرض ${filteredWorks.length} مصنفاً معتمداً`, `${filteredWorks.length} Classical Kutub Dastiyab Hain`)}
+            {t(`Showing ${filteredWorks.length} books`, `${filteredWorks.length} کتب دکھائی جا رہی ہیں`, `عرض ${filteredWorks.length} كتاباً`, `${filteredWorks.length} Kitabein dikhai ja rahi hain`)}
           </span>
         </div>
 

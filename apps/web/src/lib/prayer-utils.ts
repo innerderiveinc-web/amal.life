@@ -52,7 +52,7 @@ export function formatCountdown(minutesLeft: number): { urdu: string; english: s
 
 /**
  * Intelligent automatic timezone to city mapper
- * Guarantees zero-friction accurate prayer times for user's country on first visit
+ * Provides prayer times for user's country on first visit
  */
 export function detectDefaultCityFromTimezone(): GlobalCity {
   if (typeof Intl === 'undefined') return GLOBAL_CITIES[0]!;
@@ -269,9 +269,9 @@ export function getLiveNextPrayer(
   } else if (currentMinutes < sunriseMinutes) {
     // Between Fajr and Sunrise
     key = 'sunrise';
-    nameEnglish = 'Sunrise / Ishraq';
-    nameUrdu = 'طلوعِ آفتاب و اشراق';
-    fullNameUrdu = 'طلوعِ آفتاب و اشراق';
+    nameEnglish = 'Sunrise (Ishraq begins ~15 min later)';
+    nameUrdu = 'طلوعِ آفتاب (اشراق تقریباً ۱۵ منٹ بعد)';
+    fullNameUrdu = 'طلوعِ آفتاب (اشراق تقریباً ۱۵ منٹ بعد)';
     time = prayerTimes.sunrise;
     minutesLeft = sunriseMinutes - currentMinutes;
   } else if (currentMinutes < dhuhrMinutes) {
@@ -334,6 +334,75 @@ export function getLiveNextPrayer(
   };
 }
 
+
+export interface DayWindowStatus {
+  /** Ishraq starts ~15 min after sunrise (end of the sunrise makrooh window). */
+  ishraqStart: string;
+  /** Chasht window: from Ishraq until the zawal makrooh window (Dhuhr - 10 min). */
+  chashtStart: string;
+  chashtEnd: string;
+  chashtState: 'active' | 'upcoming' | 'passed';
+  /** Minutes until Chasht starts (upcoming, next day if passed) or ends (active). */
+  chashtMinutes: number;
+  makrooh: Array<{
+    key: 'sunrise' | 'zawal' | 'sunset';
+    start: string;
+    end: string;
+    state: 'active' | 'upcoming' | 'passed';
+    /** Minutes until it starts (next day if passed) or ends (active). */
+    minutes: number;
+  }>;
+}
+
+function minutesToTimeStr(total: number): string {
+  const norm = ((total % 1440) + 1440) % 1440;
+  return `${String(Math.floor(norm / 60)).padStart(2, '0')}:${String(norm % 60).padStart(2, '0')}`;
+}
+
+/**
+ * Live Ishraq / Chasht / Makrooh window status for a given moment.
+ * Windows that have already passed today report the minutes until
+ * tomorrow's occurrence, so a countdown is never stuck at 0 in daytime.
+ */
+export function getDayWindowStatus(
+  prayerTimes: PrayerTimeResult,
+  now: Date = new Date()
+): DayWindowStatus {
+  const cur = now.getHours() * 60 + now.getMinutes();
+  const sunrise = parseTimeToMinutes(prayerTimes.sunrise);
+  const dhuhr = parseTimeToMinutes(prayerTimes.dhuhr);
+  const maghrib = parseTimeToMinutes(prayerTimes.maghrib);
+
+  const windowState = (start: number, end: number) => {
+    if (cur >= start && cur < end) return { state: 'active' as const, minutes: end - cur };
+    if (cur < start) return { state: 'upcoming' as const, minutes: start - cur };
+    return { state: 'passed' as const, minutes: start + 1440 - cur };
+  };
+
+  const ishraqStartMins = sunrise + 15;
+  const chashtEndMins = dhuhr - 10;
+  const chasht = windowState(ishraqStartMins, chashtEndMins);
+  const makroohDefs: Array<{ key: 'sunrise' | 'zawal' | 'sunset'; start: number; end: number }> = [
+    { key: 'sunrise', start: sunrise, end: sunrise + 15 },
+    { key: 'zawal', start: dhuhr - 10, end: dhuhr },
+    { key: 'sunset', start: maghrib - 15, end: maghrib },
+  ];
+
+  return {
+    ishraqStart: minutesToTimeStr(ishraqStartMins),
+    chashtStart: minutesToTimeStr(ishraqStartMins),
+    chashtEnd: minutesToTimeStr(chashtEndMins),
+    chashtState: chasht.state,
+    chashtMinutes: chasht.minutes,
+    makrooh: makroohDefs.map((w) => ({
+      key: w.key,
+      start: minutesToTimeStr(w.start),
+      end: minutesToTimeStr(w.end),
+      ...windowState(w.start, w.end),
+    })),
+  };
+}
+
 export function getSavedHijriOffset(): number {
   if (typeof window !== 'undefined') {
     const saved = localStorage.getItem('amal_user_hijri_offset');
@@ -354,6 +423,12 @@ export function setSavedHijriOffset(offset: number): void {
 
 export interface LocalMosqueSettings {
   name: string;
+  /**
+   * True only when the user has saved their own mosque name/offsets.
+   * When false, no Jama'at/Iqamah times may be shown as real — the
+   * offsets below are only starting values for the settings form.
+   */
+  configured?: boolean;
   iqamahOffsets: {
     fajr: number;
     dhuhr: number;
@@ -368,11 +443,16 @@ export function getSavedMosqueSettings(): LocalMosqueSettings {
   if (typeof window !== 'undefined') {
     try {
       const saved = localStorage.getItem('amal_user_mosque_settings');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        // Anything already saved by the user counts as user-configured.
+        return { ...parsed, configured: parsed.configured ?? true };
+      }
     } catch (_) {}
   }
   return {
-    name: 'Mohalla Jamia Masjid',
+    name: '',
+    configured: false,
     iqamahOffsets: {
       fajr: 25,
       dhuhr: 30,
@@ -386,7 +466,10 @@ export function getSavedMosqueSettings(): LocalMosqueSettings {
 
 export function saveMosqueSettings(settings: LocalMosqueSettings): void {
   if (typeof window !== 'undefined') {
-    localStorage.setItem('amal_user_mosque_settings', JSON.stringify(settings));
+    localStorage.setItem(
+      'amal_user_mosque_settings',
+      JSON.stringify({ ...settings, configured: true })
+    );
     window.dispatchEvent(new Event('amal_prayer_settings_changed'));
   }
 }

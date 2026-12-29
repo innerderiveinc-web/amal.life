@@ -17,7 +17,7 @@ export interface ActiveJourneyCardProps {
   onConcludeJourney: () => void;
   onDeleteJourney: () => void;
   onVerifySanad: (report: SanadVerificationReport) => void;
-  t: (en: string, ur: string) => string;
+  t: (en: string, ur?: string, ar?: string, roman?: string) => string;
 }
 
 export const ActiveJourneyCard: React.FC<ActiveJourneyCardProps> = ({

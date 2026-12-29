@@ -40,7 +40,7 @@ export const QuranHeaderBar: React.FC<QuranHeaderBarProps> = ({
         'Recitation & Tafsir (114 Surahs)',
         'تلاوت و تفاسیر (۱۱۴ سورتیں)',
         'التلاوة والتفاسير (١١٤ سورة)',
-        'Tilawat o Tafaseer (114 Surahs)'
+        'Tilawat o Tafsir (114 Surahs)'
       ),
     },
     {
@@ -103,9 +103,8 @@ export const QuranHeaderBar: React.FC<QuranHeaderBarProps> = ({
             {t('Home', 'صفحۂ اول', 'الرئيسية', 'Ghar / Home')}
           </Link>
           <span style={{ color: '#94A3B8' }}>/</span>
-          <span style={{ color: '#0F172A', fontWeight: 800, fontSize: 16 }}>
-            {t('The Holy Quran', 'القرآن الکریم', 'القرآن الكريم', 'Al-Quran Al-Kareem')}
-          </span>
+          <h1 style={{ color: '#0F172A', fontWeight: 800, fontSize: 16, margin: 0 }}>
+            {t('The Holy Quran', 'القرآن الکریم', 'القرآن الكريم', 'Al-Quran Al-Kareem')}</h1>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -186,6 +185,24 @@ export const QuranHeaderBar: React.FC<QuranHeaderBarProps> = ({
               fontSize: 11,
               padding: '4px 10px',
               borderRadius: 8,
+              backgroundColor: '#F5F3FF',
+              color: '#5B21B6',
+              fontWeight: 800,
+              border: '1px solid #DDD6FE',
+            }}
+          >
+            {t(
+              'English Translation: Saheeh International',
+              'انگریزی ترجمہ: صحیح انٹرنیشنل',
+              'الترجمة الإنجليزية: صحيح إنترناشيونال',
+              'English Tarjuma: Saheeh International'
+            )}
+          </span>
+          <span
+            style={{
+              fontSize: 11,
+              padding: '4px 10px',
+              borderRadius: 8,
               backgroundColor: '#EFF6FF',
               color: '#1E40AF',
               fontWeight: 800,
@@ -196,7 +213,7 @@ export const QuranHeaderBar: React.FC<QuranHeaderBarProps> = ({
               "Tafsir: Khaza'in-ul-Irfan",
               'تفسیر: خزائن العرفان',
               'التفسير: خزائن العرفان',
-              "Tafseer: Khaza'in-ul-Irfan"
+              "Tafsir: Khaza'in-ul-Irfan"
             )}
           </span>
           <Link
@@ -237,8 +254,8 @@ export const QuranHeaderBar: React.FC<QuranHeaderBarProps> = ({
       <div
         style={{
           display: 'flex',
+          flexWrap: 'wrap',
           gap: 8,
-          overflowX: 'auto',
           marginBottom: 20,
           padding: 4,
           backgroundColor: '#FFFFFF',
@@ -271,7 +288,12 @@ export const QuranHeaderBar: React.FC<QuranHeaderBarProps> = ({
                 fontWeight: isActive ? 800 : 600,
                 fontSize: 13,
                 cursor: 'pointer',
-                whiteSpace: 'nowrap',
+                flex: '1 1 180px',
+                minWidth: 0,
+                justifyContent: 'center',
+                textAlign: 'center',
+                whiteSpace: 'normal',
+                overflowWrap: 'break-word',
                 transition: 'all 0.15s ease',
               }}
             >

@@ -24,7 +24,7 @@ export interface UseQuranMasterAudioOptions {
   currentSurahMeta: QuranSurahMeta;
   playbackSpeed: number;
   isUrdu: boolean;
-  t: (en: string, ur: string, ar?: string) => string;
+  t: (en: string, ur?: string, ar?: string, roman?: string) => string;
   onSelectSurah: (surahNum: number, targetAyahNumber?: number) => void;
   setFocusedAyahNumber: React.Dispatch<React.SetStateAction<number>>;
 }

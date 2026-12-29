@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
+import { CLASSICAL_LIBRARY_BOOK_COUNT } from '../../lib/classical-library-count';
+import { WOMEN_BOOK_COUNT, SAHABIYYAT_COUNT } from '../../lib/content-counts';
 
 export const SacredPillarsMatrix: React.FC = () => {
   const { t, isUrdu, isArabic, isRomanUrdu } = useLanguage();
@@ -9,7 +11,7 @@ export const SacredPillarsMatrix: React.FC = () => {
     {
       id: 'ibadah',
       number: '1',
-      icon: '🕋',
+      icon: '☾',
       titleUrdu: 'عبادات و معمولات',
       titleEnglish: 'Worship & Daily Rhythm',
       titleArabic: 'العبادات والمعاملات اليومية',
@@ -34,15 +36,15 @@ export const SacredPillarsMatrix: React.FC = () => {
     {
       id: 'quran',
       number: '2',
-      icon: '📖',
+      icon: '❦',
       titleUrdu: 'قرآن و علومِ سلف',
       titleEnglish: 'Al-Quran & Sacred Knowledge',
       titleArabic: 'القرآن الكريم وعلوم السلف',
       titleRoman: 'Quran wa Uloom-e-Salaf',
-      subtitleUrdu: '۱۱۴ سورتیں، کنز الایمان، ۴ قراء آڈیو، تجوید و مخارج، اور ۱۰۶ معتبر کتب',
-      subtitleEnglish: '114 Surahs with Kanz-ul-Iman, 4 master reciters, word-by-word tajweed & classical canon.',
-      subtitleArabic: '١١٤ سورة مع كنز الإيمان، ٤ قراء معتمدين، أحكام التجويد، والمكتبة الجامعة.',
-      subtitleRoman: '114 Suratein, Kanz-ul-Iman, 4 Qurra audio, tajweed wa makharij, aur 106 kutub.',
+      subtitleUrdu: `۱۱۴ سورتیں، کنز الایمان، ۴ قراء آڈیو، تجوید و مخارج، اور ${CLASSICAL_LIBRARY_BOOK_COUNT} معتبر کتب`,
+      subtitleEnglish: `114 Surahs with Kanz-ul-Iman, 4 master reciters, word-by-word tajweed & ${CLASSICAL_LIBRARY_BOOK_COUNT} classical books.`,
+      subtitleArabic: `١١٤ سورة مع كنز الإيمان، ٤ قراء معتمدين، أحكام التجويد، والمكتبة الجامعة (${CLASSICAL_LIBRARY_BOOK_COUNT} كتاباً).`,
+      subtitleRoman: `114 Suratein, Kanz-ul-Iman, 4 Qurra audio, tajweed wa makharij, aur ${CLASSICAL_LIBRARY_BOOK_COUNT} kutub.`,
       color: '#1E40AF',
       bgLight: '#EFF6FF',
       borderLight: '#BFDBFE',
@@ -60,15 +62,15 @@ export const SacredPillarsMatrix: React.FC = () => {
     {
       id: 'family',
       number: '3',
-      icon: '🌸',
+      icon: '✿',
       titleUrdu: 'خاندان و گوشۂ نسواں',
       titleEnglish: 'Family & Sisters Sanctuary',
       titleArabic: 'الأسرة وواحة المرأة المسلمة',
       titleRoman: 'Khandan wa Gosha-e-Niswan',
-      subtitleUrdu: '۲۰ کتبِ نسواں، ۱۵ جلیل القدر صحابیات، احکامِ طہارت، اور خاندانی معمولات',
-      subtitleEnglish: '20 classical women masterworks, 15 Sahabiyyat models, purity fiqh & family OS.',
-      subtitleArabic: '٢٠ كتاباً معتمداً، ١٥ صحابية جليلة، أحكام الطهارة والحيض، والتربية الأسرية.',
-      subtitleRoman: '20 kutub-e-niswan, 15 jaleel-ul-qadr sahabiyyat, ahkam-e-taharah, aur family tarbiyat.',
+      subtitleUrdu: `${WOMEN_BOOK_COUNT} کتبِ نسواں، ${SAHABIYYAT_COUNT} جلیل القدر صحابیات، احکامِ طہارت، اور خاندانی معمولات`,
+      subtitleEnglish: `${WOMEN_BOOK_COUNT} classical women's books, ${SAHABIYYAT_COUNT} Sahabiyyat profiles, purity fiqh & family OS.`,
+      subtitleArabic: `${WOMEN_BOOK_COUNT} كتاباً، ${SAHABIYYAT_COUNT} صحابية جليلة، أحكام الطهارة والحيض، والتربية الأسرية.`,
+      subtitleRoman: `${WOMEN_BOOK_COUNT} kutub-e-niswan, ${SAHABIYYAT_COUNT} jaleel-ul-qadr sahabiyyat, ahkam-e-taharah, aur family tarbiyat.`,
       color: '#831843',
       bgLight: '#FFF1F2',
       borderLight: '#FECDD3',
@@ -76,8 +78,8 @@ export const SacredPillarsMatrix: React.FC = () => {
       primaryLink: '/sisters',
       links: [
         { labelUrdu: 'گوشۂ خواتین', labelEn: 'Sisters Sanctuary', labelAr: 'واحة المرأة', labelRoman: 'Gosha-e-Khawateen', href: '/sisters' },
-        { labelUrdu: '۲۰ کتبِ نسواں', labelEn: '20 Books', labelAr: '٢٠ كتاباً', labelRoman: '20 Kutub-e-Niswan', href: '/sisters?tab=library' },
-        { labelUrdu: '۱۵ صحابیات', labelEn: '15 Sahabiyyat', labelAr: '١٥ صحابية', labelRoman: '15 Sahabiyyat', href: '/sisters?tab=sahabiyyat' },
+        { labelUrdu: `${WOMEN_BOOK_COUNT} کتبِ نسواں`, labelEn: `${WOMEN_BOOK_COUNT} Books`, labelAr: `${WOMEN_BOOK_COUNT} كتاباً`, labelRoman: `${WOMEN_BOOK_COUNT} Kutub-e-Niswan`, href: '/sisters?tab=library' },
+        { labelUrdu: `${SAHABIYYAT_COUNT} صحابیات`, labelEn: `${SAHABIYYAT_COUNT} Sahabiyyat`, labelAr: `${SAHABIYYAT_COUNT} صحابية`, labelRoman: `${SAHABIYYAT_COUNT} Sahabiyyat`, href: '/sisters?tab=sahabiyyat' },
         { labelUrdu: 'احکامِ طہارت', labelEn: 'Purity Fiqh', labelAr: 'أحكام الطهارة', labelRoman: 'Ahkam-e-Taharah', href: '/sisters?tab=fiqh' },
         { labelUrdu: 'ماؤں کی دعائیں', labelEn: 'Family Duas', labelAr: 'أدعية الأمهات', labelRoman: 'Maaon ki Duayein', href: '/sisters?tab=duas' },
         { labelUrdu: 'فیملی سرکل', labelEn: 'Family Circle', labelAr: 'دائرة الأسرة', labelRoman: 'Family Circle', href: '/family' },
@@ -86,15 +88,15 @@ export const SacredPillarsMatrix: React.FC = () => {
     {
       id: 'ahkam',
       number: '4',
-      icon: '⚖️',
+      icon: '⚖',
       titleUrdu: 'احکام، میراث و سلوک',
       titleEnglish: 'Fiqh, Miras & Suluk Journeys',
       titleArabic: 'الأحكام والمواريث والرحلات الإيمانية',
       titleRoman: 'Ahkam, Miras wa Suluk',
-      subtitleUrdu: 'زکوٰۃ و سونا، میراث کی شرعی تقسیم، قضائے عمری، اور ۱۴ روزہ دینی اسفار',
+      subtitleUrdu: 'زکوٰۃ و سونا، میراث کی شرعی تقسیم، قضائے عمری، اور ۷–۳۰ روزہ دینی اسفار',
       subtitleEnglish: 'Gold jewelry zakat, Islamic inheritance shares, lifetime missed prayers & journeys.',
       subtitleArabic: 'حاسبة الزكاة والذهب، قسمة المواريث الشرعية، قضاء الفوائت، والرحلات الإيمانية.',
-      subtitleRoman: 'Zakat wa sona, miras ki shar\'i taqseem, qadha-e-umri, aur 14-roza deeni asfar.',
+      subtitleRoman: 'Zakat wa sona, miras ki shar\'i taqseem, qadha-e-umri, aur 7–30 roza deeni asfar.',
       color: '#92400E',
       bgLight: '#FEF3C7',
       borderLight: '#FDE68A',
@@ -105,7 +107,7 @@ export const SacredPillarsMatrix: React.FC = () => {
         { labelUrdu: 'شرعی تقسیمِ میراث', labelEn: 'Miras Shares', labelAr: 'قسمة المواريث', labelRoman: 'Shar\'i Taqseem-e-Miras', href: '/calculator?tab=miras' },
         { labelUrdu: 'قضائے عمری', labelEn: 'Qadha Calculator', labelAr: 'قضاء الفوائت', labelRoman: 'Qadha-e-Umri', href: '/calculator?tab=qadha' },
         { labelUrdu: 'ڈیسیژن روم', labelEn: 'Decision Room', labelAr: 'غرفة القرارات', labelRoman: 'Decision Room', href: '/decision-room' },
-        { labelUrdu: '۱۴ روزہ اسفار', labelEn: '14-Day Journeys', labelAr: 'رحلات ١٤ يوماً', labelRoman: '14-Day Asfar', href: '/journeys' },
+        { labelUrdu: '۷–۳۰ روزہ اسفار', labelEn: '7–30 Day Journeys', labelAr: 'رحلات ٧–٣٠ يوماً', labelRoman: '7–30 Day Asfar', href: '/journeys' },
         { labelUrdu: 'دینی اہداف', labelEn: 'Niyyah Goals', labelAr: 'الأهداف والنيات', labelRoman: 'Deeni Ahdaf', href: '/goals' },
       ],
     },
@@ -124,7 +126,7 @@ export const SacredPillarsMatrix: React.FC = () => {
       style={{
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
-        padding: '24px 22px',
+        padding: 'clamp(16px, 5vw, 24px) clamp(14px, 5vw, 22px)',
         border: '1px solid #E2E8F0',
         marginBottom: 24,
         boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)',
@@ -161,7 +163,7 @@ export const SacredPillarsMatrix: React.FC = () => {
             )}
           </h2>
         </div>
-        <span style={{ fontSize: 13, color: '#64748B' }}>
+        <span style={{ fontSize: 13, color: '#475569' }}>
           {t(
             'Worship, Quran & Heritage, Family & Sanctuary, Fiqh & Suluk',
             'عبادت، علم و قرآن، خاندان و نسواں، اور مالی و باطنی احکام',
@@ -171,7 +173,7 @@ export const SacredPillarsMatrix: React.FC = () => {
         </span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: 14 }}>
         {pillars.map((p) => (
           <div
             key={p.id}
@@ -191,7 +193,7 @@ export const SacredPillarsMatrix: React.FC = () => {
                 <span style={{ fontSize: 26 }}>{p.icon}</span>
                 <span
                   style={{
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: 800,
                     backgroundColor: p.badgeBg,
                     color: p.color,
@@ -220,8 +222,14 @@ export const SacredPillarsMatrix: React.FC = () => {
                     href={link.href}
                     className="amal-glass-pill"
                     style={{
-                      fontSize: 11,
-                      padding: '4px 10px',
+                      fontSize: 11.5,
+                      padding: '6px 10px',
+                      minHeight: 32,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      boxSizing: 'border-box',
+                      overflowWrap: 'anywhere',
+                      maxWidth: '100%',
                       borderRadius: 14,
                       backgroundColor: 'rgba(255, 255, 255, 0.9)',
                       color: p.color,
@@ -245,6 +253,8 @@ export const SacredPillarsMatrix: React.FC = () => {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '8px 14px',
+                  minHeight: 40,
+                  boxSizing: 'border-box',
                   borderRadius: 10,
                   backgroundColor: p.color,
                   color: '#FFFFFF',

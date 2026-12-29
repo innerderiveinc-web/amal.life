@@ -324,7 +324,7 @@ export const AdhkarCard: React.FC<AdhkarCardProps> = ({
               marginBottom: 4,
             }}
           >
-            {t('English Meaning:', 'انگریزی ترجمہ:', 'المعنى بالإنجليزية:', 'English Meaning:')}
+            {t('English Meaning:', 'انگریزی ترجمہ:', 'المعنى بالإنجليزية:', 'English Meaning (Roman Urdu tarjuma dastiyab nahi):')}
           </strong>
           {item.translationEnglish}
         </div>

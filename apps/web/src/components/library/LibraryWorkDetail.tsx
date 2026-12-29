@@ -236,6 +236,14 @@ export function LibraryWorkDetail({
             {t('Copy Manuscript SHA-256 Hash', 'مخطوطہ کا ہیش کاپی کریں', 'نسخ رمز التحقق للمخطوط', 'Manuscript SHA-256 Hash Copy Karein')}
           </button>
         </div>
+        <div style={{ fontSize: 11, color: '#92400E', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 8, padding: '8px 12px', lineHeight: 1.5 }}>
+          {t(
+            'Note: External source links open outside AMAL. Their file size and data use depend on the external site and are not shown here; where a bundled PDF is available, its size is shown on the download button above.',
+            'نوٹ: بیرونی ماخذ کے لنک AMAL سے باہر کھلتے ہیں۔ ان کا فائل سائز اور ڈیٹا استعمال بیرونی ویب سائٹ پر منحصر ہے اور یہاں ظاہر نہیں ہوتا؛ جہاں شامل PDF دستیاب ہو، اس کا سائز اوپر ڈاؤن لوڈ بٹن پر درج ہے۔',
+            'ملاحظة: روابط المصادر الخارجية تفتح خارج AMAL. يعتمد حجم الملف واستهلاك البيانات على الموقع الخارجي ولا يظهر هنا؛ وعند توفر نسخة PDF مدمجة يظهر حجمها على زر التنزيل أعلاه.',
+            'Note: External source links AMAL se bahar khulte hain. Unka file size aur data use external site par munhasir hai aur yahan show nahi hota; jahan bundled PDF available ho, uska size upar download button par likha hai.'
+          )}
+        </div>
       </div>
 
       {/* Provenance Metadata Table */}

@@ -20,7 +20,7 @@ export const BroadcastAyahTab: React.FC<BroadcastAyahTabProps> = ({
 }) => {
   const { t } = useLanguage();
   return (
-    <div style={{ animation: 'fadeIn 0.2s ease-in-out' }}>
+    <div style={{ animation: 'fadeIn 0.2s ease-in-out', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}>
       <div
         style={{
           display: 'flex',
@@ -74,6 +74,13 @@ export const BroadcastAyahTab: React.FC<BroadcastAyahTabProps> = ({
           border: '1px solid #A7F3D0',
           marginBottom: 14,
           textAlign: 'center',
+          maxWidth: '100%',
+          boxSizing: 'border-box',
+          height: 'auto',
+          overflow: 'visible',
+          whiteSpace: 'normal',
+          overflowWrap: 'break-word',
+          wordBreak: 'break-word',
         }}
       >
         ﴿{ayah.arabicText}﴾
@@ -92,6 +99,13 @@ export const BroadcastAyahTab: React.FC<BroadcastAyahTabProps> = ({
           borderRadius: 10,
           border: '1px solid #E7E5E4',
           marginBottom: 12,
+          maxWidth: '100%',
+          boxSizing: 'border-box',
+          height: 'auto',
+          overflow: 'visible',
+          whiteSpace: 'normal',
+          overflowWrap: 'break-word',
+          wordBreak: 'break-word',
         }}
       >
         <span style={{ fontWeight: 800, color: '#047857' }}>
@@ -102,7 +116,7 @@ export const BroadcastAyahTab: React.FC<BroadcastAyahTabProps> = ({
 
       {/* English translation */}
       {ayah.englishTranslation && (
-        <div style={{ fontSize: 13.5, color: '#374151', marginBottom: 16, lineHeight: 1.6, padding: '10px 14px', backgroundColor: '#F8FAFC', borderRadius: 8, border: '1px solid #E2E8F0' }}>
+        <div style={{ fontSize: 13.5, color: '#374151', marginBottom: 16, lineHeight: 1.6, padding: '10px 14px', backgroundColor: '#F8FAFC', borderRadius: 8, border: '1px solid #E2E8F0', maxWidth: '100%', boxSizing: 'border-box', height: 'auto', overflow: 'visible', whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
           <strong style={{ color: '#047857' }}>{t('English Meaning: ', 'انگریزی ترجمہ: ', 'المعنى بالإنجليزية: ', 'English Meaning: ')}</strong>
           &ldquo;{ayah.englishTranslation}&rdquo;
         </div>

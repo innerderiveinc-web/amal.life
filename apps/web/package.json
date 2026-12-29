@@ -6,7 +6,7 @@
   "company": "Qsura India Pvt Ltd",
   "copyright": "© 2026 Qsura India Pvt Ltd. All rights reserved.",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3005",
     "prebuild": "cd ../.. && pnpm --filter @amal/app-web^... run build || true",
     "build": "next build",
     "start": "next start"

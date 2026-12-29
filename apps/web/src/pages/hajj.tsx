@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import { Navigation } from '../components/Navigation';
-import { offlineResilienceEngine, OfflinePilgrimageRitesPack, OfflineBundleStatus } from '@amal/amal-engine';
+import { offlineResilienceEngine, OfflinePilgrimageRitesPack } from '@amal/amal-engine';
 import { useAudioPlayer } from '../context/AudioPlayerContext';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function HajjUmrahOfflinePage() {
   const { t, language, isUrdu, isRtl } = useLanguage();
   const rites = offlineResilienceEngine.getPilgrimageRites();
-  const bundleStatus: OfflineBundleStatus = offlineResilienceEngine.getOfflineBundleStatus();
   const [selectedStage, setSelectedStage] = useState<OfflinePilgrimageRitesPack['stage']>('IHRAM');
   const { playTrack } = useAudioPlayer();
 
@@ -36,7 +35,7 @@ export default function HajjUmrahOfflinePage() {
   return (
     <div style={{ backgroundColor: '#F8F9FA', minHeight: '100vh', paddingBottom: 80, fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <Head>
-        <title>{`AMAL OS — ${t('100% Offline Hajj & Umrah Travel Guide', '۱۰۰٪ آف لائن حج و عمرہ رہبر', 'دليل الحج والعمرة دون إنترنت', '100% Offline Hajj o Umrah Safar Guide')}`}</title>
+        <title>{`AMAL OS — ${t('Hajj & Umrah Travel Guide', 'حج و عمرہ رہبر', 'دليل الحج والعمرة', 'Hajj o Umrah Safar Guide')}`}</title>
         <meta name="description" content="Interactive Hajj and Umrah Step-by-Step Guide, Sacred Pilgrimage Map, and Authentic Supplications." />
       </Head>
       <Navigation />
@@ -51,17 +50,17 @@ export default function HajjUmrahOfflinePage() {
           marginBottom: 24,
         }}>
           <span style={{ fontSize: 11, fontWeight: 800, color: '#93C5FD', letterSpacing: 1.5, textTransform: 'uppercase' }}>
-            {t('ZERO-NETWORK PILGRIMAGE RESILIENCE', 'بغیر انٹرنیٹ کے مکمل سفری رہنمائی', 'خدمة الحج والعمرة دون اتصال بالشبكة', 'ZERO-NETWORK PILGRIMAGE RESILIENCE')}
+            {t('HAJJ & UMRAH GUIDE', 'حج و عمرہ رہنمائی', 'دليل الحج والعمرة', 'HAJJ O UMRAH REHNUMAI')}
           </span>
           <h1 style={{ fontSize: 26, fontWeight: 900, margin: '6px 0 4px' }}>
-            {t('Hajj & Umrah 100% Offline Travel Pack', 'حج و عمرہ ۱۰۰٪ آف لائن سفری گائیڈ', 'حقيبة الحج والعمرة الشاملة دون إنترنت', 'Hajj o Umrah 100% Offline Safar Guide')}
+            {t('Hajj & Umrah Travel Guide', 'حج و عمرہ سفری گائیڈ', 'دليل الحج والعمرة للسفر', 'Hajj o Umrah Safar Guide')}
           </h1>
           <p style={{ margin: 0, fontSize: 14, color: '#DBEAFE', maxWidth: 640 }}>
             {t(
-              'Guaranteed zero-network availability during Tawaf, Sa\'i, Arafat, and international flights. Step-by-step Sunnah rites, authentic Prophetic Duas, and offline solar calculation.',
-              'طواف، سعی، عرفات اور دورانِ پرواز انٹرنیٹ کے بغیر مکمل دستیابی۔ مسنون طریقے، دعائیں اور نماز کے اوقات۔',
-              'دليل موثق لأعمال الحج والعمرة والأدعية النبوية يعمل بصورة كاملة دون الحاجة لشبكة الإنترنت.',
-              'Tawaf, Sa\'i, Arafat aur safar ke dauran baghair internet ke mukammal dastiyabi. Sunnat tareeqah aur Masnoon Dua\'ein.'
+              'Step-by-step Sunnah rites and Masnoon Duas for Tawaf, Sa\'i, Arafat and the journey. The guide content is included in the app; whether it opens without internet depends on your device/browser cache, so open this page once while online before you travel.',
+              'طواف، سعی، عرفات اور سفر کے لیے مسنون طریقے اور دعائیں۔ گائیڈ کا مواد ایپ میں موجود ہے؛ انٹرنیٹ کے بغیر کھلنا آپ کے آلے/براؤزر کیش پر منحصر ہے، اس لیے سفر سے پہلے آن لائن ہوتے ہوئے یہ صفحہ ایک بار کھول لیں۔',
+              'أعمال مسنونة وأدعية مأثورة للطواف والسعي وعرفة والسفر. محتوى الدليل موجود في التطبيق؛ وفتحه دون إنترنت يعتمد على ذاكرة جهازك/متصفحك، لذا افتح هذه الصفحة مرة وأنت متصل قبل السفر.',
+              'Tawaf, Sa\'i, Arafat aur safar ke liye Sunnat tareeqah aur Masnoon Dua\'ein. Guide ka content app mein maujood hai; baghair internet khulna aap ke device/browser cache par munhasir hai, is liye safar se pehle online hote hue yeh page ek baar khol lein.'
             )}
           </p>
         </div>
@@ -81,14 +80,19 @@ export default function HajjUmrahOfflinePage() {
         }}>
           <div>
             <div style={{ fontSize: 13, fontWeight: 800, color: '#1E40AF' }}>
-              ✓ {t('LOCAL OFFLINE BUNDLE CACHED', 'مقامی آف لائن ڈیٹا محفوظ ہے', 'تم حفظ الحزمة المحلية دون إنترنت', 'Local Offline Data Mehfooz Hai')} ({bundleStatus.cachedStorageKb} KB)
+              {t('Guide content is included in the app', 'گائیڈ کا مواد ایپ میں موجود ہے', 'محتوى الدليل موجود في التطبيق', 'Guide ka content app mein maujood hai')}
             </div>
-            <div style={{ fontSize: 11, color: '#3B82F6', marginTop: 2 }}>
-              {t('Version: ', 'ورژن: ', 'الإصدار: ', 'Version: ')}{bundleStatus.bundleVersion} • {t('Synced: ', 'آخری مطابقت: ', 'تاريخ التحديث: ', 'Synced: ')}{new Date(bundleStatus.lastSyncedTimestamp).toLocaleDateString()}
+            <div style={{ fontSize: 11, color: '#3B82F6', marginTop: 2, lineHeight: 1.5 }}>
+              {t(
+                'Offline availability depends on your device/browser cache. Open this page once while online before travelling, and do not rely on it as your only copy.',
+                'آف لائن دستیابی آپ کے آلے/براؤزر کیش پر منحصر ہے۔ سفر سے پہلے آن لائن ہوتے ہوئے یہ صفحہ ایک بار کھول لیں، اور اسے اپنی واحد کاپی نہ سمجھیں۔',
+                'التوفر دون إنترنت يعتمد على ذاكرة جهازك/متصفحك. افتح هذه الصفحة مرة وأنت متصل قبل السفر، ولا تعتمد عليها كنسختك الوحيدة.',
+                'Offline dastiyabi aap ke device/browser cache par munhasir hai. Safar se pehle online hote hue yeh page ek baar khol lein, aur ise apni wahid copy na samjhein.'
+              )}
             </div>
           </div>
           <span style={{ fontSize: 11, backgroundColor: '#DBEAFE', color: '#1E40AF', padding: '4px 10px', borderRadius: 12, fontWeight: 700 }}>
-            {t('No Internet Connection Required', 'انٹرنیٹ کنکشن کی ضرورت نہیں', 'يعمل بالكامل دون إنترنت', 'Internet Ki Zaroorat Nahi')}
+            {t('Open once while online first', 'پہلے آن لائن کھول لیں', 'افتحها مرة وأنت متصل أولاً', 'Pehle online khol lein')}
           </span>
         </div>
 
@@ -168,7 +172,7 @@ export default function HajjUmrahOfflinePage() {
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#1E3A8A', marginBottom: 6 }}>
                   {dua.title}
                 </div>
-                <div style={{ fontSize: 20, fontFamily: 'var(--font-arabic), serif', direction: 'rtl', textAlign: 'right', color: '#0F172A', lineHeight: 1.8, marginBottom: 8 }}>
+                <div style={{ fontSize: 20, fontFamily: 'var(--font-arabic), serif', direction: 'rtl', textAlign: 'right', color: '#0F172A', lineHeight: 1.9, marginBottom: 8, whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'normal', maxWidth: '100%' }}>
                   {dua.arabic}
                 </div>
                 <div style={{
@@ -178,7 +182,12 @@ export default function HajjUmrahOfflinePage() {
                   marginBottom: 4,
                   direction: isRtl ? 'rtl' : 'ltr',
                   textAlign: isRtl ? 'right' : 'left',
-                  fontFamily: isUrdu ? 'var(--font-urdu), serif' : 'inherit'
+                  fontFamily: isUrdu ? 'var(--font-urdu), serif' : 'inherit',
+                  whiteSpace: 'normal',
+                  overflowWrap: 'break-word',
+                  wordBreak: 'normal',
+                  lineHeight: 1.7,
+                  maxWidth: '100%'
                 }}>
                   {dua.urdu}
                 </div>

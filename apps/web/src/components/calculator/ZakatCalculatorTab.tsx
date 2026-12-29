@@ -92,6 +92,12 @@ export function ZakatCalculatorTab({
   const tr = (en: string, ur?: string, ar?: string, roman?: string) => ctxT(en, ur, ar, roman);
   const [calcMode, setCalcMode] = React.useState<'WIZARD' | 'ALL'>('WIZARD');
   const [wizardStep, setWizardStep] = React.useState<1 | 2 | 3>(1);
+  const [ratesStatus, setRatesStatus] = React.useState<{
+    settled: boolean;
+    source: 'live' | 'preset' | 'manual';
+    sourceLabel: string | null;
+    updatedAt: string | null;
+  }>({ settled: false, source: 'preset', sourceLabel: null, updatedAt: null });
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -229,6 +235,7 @@ export function ZakatCalculatorTab({
                 jewelryKarat={jewelryKarat}
                 setJewelryKarat={setJewelryKarat}
                 isUrdu={isUrdu}
+                onRatesStatusChange={setRatesStatus}
               />
               {calcMode === 'WIZARD' && (
                 <button
@@ -374,6 +381,10 @@ export function ZakatCalculatorTab({
           currency={currency}
           madhhab={madhhab}
           setZakatCert={setZakatCert}
+          ratesSettled={ratesStatus.settled}
+          rateSource={ratesStatus.source}
+          rateSourceLabel={ratesStatus.sourceLabel}
+          ratesUpdatedAt={ratesStatus.updatedAt}
         />
       </div>
     </div>

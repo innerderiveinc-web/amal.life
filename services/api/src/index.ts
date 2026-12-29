@@ -2,7 +2,7 @@ import http from 'http';
 import { ApiRouter, RequestContext } from './router.js';
 import { config } from '@amal/config';
 import { JwtService } from './common/auth/jwt.service.js';
-import { persistSnapshot } from '@amal/database';
+import { persistSnapshot, loadSnapshot } from '@amal/database';
 
 interface RateLimitBucket {
   count: number;
@@ -151,6 +151,10 @@ export class AmalApiServer {
 
       res.writeHead(statusCode);
       res.end(JSON.stringify(response));
+
+      if (response.success && (method === 'POST' || method === 'PUT' || method === 'DELETE')) {
+        persistSnapshot().catch(() => {});
+      }
     });
 
     // Clean up expired rate-limit buckets every 5 minutes to prevent memory leaks
@@ -185,7 +189,22 @@ export * from './prayer-service.js';
 
 if (process.env.NODE_ENV !== 'test') {
   const apiServer = new AmalApiServer();
-  apiServer.listen();
+  loadSnapshot()
+    .then((loaded) => {
+      if (loaded) {
+        console.log('[Amal API Service] Loaded persisted database snapshot from disk.');
+      }
+      return apiServer.listen();
+    })
+    .catch((err) => {
+      console.warn('[Amal API Service] Snapshot load warning:', err);
+      return apiServer.listen();
+    });
+
+  // Periodic durability snapshot every 30s
+  setInterval(() => {
+    persistSnapshot().catch(() => {});
+  }, 30 * 1000);
 
   // Graceful shutdown durability: Save snapshot to disk before exit
   const handleShutdown = async (signal: string) => {

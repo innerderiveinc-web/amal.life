@@ -6,9 +6,12 @@
 import { purgeAllAmalData, storageGet } from './storage-adapter';
 import { findClassicalAuthorities } from './classical-rag-engine';
 
-const API_BASE_URL = typeof window !== 'undefined'
-  ? (process.env.NEXT_PUBLIC_API_URL || '')
-  : (process.env.NEXT_PUBLIC_API_URL || '');
+const RAW_API_URL = process.env.NEXT_PUBLIC_API_URL || '/api/v1';
+const API_BASE_URL = RAW_API_URL.endsWith('/api/v1')
+  ? RAW_API_URL
+  : RAW_API_URL.startsWith('http')
+  ? `${RAW_API_URL.replace(/\/+$/, '')}/api/v1`
+  : RAW_API_URL.replace(/\/+$/, '');
 
 export interface ApiResponse<T = any> {
   success: boolean;
@@ -87,7 +90,8 @@ export class AmalApiClient {
     }
 
     const token = this.getAuthToken();
-    const url = `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+    const normalizedPath = path.startsWith('/api/v1') ? path.slice('/api/v1'.length) : path;
+    const url = `${API_BASE_URL}${normalizedPath.startsWith('/') ? normalizedPath : `/${normalizedPath}`}`;
 
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -111,7 +115,7 @@ export class AmalApiClient {
 
       clearTimeout(timeoutId);
       const data = await res.json();
-      if (!data || !data.success) {
+      if (!data) {
         return this.handleLocalDeviceStorage<T>(path, method, body);
       }
       return data;
@@ -310,12 +314,32 @@ export class AmalApiClient {
   }
 
   // Auth
-  public static async register(email: string, displayName?: string) {
-    const res = await this.request('/auth/register', 'POST', { email, display_name: displayName });
-    if (res.success && res.data?.tokens?.access_token) {
-      this.setAuthToken(res.data.tokens.access_token);
+  public static async register(email: string, displayName?: string, password?: string) {
+    const res = await this.request('/auth/register', 'POST', { email, display_name: displayName, password });
+    const token = res.data?.access_token || res.data?.tokens?.access_token;
+    if (res.success && token) {
+      this.setAuthToken(token);
     }
     return res;
+  }
+
+  public static async login(email: string, password?: string) {
+    const res = await this.request('/auth/login', 'POST', { email, password });
+    const token = res.data?.access_token || res.data?.tokens?.access_token;
+    if (res.success && token) {
+      this.setAuthToken(token);
+    }
+    return res;
+  }
+
+  // Password reset: backend answers PASSWORD_RESET_NOT_AVAILABLE until
+  // an email delivery provider is configured; never fake a sent link.
+  public static async requestPasswordReset(email: string) {
+    return this.request('/auth/password-reset/request', 'POST', { email });
+  }
+
+  public static async confirmPasswordReset(token: string, password: string) {
+    return this.request('/auth/password-reset/confirm', 'POST', { token, password });
   }
 
   // Today
@@ -481,6 +505,51 @@ export class AmalApiClient {
     } catch (e: any) {
       return { success: false, error: { code: 'RESTORE_FAILED', message: e.message || 'Restoration failed' } };
     }
+  }
+
+  public static async getSyncState() {
+    return this.request<{ version: number; data: Record<string, any>; syncedAt: string | null }>('/sync', 'GET');
+  }
+
+  public static async pushSyncState(bundle: Record<string, any>) {
+    return this.request<{ version: number; syncedAt: string; recordsSynced: number }>('/sync', 'POST', bundle);
+  }
+
+  // Billing & SaaS Multi-Tenant Workspace APIs
+  public static async getBillingPlans() {
+    return this.request<any[]>('/billing/plans', 'GET');
+  }
+
+  public static async getSubscription() {
+    return this.request<any>('/billing/subscription', 'GET');
+  }
+
+  public static async getInvoices() {
+    return this.request<any[]>('/billing/invoices', 'GET');
+  }
+
+  public static async createCheckout(planCode: string) {
+    return this.request<{ mode: string; checkoutUrl: string; sessionId: string; planCode: string; amountCents: number; currency: string; message?: string }>('/billing/checkout', 'POST', { planCode });
+  }
+
+  public static async activateSubscription(planCode: string, providerSubscriptionId?: string) {
+    return this.request<any>('/billing/activate', 'POST', { planCode, providerSubscriptionId });
+  }
+
+  public static async cancelSubscription(reason?: string) {
+    return this.request<any>('/billing/cancel', 'POST', { reason });
+  }
+
+  public static async pauseSubscription() {
+    return this.request<any>('/billing/pause', 'POST');
+  }
+
+  public static async getWorkspaces() {
+    return this.request<any[]>('/tenants', 'GET');
+  }
+
+  public static async createWorkspace(name: string, type: 'FAMILY' | 'MOSQUE' | 'SCHOOL' | 'ORGANIZATION') {
+    return this.request<any>('/tenants', 'POST', { name, type });
   }
 
   public static async deleteAccount() {

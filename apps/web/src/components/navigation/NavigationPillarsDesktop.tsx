@@ -26,7 +26,7 @@ export const NavigationPillarsDesktop: React.FC<NavigationPillarsDesktopProps> =
   };
 
   return (
-    <div className="desktop-only" style={{ display: 'flex', gap: 4, alignItems: 'center', flexShrink: 0 }}>
+    <div className="desktop-only nav-pillars" style={{ display: 'flex', gap: 4, alignItems: 'center', flexShrink: 1, minWidth: 0, flexWrap: 'wrap', justifyContent: 'center' }}>
       <Link
         href="/"
         style={{

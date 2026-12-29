@@ -68,20 +68,20 @@ export const EvidencePassportModal: React.FC<EvidencePassportModalProps> = ({
         >
           <div>
             <span style={{ fontSize: 11, fontWeight: 800, color: '#047857', letterSpacing: 1 }}>
-              {t('EVIDENCE PASSPORT • PROOF MODE', 'پاسپورٹِ سند • موڈ برائے ثبوت', 'جواز الإثبات • سند الأدلة القطعية', 'EVIDENCE PASSPORT • PROOF MODE')}
+              {t('REFERENCES & SOURCES', 'حوالہ جات و ماخذ', 'المراجع والمصادر', 'Hawala-jaat o Maakhaz')}
             </span>
             <h3 style={{ fontSize: 20, fontWeight: 800, color: '#1B4332', margin: '4px 0 0' }}>
               {t(
-                'Complete Provenance & Reasoning Chain',
-                'مکمل استدلال و سلسلۂ اسناد و کتب',
-                'سلسلة التوثيق وسياق الاستدلال الفقهي',
-                'Mukammal Sanad o Fiqhi Istidlal Chain'
+                'Where this suggestion comes from',
+                'یہ تجویز کہاں سے آئی ہے',
+                'من أين جاء هذا الاقتراح',
+                'Yeh tajweez kahan se aayi hai'
               )}
             </h3>
           </div>
           <button
             onClick={onClose}
-            aria-label="Close Evidence Passport"
+            aria-label={t('Close references', 'حوالہ جات بند کریں', 'إغلاق المراجع', 'Hawala-jaat band karein')}
             style={{
               backgroundColor: '#F1F5F9',
               border: 'none',
@@ -100,11 +100,11 @@ export const EvidencePassportModal: React.FC<EvidencePassportModalProps> = ({
           </button>
         </div>
 
-        {/* Passport Sections */}
+        {/* Reference sections */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ backgroundColor: '#F9FAFB', padding: 12, borderRadius: 8 }}>
             <span style={{ fontSize: 11, fontWeight: 700, color: '#6B7280' }}>
-              {t('WHAT WAS RECOMMENDED:', 'حکم / فتویٰ کا خلاصہ:', 'الخلاصة والفتوى المستنبطة:', 'Hukm / Fatawa ka Khulasa:')}
+              {t('SUGGESTED STEP:', 'تجویز کردہ قدم:', 'الخطوة المقترحة:', 'Tajweez kardah qadam:')}
             </span>
             <div style={{ fontSize: 14, fontWeight: 700, color: '#111827', marginTop: 2 }}>
               {activePassport.whatAmalSynthesized}
@@ -114,10 +114,10 @@ export const EvidencePassportModal: React.FC<EvidencePassportModalProps> = ({
           <div>
             <span style={{ fontSize: 12, fontWeight: 800, color: '#1B4332' }}>
               {t(
-                '1. PRIMARY QURAN & HADITH EVIDENCE:',
-                '۱. اصل قرآنی و حدیثی اسناد:',
-                '١. الأدلة الشرعية الأصلية (الكتاب والسنة):',
-                '1. Primary Quran o Hadith Sanad:'
+                '1. Quran & Hadith references:',
+                '۱۔ قرآن و حدیث کے حوالہ جات:',
+                '١. مراجع القرآن والحديث:',
+                '1. Quran o Hadith ke hawala-jaat:'
               )}
             </span>
             {(activePassport.primaryEvidence?.hadithReferences || []).map((h, i) => (
@@ -146,10 +146,10 @@ export const EvidencePassportModal: React.FC<EvidencePassportModalProps> = ({
           <div>
             <span style={{ fontSize: 12, fontWeight: 800, color: '#1B4332' }}>
               {t(
-                '2. PHYSICAL PRINT PROVENANCE & CRITICAL EDITION:',
-                '۲. مطبوعہ نسخہ و تحقیق و صفحات کا حوالہ:',
-                '٢. توثيق الطبعة والمخطوط والمحقق المعتمد:',
-                '2. Matboo\'a Nuskha o Muhaqqiq Hawala:'
+                '2. Book & edition details:',
+                '۲۔ کتاب و اشاعت کی تفصیل:',
+                '٢. تفاصيل الكتاب والطبعة:',
+                '2. Kitab o ishaat ki tafseel:'
               )}
             </span>
             {(activePassport.provenanceAndEditions || []).map((p, i) => (
@@ -184,10 +184,10 @@ export const EvidencePassportModal: React.FC<EvidencePassportModalProps> = ({
           <div>
             <span style={{ fontSize: 12, fontWeight: 800, color: '#1B4332' }}>
               {t(
-                '3. THE FOUR SUNNI MADHHABS POSITIONS:',
-                '۳. چاروں ائمہ اہل سنت کا موقف:',
-                '٣. مذاهب الأئمة الأربعة المعتمدة:',
-                '3. Charon Aimma-e-Sunnat ka Mauqif:'
+                '3. Views of the four Sunni schools:',
+                '۳۔ چاروں سنی فقہی مکاتب کا موقف:',
+                '٣. آراء المذاهب السنية الأربعة:',
+                '3. Charon Sunni fiqhi makatib ka mauqif:'
               )}
             </span>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 8, marginTop: 6 }}>
@@ -217,7 +217,7 @@ export const EvidencePassportModal: React.FC<EvidencePassportModalProps> = ({
               lineHeight: 1.5,
             }}
           >
-            <strong>{t('EPISTEMIC LIMITATION NOTE:', 'شرعی تنبیہ و دائرۂ کار:', 'تنبيه معرفي وشرعي:', 'Shar\'i Tanbeeh:')}</strong>{' '}
+            <strong>{t('Please note:', 'براہ کرم نوٹ کریں:', 'يرجى الانتباه:', 'Baraye meharbani note karein:')}</strong>{' '}
             {activePassport.epistemicUncertainty.whatDependsOnPersonalContext}
           </div>
         </div>

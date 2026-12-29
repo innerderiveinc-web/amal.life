@@ -7,6 +7,7 @@ export interface AuthProfileTabProps {
     username?: string;
     madhhab?: string;
     role?: string;
+    cloudSyncEnabled?: boolean;
   };
   onExportSovereignData: () => void;
   onSignOut: () => void;
@@ -56,9 +57,11 @@ export const AuthProfileTab: React.FC<AuthProfileTabProps> = ({
             <span style={{ fontSize: 10, fontWeight: 700, backgroundColor: '#D1FAE5', color: '#065F46', padding: '1px 6px', borderRadius: 4 }}>
               {user.madhhab} {t('Fiqh', 'فقہ', 'فقه', 'Fiqh')}
             </span>
-            <span style={{ fontSize: 10, fontWeight: 700, backgroundColor: '#D1FAE5', color: '#065F46', padding: '1px 6px', borderRadius: 4 }}>
-              {user.role}
-            </span>
+            {user.role && (
+              <span style={{ fontSize: 10, fontWeight: 700, backgroundColor: '#D1FAE5', color: '#065F46', padding: '1px 6px', borderRadius: 4 }}>
+                {user.role}
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -77,13 +80,17 @@ export const AuthProfileTab: React.FC<AuthProfileTabProps> = ({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#10B981', display: 'inline-block' }}></span>
+          <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: user.cloudSyncEnabled ? '#10B981' : '#94A3B8', display: 'inline-block' }}></span>
           <span style={{ fontWeight: 700, color: '#1E293B' }}>
-            {t('Cloud Sync Active', 'کلاؤڈ سنک فعال', 'المزامنة السحابية نشطة', 'Cloud Sync Active')}
+            {user.cloudSyncEnabled
+              ? t('Server sync on', 'سرور سنک فعال', 'مزامنة الخادم مفعلة', 'Server sync on')
+              : t('Saved in this browser only', 'صرف اس براؤزر میں محفوظ', 'محفوظ في هذا المتصفح فقط', 'Sirf is browser mein mehfooz')}
           </span>
         </div>
         <span style={{ fontSize: 11, color: '#64748B' }}>
-          {t('Device & Family Circles Connected', 'ڈیوائس اور فیملی سرکلز منسلک', 'الأجهزة ودوائر العائلة متصلة', 'Device & Family Circles Connected')}
+          {user.cloudSyncEnabled
+            ? t('Signed in to the AMAL server', 'امل سرور میں سائن ان', 'تم تسجيل الدخول إلى خادم أمل', 'AMAL server mein sign in')
+            : t('Server sync is not active', 'سرور سنک فعال نہیں', 'مزامنة الخادم غير مفعلة', 'Server sync active nahi')}
         </span>
       </div>
 
@@ -107,8 +114,8 @@ export const AuthProfileTab: React.FC<AuthProfileTabProps> = ({
             gap: 8,
           }}
         >
-          <span>📥</span>
-          <span>{t('Export Sovereign Data (.json)', 'خود مختار ڈیٹا ایکسپورٹ کریں (.json)', 'تصدير البيانات السيادية (.json)', 'Export Sovereign Data (.json)')}</span>
+          <span>↓</span>
+          <span>{t('Export my data (.json)', 'میرا ڈیٹا ایکسپورٹ کریں (.json)', 'تصدير بياناتي (.json)', 'Mera data export karein (.json)')}</span>
         </button>
 
         <button
@@ -129,7 +136,7 @@ export const AuthProfileTab: React.FC<AuthProfileTabProps> = ({
             gap: 8,
           }}
         >
-          <span>🚪</span>
+          <span>↩</span>
           <span>{t('Sign Out', 'سائن آؤٹ کریں', 'تسجيل الخروج', 'Sign Out')}</span>
         </button>
       </div>

@@ -10,6 +10,8 @@ coverage/
 .env
 .env.local
 .env.production
+.amal-data/
+services/api/.amal-data/
 .DS_Store
 *.tsbuildinfo
 .expo/

@@ -223,11 +223,11 @@ export default function TasbihPage() {
         <div
           style={{
             display: 'flex',
+            flexWrap: 'wrap',
             gap: 8,
-            overflowX: 'auto',
             paddingBottom: 12,
             marginBottom: 24,
-            justifyContent: 'flex-start',
+            justifyContent: 'center',
           }}
         >
           {presets.map(p => {
@@ -580,11 +580,13 @@ export default function TasbihPage() {
                 </span>
               </div>
               <div style={{ fontSize: 13, color: '#064E3B', lineHeight: 1.6, marginBottom: 4 }}>
-                {activePreset.fadilahUrdu}
+                {isUrdu || isArabic ? activePreset.fadilahUrdu : activePreset.fadilahEnglish}
               </div>
-              <div style={{ fontSize: 12, color: '#047857' }}>
-                {activePreset.fadilahEnglish}
-              </div>
+              {(isUrdu || isArabic) && (
+                <div style={{ fontSize: 12, color: '#047857' }}>
+                  {activePreset.fadilahEnglish}
+                </div>
+              )}
             </div>
           </div>
         )}

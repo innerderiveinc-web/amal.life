@@ -143,10 +143,10 @@ export default function KnowledgeVaultPage() {
           </div>
           <p style={{ color: '#4B5563', margin: 0, fontSize: 14, lineHeight: 1.6 }}>
             {t(
-              'Ingest Friday Khutbahs, dars notes, and book excerpts. AMAL automatically scans and extracts Quranic verses, Hadith citations, and classical scholar quotes, cross-checking authenticity against the 106 Canonical Masterworks.',
-              'خطباتِ جمعہ، علمی دروس کے نوٹس اور کتب کے اقتباسات محفوظ فرمائیں۔ عمل خودکار طریقے سے قرآنی آیات، احادیث اور اقوالِ سلف کا استخراج کر کے ۱۰۶ امہات الکتب سے ان کی اسناد و توثیق کرتا ہے۔',
+              `Ingest Friday Khutbahs, dars notes, and book excerpts. AMAL automatically scans and extracts Quranic verses, Hadith citations, and classical scholar quotes, cross-checking authenticity against the ${MASTER_CANONICAL_CORPUS.length} Canonical Masterworks.`,
+              `خطباتِ جمعہ، علمی دروس کے نوٹس اور کتب کے اقتباسات محفوظ فرمائیں۔ عمل خودکار طریقے سے قرآنی آیات، احادیث اور اقوالِ سلف کا استخراج کر کے ${MASTER_CANONICAL_CORPUS.length} امہات الکتب سے ان کی اسناد و توثیق کرتا ہے۔`,
               'احفظ خطب الجمعة وفوائد الدروس واقتباسات الكتب. يقوم عمل بمسح النصوص واستخراج الآيات والأحاديث النبوية وأقوال السلف ومطابقتها مع أمهات الكتب الإسلامية المعتمدة.',
-              'Juma khutbat, dars ke notes aur kitabi iqtibasat darj karein. AMAL khud-kar tareeqe se Quran, Hadith aur aqwal-e-salaf ko talash kar ke 106 Canonical Kutub se sanad janchta hai.'
+              `Juma khutbat, dars ke notes aur kitabi iqtibasat darj karein. AMAL khud-kar tareeqe se Quran, Hadith aur aqwal-e-salaf ko talash kar ke ${MASTER_CANONICAL_CORPUS.length} Canonical Kutub se sanad janchta hai.`
             )}
           </p>
         </div>
@@ -219,7 +219,7 @@ export default function KnowledgeVaultPage() {
               color: activeTab === 'CANONICAL_CORPUS' ? '#FFFFFF' : '#374151',
             }}
           >
-            📚 {t('151 Classical Works Catalog', '۱۵۱ امہات الکتب کی فہرست', 'فهرس الأصول المعتمدة', '151 Classical Books Catalog')} ({MASTER_CANONICAL_CORPUS.length})
+            📚 {t(`${MASTER_CANONICAL_CORPUS.length} Classical Works Catalog`, `${MASTER_CANONICAL_CORPUS.length} امہات الکتب کی فہرست`, 'فهرس الأصول المعتمدة', `${MASTER_CANONICAL_CORPUS.length} Classical Books Catalog`)}
           </button>
         </div>
 
@@ -588,13 +588,13 @@ export default function KnowledgeVaultPage() {
           </div>
         )}
 
-        {/* Tab 4: 151 Classical Works Catalog */}
+        {/* Tab 4: Classical Works Catalog */}
         {activeTab === 'CANONICAL_CORPUS' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ marginBottom: 8 }}>
               <input
                 type="text"
-                placeholder={t('Search 151 classical works by title, author, or discipline (e.g. Ghazali, Nawawi, Bukhari, Hidayah)...', 'کتاب، مصنف یا فن کے اعتبار سے تلاش کریں (مثلاً: بخاری، نووی، قدوری، احیاء العلوم)...', 'ابحث في أمهات الكتب...', 'Kitab, musannif ya fan se search karein...')}
+                placeholder={t(`Search ${MASTER_CANONICAL_CORPUS.length} classical works by title, author, or discipline (e.g. Ghazali, Nawawi, Bukhari, Hidayah)...`, 'کتاب، مصنف یا فن کے اعتبار سے تلاش کریں (مثلاً: بخاری، نووی، قدوری، احیاء العلوم)...', 'ابحث في أمهات الكتب...', 'Kitab, musannif ya fan se search karein...')}
                 value={corpusFilter}
                 onChange={(e) => setCorpusFilter(e.target.value)}
                 style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: '1px solid #CBD5E1', fontSize: 13 }}
@@ -643,7 +643,7 @@ export default function KnowledgeVaultPage() {
                         border: '1px solid #A7F3D0',
                       }}
                     >
-                      {t('Read in Library →', 'مطالعہ کریں ➔', 'قراءة ➔', 'Read in Library ➔')}
+                      {t('Open in Library →', 'کتب خانے میں مراجع ➔', 'عرض في المكتبة ➔', 'Open in Library ➔')}
                     </Link>
                   </div>
                 </div>

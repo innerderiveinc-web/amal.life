@@ -17,14 +17,18 @@ export default function PrivacyPage() {
   const [loadingDelete, setLoadingDelete] = useState(false);
 
   // Biometric Vault Guard State
-  const [securityMode, setSecurityMode] = useState<VaultSecurityMode>('BIOMETRIC_FACE_ID');
-  const [pin, setPin] = useState('1234');
+  const [securityMode, setSecurityMode] = useState<VaultSecurityMode>('FOUR_DIGIT_PIN');
+  const [pin, setPin] = useState('');
   const [vaultSaveMsg, setVaultSaveMsg] = useState<string | null>(null);
 
   const handleSaveVaultSecurity = async () => {
+    if (securityMode === 'FOUR_DIGIT_PIN' && !/^\d{4}$/.test(pin)) {
+      showAmalToast(t('Please choose a 4-digit PIN first', 'براہ کرم پہلے ۴ ہندسی پن منتخب کریں', 'يرجى اختيار رمز PIN من ٤ أرقام أولاً', 'Barah-e-karam pehle 4-digit PIN choose karein'), 'warning');
+      return;
+    }
     await biometricVaultGuardEngine.setSecurityMode('usr_default', securityMode, pin);
     setVaultSaveMsg('Vault lock preferences saved successfully!');
-    showAmalToast(t('Biometric Vault Guard settings updated', 'والٹ لاک کی ترتیبات محفوظ ہو گئیں', 'تم تحديث إعدادات قفل الخزنة', 'Vault settings update ho gayi'), 'success');
+    showAmalToast(t('App lock settings saved', 'والٹ لاک کی ترتیبات محفوظ ہو گئیں', 'تم تحديث إعدادات قفل الخزنة', 'Vault settings update ho gayi'), 'success');
     setTimeout(() => setVaultSaveMsg(null), 3000);
   };
 
@@ -49,7 +53,7 @@ export default function PrivacyPage() {
 
   const handleDelete = async () => {
     if (!confirm(t(
-      'Are you absolutely sure? This will trigger an irreversible GDPR purge of your profile, goals, journeys, and reflections.',
+      'Are you sure? This deletes AMAL OS data stored in this browser (profile, goals, journeys and reflections) and, if signed in with a connected backend, requests account deletion. This cannot be undone.',
       'کیا آپ کو مکمل یقین ہے؟ یہ عمل آپ کے پروفائل، اہداف، اور تمام ذاتی ریکارڈز کو مستقل طور پر صاف کر دے گا۔',
       'هل أنت متأكد تماماً؟ سيؤدي هذا الإجراء إلى مسح كافة سجلاتك وبياناتك نهائياً.',
       'Kya aap ko mukammal yaqeen hai? Yeh amal aapke profile aur records ko permanently delete kar dega.'
@@ -61,15 +65,15 @@ export default function PrivacyPage() {
     setLoadingDelete(false);
     if (res.success) {
       setDeleted(true);
-      showAmalToast(t('Account data permanently purged', 'اکاؤنٹ ڈیٹا مکمل طور پر صاف کر دیا گیا', 'تم حذف بيانات الحساب نهائياً', 'Account data permanently purge ho gaya'), 'info');
+      showAmalToast(t('AMAL OS data deleted from this browser', 'اس براؤزر سے عمل او ایس کا ڈیٹا حذف ہو گیا', 'تم حذف بيانات نظام عمل من هذا المتصفح', 'Is browser se AMAL OS data delete ho gaya'), 'info');
     }
   };
 
   return (
     <div style={{ backgroundColor: '#F8F9FA', minHeight: '100vh', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <Head>
-        <title>Privacy Policy & Sovereign Trust Center | AMAL OS</title>
-        <meta name="description" content="Official Privacy Policy, Zero-Data-Brokering Guarantee, and Biometric Vault Guard for AMAL OS." />
+        <title>Privacy Policy | AMAL OS</title>
+        <meta name="description" content="AMAL OS Privacy Policy: what stays on your device, what contacts a server (live Zakat rates, Surah downloads, account and billing), and how to export or delete your data." />
       </Head>
 
       <Navigation />
@@ -80,25 +84,25 @@ export default function PrivacyPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
             <span style={{ fontSize: 11, fontWeight: 800, color: '#1B4332', letterSpacing: 1, textTransform: 'uppercase' }}>
               {t(
-                'DATA SOVEREIGNTY & THE SACRED TRUST',
-                'ڈیٹا کی خودمختاری اور مقدس امانت',
-                'سيادة البيانات والأمانة الشرعية',
-                'DATA SOVEREIGNTY & SACRED TRUST'
+                'PRIVACY & THE SACRED TRUST (AMANAH)',
+                'رازداری اور امانت',
+                'الخصوصية والأمانة',
+                'PRIVACY & AMANAH'
               )}
             </span>
             <span style={{ fontSize: 11, backgroundColor: '#D1FAE5', color: '#065F46', padding: '2px 8px', borderRadius: 12, fontWeight: 700 }}>
-              GDPR & CCPA Compliant
+              {t('Last updated: 29 December 2026', 'آخری تازہ کاری: 29 دسمبر 2026', 'آخر تحديث: 29 ديسمبر 2026', 'Last updated: 29 December 2026')}
             </span>
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 800, margin: '0 0 10px', color: '#1B4332' }}>
-            {t('Privacy Policy & Sovereign Trust Center', 'رازداری کی پالیسی اور خود مختار اعتماد کا مرکز', 'سياسة الخصوصية ومركز الأمانة والسيادة', 'Privacy Policy & Sovereign Trust Center')}
+            {t('Privacy Policy', 'رازداری کی پالیسی', 'سياسة الخصوصية', 'Privacy Policy')}
           </h1>
           <p style={{ color: '#4B5563', fontSize: 15, margin: 0, lineHeight: 1.6 }}>
             {t(
-              'In Islam, privacy is a sacred trust: "Indeed, Allah commands you to render trusts to whom they are due" (Surah An-Nisa 4:58). AMAL OS is stewarded by Qsura India Pvt Ltd with a binding guarantee of zero advertising, zero location tracking brokers, and complete cryptographic client-side isolation.',
-              'اسلام میں رازداری ایک امانت ہے: "بے شک اللہ تمہیں حکم دیتا ہے کہ امانتیں جن کی ہیں انہیں سپرد کرو" (سورۃ النساء ۵۸:۴)۔ عمل او ایس کو قصورہ انڈیا پرائیویٹ لمیٹڈ چلاتا ہے جس میں کسی اشتہار بازی، لوکیشن ٹریکنگ اور بیرونی ڈیٹا شیئرنگ کی سختی سے ممانعت ہے۔',
-              'في الإسلام، الخصوصية أمانة شرعية مؤكدة: "إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا الْأَمَانَاتِ إِلَىٰ أَهْلِهَا" (سورة النساء: ٥٨). نظام عمل مدار من شركة قصورة مع التزام تام بعدم بيع البيانات.',
-              'Islam mein privacy ek muqaddas amanat hai: "Beshak Allah tumhe hukum deta hai ke amanatein unke ahl ko ada karo" (Surah An-Nisa 4:58). AMAL OS ko Qsura India Pvt Ltd chalata hai ba-shart-e zero advertising aur zero data tracking.'
+              'In Islam, privacy is a trust (Amanah): "Indeed, Allah commands you to render trusts to whom they are due" (Surah An-Nisa 4:58). AMAL OS is provided by Qsura India Pvt Ltd. This page explains plainly what stays on your device, what contacts a server, and how you can export or delete your data. AMAL OS carries no advertising and does not sell personal data.',
+              'اسلام میں رازداری ایک امانت ہے (سورۃ النساء ۴:۵۸)۔ عمل او ایس قصورہ انڈیا پرائیویٹ لمیٹڈ فراہم کرتا ہے۔ اس صفحے پر واضح لکھا ہے کہ کیا آپ کے آلے پر رہتا ہے، کیا سرور سے رابطہ کرتا ہے، اور آپ اپنا ڈیٹا کیسے برآمد یا حذف کر سکتے ہیں۔ اشتہارات نہیں ہیں اور ذاتی ڈیٹا فروخت نہیں ہوتا۔',
+              'في الإسلام، الخصوصية أمانة (سورة النساء: ٥٨). نظام عمل مقدم من شركة قصورة إنديا. توضح هذه الصفحة ما يبقى على جهازك، وما يتصل بخادم، وكيف تصدّر بياناتك أو تحذفها. لا إعلانات ولا بيع للبيانات الشخصية.',
+              'Islam mein privacy ek amanat hai (Surah An-Nisa 4:58). AMAL OS Qsura India Pvt Ltd faraham karta hai. Is page par wazeh likha hai ke kya aapke device par rehta hai, kya server se rabta karta hai, aur aap apna data kaise export ya delete kar sakte hain. Ads nahi hain aur zaati data becha nahi jata.'
             )}
           </p>
         </header>
@@ -125,7 +129,7 @@ export default function PrivacyPage() {
               transition: 'all 0.2s',
             }}
           >
-            📜 Formal Privacy Policy
+            {t('Privacy Policy', 'رازداری کی پالیسی', 'سياسة الخصوصية', 'Privacy Policy')}
           </button>
           <button
             onClick={() => setActiveTab('VAULT')}
@@ -141,7 +145,7 @@ export default function PrivacyPage() {
               transition: 'all 0.2s',
             }}
           >
-            🔒 Biometric Vault Guard
+            {t('App Lock (PIN)', 'ایپ لاک (پن)', 'قفل التطبيق (PIN)', 'App Lock (PIN)')}
           </button>
           <button
             onClick={() => setActiveTab('ACTIONS')}
@@ -157,79 +161,158 @@ export default function PrivacyPage() {
               transition: 'all 0.2s',
             }}
           >
-            ⚡ Data Portability & Purge
+            {t('Export & Delete My Data', 'میرا ڈیٹا برآمد و حذف کریں', 'تصدير بياناتي وحذفها', 'Export & Delete My Data')}
           </button>
         </div>
 
-        {/* TAB 1: FORMAL PRIVACY POLICY */}
+        {/* TAB 1: PRIVACY POLICY */}
         {activeTab === 'POLICY' && (
-          <div style={{ backgroundColor: '#FFFFFF', borderRadius: 16, border: '1px solid #E5E7EB', padding: 32, display: 'flex', flexDirection: 'column', gap: 32 }}>
-            {/* The Anti-Monetization Oath */}
-            <div style={{ backgroundColor: '#ECFDF5', border: '1px solid #A7F3D0', borderRadius: 12, padding: 20 }}>
-              <div style={{ fontSize: 16, fontWeight: 800, color: '#065F46', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span>🛡️</span> Our Sacred Anti-Monetization Pledge (Zero Ad Networks / Zero Brokers)
-              </div>
-              <p style={{ fontSize: 13, color: '#047857', margin: 0, lineHeight: 1.6 }}>
-                Unlike mainstream commercial prayer apps that were exposed for embedding data-broker SDKs (such as X-Mode) and selling Muslims' location and prayer metadata to defense contractors and ad networks, <strong>AMAL OS HAS NEVER EMBEDDED, AND WILL NEVER EMBED, ANY ADVERTISING SDK, THIRD-PARTY ANALYTICS TRACKER, OR DATA BROKERAGE CODE.</strong> Your worship is for Allah ﷻ alone.
-              </p>
-            </div>
-
-            {/* Core Commitments Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
-              <div style={{ padding: 18, backgroundColor: '#F9FAFB', borderRadius: 12, border: '1px solid #E5E7EB' }}>
-                <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 8px', color: '#1B4332' }}>
-                  1. Local Astronomical Computation
-                </h3>
-                <p style={{ fontSize: 13, color: '#4B5563', margin: 0, lineHeight: 1.6 }}>
-                  Your latitude and longitude are calculated purely in-memory using local mathematical astronomical equations. Your coordinates are never transmitted or stored on remote tracking servers.
-                </p>
-              </div>
-
-              <div style={{ padding: 18, backgroundColor: '#F9FAFB', borderRadius: 12, border: '1px solid #E5E7EB' }}>
-                <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 8px', color: '#1B4332' }}>
-                  2. Isolated Reflection & Tawbah Vault
-                </h3>
-                <p style={{ fontSize: 13, color: '#4B5563', margin: 0, lineHeight: 1.6 }}>
-                  Personal Muhasabah journal entries, sincere repentance prayers, and spiritual goals are stored exclusively on your device. Even in Family Circles, personal reflection logs are strictly isolated by our Domestic Privacy Wall — they are never visible to family members.
-                </p>
-              </div>
-
-              <div style={{ padding: 18, backgroundColor: '#F9FAFB', borderRadius: 12, border: '1px solid #E5E7EB' }}>
-                <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 8px', color: '#1B4332' }}>
-                  3. Anti-Gamification / Zero Guilt
-                </h3>
-                <p style={{ fontSize: 13, color: '#4B5563', margin: 0, lineHeight: 1.6 }}>
-                  We never calculate an "Iman score", public streak leaderboard, or guilt-inducing notifications. Worship is an intimate relationship with the Creator, not an engagement metric for retention.
-                </p>
-              </div>
-
-              <div style={{ padding: 18, backgroundColor: '#F9FAFB', borderRadius: 12, border: '1px solid #E5E7EB' }}>
-                <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 8px', color: '#1B4332' }}>
-                  4. Zero External Model Training & Private Research
-                </h3>
-                <p style={{ fontSize: 13, color: '#4B5563', margin: 0, lineHeight: 1.6 }}>
-                  Queries submitted for evidence search or in the Deen Decision Room are grounded strictly in accredited classical texts and are never transmitted to external data brokers or used to train third-party machine learning models.
-                </p>
-              </div>
-            </div>
-
-            {/* Detailed Legal Clauses */}
-            <div>
-              <h2 style={{ fontSize: 18, fontWeight: 800, color: '#111827', marginBottom: 12 }}>
-                Full Legal Disclosures (GDPR & CCPA Compliance)
+          <div style={{ backgroundColor: '#FFFFFF', borderRadius: 16, border: '1px solid #E5E7EB', padding: 32, display: 'flex', flexDirection: 'column', gap: 28, fontSize: 14, color: '#374151', lineHeight: 1.75 }}>
+            <section>
+              <h2 style={{ fontSize: 18, fontWeight: 800, color: '#1B4332', margin: '0 0 8px' }}>
+                1. What stays on your device
               </h2>
-              <div style={{ fontSize: 14, color: '#374151', lineHeight: 1.8 }}>
-                <p>
-                  <strong>Data Controller:</strong> The AMAL OS Sovereign Project acts as the data controller for any operational account information. Where offline mode is active, the user remains the sole possessor of all data.
-                </p>
-                <p>
-                  <strong>Legal Basis for Processing:</strong> We process minimal operational preferences solely on the basis of your explicit consent and legitimate interest in receiving prayer calculation services.
-                </p>
-                <p>
-                  <strong>Your Sovereign Rights:</strong> Under GDPR Articles 15-22 and the California Consumer Privacy Act (CCPA), you retain the unconditional right to access your stored records, export them into machine-readable JSON format, or permanently delete all locally stored data from this device.
-                </p>
-              </div>
-            </div>
+              <p style={{ margin: 0 }}>
+                Most personal data in AMAL OS web is stored only in your browser on this
+                device (localStorage) and is not sent to us: your reflections and
+                muhasabah notes, goals, journeys, bookmarks, prayer settings (madhhab,
+                calculation method, offsets, saved location if you set one), language and
+                reader preferences, your last-read position in the Library, Zakat
+                calculator rates you edited, and your app-lock PIN (stored only as a
+                salted hash, never as the PIN itself). Prayer times, Hijri dates and
+                Qibla direction are calculated on the device. If you sign in, an
+                authentication token is also kept in localStorage and in a
+                SameSite=Strict cookie so you stay signed in.
+              </p>
+              <p style={{ margin: '8px 0 0' }}>
+                Local data stays on the device until you delete it (see section 5),
+                clear your browser storage, or uninstall the app. Anyone who can use
+                your unlocked browser profile can read localStorage, so use the app
+                lock and your device lock on shared devices.
+              </p>
+            </section>
+
+            <section>
+              <h2 style={{ fontSize: 18, fontWeight: 800, color: '#1B4332', margin: '0 0 8px' }}>
+                2. What contacts a server or a third party
+              </h2>
+              <p style={{ margin: '0 0 8px' }}>
+                It would not be honest to say that everything happens on your device.
+                These features use the internet:
+              </p>
+              <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <li>
+                  <strong>Live gold &amp; silver rates (Zakat calculator).</strong> Your
+                  browser asks the AMAL OS server (<code>/api/nisab-rates</code>), which
+                  fetches spot prices from Gold-API (api.gold-api.com) and currency
+                  rates from ExchangeRate-API (open.er-api.com). No personal data or
+                  asset figures are sent; the amounts you type stay in the browser.
+                  If the live feed is unreachable, clearly labelled indicative fallback
+                  rates built into AMAL OS are used instead.
+                </li>
+                <li>
+                  <strong>Downloading a Surah.</strong> Surahs that are not already
+                  bundled are fetched from the AlQuran Cloud API (api.alquran.cloud).
+                  Only the Surah number and edition are requested.
+                </li>
+                <li>
+                  <strong>Ask AMAL (evidence search).</strong> If an AMAL OS backend is
+                  configured and reachable, your question text is sent to that backend
+                  (<code>/api/v1/evidence/search</code>) to find matching references.
+                  If no backend is reachable, the search runs locally in your browser
+                  against the bundled texts. Either way, please do not type passwords
+                  or highly sensitive personal details into a search box.
+                </li>
+                <li>
+                  <strong>Account, sync, billing and workspaces (only if you sign in).</strong>{' '}
+                  Registration and sign-in send your name, email and password to the
+                  AMAL OS backend; sync, subscription, invoice and workspace features
+                  send the related records to the same backend. Paid checkout, when
+                  enabled, redirects you to the payment provider shown at checkout
+                  (the current code supports Stripe); card details are entered with
+                  that provider, not stored in AMAL OS web.
+                </li>
+                <li>
+                  <strong>Sharing.</strong> If you tap a share button, the text is
+                  handed to your device share sheet or to WhatsApp, as you choose.
+                </li>
+                <li>
+                  <strong>Website hosting.</strong> Like any website, the server that
+                  hosts AMAL OS and the services above will see your IP address and
+                  browser details when your browser connects, and may keep standard
+                  technical logs. We do not use advertising trackers and we do not
+                  sell personal data.
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 style={{ fontSize: 18, fontWeight: 800, color: '#1B4332', margin: '0 0 8px' }}>
+                3. What we do not do
+              </h2>
+              <p style={{ margin: 0 }}>
+                AMAL OS carries no advertising, does not sell personal data to data
+                brokers, and does not build advertising profiles. There are no points
+                or public leaderboards; a simple private day counter (streak) only
+                reminds you of consistency. Your reflections are not shown to family
+                members through family features.
+              </p>
+            </section>
+
+            <section>
+              <h2 style={{ fontSize: 18, fontWeight: 800, color: '#1B4332', margin: '0 0 8px' }}>
+                4. How long data is kept
+              </h2>
+              <p style={{ margin: 0 }}>
+                Data stored on your device is kept until you delete it or clear
+                browser storage — there is no automatic expiry. If you create an
+                account, account and billing records are kept while the account is
+                active and as needed for invoices and legal obligations. Exported
+                files and anything you share outside AMAL OS are under your control
+                and cannot be deleted by us.
+              </p>
+            </section>
+
+            <section>
+              <h2 style={{ fontSize: 18, fontWeight: 800, color: '#1B4332', margin: '0 0 8px' }}>
+                5. Your controls: export and delete
+              </h2>
+              <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <li>
+                  <strong>Export.</strong> Use the “Export &amp; Delete My Data” tab on
+                  this page, or Settings, to download a JSON file of your stored data
+                  (goals, journeys, reflections, bookmarks and settings).
+                </li>
+                <li>
+                  <strong>Delete on this device.</strong> The delete button on the
+                  “Export &amp; Delete My Data” tab clears AMAL OS data stored in this
+                  browser. Settings also has a reset that clears local preferences and
+                  cache. This cannot be undone, so export first if you want a copy.
+                </li>
+                <li>
+                  <strong>Account data.</strong> If you are signed in and a backend is
+                  connected, the same delete action also sends an account-deletion
+                  request to the backend. If you cannot sign in, contact us through
+                  the Contact page and we will help verify and delete the account.
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 style={{ fontSize: 18, fontWeight: 800, color: '#1B4332', margin: '0 0 8px' }}>
+                6. Who is responsible, and changes to this policy
+              </h2>
+              <p style={{ margin: 0 }}>
+                AMAL OS is provided by Qsura India Pvt Ltd, founded by Dr. Irfan
+                Ashraf. Questions about privacy can be sent through the{' '}
+                <Link href="/contact" style={{ color: '#1B4332', fontWeight: 700 }}>
+                  Contact page
+                </Link>
+                . If this policy changes in a way that affects what data leaves your
+                device, the “Last updated” date at the top will change and the new
+                text will be shown here before the change takes effect.
+              </p>
+            </section>
           </div>
         )}
 
@@ -244,19 +327,24 @@ export default function PrivacyPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <div>
                 <span style={{ fontSize: 11, fontWeight: 800, color: '#047857', letterSpacing: 1, textTransform: 'uppercase' }}>
-                  DOMESTIC PRIVACY WALL
+                  {t('APP LOCK', 'ایپ لاک', 'قفل التطبيق', 'APP LOCK')}
                 </span>
                 <h2 style={{ fontSize: 22, fontWeight: 800, color: '#1B4332', margin: '4px 0 0' }}>
-                  🔒 Biometric Vault Guard (App & Reflection Lock)
+                  {t('App Lock for Private Notes (PIN)', 'نجی نوٹس کے لیے ایپ لاک (پن)', 'قفل التطبيق للملاحظات الخاصة (PIN)', 'App Lock for Private Notes (PIN)')}
                 </h2>
               </div>
               <span style={{ fontSize: 11, backgroundColor: '#ECFDF5', color: '#065F46', padding: '4px 10px', borderRadius: 12, fontWeight: 700 }}>
-                FaceID / PIN Protected
+                {t('PIN lock', 'پن لاک', 'قفل PIN', 'PIN lock')}
               </span>
             </div>
 
             <p style={{ fontSize: 14, color: '#4B5563', margin: '0 0 20px', lineHeight: 1.6 }}>
-              When sharing your household device or tablet with family members, your private Tawbah confessions, personal Muhasabah struggles, and sensitive scholar cases remain strictly locked behind device biometrics or a 4-digit master PIN.
+              {t(
+                'On a shared device, a 4-digit PIN can lock your private notes. The PIN is stored only as a salted hash on this device. Face/fingerprint unlock is not implemented in the web app yet, so please choose the PIN option; the lock is a privacy screen, not encryption of the stored data.',
+                'مشترکہ آلے پر ۴ ہندسی پن آپ کے نجی نوٹس کو لاک کر سکتا ہے۔ پن صرف نمکین ہیش کی صورت میں اسی آلے پر محفوظ ہوتا ہے۔ ویب ایپ میں چہرہ/فنگر پرنٹ لاک ابھی فعال نہیں، اس لیے پن کا انتخاب کریں؛ یہ لاک رازداری کی اسکرین ہے، ڈیٹا کی انکرپشن نہیں۔',
+                'على جهاز مشترك، يمكن لرمز PIN من ٤ أرقام قفل ملاحظاتك الخاصة. يُحفظ الرمز كتجزئة مملحة على هذا الجهاز فقط. فتح الوجه/البصمة غير مفعّل في تطبيق الويب بعد، فاختر PIN؛ القفل شاشة خصوصية وليس تشفيراً للبيانات.',
+                'Shared device par 4-digit PIN aapke private notes lock kar sakta hai. PIN sirf salted hash ki surat mein isi device par rehta hai. Web app mein face/fingerprint unlock abhi active nahi, is liye PIN choose karein; yeh lock privacy screen hai, data encryption nahi.'
+              )}
             </p>
 
             {vaultSaveMsg && (
@@ -275,8 +363,8 @@ export default function PrivacyPage() {
                   onChange={(e) => setSecurityMode(e.target.value as VaultSecurityMode)}
                   style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid #D1D5DB', fontSize: 13 }}
                 >
-                  <option value="BIOMETRIC_FACE_ID">{t('FaceID (Biometric)', 'فیس آئی ڈی (بایومیٹرک)', 'بصمة الوجه (بيومتري)', 'FaceID (Biometric)')}</option>
-                  <option value="BIOMETRIC_FINGERPRINT">{t('Fingerprint / TouchID', 'فنگر پرنٹ / ٹچ آئی ڈی', 'بصمة الإصبع', 'Fingerprint / TouchID')}</option>
+                  <option value="BIOMETRIC_FACE_ID" disabled>{t('Face unlock (not available on web yet)', 'چہرہ لاک (ویب پر ابھی دستیاب نہیں)', 'فتح الوجه (غير متاح على الويب بعد)', 'Face unlock (web par abhi available nahi)')}</option>
+                  <option value="BIOMETRIC_FINGERPRINT" disabled>{t('Fingerprint (not available on web yet)', 'فنگر پرنٹ (ویب پر ابھی دستیاب نہیں)', 'البصمة (غير متاحة على الويب بعد)', 'Fingerprint (web par abhi available nahi)')}</option>
                   <option value="FOUR_DIGIT_PIN">{t('4-Digit PIN Code', '۴ ہندسی پن کوڈ', 'رمز PIN من ٤ أرقام', '4-Digit PIN Code')}</option>
                   <option value="DISABLED">{t('Unlocked (No Lock)', 'غیر مقفل (بغیر لاک)', 'غير مقفل', 'Unlocked (No Lock)')}</option>
                 </select>
@@ -292,7 +380,7 @@ export default function PrivacyPage() {
                     maxLength={4}
                     value={pin}
                     onChange={(e) => setPin(e.target.value)}
-                    placeholder="e.g. 1234"
+                    placeholder={t('Choose a 4-digit PIN', '۴ ہندسی پن منتخب کریں', 'اختر رمز PIN من ٤ أرقام', '4-digit PIN choose karein')}
                     style={{ width: '100%', padding: '8px 10px', borderRadius: 6, border: '1px solid #D1D5DB', fontSize: 15, letterSpacing: 4 }}
                   />
                 </div>
@@ -347,7 +435,12 @@ export default function PrivacyPage() {
               {t('Data Portability & Irreversible Deletion', 'ڈیٹا کی منتقلی اور حتمی صفائی', 'نقل البيانات والحذف النهائي', 'Data Portability & Irreversible Deletion')}
             </h2>
             <p style={{ fontSize: 14, color: '#4B5563', margin: '0 0 24px', lineHeight: 1.6 }}>
-              In full adherence to GDPR Article 20 (Right to Data Portability) and Article 17 (Right to Erasure), you can export a complete machine-readable snapshot or cryptographically wipe all records.
+              {t(
+                'Download a JSON copy of the data stored for you, or delete AMAL OS data from this browser. If you are signed in and a backend is connected, deletion also sends an account-deletion request. Export first if you want to keep a copy — deletion cannot be undone.',
+                'اپنے ڈیٹا کی JSON نقل ڈاؤن لوڈ کریں، یا اس براؤزر سے عمل او ایس کا ڈیٹا حذف کریں۔ اگر آپ سائن ان ہیں اور بیک اینڈ منسلک ہے تو اکاؤنٹ حذف کرنے کی درخواست بھی بھیجی جائے گی۔ نقل رکھنی ہو تو پہلے برآمد کریں — حذف واپس نہیں ہو سکتا۔',
+                'نزّل نسخة JSON من بياناتك، أو احذف بيانات نظام عمل من هذا المتصفح. إذا كنت مسجلاً ومتصلاً بالخادم، يُرسل أيضاً طلب حذف الحساب. صدّر أولاً إن أردت نسخة — الحذف لا يمكن التراجع عنه.',
+                'Apne data ki JSON copy download karein, ya is browser se AMAL OS data delete karein. Sign-in aur backend connected ho to account deletion request bhi jayegi. Copy rakhni ho to pehle export karein — deletion wapas nahi ho sakta.'
+              )}
             </p>
 
             <div style={{ display: 'flex', gap: 16, marginBottom: 24, flexWrap: 'wrap' }}>
@@ -388,7 +481,7 @@ export default function PrivacyPage() {
 
             {deleted && (
               <div style={{ padding: 16, backgroundColor: '#FEF2F2', color: '#991B1B', borderRadius: 12, fontSize: 14, marginBottom: 20, border: '1px solid #FCA5A5' }}>
-                ✓ {t('Account deletion request executed. Cryptographic purge complete. All personal records have been erased.', 'اکاؤنٹ حذف کرنے کی درخواست مکمل۔ ذاتی ریکارڈز مٹا دیے گئے ہیں۔', 'تم تنفيذ طلب حذف الحساب بنجاح، ومسح كافة السجلات الشخصية.', 'Account deletion mukammal. Personal records mita diye gaye.')}
+                ✓ {t('Done. AMAL OS data stored in this browser has been deleted. If you were signed in with a connected backend, an account-deletion request was also sent.', 'مکمل۔ اس براؤزر میں محفوظ عمل او ایس کا ڈیٹا حذف ہو گیا ہے۔ اگر آپ سائن ان تھے اور بیک اینڈ منسلک تھا تو اکاؤنٹ حذف کرنے کی درخواست بھی بھیج دی گئی ہے۔', 'تم. حُذفت بيانات نظام عمل من هذا المتصفح. وإذا كنت مسجلاً ومتصلاً بالخادم، أُرسل أيضاً طلب حذف الحساب.', 'Mukammal. Is browser mein AMAL OS data delete ho gaya hai. Sign-in aur backend connected tha to account deletion request bhi bhej di gayi hai.')}
               </div>
             )}
 
@@ -420,7 +513,7 @@ export default function PrivacyPage() {
             </Link>
           </div>
           <span style={{ fontSize: 12, color: '#6B7280' }}>
-            {t('Zero cookies used for third-party tracking.', 'تیسری پارٹی کی ٹریکنگ کے لیے کوئی کوکیز استعمال نہیں کی جاتیں۔', 'لا توجد ملفات تعريف ارتباط لتتبع الطرف الثالث.', 'Third-party tracking ke liye koi cookies istemal nahi hoti.')}
+            {t('No advertising cookies. A sign-in cookie is used only if you sign in.', 'اشتہاری کوکیز نہیں ہیں۔ سائن ان کوکی صرف سائن ان کرنے پر استعمال ہوتی ہے۔', 'لا ملفات تعريف إعلانية. تُستخدم ملف تسجيل الدخول فقط عند تسجيل الدخول.', 'Advertising cookies nahi hain. Sign-in cookie sirf sign-in karne par istemal hoti hai.')}
           </span>
         </div>
       </main>

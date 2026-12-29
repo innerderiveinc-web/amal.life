@@ -21,7 +21,7 @@ interface MamoolIstiqamahStreakProps {
 export const MamoolIstiqamahStreak: React.FC<MamoolIstiqamahStreakProps> = () => {
   const { t, isUrdu, isArabic, isRomanUrdu } = useLanguage();
   const [data, setData] = useState<IstiqamahData>({
-    streak: 1,
+    streak: 0,
     lastDate: '',
     prayers: { fajr: false, dhuhr: false, asr: false, maghrib: false, isha: false },
   });
@@ -34,18 +34,24 @@ export const MamoolIstiqamahStreak: React.FC<MamoolIstiqamahStreakProps> = () =>
     if (typeof window === 'undefined') return;
 
     const todayStr = new Date().toISOString().split('T')[0] || '';
-    const savedStreak = parseInt(localStorage.getItem('amal_istiqamah_streak') || '1', 10);
+    // Fresh users start at 0. A streak only exists once a prayer has
+    // actually been logged (amal_istiqamah_last_date is set at that point);
+    // a stored count with no last-logged date is the old seeded default
+    // and is not shown as the user's own progress.
     const lastDate = localStorage.getItem('amal_istiqamah_last_date') || '';
+    const savedStreak = lastDate
+      ? parseInt(localStorage.getItem('amal_istiqamah_streak') || '0', 10)
+      : 0;
     const savedPrayers = localStorage.getItem(`amal_prayers_${todayStr}`);
 
-    let currentStreak = savedStreak;
+    let currentStreak = Number.isNaN(savedStreak) ? 0 : savedStreak;
     if (lastDate && lastDate !== todayStr) {
       const yesterday = new Date();
       yesterday.setDate(yesterday.getDate() - 1);
       const yesterdayStr = yesterday.toISOString().split('T')[0] || '';
 
       if (lastDate !== yesterdayStr) {
-        currentStreak = 1;
+        currentStreak = 0;
       }
     }
 
@@ -78,9 +84,11 @@ export const MamoolIstiqamahStreak: React.FC<MamoolIstiqamahStreakProps> = () =>
       const yesterday = new Date();
       yesterday.setDate(yesterday.getDate() - 1);
       const yesterdayStr = yesterday.toISOString().split('T')[0] || '';
-      if (lastDate === yesterdayStr) {
+      if (lastDate === yesterdayStr && newStreak > 0) {
         newStreak += 1;
       } else {
+        // First prayer ever logged (or first after a gap): day 1 starts now,
+        // earned by this action rather than seeded in advance.
         newStreak = 1;
       }
       localStorage.setItem('amal_istiqamah_streak', newStreak.toString());
@@ -103,7 +111,7 @@ export const MamoolIstiqamahStreak: React.FC<MamoolIstiqamahStreakProps> = () =>
 
   const PRAYER_BUTTONS: { key: keyof IstiqamahData['prayers']; label: string }[] = [
     { key: 'fajr', label: t('Fajr', 'فجر', 'الفجر', 'Fajr') },
-    { key: 'dhuhr', label: t('Dhuhr', 'ظہر', 'الظهر', 'Zohar') },
+    { key: 'dhuhr', label: t('Dhuhr', 'ظہر', 'الظهر', 'Dhuhr') },
     { key: 'asr', label: t('Asr', 'عصر', 'العصر', 'Asr') },
     { key: 'maghrib', label: t('Maghrib', 'مغرب', 'المغرب', 'Maghrib') },
     { key: 'isha', label: t('Isha', 'عشاء', 'العشاء', 'Isha') },
@@ -146,18 +154,25 @@ export const MamoolIstiqamahStreak: React.FC<MamoolIstiqamahStreakProps> = () =>
               fontSize: 18,
             }}
           >
-            {isAllCompleted ? '🌟' : '🔥'}
+            {isAllCompleted ? '✓' : data.streak > 0 ? '●' : '○'}
           </div>
 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <span style={{ fontSize: 13, fontWeight: 800, color: '#0F172A' }}>
-                {t(
-                  `${data.streak}-Day Istiqamah Streak`,
-                  `${data.streak} روزہ مسلسل استقامت`,
-                  `سلسلة الاستقامة: ${data.streak} أيام`,
-                  `${data.streak} Din Istiqamah Streak`
-                )}
+                {data.streak > 0
+                  ? t(
+                      `${data.streak}-Day Istiqamah Streak`,
+                      `${data.streak} روزہ مسلسل استقامت`,
+                      `سلسلة الاستقامة: ${data.streak} أيام`,
+                      `${data.streak} Din Istiqamah Streak`
+                    )
+                  : t(
+                      'Start your Istiqamah today',
+                      'آج سے استقامت کا آغاز کریں',
+                      'ابدأ الاستقامة من اليوم',
+                      'Aaj se Istiqamah ka aaghaz karein'
+                    )}
               </span>
               <span
                 style={{

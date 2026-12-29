@@ -19,7 +19,10 @@ export const AskWisdomMatchesSection: React.FC<AskWisdomMatchesSectionProps> = (
   isUrdu,
   t,
 }) => {
-  if (cards.length === 0) return null;
+  const displayable = (cards || []).filter(
+    (c) => (c.textArabic || '').trim().length >= 3 && ((c.tarjumaKanzulIman || '').trim() || (c.tarjumaEnglish || '').trim())
+  );
+  if (displayable.length === 0) return null;
 
   return (
     <section style={{ marginBottom: 28 }}>
@@ -38,7 +41,7 @@ export const AskWisdomMatchesSection: React.FC<AskWisdomMatchesSectionProps> = (
           </h2>
         </div>
         <Link
-          href={`/quran?surah=${cards[0]?.surahNumber || 1}`}
+          href={`/quran?surah=${displayable[0]?.surahNumber || 1}`}
           style={{
             fontSize: 12,
             fontWeight: 700,
@@ -51,7 +54,7 @@ export const AskWisdomMatchesSection: React.FC<AskWisdomMatchesSectionProps> = (
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        {cards.map((card) => {
+        {displayable.map((card) => {
           const arabicKey = `${card.surahNumber}:${card.ayahNumber}:ARABIC`;
           const urduKey = `${card.surahNumber}:${card.ayahNumber}:URDU`;
           const isPlayingArabic = activeAudioKey === arabicKey;
@@ -89,7 +92,7 @@ export const AskWisdomMatchesSection: React.FC<AskWisdomMatchesSectionProps> = (
                       color: '#166534',
                     }}
                   >
-                    TIER 1 REVELATION · کلامِ الٰہی
+                    {t('QURAN', 'قرآنِ مجید', 'القرآن الكريم', 'Quran-e-Majeed')}
                   </span>
                   <span
                     style={{

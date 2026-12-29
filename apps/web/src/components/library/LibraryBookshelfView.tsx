@@ -28,7 +28,7 @@ const SHELVES: ShelfCategory[] = [
     disciplineKey: 'HADITH',
     icon: '📜',
     titleArabic: 'علوم الحديث الشريف والصحاح والمسانيد وشروحها',
-    titleEnglish: 'Hadith & Canonical Shurooh (The 6 Books, Muwatta & Musnad)',
+    titleEnglish: 'Hadith & Classical Commentaries (The 6 Books, Muwatta & Musnad)',
     description: 'The Sahihayn of Bukhari & Muslim, the Four Sunan, Muwatta Malik, Musnad Ahmad, and classical Hanafi commentaries.',
     matchDisciplines: ['HADITH'],
   },
@@ -101,7 +101,7 @@ const SHELVES: ShelfCategory[] = [
     icon: '🌸',
     titleArabic: 'گوشۂ خواتین، فقہِ نسواں، امہات المؤمنین و صحابیات',
     titleEnglish: 'Women\'s Classical Canon: Fiqh, Purity, Mothers of the Believers & Sahabiyyat',
-    description: 'Foundational texts on female jurisprudence (Jannati Zewar, Bahar-e-Shariat Ahkam-un-Nisa, Fatawa Razawiyyah) and authoritative biographies of the Sahabiyyat.',
+    description: 'Foundational texts on female jurisprudence (Jannati Zewar, Bahar-e-Shariat Ahkam-un-Nisa, Fatawa Razawiyyah) and biographies of the Sahabiyyat. This shelf lists 22 entries: 21 women\'s books plus one Sahabiyyat compilation from the main catalogue.',
     matchDisciplines: [],
   },
 ];
@@ -184,7 +184,7 @@ export const LibraryBookshelfView: React.FC<LibraryBookshelfViewProps> = ({
                       borderRadius: 12,
                     }}
                   >
-                    {shelfWorks.length} Volumes
+                    {t(`${shelfWorks.length} Books`, `${shelfWorks.length} کتب`, `${shelfWorks.length} كتاباً`, `${shelfWorks.length} Kitabein`)}
                   </span>
                 </div>
 

@@ -102,12 +102,15 @@ const SurahReaderHeaderInner: React.FC<SurahReaderHeaderProps> = ({
               · {currentSurah.ayahsCount} {t('Verses', 'آیات', 'آيات', 'Aayatein')}
             </span>
           </div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#0F172A', margin: 0 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 800, color: '#0F172A', margin: 0, overflowWrap: 'break-word' }}>
             {isArabic
-              ? `${currentSurahMeta.nameArabic} (${currentSurahMeta.nameTransliterated})`
+              ? currentSurahMeta.nameArabic
               : isUrdu
-              ? `${currentSurahMeta.nameUrdu} (${currentSurahMeta.nameTransliterated})`
-              : `${currentSurahMeta.nameTransliterated} (${currentSurahMeta.nameUrdu})`}
+              ? currentSurahMeta.nameUrdu
+              : currentSurahMeta.nameEnglish &&
+                currentSurahMeta.nameEnglish !== currentSurahMeta.nameTransliterated
+              ? `${currentSurahMeta.nameTransliterated} — ${currentSurahMeta.nameEnglish}`
+              : currentSurahMeta.nameTransliterated}
           </h2>
         </div>
 

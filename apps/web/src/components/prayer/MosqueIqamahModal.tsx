@@ -86,7 +86,7 @@ export const MosqueIqamahModal: React.FC<MosqueIqamahModalProps> = ({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
           <div>
             <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1B4332', margin: 0 }}>
-              🕌 {t('Configure Your Mohalla Mosque', 'مقامی محلہ مسجد کی ترتیبات', 'ضبط بيانات مسجد الحي والإقامة', 'Mohalla Masjid ki Tarteebat')}
+              {t('Configure Your Mohalla Mosque', 'مقامی محلہ مسجد کی ترتیبات', 'ضبط بيانات مسجد الحي والإقامة', 'Mohalla Masjid ki Tarteebat')}
             </h2>
             <p style={{ fontSize: 12, color: '#64748B', margin: '4px 0 0' }}>
               {t(
@@ -116,6 +116,15 @@ export const MosqueIqamahModal: React.FC<MosqueIqamahModalProps> = ({
           >
             ✕
           </button>
+        </div>
+
+        <div style={{ padding: 12, borderRadius: 8, backgroundColor: '#FFFBEB', border: '1px solid #FDE68A', fontSize: 12, color: '#92400E', lineHeight: 1.6, marginBottom: 16 }}>
+          {t(
+            "Jama'at times follow your local masjid. The values below are only starting points for this form — change them to match your masjid's own timetable before saving.",
+            'جماعت کے اوقات آپ کی مقامی مسجد کے مطابق ہوتے ہیں۔ نیچے دی گئی قدریں صرف اس فارم کی ابتدائی قدریں ہیں — محفوظ کرنے سے پہلے انہیں اپنی مسجد کے نقشہ اوقات کے مطابق بدل لیں۔',
+            'أوقات الجماعة تتبع مسجدك المحلي. القيم أدناه مجرد قيم بداية لهذا النموذج — غيّرها لتطابق جدول مسجدك قبل الحفظ.',
+            "Jama'at ke auqat aap ki local masjid ke mutabiq hote hain. Neeche di gayi values sirf is form ki shuruaati values hain — save karne se pehle inhein apni masjid ke naqsha-e-auqat ke mutabiq badal lein."
+          )}
         </div>
 
         {/* Mosque Name Input */}

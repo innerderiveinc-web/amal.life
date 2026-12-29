@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
+import { LIBRARY_ENTRY_COUNT } from '../../lib/content-counts';
 
 export const AboutSovereignPillars: React.FC = () => {
   const { t } = useLanguage();
@@ -12,9 +13,9 @@ export const AboutSovereignPillars: React.FC = () => {
         <div style={{ textAlign: 'center', marginBottom: 36 }}>
           <h2 style={{ fontSize: 26, fontWeight: 800, color: '#1B4332' }}>
             {t(
-              'The Five Sovereign Pillars of AMAL OS',
-              'امل او ایس کے پانچ خود مختار بنیادی اصول',
-              'الأركان السيادية الخمسة لنظام عمل',
+              'The Core Principles of AMAL OS',
+              'امل او ایس کے بنیادی اصول',
+              'المبادئ الأساسية لنظام عمل',
               'AMAL OS ke Paanch Buniyadi Usool'
             )}
           </h2>
@@ -38,22 +39,22 @@ export const AboutSovereignPillars: React.FC = () => {
           {[
             {
               icon: '🌿',
-              title: t('Sakinah Calm (Zero Gamification)', 'سکینہ و وقار (بغیر کسی دکھاوے کے)', 'السكينة والهدوء (دون تشتيت)', 'Sakinah Calm (Zero Gamification)'),
+              title: t('Sakinah Calm (No Points, No Leaderboards)', 'سکینہ و وقار (بغیر اسکور اور مقابلے کے)', 'السكينة والهدوء (دون نقاط أو منافسات)', 'Sakinah Calm (No Points, No Leaderboards)'),
               desc: t(
-                'We categorically reject "Taqwa Points", spiritual leaderboards, and panic-inducing guilt streaks. Faith is for Allah (Ikhlas), not algorithm dopamine. AMAL OS fosters peaceful, longitudinal habit formation rooted in Prophetic ease.',
-                'ہم اسکورنگ اور اسٹریکس کے ذریعے عبادت کو کھیل بنانے کے قطعی خلاف ہیں۔ ایمان اور عبادت صرف اللہ کی رضا (اخلاص) کے لیے ہے۔ امل او ایس نبوی اعتدال اور سکون کے ساتھ معمولات قائم کرنے میں مدد دیتا ہے۔',
-                'نرفض تحويل العبادات إلى منافسات ونقاط. الإيمان لله تعالى وحده بإخلاص. يعزز نظام عمل الاستقامة الهادئة وفق الهدي النبوي الشريف.',
-                'Hum taqwa points ya guilt streaks ke sakht khilaf hain. Ibadat sirf Allah ke liye (Ikhlas) hai. AMAL OS pur-sukoon aur mustaqil mamoolat banata hai.'
+                'There are no Taqwa Points and no public leaderboards. A simple day counter (streak) is shown only as a private reminder of consistency — it is not a score, it is never ranked against other people, and missing a day carries no penalty or guilt message. Faith is for Allah (Ikhlas); AMAL OS aims at peaceful, steady habits rooted in Prophetic ease.',
+                'کوئی اسکور یا عوامی مقابلہ نہیں ہے۔ دنوں کی سادہ گنتی (streak) صرف آپ کی اپنی یاددہانی کے لیے ہے — یہ کوئی نمبر نہیں، دوسروں سے موازنہ نہیں ہوتا، اور دن چھوٹ جانے پر کوئی سزا یا شرمندگی کا پیغام نہیں آتا۔ عبادت صرف اللہ کی رضا (اخلاص) کے لیے ہے۔',
+                'لا نقاط ولا منافسات علنية. عدّاد الأيام البسيط تذكير خاص بالاستمرارية فقط، وليس درجة ولا يقارن بالآخرين، ولا عقوبة عند فوات يوم. العبادة لله وحده بإخلاص.',
+                'Koi taqwa points ya public muqabla nahi hai. Dinon ki saada ginti (streak) sirf apni yaad-dihani ke liye hai — score nahi, doosron se muwazna nahi, aur din chhoot jane par koi guilt message nahi. Ibadat sirf Allah ke liye (Ikhlas) hai.'
               ),
             },
             {
               icon: '🛡️',
-              title: t('100% Zero-Tracking & Private Vault', '۱۰۰٪ بغیر ٹریکنگ نجی والٹ', 'خزانة خاصة دون تتبع بنسبة ١٠٠٪', '100% Zero-Tracking & Private Vault'),
+              title: t('No Ads, No Data Selling & Private Notes', 'اشتہارات اور ڈیٹا فروخت کے بغیر، نجی نوٹس', 'دون إعلانات أو بيع بيانات، وملاحظات خاصة', 'No Ads, No Data Selling & Private Notes'),
               desc: t(
-                'No commercial ads, no selling location data to brokers, and no invasive behavioral trackers. Your personal evening reflections and repentance remain isolated even from family sync via our Domestic Privacy Vault.',
+                'No commercial ads and no selling of your data to brokers. Most personal data (reflections, goals, settings) is stored in your browser on this device. A few features contact a server — for example live gold/silver rates for Zakat, downloading a Surah, and account/billing if you sign in. The Privacy Policy lists each case plainly.',
                 'کوئی تجارتی اشتہارات نہیں، نہ لوکیشن بروکرز کو بیچی جاتی ہے، اور نہ کوئی بیہیویرل ٹریکر موجود ہے۔ آپ کا شام کا نجی محاسبہ اور توبہ مکمل طور پر آپ کے اپنے فون میں محفوظ رہتی ہے۔',
                 'خالٍ تماماً من الإعلانات ومن بيع البيانات لأي جهة. محاسبتك المسائية وتأملاتك الخاصة تظل محفوظة ومحمية على جهازك المحلي.',
-                'Commercial ads aur data selling se 100% pak. Aapka zaati muhasabah aur tauba aapke apne device mein mehfooz rehti hai.'
+                'Commercial ads nahi, data becha nahi jata. Zyada tar zaati data (muhasabah, goals, settings) isi device ke browser mein rehta hai. Kuch features server se rabta karte hain — maslan Zakat ke live rate, Surah download, aur sign-in par account/billing. Tafseel Privacy Policy mein hai.'
               ),
             },
             {
@@ -80,17 +81,17 @@ export const AboutSovereignPillars: React.FC = () => {
               icon: '🧭',
               title: t('On-Device Deterministic Math', 'ڈیوائس پر ریاضیاتی و فلکیاتی حساب', 'حسابات فلكية قطعية على الجهاز', 'On-Device Deterministic Math'),
               desc: t(
-                'Prayer times, lunar Hijri dates, and Kaaba Qibla bearings are computed mathematically on your local device. The app works 100% offline and will never stop functioning due to third-party server outages.',
+                'Prayer times, Hijri dates and Qibla direction are calculated on your device, so those keep working without internet. Features that need fresh data — live gold/silver rates, downloading a Surah you have not opened before, sign-in and billing — do need a connection.',
                 'نماز کے اوقات، ہجری تاریخ، اور قبلہ کی سمت کا قطعی حساب مکمل طور پر آپ کی ڈیوائس پر ہوتا ہے۔ یہ ایپ انٹرنیٹ کے بغیر سو فیصد آف لائن کام کرتی ہے۔',
                 'مواقيت الصلاة، التقويم الهجري، واتجاه القبلة تُحسب فلكياً على الجهاز مباشرة دون الحاجة لإنترنت أو خوادم خارجية.',
-                'Namaz ke auqaat, Hijri tareekh aur Qibla rukh local device par mathematically calculate hote hain, 100% offline.'
+                'Namaz ke auqat, Hijri tareekh aur Qibla rukh device par calculate hote hain, is liye internet ke baghair bhi chalte hain. Live rate, nayi Surah download, sign-in aur billing ke liye internet chahiye.'
               ),
             },
             {
               icon: '📚',
-              title: t('Verified 106-Book Canonical Corpus', '۱۰۶ مصدقہ کلاسیکی کتب کا ذخیرہ', 'المجموعة التراثية المعتمدة (١٠٦ كتب)', 'Verified 106-Book Canonical Corpus'),
+              title: t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Library (${LIBRARY_ENTRY_COUNT} Kitabein)`),
               desc: t(
-                'Every quote, Hadith grading, and Fiqh ruling is cryptographically anchored in primary classical texts (Al-Hidayah, Al-Umm, Al-Risalah, Al-Mughni, Bahar-e-Shariat, Riyadh al-Salihin).',
+                'Library entries name their author and source edition (for example Al-Hidayah, Al-Umm, Al-Risalah, Al-Mughni, Bahar-e-Shariat, Riyadh al-Salihin) so you can check a reference yourself. A few works appear under more than one category, so the entry count is not a count of unique titles.',
                 'ہر حوالہ، حدیث کا درجہ اور فقہی مسئلہ براہ راست بنیادی کتب (الہدایہ، الام، الرسالہ، المغنی، بہارِ شریعت، ریاض الصالحین) سے ماخوذ و مصدقہ ہے۔',
                 'كل نص وحكم فقهي موثق بدقة من أمهات الكتب المعتمدة (الهداية، الأم، الرسالة، المغني، بهار شريعت، رياض الصالحين).',
                 'Har hawala aur fiqhi ruling classical motabar kutub (Al-Hidayah, Bahar-e-Shariat, Riyadh al-Salihin) se verified hai.'
@@ -159,7 +160,7 @@ export const AboutSovereignPillars: React.FC = () => {
               }}
             >
               {t(
-                '4 Canonical Pillars: How Digital Research Serves Classical Scholarship',
+                'How Digital Research Serves Classical Scholarship',
                 '۴ بنیادی ستون: ڈیجیٹل ریسرچ کس طرح کلاسیکی علوم کی خدمت کرتی ہے',
                 'الأركان الأربعة: كيف يخدم البحث الرقمي العلوم الشرعية',
                 '4 Buniyadi Sutoon: Digital Research Classical Uloom ki Khidmat'
@@ -436,7 +437,7 @@ export const AboutSovereignPillars: React.FC = () => {
               >
                 <span>Shar&apos;i Boundary: Unaltered Primary Sources</span>
                 <Link href="/library" style={{ color: '#6EE7B7', textDecoration: 'none', fontWeight: 700 }}>
-                  Explore 106 Works ➔
+                  Explore the Library ➔
                 </Link>
               </div>
             </div>
@@ -543,7 +544,7 @@ export const AboutSovereignPillars: React.FC = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span style={{ fontSize: 20 }}>📜</span>
               <span style={{ color: '#F9FAFB' }}>
-                <strong>{t('The Sovereign AMAL OS Guarantee:', 'عمل او ایس کی خود مختار ضمانت:', 'ضمان AMAL OS السيادي:', 'The Sovereign AMAL OS Guarantee:')}</strong>{' '}
+                <strong>{t('Our commitment:', 'ہمارا عہد:', 'التزامنا:', 'Hamara ahad:')}</strong>{' '}
                 {t(
                   'Machine learning is our clerk; classical consensus (Ijma) is our anchor; human scholars are our arbiters.',
                   'مشین لرننگ ہمارا منشی ہے، فقہی اجماع ہماری بنیاد ہے، اور علمائے کرام ہمارے فیصل ہیں۔',
@@ -554,10 +555,10 @@ export const AboutSovereignPillars: React.FC = () => {
             </div>
             <span style={{ color: '#D4AF37', fontWeight: 800 }}>
               {t(
-                'Ad-Free · Hallucination-Free · Ahl al-Sunnah',
-                'اشتہارات سے پاک · بے بنیاد باتوں سے محفوظ · اہلِ سنت و جماعت',
+                'Ad-Free · References Named · Ahl al-Sunnah',
+                'اشتہارات سے پاک · حوالے درج · اہلِ سنت و جماعت',
                 'خالٍ من الإعلانات · مأمون من الهذيان · أهل السنة والجماعة',
-                'Ad-Free · Hallucination-Free · Ahl al-Sunnah'
+                'Ad-Free · References Named · Ahl al-Sunnah'
               )}
             </span>
           </div>

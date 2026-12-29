@@ -12,7 +12,7 @@ export interface ActiveJourneyHeaderProps {
   onAdvancePhase: () => void;
   onConcludeJourney: () => void;
   onDeleteJourney: () => void;
-  t: (en: string, ur: string) => string;
+  t: (en: string, ur?: string, ar?: string, roman?: string) => string;
 }
 
 export const ActiveJourneyHeader: React.FC<ActiveJourneyHeaderProps> = ({

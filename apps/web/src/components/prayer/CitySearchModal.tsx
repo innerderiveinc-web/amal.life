@@ -140,6 +140,13 @@ export const CitySearchModal: React.FC<CitySearchModalProps> = ({
           <button
             onClick={handleSearchWorldMap}
             disabled={isGeocoding || !citySearchQuery.trim()}
+            title={
+              isGeocoding
+                ? t('Search is already running — please wait', 'تلاش جاری ہے — براہ کرم انتظار کریں', 'البحث جارٍ — يرجى الانتظار', 'Talash jari hai — barah-e-karam intezar karein')
+                : !citySearchQuery.trim()
+                  ? t('Type a city name first to search the map', 'نقشے پر تلاش کے لیے پہلے شہر کا نام لکھیں', 'اكتب اسم مدينة أولاً للبحث في الخريطة', 'Map par talash ke liye pehle shehar ka naam likhein')
+                  : t('Search this place on the map', 'اس مقام کو نقشے پر تلاش کریں', 'ابحث عن هذا المكان في الخريطة', 'Is muqam ko map par talash karein')
+            }
             style={{
               padding: '12px 18px',
               borderRadius: 10,

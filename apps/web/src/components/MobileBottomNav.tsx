@@ -30,7 +30,11 @@ export const MobileBottomNav: React.FC = () => {
         display: 'flex',
         justifyContent: 'space-around',
         alignItems: 'center',
-        padding: '6px 8px 12px',
+        padding: '6px 4px calc(10px + env(safe-area-inset-bottom, 0px))',
+        maxWidth: '100vw',
+        boxSizing: 'border-box',
+        overflowX: 'clip',
+        gap: 2,
         zIndex: 9000,
         boxShadow: '0 -4px 16px rgba(0, 0, 0, 0.06)',
       }}
@@ -51,15 +55,23 @@ export const MobileBottomNav: React.FC = () => {
               padding: '4px 8px',
               borderRadius: 10,
               backgroundColor: isActive ? '#ECFDF5' : 'transparent',
-              color: isActive ? '#065F46' : '#64748B',
+              color: isActive ? '#065F46' : '#475569',
               fontWeight: isActive ? 800 : 600,
-              fontSize: 10.5,
-              minWidth: 54,
+              fontSize: 11,
+              minHeight: 48,
+              flex: '1 1 0',
+              minWidth: 0,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              boxSizing: 'border-box',
+              paddingLeft: 2,
+              paddingRight: 2,
               transition: 'all 0.15s ease',
             }}
           >
             <span style={{ fontSize: 19 }}>{item.icon}</span>
-            <span>{t(item.label, item.labelUrdu, item.labelArabic, item.labelRoman)}</span>
+            <span style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t(item.label, item.labelUrdu, item.labelArabic, item.labelRoman)}</span>
           </Link>
         );
       })}
@@ -81,15 +93,22 @@ export const MobileBottomNav: React.FC = () => {
           borderRadius: 10,
           background: 'none',
           border: 'none',
-          color: '#64748B',
-          fontSize: 10.5,
+          color: '#475569',
+          fontSize: 11,
+          minHeight: 48,
           fontWeight: 600,
           cursor: 'pointer',
-          minWidth: 54,
+          flex: '1 1 0',
+          minWidth: 0,
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          boxSizing: 'border-box',
+          paddingLeft: 2,
+          paddingRight: 2,
         }}
       >
         <span style={{ fontSize: 19 }}>🧭</span>
-        <span>{t('All 30', '۳۰ ماڈیولز', '٣٠ تطبيقاً', '30 Modules')}</span>
+        <span style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t('All 30', '۳۰ ماڈیولز', '٣٠ تطبيقاً', '30 Modules')}</span>
       </button>
     </nav>
   );

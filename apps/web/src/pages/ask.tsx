@@ -16,13 +16,13 @@ import { useLanguage } from '../context/LanguageContext';
 import { AskCrisisBanner } from '../components/ask/AskCrisisBanner';
 import { AskScholarEscalationBanner } from '../components/ask/AskScholarEscalationBanner';
 import { AskWisdomMatchesSection } from '../components/ask/AskWisdomMatchesSection';
-import { AskEvidenceResultsSection } from '../components/ask/AskEvidenceResultsSection';
+import { AskEvidenceResultsSection, isDisplayableEvidence } from '../components/ask/AskEvidenceResultsSection';
 import { AskClassicalMutunMatchesSection } from '../components/ask/AskClassicalMutunMatchesSection';
 import { findClassicalAuthorities, normalizeQuery, ClassicalAuthorityMatch } from '../lib/classical-rag-engine';
 import { SacredAiDisclaimer } from '../components/common/SacredAiDisclaimer';
 
 export default function AskAmalPage() {
-  const { t, isUrdu } = useLanguage();
+  const { t, isUrdu, language } = useLanguage();
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<any[] | null>(null);
@@ -72,7 +72,7 @@ export default function AskAmalPage() {
       return;
     }
 
-    // Class D: Personalized Fiqh / Talaq / Oaths — Scholar Escalation
+    // Class D: Personalized Fiqh / Talaq / Oaths — refer to a local scholar
     if (classification.requiresScholarEscalation) {
       setResults(null);
       setMatchedWisdomCards([]);
@@ -147,23 +147,23 @@ export default function AskAmalPage() {
     const res = await AmalApiClient.searchEvidence(cleanQuery);
     setLoading(false);
 
-    if (res.success && res.data && (Array.isArray(res.data) ? res.data.length > 0 : true)) {
-      setResults(Array.isArray(res.data) ? res.data : [res.data]);
+    const apiResults = res.success && res.data
+      ? (Array.isArray(res.data) ? res.data : [res.data]).filter(isDisplayableEvidence)
+      : [];
+    if (apiResults.length > 0) {
+      setResults(apiResults);
     } else {
-      // Local fallback using verified universal index
-      const localMatches = UniversalSearchEngine.search(cleanQuery, 5);
-      if (localMatches.length > 0) {
-        setResults(
-          localMatches.map((m) => ({
-            sourceType: m.category,
-            reference: m.titleEn,
-            arabicText: m.titleUr,
-            translatedText: m.snippetEn,
-          }))
-        );
-      } else {
-        setResults([]);
-      }
+      // Local fallback index. Empty or source-less entries are filtered out
+      // here too, so they can never be shown as evidence.
+      const localResults = UniversalSearchEngine.search(cleanQuery, 5)
+        .map((m) => ({
+          sourceType: m.category,
+          reference: m.titleEn,
+          arabicText: m.titleUr,
+          translatedText: m.snippetEn,
+        }))
+        .filter(isDisplayableEvidence);
+      setResults(localResults);
     }
   };
 
@@ -187,7 +187,7 @@ export default function AskAmalPage() {
     >
       <Head>
         <title>AMAL OS — Ask AMAL &amp; Evidence Explorer</title>
-        <meta name="description" content="Classical Evidence Search and Scholarly Question Engine grounded in authentic Ahl al-Sunnah consensus." />
+        <meta name="description" content="Search classical Islamic books for references with named sources. Educational only — not a fatwa service." />
       </Head>
 
       <Navigation />
@@ -213,7 +213,7 @@ export default function AskAmalPage() {
               letterSpacing: 1,
             }}
           >
-            {t('SCHOLARLY EVIDENCE EXPLORER', 'علمی و تحقیقی تلاش', 'استكشاف الأدلة العلمية المعتمدة', 'SCHOLARLY EVIDENCE EXPLORER')}
+            {t('SEARCH CLASSICAL BOOKS', 'کلاسیکی کتب میں تلاش', 'البحث في الكتب التراثية', 'Classical Kutub Mein Talash')}
           </span>
           <h1
             style={{
@@ -224,10 +224,10 @@ export default function AskAmalPage() {
             }}
           >
             {t(
-              'Canonical Guidance & Evidence Explorer',
-              'کتبِ معتبرہ سے تلاش و رہنمائی',
-              'البحث في أمهات الكتب المعتمدة',
-              'Kutub-e-Motabara Se Rahnumayi o Shawahid'
+              'Guidance & References from Classical Books',
+              'کتبِ معتبرہ سے رہنمائی و حوالہ جات',
+              'الإرشاد والمراجع من الكتب التراثية',
+              'Kutub-e-Motabara Se Rahnumayi o Hawala-jaat'
             )}
           </h1>
           <p
@@ -239,10 +239,10 @@ export default function AskAmalPage() {
             }}
           >
             {t(
-              'Search verified references from the Holy Quran, Prophetic Sunnah, and authoritative classical texts across the 4 Madhhabs. AMAL never fabricates rulings; it only surfaces authentic mutun with full sanad.',
-              'قرآن و سنت، احادیثِ مبارکہ اور فقہائے اربعہ کی مصدقہ کتب سے حوالہ جات دریافت کریں۔ امل کوئی مصنوعی یا خود ساختہ فتویٰ جاری نہیں کرتا، بلکہ صرف مستند کتب کے صحیح متون پیش کرتا ہے۔',
-              'ابحث في نصوص القرآن الكريم والسنة النبوية وأمهات كتب الفقه المعتمدة على المذاهب الأربعة.',
-              'Quran o Sunnat, Ahadith-e-Mubarakah aur 4 Madhahib ki mustanad kutub se hawala jaat talash karein. AMAL fatwa nahi deta, sirf authentic mutoon pesh karta hai.'
+              'AMAL tries to show references from the Quran, Sunnah and classical books, with the source named for each result. Results can be incomplete, so please check the original book. This is not a fatwa — for personal matters, consult a qualified local scholar.',
+              'امل کی کوشش ہے کہ قرآن، سنت اور کلاسیکی کتب سے حوالہ جات ماخذ کے نام کے ساتھ پیش کیے جائیں۔ نتائج نامکمل بھی ہو سکتے ہیں، اس لیے اصل کتاب ضرور دیکھیں۔ یہ فتویٰ نہیں ہے — ذاتی مسائل میں مقامی مستند عالم سے رجوع کریں۔',
+              'يحاول أمل عرض مراجع من القرآن والسنة والكتب التراثية مع ذكر المصدر لكل نتيجة. قد تكون النتائج غير مكتملة، فيرجى مراجعة الكتاب الأصلي. هذه ليست فتوى — في المسائل الشخصية راجع عالماً محلياً مؤهلاً.',
+              'AMAL ki koshish hai ke Quran, Sunnat aur classical kutub se hawala-jaat ke saath jawab diya jaye, har natije ke saath us ka hawala darj ho. Nataij na-mukammal bhi ho sakte hain, is liye asal kitab zaroor dekhein. Yeh fatwa nahi hai — zati masail mein muqami mustanad aalim se rujoo karein.'
             )}
           </p>
         </header>
@@ -274,6 +274,14 @@ export default function AskAmalPage() {
             <button
               type="submit"
               disabled={loading || !query.trim()}
+              title={
+                loading
+                  ? t('Search in progress', 'تلاش جاری ہے', 'جارٍ البحث', 'Talash jaari hai')
+                  : !query.trim()
+                  ? t('Type a topic first to search', 'تلاش کے لیے پہلے موضوع لکھیں', 'اكتب موضوعاً أولاً للبحث', 'Talash ke liye pehle mauzu likhein')
+                  : undefined
+              }
+              aria-describedby={!query.trim() && !loading ? 'ask-search-helper' : undefined}
               style={{
                 backgroundColor: AmalTheme.colors.primary,
                 color: '#FFFFFF',
@@ -287,6 +295,16 @@ export default function AskAmalPage() {
               {loading ? t('Searching...', 'تلاش جاری ہے...', 'جارٍ البحث...', 'Talash Jaari Hai...') : t('Explore Evidence', 'شواہد تلاش کریں', 'بحث الشواهد', 'Shawahid Talash Karein')}
             </button>
           </form>
+          {!query.trim() && !loading && (
+            <p id="ask-search-helper" style={{ fontSize: 12, color: '#6B7280', margin: '8px 0 0' }}>
+              {t(
+                'Type a topic above, or choose a suggested topic below, to start searching.',
+                'تلاش شروع کرنے کے لیے اوپر موضوع لکھیں یا نیچے تجویز کردہ موضوع چنیں۔',
+                'اكتب موضوعاً أعلاه أو اختر موضوعاً مقترحاً أدناه لبدء البحث.',
+                'Talash shuru karne ke liye oopar mauzu likhein ya neeche tajweez kardah mauzu chunein.'
+              )}
+            </p>
+          )}
 
           {/* Quick Curated Scholarly Inquiry Chips */}
           <div style={{ marginTop: 14, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
@@ -297,38 +315,62 @@ export default function AskAmalPage() {
               {
                 en: 'Patience in Hardship (Sabr)',
                 ur: 'صبر و شکر کی فضیلت',
-                query: isUrdu ? 'صبر و شکر کی فضیلت' : 'Patience and Sabr during difficult times',
+                ar: 'فضل الصبر والشكر',
+                roman: 'Sabr aur Istiqamah',
+                queryEn: 'Patience and Sabr during difficult times',
+                queryUr: 'صبر و شکر کی فضیلت',
+                queryRoman: 'Sabr aur Istiqamah',
               },
               {
                 en: 'Khushu in Salah',
                 ur: 'نماز میں یکسوئی و خشوع',
-                query: isUrdu ? 'نماز میں خشوع اور یکسوئی' : 'Khushu and focus in Salah prayer',
+                ar: 'الخشوع في الصلاة',
+                roman: 'Namaz mein Khushu',
+                queryEn: 'Khushu and focus in Salah prayer',
+                queryUr: 'نماز میں خشوع اور یکسوئی',
+                queryRoman: 'Namaz mein khushu aur yaksooi',
               },
               {
                 en: 'Repentance & Istighfar',
                 ur: 'توبہ و استغفار کی اہمیت',
-                query: isUrdu ? 'توبہ اور استغفار کی فضیلت' : 'Repentance and Istighfar forgiveness',
+                ar: 'أهمية التوبة والاستغفار',
+                roman: 'Taubah aur Istighfar',
+                queryEn: 'Repentance and Istighfar forgiveness',
+                queryUr: 'توبہ اور استغفار کی فضیلت',
+                queryRoman: 'Taubah aur istighfar ki fazeelat',
               },
               {
                 en: 'Rights of Parents',
                 ur: 'والدین کے حقوق و اطاعت',
-                query: isUrdu ? 'والدین کے حقوق اور حسن سلوک' : 'Rights of parents and honoring mother father',
+                ar: 'حقوق الوالدين',
+                roman: 'Walidain ke Huqooq',
+                queryEn: 'Rights of parents and honoring mother father',
+                queryUr: 'والدین کے حقوق اور حسن سلوک',
+                queryRoman: 'Walidain ke huqooq aur husn-e-sulook',
               },
               {
                 en: 'Halal Sustenance & Barakah',
                 ur: 'حلال رزق اور برکت',
-                query: isUrdu ? 'حلال رزق اور تجارت میں برکت' : 'Halal earnings sustenance and barakah',
+                ar: 'الرزق الحلال والبركة',
+                roman: 'Halal Rizq aur Barkat',
+                queryEn: 'Halal earnings sustenance and barakah',
+                queryUr: 'حلال رزق اور تجارت میں برکت',
+                queryRoman: 'Halal rizq aur tijarat mein barkat',
               },
               {
                 en: 'Wudu & Taharah Purity',
                 ur: 'وضو و طہارت کے مسائل',
-                query: isUrdu ? 'وضو اور طہارت کے بنیادی احکام' : 'Wudu purity and taharah rules',
+                ar: 'أحكام الوضو والطهارة',
+                roman: 'Wudu aur Taharah',
+                queryEn: 'Wudu purity and taharah rules',
+                queryUr: 'وضو اور طہارت کے بنیادی احکام',
+                queryRoman: 'Wudu aur taharah ke bunyadi ahkam',
               },
             ].map((chip, idx) => (
               <button
                 key={idx}
                 type="button"
-                onClick={() => handleSelectSampleQuery(chip.query)}
+                onClick={() => handleSelectSampleQuery(language === 'ur' || language === 'ar' ? chip.queryUr : language === 'roman' ? chip.queryRoman : chip.queryEn)}
                 style={{
                   fontSize: 11.5,
                   padding: '4px 10px',
@@ -341,7 +383,7 @@ export default function AskAmalPage() {
                   transition: 'all 0.15s ease',
                 }}
               >
-                {isUrdu ? chip.ur : chip.en}
+                {t(chip.en, chip.ur, chip.ar, chip.roman)}
               </button>
             ))}
           </div>
@@ -358,7 +400,7 @@ export default function AskAmalPage() {
           <AskCrisisBanner safetyResult={safetyResult} />
         )}
 
-        {/* CLASS D / CLASS C: SCHOLAR ESCALATION & PLURALISM BANNERS */}
+        {/* CLASS D / CLASS C: REFER-TO-SCHOLAR & PLURALISM BANNERS */}
         {safetyResult && (
           <AskScholarEscalationBanner
             safetyResult={safetyResult}
@@ -367,7 +409,7 @@ export default function AskAmalPage() {
           />
         )}
 
-        {/* CLASSICAL SUNNI CANONICAL AUTHORITY MATCHES (RAG) */}
+        {/* CLASSICAL BOOK MATCHES */}
         <AskClassicalMutunMatchesSection matches={classicalMatches} isUrdu={isUrdu} />
 
         {/* MATCHED QURAN AYAH WISDOM CARDS */}
@@ -380,7 +422,7 @@ export default function AskAmalPage() {
           t={t}
         />
 
-        {/* VERIFIED CANONICAL EVIDENCE RESULTS */}
+        {/* REFERENCE RESULTS (empty/source-less entries filtered in the section) */}
         <AskEvidenceResultsSection results={results} />
 
         {/* Ayah Wisdom Modal for deep reading on Ask page */}

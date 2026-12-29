@@ -326,7 +326,7 @@ function FloatingBookmarkTab({ onOpen }: { onOpen: () => void }) {
   return (
     <button
       onClick={onOpen}
-      className="desktop-only"
+      className="desktop-only amal-saved-duas-tab"
       style={{
         position: 'fixed',
         right: 0,

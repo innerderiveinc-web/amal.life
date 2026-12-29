@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
+import { LIBRARY_ENTRY_COUNT } from '../../lib/content-counts';
 
 export const AboutHeroBanner: React.FC = () => {
   const { t } = useLanguage();
@@ -58,10 +59,10 @@ export const AboutHeroBanner: React.FC = () => {
           }}
         >
           {t(
-            'A sovereign, private, and evidence-grounded Muslim Life Operating System—designed to bring calm, intentional worship into daily modern life without commercial ads, sectarian bias, or unverified claims.',
+            'A private, reference-based Muslim life companion—designed to bring calm, intentional worship into daily modern life without commercial ads. Some features (such as live gold/silver rates and downloading a Surah) use the internet; see the Privacy Policy for exactly what is stored where.',
             'ایک خود مختار، نجی اور مستند اسلامی نظامِ حیات — جو کمرشل اشتہارات، فرقہ وارانہ تعصب اور غیر مصدقہ دعووں سے پاک رہ کر روزمرہ جدید زندگی میں پرسکون اور مخلصانہ عبادت کو ممکن بناتا ہے۔',
             'منظومة إسلامية سيادية خاصة ومؤصلة بالأدلة — صُممت لتمكين العبادة الهادئة والمخلصة في الحياة اليومية المعاصرة بعيداً عن الإعلانات التجارية والتعصب الحزبي.',
-            'Ek sovereign, private aur evidence-grounded Muslim Life Operating System — commercial ads aur unverified daawon se pak, daily life mein pur-sukoon ibadat ke liye.'
+            'Ek private, references par mabni Muslim life companion — commercial ads ke baghair. Kuch features (live sone-chandi ke rate, Surah download) internet istemal karte hain; tafseel Privacy Policy mein hai.'
           )}
         </p>
 
@@ -100,7 +101,7 @@ export const AboutHeroBanner: React.FC = () => {
               border: '1px solid rgba(255,255,255,0.2)',
             }}
           >
-            {t('106 Classical Works 📚', '۱۰۶ معتبر کتب 📚', '١٠٦ مؤلفات تراثية 📚', '106 Classical Works 📚')}
+            {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Library (${LIBRARY_ENTRY_COUNT} Kitabein)`)}
           </Link>
         </div>
       </div>

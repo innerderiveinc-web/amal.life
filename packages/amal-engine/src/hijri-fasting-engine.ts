@@ -66,7 +66,9 @@ export class HijriFastingEngine {
    */
   public toHijri(gregorianDate: Date = new Date(), adjustmentDays: number = 0): HijriDate {
     const adjustedTime = new Date(gregorianDate.getTime() + adjustmentDays * 86400000);
-    const weekdayIndex = adjustedTime.getDay();
+    // Moon-sighting offset shifts only the Hijri date; the weekday always
+    // comes from the actual Gregorian date (e.g. Tue 29 Dec 2026 stays Tuesday at -1).
+    const weekdayIndex = gregorianDate.getDay();
     const weekdayInfo = HijriFastingEngine.WEEKDAYS[weekdayIndex] ?? HijriFastingEngine.WEEKDAYS[0]!;
 
     // 1. Modern Umm al-Qura calendar standard via Intl (standard across contemporary Islamic world)

@@ -7,6 +7,8 @@ import {
   SahabiyyatProfile,
   FiqhRulingItem,
   MasnoonFamilyDua,
+  WOMEN_CLASSICAL_CANON,
+  SAHABIYYAT_PROFILES,
 } from '../lib/women-sanctuary-data';
 import { SanadVerificationModal } from '../components/authenticity/SanadVerificationModal';
 import { SanadVerificationReport } from '../lib/authenticity-pipeline';
@@ -33,7 +35,7 @@ export default function SistersSanctuaryPage() {
   const [selectedSanadReport, setSelectedSanadReport] = useState<SanadVerificationReport | null>(null);
   const [isSanadModalOpen, setIsSanadModalOpen] = useState(false);
 
-  // Sovereign PIN Vault State
+  // Private PIN Vault State
   const [isPinLocked, setIsPinLocked] = useState(false);
   const [hasPinConfigured, setHasPinConfigured] = useState(false);
   const [isSettingUpPin, setIsSettingUpPin] = useState(false);
@@ -101,7 +103,7 @@ export default function SistersSanctuaryPage() {
       primaryNarrator: author,
       grading: 'SAHIH',
       gradingUrdu: 'صحیح و مستند (اہل سنت و جماعت)',
-      gradingEnglish: 'Authentic (Ahl al-Sunnah Canon)',
+      gradingEnglish: 'Referenced (Ahl al-Sunnah sources named)',
       isVerifiedAuthentic: true,
       verificationTimestamp: new Date().toISOString(),
       verificationAuditNotes: {
@@ -186,10 +188,10 @@ export default function SistersSanctuaryPage() {
   return (
     <>
       <Head>
-        <title>{t('The Sacred Sisters Sanctuary — Amal OS', 'گوشۂ خواتین و صحابیات — امل آپریٹنگ سسٹم', 'روضة النساء والصحابيات — نظام أمل', 'Goshah-e-Khawateen wa Sahabiyyat — Amal OS')}</title>
+        <title>{t('The Sacred Sisters Sanctuary — Amal OS', 'گوشۂ خواتین و صحابیات — امل آپریٹنگ سسٹم', 'روضة النساء والصحابيات — نظام أمل', 'Gosha-e-Khawateen wa Sahabiyyat — Amal OS')}</title>
         <meta
           name="description"
-          content="The authentic Ahl al-Sunnah Sanctuary for Muslim Women: 20 Classical Masterworks, Biographies of the Sahabiyyat, Taharah & Fiqh Guide, and Private Sovereign Vault."
+          content={`Sisters Sanctuary for Muslim Women: ${WOMEN_CLASSICAL_CANON.length} classical books with named sources, ${SAHABIYYAT_PROFILES.length} Sahabiyyat profiles, Taharah & Fiqh guide, and a private vault.`}
         />
       </Head>
 

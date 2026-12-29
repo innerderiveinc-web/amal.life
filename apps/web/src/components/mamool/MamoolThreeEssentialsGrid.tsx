@@ -149,9 +149,7 @@ export const MamoolThreeEssentialsGrid: React.FC<MamoolThreeEssentialsGridProps>
               textAlign: 'center',
             }}
           >
-            {mamool.featuredDua.arabicText.length > 70
-              ? `${mamool.featuredDua.arabicText.slice(0, 70)}...`
-              : mamool.featuredDua.arabicText}
+            {mamool.featuredDua.arabicText}
           </div>
 
           <div style={{ fontSize: 12, color: '#475569', marginBottom: 6, lineHeight: 1.5 }}>

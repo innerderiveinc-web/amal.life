@@ -22,7 +22,7 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
       style={{
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
-        padding: 26,
+        padding: 'clamp(16px, 5vw, 26px)',
         border: '1px solid #E2E8F0',
         marginBottom: 24,
         boxShadow: '0 4px 16px -2px rgba(0, 0, 0, 0.04)',
@@ -43,19 +43,24 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
             flexShrink: 0,
           }}
         >
-          🕊️
+          ❧
         </div>
         <div>
           <h2 style={{ fontSize: 19, fontWeight: 800, color: '#0F172A', margin: 0 }}>
-            سیرتِ مبارکہ سے عملی تسکین و رہنمائی · Prophetic Life Guidance
+            {t('Guidance from the Prophet\'s Life ﷺ', 'سیرتِ مبارکہ سے عملی تسکین و رہنمائی', 'الإرشاد من سيرة النبي ﷺ', 'Seerat-e-Mubaraka se rahnumai')}
           </h2>
-          <p style={{ color: '#64748B', fontSize: 13, margin: '2px 0 0' }}>
-            اپنی روزمرہ کشمکش یا پریشانی بیان کریں — سیرت النبی ﷺ سے تاریخی مماثلت اور نبوی حکمت دریافت کیجیے۔
+          <p style={{ color: '#475569', fontSize: 13, lineHeight: 1.6, margin: '2px 0 0' }}>
+            {t(
+              'Describe a difficulty you are facing — AMAL will look for a related moment from the Seerah and the wisdom in it.',
+              'اپنی روزمرہ کشمکش یا پریشانی بیان کریں — سیرت النبی ﷺ سے تاریخی مماثلت اور نبوی حکمت دریافت کیجیے۔',
+              'صف صعوبة تواجهها — سيبحث أمل عن موقف مشابه من السيرة والحكمة فيه.',
+              'Apni rozmarrah pareshani bayan karein — Seerat-un-Nabi ﷺ se mumasilat aur nabawi hikmat dekhein.'
+            )}
           </p>
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 10, marginTop: 16, marginBottom: 14 }}>
+      <div style={{ display: 'flex', gap: 10, marginTop: 16, marginBottom: 14, flexWrap: 'wrap' }}>
         <input
           type="text"
           value={struggleQuery}
@@ -63,15 +68,22 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
           onKeyDown={(e) => {
             if (e.key === 'Enter') onSearchPropheticContext();
           }}
-          placeholder="مثلاً: دفتر یا خاندان میں ناانصافی، غم و تکلیف، یا مایوسی کا احساس..."
+          placeholder={t(
+            'e.g. Unfair treatment at work or in family, grief, or feeling hopeless...',
+            'مثلاً: دفتر یا خاندان میں ناانصافی، غم و تکلیف، یا مایوسی کا احساس...',
+            'مثلاً: ظلم في العمل أو الأسرة، أو حزن، أو شعور باليأس...',
+            'Maslan: Daftar ya khandan mein na-insafi, gham, ya mayoosi ka ehsaas...'
+          )}
           aria-label="Describe life challenge or struggle"
           style={{
-            flex: 1,
+            flex: '1 1 220px',
+            minWidth: 0,
+            minHeight: 48,
+            boxSizing: 'border-box',
             padding: '13px 16px',
             borderRadius: 10,
             border: '1.5px solid #CBD5E1',
             fontSize: 14,
-            outline: 'none',
             color: '#0F172A',
             backgroundColor: '#F8FAFC',
             transition: 'border-color 0.2s ease',
@@ -79,9 +91,17 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
         />
         <button
           onClick={() => onSearchPropheticContext()}
-          aria-label="Search Prophetic Life Parallel"
+          disabled={!struggleQuery.trim()}
+          title={
+            !struggleQuery.trim()
+              ? t('Describe your difficulty first', 'پہلے اپنی پریشانی لکھیں', 'صف صعوبتك أولاً', 'Pehle apni pareshani likhein')
+              : undefined
+          }
+          aria-label="Find guidance from the Seerah"
           style={{
             padding: '13px 24px',
+            minHeight: 48,
+            justifyContent: 'center',
             borderRadius: 10,
             backgroundColor: '#064E3B',
             color: '#FFFFFF',
@@ -95,24 +115,30 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
             gap: 6,
           }}
         >
-          <span>سیرت سے مماثلت تلاش کریں ➔</span>
+          <span>{t('Find Seerah guidance ➔', 'سیرت سے مماثلت تلاش کریں ←', 'ابحث في السيرة ←', 'Seerat se mumasilat talash karein ➔')}</span>
         </button>
       </div>
 
       {/* Suggestion Chips */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
-        <span style={{ fontSize: 11, fontWeight: 700, color: '#94A3B8', alignSelf: 'center', marginRight: 4 }}>
-          عام انسانی آزمائشیں:
+        <span style={{ fontSize: 11, fontWeight: 700, color: '#475569', alignSelf: 'center', marginRight: 4 }}>
+          {t('Common trials:', 'عام انسانی آزمائشیں:', 'ابتلاءات شائعة:', 'Aam insani azmaishein:')}
         </span>
         <button
           onClick={() =>
             onSearchPropheticContext(
-              'Office mein mujhe unfair treatment mila aur mere kaam ka credit kisi aur ko de diya gaya.'
+              t(
+                'I was treated unfairly at work and someone else took credit for my work.',
+                'دفتر میں میرے ساتھ ناانصافی ہوئی اور میرے کام کا کریڈٹ کسی اور کو دے دیا گیا۔',
+                'تعرضت لظلم في العمل وأخذ شخص آخر الفضل عن عملي.',
+                'Office mein mujhe unfair treatment mila aur mere kaam ka credit kisi aur ko de diya gaya.'
+              )
             )
           }
           style={{
             fontSize: 12,
-            padding: '5px 12px',
+            padding: '7px 12px',
+            minHeight: 36,
             borderRadius: 20,
             border: '1px solid #E2E8F0',
             backgroundColor: '#F8FAFC',
@@ -121,15 +147,23 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
             fontWeight: 600,
           }}
         >
-          💼 محنت کا کریڈٹ چھن جانا یا ناانصافی
+          {t('Unfair treatment / lost credit at work', 'محنت کا کریڈٹ چھن جانا یا ناانصافی', 'الظلم أو ضياع الفضل في العمل', 'Mehnat ka credit chhin jana ya na-insafi')}
         </button>
         <button
           onClick={() =>
-            onSearchPropheticContext('Kisi qareebi aziz ki wafat par shadeed gham aur sabr ka imtihan.')
+            onSearchPropheticContext(
+              t(
+                'Deep grief and a test of patience at the death of a close loved one.',
+                'کسی قریبی عزیز کی وفات پر شدید غم اور صبر کا امتحان۔',
+                'حزن شديد وامتحان صبر عند وفاة عزيز قريب.',
+                'Kisi qareebi aziz ki wafat par shadeed gham aur sabr ka imtihan.'
+              )
+            )
           }
           style={{
             fontSize: 12,
-            padding: '5px 12px',
+            padding: '7px 12px',
+            minHeight: 36,
             borderRadius: 20,
             border: '1px solid #E2E8F0',
             backgroundColor: '#F8FAFC',
@@ -138,7 +172,7 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
             fontWeight: 600,
           }}
         >
-          💔 عزیز کے انتقال پر صدمہ و غم (تعزیت)
+          {t('Grief at losing a loved one', 'عزیز کے انتقال پر صدمہ و غم (تعزیت)', 'الحزن عند فقد عزيز', 'Aziz ke inteqal par sadma o gham')}
         </button>
       </div>
 
@@ -153,7 +187,7 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
           }}
         >
           <div style={{ fontSize: 11, fontWeight: 800, color: '#166534', letterSpacing: 0.5 }}>
-            AUTHENTIC PROPHETIC PARALLEL ({propheticContext.historicalParallel.yearHijriOrGregorian})
+            {t('FROM THE SEERAH', 'سیرتِ مبارکہ سے', 'من السيرة النبوية', 'Seerat-e-Mubaraka se')} ({propheticContext.historicalParallel.yearHijriOrGregorian})
           </div>
           <h3 style={{ fontSize: 17, fontWeight: 800, color: '#111827', margin: '6px 0 4px' }}>
             {propheticContext.historicalParallel.eventTitle}
@@ -162,7 +196,7 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
             {propheticContext.historicalParallel.whatActuallyHappened}
           </p>
           <div style={{ fontSize: 12, color: '#047857', fontWeight: 600, marginBottom: 10 }}>
-            Prophetic Reaction: {propheticContext.historicalParallel.propheticReaction}
+            {t('How the Prophet ﷺ responded:', 'نبی کریم ﷺ کا طرزِ عمل:', 'كيف تصرف النبي ﷺ:', 'Nabi Kareem ﷺ ka tarz-e-amal:')} {propheticContext.historicalParallel.propheticReaction}
           </div>
 
           {/* Guardrail Disclaimer */}

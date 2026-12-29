@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
+import { WOMEN_BOOK_COUNT, SAHABIYYAT_COUNT } from '../../lib/content-counts';
 
 export type SanctuaryTab = 'library' | 'sahabiyyat' | 'fiqh' | 'duas' | 'vault';
 
@@ -76,7 +77,7 @@ export function SistersHeader({
                   }}
                 >
                   {t(
-                    'Ahl al-Sunnah Classical Canon',
+                    'Ahl al-Sunnah Classical References',
                     'اہل سنت و جماعت کی مستند کتب و اسوہ',
                     'المكتبة التراثية المعتمدة لأهل السنة',
                     'Ahl al-Sunnah ki Mustanad Kutub wa Uswah'
@@ -101,7 +102,7 @@ export function SistersHeader({
               </div>
             </div>
 
-            {/* Action Buttons: Standalone PWA & Sovereign PIN */}
+            {/* Action Buttons: Standalone PWA & Private PIN */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <button
                 onClick={onInstallPWA}
@@ -148,7 +149,7 @@ export function SistersHeader({
                   gap: 6,
                 }}
               >
-                <span>{hasPinConfigured ? '🔒' : '🔓'}</span>
+                <span>{hasPinConfigured ? '⚿' : '○'}</span>
                 <span>
                   {hasPinConfigured
                     ? t('PIN Protected', 'نجی پن فعال ہے', 'محمي برمز المرور', 'PIN Protected (Fa\'al Hai)')
@@ -168,10 +169,10 @@ export function SistersHeader({
             }}
           >
             {t(
-              'A comprehensive, sovereign digital sanctuary for Muslim women featuring 20 Classical Sunni Masterworks, biographies of the Sahabiyyat, Hanafi Purity & Fiqh guide, and family prayers.',
-              'خواتینِ اسلام کے لیے ۲۰ مستند کتب، ۱۰ جلیل القدر صحابیات کے نقوشِ حیات، فقہ حنفی اور بہارِ شریعت کے مطابق احکامِ طہارت، اور روزمرہ مسنون دعاؤں کا مکمل آف لائن دائرۃ المعارف۔',
-              'موسوعة إسلامية شاملة وموثقة للمرأة المسلمة: ٢٠ كتاباً من أمهات الكتب، وسير الصحابيات، وأحكام الطهارة، والأدعية الأسرية.',
-              'Khawateen-e-Islam ke liye 20 mustanad kutub, 10 jaleel-ul-qadr Sahabiyyat ke nuqoosh-e-hayat, Fiqh Hanafi aur Bahar-e-Shari\'at ke mutabiq ahkam-e-taharah, aur rozmarrah masnoon duaon ka mukammal offline encyclopedia.'
+              `A referenced collection for Muslim women: ${WOMEN_BOOK_COUNT} classical books, ${SAHABIYYAT_COUNT} Sahabiyyat profiles, a Hanafi purity & fiqh guide, and family prayers — with sources named for each text.`,
+              `خواتینِ اسلام کے لیے ${WOMEN_BOOK_COUNT} کلاسیکی کتب، ${SAHABIYYAT_COUNT} صحابیات کے نقوشِ حیات، احکامِ طہارت اور مسنون دعائیں — ہر متن کے ماخذ کے ذکر کے ساتھ۔`,
+              `مجموعة مرجعية للمرأة المسلمة: ${WOMEN_BOOK_COUNT} كتاباً تراثياً، وسير ${SAHABIYYAT_COUNT} صحابية، وأحكام الطهارة، والأدعية الأسرية — مع ذكر مصادر كل نص.`,
+              `Khawateen-e-Islam ke liye ${WOMEN_BOOK_COUNT} classical kitabein, ${SAHABIYYAT_COUNT} Sahabiyyat ke nuqoosh-e-hayat, ahkam-e-taharah aur masnoon duayein — har matn ke makhaz ke zikr ke sath.`
             )}
           </p>
 
@@ -192,10 +193,10 @@ export function SistersHeader({
             <span style={{ color: '#34D399' }}>●</span>
             <span>
               {t(
-                '100% Offline & Authenticated — Derived from Jannati Zewar, Bahar-e-Shari\'at, and Madarij-un-Nubuwwah',
-                '۱۰۰٪ آف لائن اور بلا تحریف — جنتی زیور، بہارِ شریعت اور مدارج النبوۃ کی مستند اسناد پر مبنی',
-                '١٠٠٪ دون اتصال وموثق — مستمد من جنة الزيور وبهار شريعت ومدارج النبوة',
-                '100% Offline wa Mustanad — Jannati Zewar, Bahar-e-Shari\'at aur Madarij-un-Nubuwwah se makhooz'
+                'Included texts work offline — sourced from Jannati Zewar, Bahar-e-Shari\'at, and Madarij-un-Nubuwwah',
+                'شامل متون آف لائن دستیاب — جنتی زیور، بہارِ شریعت اور مدارج النبوۃ سے ماخوذ',
+                'النصوص المضمنة تعمل دون اتصال — مستمدة من جنة الزيور وبهار شريعت ومدارج النبوة',
+                'Shamil matn offline dastiyab — Jannati Zewar, Bahar-e-Shari\'at aur Madarij-un-Nubuwwah se makhooz'
               )}
             </span>
           </div>
@@ -235,34 +236,34 @@ export function SistersHeader({
             margin: '0 auto',
             padding: '0 16px',
             display: 'flex',
-            overflowX: 'auto',
+            flexWrap: 'wrap',
             gap: 8,
           }}
         >
           {[
             {
               id: 'library',
-              icon: '📖',
-              label: t('Classical Library (20 Books)', 'کتب خانہ (۲۰ کتب)', 'المكتبة المعتمدة (٢٠ كتاباً)', 'Kutub Khana (20 Kutub)'),
+              icon: '❦',
+              label: t(`Classical Library (${WOMEN_BOOK_COUNT} Books)`, `کتب خانہ (${WOMEN_BOOK_COUNT} کتب)`, `المكتبة (${WOMEN_BOOK_COUNT} كتاباً)`, `Kutub Khana (${WOMEN_BOOK_COUNT} Kutub)`),
             },
             {
               id: 'sahabiyyat',
-              icon: '🌸',
-              label: t('Noble Sahabiyyat (10 Figures)', 'اسوۂ صحابیات (۱۰ ہستیاں)', 'أسوة الصحابيات (١٠ شخصيات)', 'Uswah-e-Sahabiyyat (10 Hastiyan)'),
+              icon: '✿',
+              label: t(`Noble Sahabiyyat (${SAHABIYYAT_COUNT} Figures)`, `اسوۂ صحابیات (${SAHABIYYAT_COUNT} ہستیاں)`, `أسوة الصحابيات (${SAHABIYYAT_COUNT} شخصية)`, `Uswah-e-Sahabiyyat (${SAHABIYYAT_COUNT} Hastiyan)`),
             },
             {
               id: 'fiqh',
-              icon: '⚖️',
+              icon: '⚖',
               label: t('Fiqh & Purity Guide', 'احکامِ نسواں و طہارت', 'أحكام الفقه والطهارة', 'Ahkam-e-Niswan wa Taharah'),
             },
             {
               id: 'duas',
-              icon: '🤲',
+              icon: '♡',
               label: t('Motherhood & Family Duas', 'مائیں، حمل اور دعائیں', 'أدعية الأمهات والأسرة', 'Maaen, Hamal aur Duayein'),
             },
             {
               id: 'vault',
-              icon: '🔒',
+              icon: '⚿',
               label: t('Private Cycle Vault', 'میرا نجی گوشہ (ڈائری)', 'الخزانة الخاصة بي', 'Mera Niji Gosha (Vault)'),
             },
           ].map((tab) => {

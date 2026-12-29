@@ -8,7 +8,7 @@ import { AboutFaqSection } from '../components/about/AboutFaqSection';
 import { AboutStewardshipSection } from '../components/about/AboutStewardshipSection';
 
 export default function AboutPage() {
-  const { t, isUrdu } = useLanguage();
+  const { isUrdu } = useLanguage();
 
   return (
     <div
@@ -20,11 +20,11 @@ export default function AboutPage() {
       }}
     >
       <Head>
-        <title>About AMAL OS by Qsura India Pvt Ltd — Authentic Methodology &amp; Architecture</title>
+        <title>About AMAL OS by Qsura India Pvt Ltd — Methodology, Sources &amp; Architecture</title>
         <meta name="author" content="Qsura India Pvt Ltd" />
         <meta
           name="description"
-          content="Learn about AMAL OS by Qsura India Pvt Ltd: The sovereign, ad-free Islamic operating system grounded in Sawad al-A'zam orthodoxy across the 4 Sunni Madhhabs."
+          content="About AMAL OS by Qsura India Pvt Ltd: prayer, Quran and classical-library tools presented with references to Sunni texts across the four madhhabs. Educational only — not a fatwa service."
         />
       </Head>
 

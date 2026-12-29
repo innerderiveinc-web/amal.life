@@ -149,10 +149,15 @@ export default function AudioPage() {
           </div>
 
           <h1 style={{ fontSize: 26, fontWeight: 800, color: '#1B4332', marginBottom: 6 }}>
-            🎧 Audio Recitations & Sirah Audiobooks
+            {t('🎧 Audio Recitations & Sirah Audiobooks', '🎧 صوتی تلاوت و سیرت آڈیو کتب', '🎧 التلاوات الصوتية وكتب السيرة الصوتية', '🎧 Audio Tilawat & Sirah Audiobooks')}
           </h1>
           <p style={{ color: '#4B5563', margin: 0, fontSize: 14 }}>
-            Verified public-domain recitations from master Qurra, blessed Shama'il audio chapters with classical commentary, and authentic Prophetic Sirah audio narratives.
+            {t(
+              "Verified public-domain recitations from master Qurra, blessed Shama'il audio chapters with classical commentary, and authentic Prophetic Sirah audio narratives.",
+              'ماہر قراء کی مستند تلاوتیں، شمائل کے صوتی ابواب مع کلاسیکی شرح، اور سیرتِ نبوی ﷺ کی مستند صوتی روایات۔',
+              'تلاوات موثقة من كبار القراء، وفصول الشمائل الصوتية مع الشرح التراثي، وروايات السيرة النبوية الصوتية الموثقة.',
+              "Mahir Qurra ki motabar tilawatein, Shama'il ke audio abwab ma' classical sharah, aur Seerat-e-Nabawi ﷺ ki motabar audio riwayaat."
+            )}
           </p>
         </div>
 

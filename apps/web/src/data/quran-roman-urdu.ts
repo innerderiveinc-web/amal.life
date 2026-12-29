@@ -450,7 +450,36 @@ export function transliterateArabicToRoman(text: string): string {
   let out = '';
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
-    if (ch && ARABIC_TO_ROMAN_MAP[ch] !== undefined) {
+    if (!ch) continue;
+    if (ch === 'ّ') {
+      // Shadda: double the preceding consonant (e.g. فَتَرَبَّصُوا -> fatarabbaṣū,
+      // not the glitched single-consonant form).
+      const prev = out.slice(-1);
+      if (prev && !'aeiouāīū '.includes(prev)) {
+        out += prev;
+      } else if ('aiu'.includes(prev)) {
+        // Vowel written before the shadda (e.g. بَّ): duplicate the
+        // consonant before that vowel instead.
+        const cons = out.slice(-2, -1);
+        if (cons && !'aeiouāīū '.includes(cons)) out = out.slice(0, -1) + cons + prev;
+      }
+      continue;
+    }
+    if (('َُِ'.includes(ch)) && out.endsWith(ARABIC_TO_ROMAN_MAP[ch] || '')) {
+      continue; // vowel already carried by the letter itself (e.g. إِنَّ)
+    }
+    if (ch === 'ا' && out.endsWith('ū')) {
+      continue; // silent alif after plural waw
+    }
+    if (ch === 'و' && out.endsWith('u')) {
+      out = out.slice(0, -1) + 'ū';
+      continue;
+    }
+    if (ch === 'ي' && out.endsWith('i')) {
+      out = out.slice(0, -1) + 'ī';
+      continue;
+    }
+    if (ARABIC_TO_ROMAN_MAP[ch] !== undefined) {
       out += ARABIC_TO_ROMAN_MAP[ch];
     } else if (ch === ' ' || ch === '\n' || ch === '\t') {
       out += ' ';

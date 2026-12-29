@@ -36,7 +36,7 @@ export const AboutStewardshipSection: React.FC = () => {
         </div>
         <p style={{ fontSize: 14, color: '#374151', lineHeight: 1.7, margin: '0 0 14px' }}>
           {t(
-            'AMAL OS is the proprietary intellectual property of Qsura India Pvt Ltd, founded and architected by Dr. Irfan Ashraf. Designed from the ground up as a dedicated sovereign life platform for the global Muslim Ummah, its engineering unites deep technological rigor with authentic traditional orthodoxy (Ahl al-Sunnah wal-Jama\'ah).',
+            'AMAL OS is the intellectual property of Qsura India Pvt Ltd, founded and architected by Dr. Irfan Ashraf. It is built for Muslims who want daily worship, classical references and family routines in one calm place, following Ahl al-Sunnah wal-Jama\'ah.',
             'عمل او ایس قصورہ انڈیا پرائیویٹ لمیٹڈ کی فکری ملکیت ہے جس کے بانی اور چیف آرکیٹیکٹ ڈاکٹر عرفان اشرف ہیں۔ امتِ مسلمہ کے لیے ایک خود مختار اور نجی اسلامی پلیٹ فارم کے طور پر تیار کردہ یہ سسٹم جدید ترین ٹیکنالوجی اور اہل سنت و جماعت کے مسلکِ اعتدال کا سنگم ہے۔',
             'نظام أمل هو ملكية فكرية لشركة قصورة إنديا الخاصة المحدودة، أسسه وصممه الدكتور عرفان أشرف كمنظومة إسلامية سيادية تجمع بين دقة التكنولوجيا المعاصرة وأصالة منهج أهل السنة والجماعة.',
             'AMAL OS Qsura India Pvt Ltd ki intellectual property hai, jise Dr. Irfan Ashraf ne architect kiya hai — modern technology aur Ahl al-Sunnah orthodoxy ka behtareen imtizaj.'
@@ -58,10 +58,10 @@ export const AboutStewardshipSection: React.FC = () => {
         </div>
         <p style={{ fontSize: 14, color: '#4B5563', lineHeight: 1.7, margin: 0 }}>
           {t(
-            'Qsura India Pvt Ltd commits that AMAL OS shall remain 100% ad-free, devoid of commercial tracking, strictly grounded in the consensus of Sawad al-A\'zam, and protected against algorithmic distortion. All digital calculation engines and foundational canons are offered as a perpetual Waqf in service of divine worship.',
+            'Qsura India Pvt Ltd aims to keep AMAL OS ad-free and free of data selling, grounded in the consensus of Sawad al-A\'zam. Core features are free to use; optional paid plans may be offered for extra services such as workspaces, and any change to pricing will be shown on the pricing page before you pay anything.',
             'قصورہ انڈیا پرائیویٹ لمیٹڈ عہد کرتا ہے کہ امل او ایس ہمیشہ کمرشل اشتہارات اور ٹریکنگ سے پاک رہے گا، سوادِ اعظم کے متفقہ اصولوں پر قائم رہے گا، اور اس کے حسابی انجن بارگاہِ الٰہی میں خدمت کے لیے وقف رہیں گے۔',
             'تلتزم شركة قصورة بأن يظل نظام أمل خالياً تماماً من الإعلانات والتتبع التجاري، مؤصلاً على منهج السواد الأعظم، ومحفوظاً من التشويه الآلي، وقفاً في خدمة عبادة الله تعالى.',
-            'Qsura India Pvt Ltd ka pukhta ahad hai ke AMAL OS hamesha ad-free, zero-tracking aur Sawad-e-Azam ke maslak par mustahkam rahega.'
+            'Qsura India Pvt Ltd ki koshish hai ke AMAL OS ad-free rahe aur data na becha jaye. Bunyadi sahulatein free hain; kuch extra services ke liye optional paid plans ho sakte hain, aur qeemat mein koi tabdeeli pricing page par pehle dikhai jayegi.'
           )}
         </p>
       </section>

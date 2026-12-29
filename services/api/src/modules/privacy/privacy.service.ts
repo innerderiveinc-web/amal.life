@@ -4,6 +4,8 @@
  * user consent lifecycle, and immutable privacy request auditing.
  */
 
+import fs from 'fs';
+import path from 'path';
 import { Injectable } from '@nestjs/common';
 import { PgClient } from '../../infrastructure/database/pg.client.js';
 import { PolicyEngine } from '../../common/policy/policy.engine.js';
@@ -27,7 +29,35 @@ export interface PrivacyRequestRecord {
 
 @Injectable()
 export class PrivacyService {
-  private static mockRequests = new Map<string, PrivacyRequestRecord>();
+  private static requests: Map<string, PrivacyRequestRecord> = new Map();
+  private static loaded = false;
+
+  private static ensureLoaded(): void {
+    if (PrivacyService.loaded) return;
+    PrivacyService.loaded = true;
+    try {
+      const filePath = path.join(process.cwd(), '.amal-data', 'amal-privacy-requests.json');
+      if (fs.existsSync(filePath)) {
+        const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        if (Array.isArray(raw)) {
+          PrivacyService.requests = new Map(raw);
+        }
+      }
+    } catch {
+      // Ignore corrupt file
+    }
+  }
+
+  private static persistRequests(): void {
+    try {
+      const filePath = path.join(process.cwd(), '.amal-data', 'amal-privacy-requests.json');
+      const dir = path.dirname(filePath);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(filePath, JSON.stringify(Array.from(PrivacyService.requests.entries()), null, 2), 'utf-8');
+    } catch {
+      // Best effort disk persistence
+    }
+  }
 
   constructor(
     private readonly db: PgClient = new PgClient(),
@@ -89,7 +119,9 @@ export class PrivacyService {
       createdAt: new Date().toISOString(),
     };
 
-    PrivacyService.mockRequests.set(id, record);
+    PrivacyService.ensureLoaded();
+    PrivacyService.requests.set(id, record);
+    PrivacyService.persistRequests();
 
     await this.audit.record({
       actorUserId: actor.userId,
@@ -124,7 +156,9 @@ export class PrivacyService {
       createdAt: new Date().toISOString(),
     };
 
-    PrivacyService.mockRequests.set(id, record);
+    PrivacyService.ensureLoaded();
+    PrivacyService.requests.set(id, record);
+    PrivacyService.persistRequests();
 
     await this.audit.record({
       actorUserId: actor.userId,
@@ -139,7 +173,8 @@ export class PrivacyService {
   }
 
   public async getStatus(actor: AuthenticatedUser, requestId: string): Promise<PrivacyRequestRecord> {
-    const record = PrivacyService.mockRequests.get(requestId);
+    PrivacyService.ensureLoaded();
+    const record = PrivacyService.requests.get(requestId);
     if (!record || record.userId !== actor.userId) {
       throw new AmalError(ErrorCode.NOT_FOUND, `Privacy request ${requestId} not found`);
     }

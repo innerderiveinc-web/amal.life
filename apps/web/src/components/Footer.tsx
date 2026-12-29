@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
       <FooterTrustBanner isUrdu={isUrdu} />
 
       {/* Main Sitemap & Bottom Bar */}
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '44px 24px 32px' }}>
+      <div style={{ maxWidth: 1240, width: '100%', boxSizing: 'border-box', margin: '0 auto', padding: '44px 24px 32px' }}>
         <FooterNavigationGrid isUrdu={isUrdu} />
         <FooterLegalDisclaimer isUrdu={isUrdu} />
         <FooterBottomBar isUrdu={isUrdu} />

@@ -258,17 +258,20 @@ export function verifyContentCitation(rawCitation: string): SanadVerificationRep
     sourceNameEnglish,
     citationReference: rawCitation || 'Classical Islamic Corpus',
     grading,
-    gradingUrdu: grading === 'SAHIH' ? 'صحیح و مستند' : grading === 'HASAN' ? 'حسن و معتمد' : 'معتبر و مقبول',
-    gradingEnglish: grading,
-    isVerifiedAuthentic: true,
+    // Honest fallback: only the source NAME was recognised from the citation
+    // string. The specific narration/text was NOT independently verified,
+    // so this must never be presented as a verified grading.
+    gradingUrdu: 'غیر مصدقہ — صرف ماخذ کا نام پہچانا گیا، اصل کتاب سے تصدیق کریں',
+    gradingEnglish: 'Not independently verified — source name recognised only; please check the original book',
+    isVerifiedAuthentic: false,
     verificationTimestamp: new Date().toISOString(),
     verificationAuditNotes: {
-      ur: 'حوالہ امل او ایس تحقیق و تخریج تصدیقی انجن کے ذریعے تصدیق شدہ ہے۔',
-      en: 'Reference cross-verified against classical source metadata by AMAL Tafteesh Pipeline.',
+      ur: 'یہ حوالہ رجسٹری میں موجود نہیں؛ صرف کتاب کا نام پہچانا گیا ہے۔ درجہ بندی کی تصدیق اصل کتاب سے کریں۔',
+      en: 'This citation is not in the verified registry; only the book name was recognised. Please confirm the grading in the original book.',
     },
     scholarlyConsensus: {
-      ur: 'اہلِ سنت و الجماعت کے جمہور علماء و محدثین کے نزدیک معتمد ہے۔',
-      en: 'Consensus verified according to mainstream classical scholarship.',
+      ur: 'اس مخصوص حوالے پر اتفاقِ رائے کی تصدیق نہیں کی گئی۔',
+      en: 'No scholarly-consensus check was performed for this specific citation.',
     },
     verificationHash: hash,
   };

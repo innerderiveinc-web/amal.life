@@ -73,7 +73,7 @@ export const ALL_114_SURAHS: QuranSurahMeta[] = [
   { number: 52, nameArabic: 'الطُّور', nameTransliterated: 'At-Tur', nameUrdu: 'سورۃ الطور', nameEnglish: 'The Mount', revelationType: 'MECCAN', ayahsCount: 49 },
   { number: 53, nameArabic: 'النَّجْم', nameTransliterated: 'An-Najm', nameUrdu: 'سورۃ النجم', nameEnglish: 'The Star', revelationType: 'MECCAN', ayahsCount: 62 },
   { number: 54, nameArabic: 'القَمَر', nameTransliterated: 'Al-Qamar', nameUrdu: 'سورۃ القمر', nameEnglish: 'The Moon', revelationType: 'MECCAN', ayahsCount: 55 },
-  { number: 55, nameArabic: 'الرَّحْمَٰن', nameTransliterated: 'Ar-Rahman', nameUrdu: 'سورۃ الرحمن', nameEnglish: 'The Beneficent', revelationType: 'MEDINAN', ayahsCount: 78 },
+  { number: 55, nameArabic: 'الرَّحْمَٰن', nameTransliterated: 'Ar-Rahman', nameUrdu: 'سورۃ الرحمن', nameEnglish: 'The Beneficent', revelationType: 'MECCAN', ayahsCount: 78 },
   { number: 56, nameArabic: 'الوَاقِعَة', nameTransliterated: 'Al-Waqi\'ah', nameUrdu: 'سورۃ الواقعہ', nameEnglish: 'The Inevitable', revelationType: 'MECCAN', ayahsCount: 96 },
   { number: 57, nameArabic: 'الحَدِيد', nameTransliterated: 'Al-Hadid', nameUrdu: 'سورۃ الحدید', nameEnglish: 'The Iron', revelationType: 'MEDINAN', ayahsCount: 29 },
   { number: 58, nameArabic: 'المُجَادَلَة', nameTransliterated: 'Al-Mujadila', nameUrdu: 'سورۃ المجادلہ', nameEnglish: 'The Pleading Woman', revelationType: 'MEDINAN', ayahsCount: 22 },

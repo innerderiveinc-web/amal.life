@@ -12,7 +12,7 @@ export const AMAL_FAQS: FaqItem[] = [
   {
     q: 'What is AMAL OS and how is it different from other Islamic apps?',
     qUrdu: 'عمل کیا ہے اور یہ دوسری اسلامی ایپس سے کس طرح مختلف ہے؟',
-    a: 'AMAL OS is a sovereign, ad-free Muslim Life Operating System. Unlike conventional apps that merely serve as prayer alarm clocks or gamify worship with anxiety-inducing streak scores, AMAL OS converts intentional Niyyah into actionable micro-habits, protects private reflections in an isolated domestic vault, and grounds every piece of guidance in verified classical Islamic scholarship.',
+    a: 'AMAL OS is an ad-free Muslim life companion. It turns a sincere intention (Niyyah) into small daily habits, keeps private reflections on your device, and shows references to classical Islamic texts. There are no points or public leaderboards; a simple private day counter (streak) only reminds you of consistency and never ranks you against others.',
   },
   {
     q: 'Does AMAL OS issue independent religious rulings or Fatwas?',
@@ -37,9 +37,9 @@ export const AMAL_FAQS: FaqItem[] = [
     a: 'Prayer times and Qibla azimuth are calculated deterministically on-device using precise solar astronomical algorithms. They do not depend on external servers or commercial APIs. Furthermore, classical Dar-ul-Ifta precautionary buffers (2-minute Ihtiyat for Dhuhr and Maghrib) are implemented for spiritual assurance.',
   },
   {
-    q: 'Why are there zero advertisements and zero user tracking?',
+    q: 'Why are there no advertisements, and what data leaves my device?',
     qUrdu: 'اس ایپ میں اشتہارات اور ٹریکنگ کیوں نہیں ہے؟',
-    a: 'Worship and private spiritual reflections are sacred trusts (Amanah). Commercial advertising introduces undignified distractions, while tracking software compromises user privacy. AMAL OS is 100% ad-free, does not sell data, and stores your personal reflections securely.',
+    a: 'Worship and private reflections are a trust (Amanah), so AMAL OS carries no advertising and does not sell your data. Most personal data stays in your browser on this device. A few features do contact a server: live gold/silver rates for the Zakat calculator, downloading a Surah, and — if you sign in — account, sync and billing. The Privacy Policy lists each case and what is sent.',
   },
   {
     q: 'Can people outside India use this globally?',

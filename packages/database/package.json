@@ -7,9 +7,11 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "migrate": "echo 'PostgreSQL migrations defined in migrations/'",
-    "seed": "node dist/seed.js"
+    "migrate": "node dist/migrate-production.js",
+    "seed": "node dist/seed.js",
+    "reset": "node dist/reset.js"
   },
+  "_comment": "migrate only lists SQL files in migrations/ (no PostgreSQL client is integrated yet, nothing is applied); seed writes seed data to the local JSON snapshot; reset removes that snapshot only with AMAL_CONFIRM_RESET=true. Run build first so dist/ exists.",
   "dependencies": {
     "@amal/types": "workspace:*",
     "@amal/config": "workspace:*"

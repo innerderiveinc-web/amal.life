@@ -2,6 +2,8 @@
 // AMAL OS — LAYER 15: BUSINESS, MONETIZATION & INSTITUTION PLATFORM SERVICE
 // ==============================================================================
 
+import fs from 'fs';
+import path from 'path';
 import {
   BillingPlan,
   BillingEntitlement,
@@ -34,6 +36,56 @@ export class BillingService {
 
   constructor() {
     this.seedDefaultPlansAndEntitlements();
+    this.loadBillingState();
+  }
+
+  private getBillingStoragePath(): string {
+    return path.join(process.cwd(), '.amal-data', 'amal-billing.json');
+  }
+
+  private loadBillingState(): void {
+    try {
+      const filePath = this.getBillingStoragePath();
+      if (!fs.existsSync(filePath)) return;
+      const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      if (Array.isArray(raw?.subscriptions)) {
+        this.subscriptions = new Map(raw.subscriptions);
+      }
+      if (Array.isArray(raw?.invoices)) {
+        this.invoices = new Map(raw.invoices);
+      }
+      if (Array.isArray(raw?.ledgerEntries)) {
+        this.ledgerEntries = raw.ledgerEntries;
+      }
+    } catch (err) {
+      console.warn('[BillingService] Failed to load persisted billing state:', err);
+    }
+  }
+
+  private saveBillingState(): void {
+    try {
+      const filePath = this.getBillingStoragePath();
+      const dir = path.dirname(filePath);
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      fs.writeFileSync(
+        filePath,
+        JSON.stringify(
+          {
+            subscriptions: Array.from(this.subscriptions.entries()),
+            invoices: Array.from(this.invoices.entries()),
+            ledgerEntries: this.ledgerEntries,
+            updatedAt: new Date().toISOString(),
+          },
+          null,
+          2
+        ),
+        'utf-8'
+      );
+    } catch (err) {
+      console.warn('[BillingService] Failed to save billing state:', err);
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -159,6 +211,14 @@ export class BillingService {
     return Array.from(this.plans.values()).find(p => p.planCode === code);
   }
 
+  public getUserInvoices(userId: string): SubscriptionInvoice[] {
+    return this.invoices.get(userId) || [];
+  }
+
+  public getEntitlementsForPlan(planId: string): BillingEntitlement[] {
+    return this.entitlements.get(planId) || [];
+  }
+
   public getUserSubscription(userId: string): UserSubscription {
     let sub = this.subscriptions.get(userId);
     if (!sub) {
@@ -206,14 +266,74 @@ export class BillingService {
   // --------------------------------------------------------------------------
   // 3. SUBSCRIPTION LIFECYCLE & CHECKOUT
   // --------------------------------------------------------------------------
-  public createCheckout(userId: string, planCode: string): { checkoutUrl: string; sessionId: string } {
+  public async createCheckout(
+    userId: string,
+    planCode: string,
+    originUrl: string = 'http://localhost:3005'
+  ): Promise<{ mode: 'free' | 'stripe' | 'unconfigured'; checkoutUrl: string; sessionId: string; planCode: string; amountCents: number; currency: string; message?: string }> {
     const plan = this.getPlanByCode(planCode);
     if (!plan) throw new Error(`Plan ${planCode} not found.`);
 
-    const sessionId = `cs_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    if (plan.priceCents === 0 || plan.planCode === 'FREE') {
+      return {
+        mode: 'free',
+        checkoutUrl: `${originUrl}/pricing`,
+        sessionId: `free_${Date.now()}`,
+        planCode: plan.planCode,
+        amountCents: 0,
+        currency: plan.currency,
+      };
+    }
+
+    const stripeKey = process.env.STRIPE_SECRET_KEY;
+    if (!stripeKey) {
+      return {
+        mode: 'unconfigured',
+        checkoutUrl: '',
+        sessionId: '',
+        planCode: plan.planCode,
+        amountCents: plan.priceCents,
+        currency: plan.currency,
+        message: 'Live payment gateway is not configured yet. Set STRIPE_SECRET_KEY in services/api/.env to accept real payments.',
+      };
+    }
+
+    const params = new URLSearchParams({
+      mode: 'subscription',
+      'success_url': `${originUrl}/pricing?checkout=success&plan=${encodeURIComponent(plan.planCode)}&session_id={CHECKOUT_SESSION_ID}`,
+      'cancel_url': `${originUrl}/pricing?checkout=cancelled`,
+      'client_reference_id': userId,
+      'line_items[0][quantity]': '1',
+      'line_items[0][price_data][currency]': plan.currency.toLowerCase(),
+      'line_items[0][price_data][unit_amount]': String(plan.priceCents),
+      'line_items[0][price_data][product_data][name]': plan.name,
+      'line_items[0][price_data][product_data][description]': plan.description,
+      'line_items[0][price_data][recurring][interval]': plan.interval === 'YEAR' ? 'year' : 'month',
+      'metadata[userId]': userId,
+      'metadata[planCode]': plan.planCode,
+    });
+
+    const stripeRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${stripeKey}`,
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: params.toString(),
+    });
+
+    const stripeData = (await stripeRes.json()) as { id?: string; url?: string; error?: { message?: string } };
+    if (!stripeRes.ok || !stripeData.id || !stripeData.url) {
+      throw new Error(stripeData?.error?.message || 'Stripe Checkout session creation failed.');
+    }
+
     return {
-      checkoutUrl: `https://checkout.amal.app/session/${sessionId}`,
-      sessionId,
+      mode: 'stripe',
+      checkoutUrl: stripeData.url,
+      sessionId: stripeData.id,
+      planCode: plan.planCode,
+      amountCents: plan.priceCents,
+      currency: plan.currency,
     };
   }
 
@@ -264,6 +384,7 @@ export class BillingService {
       { planCode, userId }
     );
 
+    this.saveBillingState();
     return sub;
   }
 
@@ -274,6 +395,7 @@ export class BillingService {
     sub.cancelAtPeriodEnd = true;
     sub.cancellationReason = reason || 'User requested cancellation';
     sub.updatedAt = new Date().toISOString();
+    this.saveBillingState();
     return sub;
   }
 
@@ -282,6 +404,7 @@ export class BillingService {
     sub.status = 'PAUSED';
     sub.pausedAt = new Date().toISOString();
     sub.updatedAt = new Date().toISOString();
+    this.saveBillingState();
     return sub;
   }
 
