@@ -68,3 +68,18 @@ constants from lib/content-counts.ts (identical server/client) instead
 of a chapter-map reduce that could hydrate stale 99 vs 98.
 Files: LibraryReaderModal.tsx, LibraryBookCard.tsx, pages/library.tsx.
 Bun transpile pass; read-back confirm. Restart + live check baqi.
+
+## Reader modal UI fixes (2026-12-30, code-fixed, live check baqi)
+1. Tabs unclickable after scroll: modal panel no longer scrolls as a
+   whole (overflow hidden); header + tab bar stay fixed above a
+   dedicated content scroll area (flex 1, min-height 0, z-index 1),
+   tab bar position relative z-index 20 flex-shrink 0 — both tabs
+   always visible/clickable.
+2. Inner "Font bara" (A+) now shares the modal header font-size state:
+   LibraryReaderModal passes fontSize/setFontSize into FullTextReader;
+   inner buttons use the same 2px step and 14-32 range, indicator and
+   text move together with header A-/A+. Standalone use (detail panel)
+   keeps local persisted state fallback.
+Files: LibraryReaderModal.tsx, FullTextReader.tsx. Bun transpile pass;
+Mac read-back hash match. Restart: AMAL-Web-Restart.command, then live
+check Madarij reader scroll + tab click + inner/header font sync.

@@ -30,6 +30,10 @@ interface FullTextReaderProps {
   workId: string;
   title?: string;
   onClose?: () => void;
+  // When provided (reader modal), the inner A−/A+ buttons share the
+  // modal header's font-size state and indicator exactly.
+  fontSize?: number;
+  setFontSize?: React.Dispatch<React.SetStateAction<number>>;
 }
 
 interface ReadingPosition {
@@ -94,7 +98,7 @@ const btnStyle: React.CSSProperties = {
   cursor: 'pointer',
 };
 
-export function FullTextReader({ workId, title, onClose }: FullTextReaderProps) {
+export function FullTextReader({ workId, title, onClose, fontSize: controlledFontSize, setFontSize: controlledSetFontSize }: FullTextReaderProps) {
   const { t } = useLanguage();
   const staticBook = getFullTextBook(workId);
 
@@ -111,14 +115,16 @@ export function FullTextReader({ workId, title, onClose }: FullTextReaderProps) 
   const [reloadKey, setReloadKey] = useState(0);
   const [, setCacheVersion] = useState(0);
 
-  const [fontSize, setFontSize] = useState<number>(() => {
+  const [localFontSize, setLocalFontSize] = useState<number>(() => {
     try {
       const saved = Number(window.localStorage.getItem(FONT_KEY));
-      return saved >= 14 && saved <= 26 ? saved : 17;
+      return saved >= 14 && saved <= 32 ? saved : 17;
     } catch {
       return 17;
     }
   });
+  const fontSize = controlledFontSize ?? localFontSize;
+  const setFontSize = controlledSetFontSize ?? setLocalFontSize;
   const [bookmark, setBookmark] = useState<ReadingPosition | null>(null);
   const [query, setQuery] = useState('');
   const [searchState, setSearchState] = useState<
@@ -300,8 +306,10 @@ export function FullTextReader({ workId, title, onClose }: FullTextReaderProps) 
   }, [activeChapterId, chapterLoading, highlightSegmentId]);
 
   const changeFont = (delta: number) => {
+    // Same 2px step and 14–32 range as the modal header A−/A+ buttons,
+    // so inner and header controls move one shared state identically.
     setFontSize((prev) => {
-      const next = Math.min(26, Math.max(14, prev + delta));
+      const next = Math.min(32, Math.max(14, prev + delta * 2));
       try {
         window.localStorage.setItem(FONT_KEY, String(next));
       } catch {

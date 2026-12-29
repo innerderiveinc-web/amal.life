@@ -1,8 +1,8 @@
 /**
  * AMAL OS — Per-book introductions (taaruf) for every catalogue entry.
  *
- * One specific introduction per book (146 master-corpus entries (123 + 23 candidate additions 2026-12-29) + 21
- * women's books = 167), replacing the former discipline boilerplate on
+ * One specific introduction per book (147 master-corpus entries (123 + 24 candidate additions 2026-12-29/30) + 21
+ * women's books = 168), replacing the former discipline boilerplate on
  * the book detail page. Each entry names the author, subject and
  * structure of that book; obscure or modern compilations get a short
  * honest taaruf and say where authorship/attribution is not recorded
@@ -191,6 +191,7 @@ export const BOOK_INTRODUCTIONS: Record<string, BookIntroduction> = {
   "CANON-ADD-021": { workId: "CANON-ADD-021", descriptionEnglish: "Noor-ul-Hidayat, an Urdu work of Islamic guidance as catalogued from the owner collection; the author is not yet confirmed. Introduction only in-app, no text yet.", descriptionRomanUrdu: "Noor-ul-Hidayat, deeni rehnumai par Urdu kitab jaisi malik ke collection mein darj hai; musannif ki tasdeeq baqi hai. App mein filhaal sirf taaruf hai, matn nahi." },
   "CANON-ADD-022": { workId: "CANON-ADD-022", descriptionEnglish: "Safar-e-Deen Workbook, a practice workbook accompanying a journey of learning the Deen, as catalogued from the owner collection; the author is not yet confirmed. Introduction only in-app, no text yet.", descriptionRomanUrdu: "Safar-e-Deen Workbook, deen seekhne ke safar ke saath amali workbook jaisi malik ke collection mein darj hai; musannif ki tasdeeq baqi hai. App mein filhaal sirf taaruf hai, matn nahi." },
   "CANON-ADD-023": { workId: "CANON-ADD-023", descriptionEnglish: "Tibb-e-Nabawi, Urdu material on Prophetic medicine as catalogued from the owner collection (two source files); the author is not yet confirmed. Introduction only in-app, no text yet. Health decisions should be taken with a qualified doctor.", descriptionRomanUrdu: "Tibb-e-Nabawi, Tibb-e-Nabawi par Urdu material jaisa malik ke collection mein darj hai (do source files); musannif ki tasdeeq baqi hai. App mein filhaal sirf taaruf hai, matn nahi. Sehat ke faislay qualified doctor ke mashware se karein." },
+  "CANON-ADD-024": { workId: "CANON-ADD-024", descriptionEnglish: "Our Liege Lady Fatimah the Resplendent (Peace be upon her) — an English talk by al-Habib Muhammad ibn Abd ar-Rahman as-Saqqaf al-Husayni on the life, virtues and spiritual example of Sayyidah Fatimah az-Zahra (r.a.), translated by Muhammad Jawad Bagha (Ramadhan 1433 AH / July 2012). The author presents her as a model for believing women until the Day of Judgement. Introduction only in-app, no text yet; the source is a 71-page scanned copy in the owner collection, identified by the owner and verified from its title page.", descriptionRomanUrdu: "Our Liege Lady Fatimah the Resplendent — al-Habib Muhammad ibn Abd ar-Rahman as-Saqqaf al-Husayni ka English khitab Sayyidah Fatimah az-Zahra (r.a.) ki seerat, fazail aur rohani misaal par, tarjuma Muhammad Jawad Bagha (Ramadhan 1433 Hijri / July 2012). Musannif unhein qayamat tak ki mu'mina khawateen ke liye namuna qarar dete hain. App mein filhaal sirf taaruf hai, matn nahi; source malik ke collection ki 71 safhaat ki scanned copy hai, pehchan malik ne ki aur title page se verify hui." },
 };
 
 /** Per-book introduction lookup; null only for non-catalogue IDs. */

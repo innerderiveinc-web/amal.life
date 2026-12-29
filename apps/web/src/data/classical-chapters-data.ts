@@ -348,6 +348,7 @@ export const EXTERNAL_SOURCE_LINKS: Record<string, { url: string; name: string }
   'CANON-ADD-021': { url: "https://archive.org/search?query=Noor-ul-Hidayat", name: "Archive.org par talash — external search, kisi makhsoos edition ka link nahi (Noor-ul-Hidayat)" },
   'CANON-ADD-022': { url: "https://archive.org/search?query=Safar-e-Deen+Workbook", name: "Archive.org par talash — external search, kisi makhsoos edition ka link nahi (Safar-e-Deen Workbook)" },
   'CANON-ADD-023': { url: "https://archive.org/search?query=Tibb-e-Nabawi+Urdu", name: "Archive.org par talash — external search, kisi makhsoos edition ka link nahi (Tibb-e-Nabawi)" },
+  'CANON-ADD-024': { url: "https://archive.org/search?query=Our+Liege+Lady+Fatimah+the+Resplendent+Saqqaf", name: "Archive.org par talash — external search, kisi makhsoos edition ka link nahi (Our Liege Lady Fatimah the Resplendent)" },
 };
 
 /**

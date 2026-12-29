@@ -591,3 +591,25 @@ wired into corpus index src+dist)
 - Display: LibraryWorkDetail Sanad modal now maps tiers to neutral honest labels and guards against discipline-specific labels on other-discipline works.
 - Women's 21 tiers (CANONICAL/CLASSICAL_AUTHORITATIVE/AUTHENTIC_SUNNI) audited — neutral, unchanged.
 - Verification: recount 146 entries, 0 mismatches; bun transpile pass on edited files; Mac read-back confirmed Tabari = TIER_B_EARLY_CLASSICAL. Live check after restart pending.
+
+## Candidate addition 024 — Hazrat Fatima (r.a.) book identified (2026-12-30)
+
+- The formerly unnamed scanned PDF `4_5936130297585208615.pdf`
+  (71 pp, CamScanner) in `~/Downloads/islamic book` was identified by
+  Irfan as a book about Hazrat Fatima (r.a.) and verified from its
+  title page: **Our Liege Lady Fatimah the Resplendent (Peace be upon
+  her)** — a talk by al-Habib Muhammad ibn Abd ar-Rahman as-Saqqaf
+  al-Husayni, translated by Muhammad Jawad Bagha, Ramadhan 1433 AH /
+  July 2012. English text; opening chapter presents Sayyidah Fatimah
+  (r.a.) as a model for believing women.
+- Added as `CANON-ADD-024` following the candidate pattern: metadata +
+  specific introduction (EN + Roman Urdu), badge Sirf Taaruf, no text
+  copied, Archive.org external **search** link labelled as search.
+  Master catalogue (not Sisters corpus), so women's count stays 21.
+- Counts single-source updated: master 146 → 147, total 167 → 168,
+  badges 1 Mukammal / 1 Juzwi / 98 Muntakhab / 68 Sirf Taaruf.
+- Files: `packages/evidence/src/corpus/candidate-additions-corpus.ts`
+  + dist JS, `apps/web/src/data/book-introductions.ts` (168 intros),
+  `apps/web/src/data/classical-chapters-data.ts` (search link),
+  `apps/web/src/lib/content-counts.ts`. Transpile pass; live check
+  after restart: library count 168, search "Fatimah Resplendent".

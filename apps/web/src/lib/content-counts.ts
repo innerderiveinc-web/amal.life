@@ -11,9 +11,9 @@
  * Verified against the actual data on 2026-12-29 (trust fixes):
  * - MASTER_CANONICAL_CORPUS (packages/evidence corpus waves):
  *   wave1 31 + wave2 22 + wave3 23 + treasures 47 = 123 entries,
- *   plus 23 candidate additions (2026-12-29, CANON-ADD-001..023,
+ *   plus 24 candidate additions (2026-12-29/30, CANON-ADD-001..024,
  *   books verified in Irfan's islamic book folder / Downloads;
- *   metadata + introduction only, Sirf Taaruf) = 146 entries.
+ *   metadata + introduction only, Sirf Taaruf; ADD-024 is the formerly unnamed Hazrat Fatima (r.a.) scanned PDF, title page verified) = 147 entries.
  *   Seven duplicate entries for the same book were merged into one
  *   entry each (Radd al-Muhtar, Zad al-Mustaqni', Risalah
  *   al-Qayrawaniyyah, Madarij al-Nubuwwah, Sahaba-e-Kiram Ki Misali
@@ -22,16 +22,16 @@
  *   counts add up to more than the catalogue total.
  * - WOMEN_CLASSICAL_CANON in src/data/women-sanctuary-data.ts has 21 books
  *   (CANON-NIS-01 … CANON-NIS-21).
- * - Library total = 146 + 21 = 167 catalogue entries. This is NOT 167
+ * - Library total = 147 + 21 = 168 catalogue entries. This is NOT 168
  *   complete books in-app: 1 entry is Mukammal Matn (the Quran, 114
  *   Surahs), 1 is Juzwi Matn (Madarij an-Nubuwwah Jild 1, ~99% of
  *   Vol. 1, full-text pilot 2026-12-30), 98 are Muntakhab Asbaaq
- *   (selected lessons/summaries) and 67 are Sirf Taaruf
- *   (introduction/metadata only; 44 + 23 candidates).
- *   1 + 1 + 98 + 67 = 167.
+ *   (selected lessons/summaries) and 68 are Sirf Taaruf
+ *   (introduction/metadata only; 44 + 24 candidates).
+ *   1 + 1 + 98 + 68 = 168.
  *   Screens that import the data derive these from
  *   getBookContentState() per entry and must agree. Every book shows
- *   its content-state badge; never label the total "167 Kitabein"
+ *   its content-state badge; never label the total "168 Kitabein"
  *   without that qualification.
  * - The Library "Sisters" shelf/filter shows the 21 women's books
  *   (the former extra master-corpus duplicate was merged into
@@ -49,16 +49,16 @@
  * If books/profiles/journeys are added or removed, update the numbers
  * here only; every header/menu/footer label reads from this file.
  */
-export const MASTER_LIBRARY_ENTRY_COUNT = 146;
+export const MASTER_LIBRARY_ENTRY_COUNT = 147;
 export const WOMEN_BOOK_COUNT = 21;
 export const LIBRARY_ENTRY_COUNT =
-  MASTER_LIBRARY_ENTRY_COUNT + WOMEN_BOOK_COUNT; // 167 catalogue entries
+  MASTER_LIBRARY_ENTRY_COUNT + WOMEN_BOOK_COUNT; // 168 catalogue entries
 export const SISTERS_SHELF_ENTRY_COUNT = WOMEN_BOOK_COUNT; // 21
 export const MUKAMMAL_MATN_COUNT = 1;
 export const JUZWI_MATN_COUNT = 1;
 export const MUNTAKHAB_ASBAAQ_COUNT = 98;
-export const SIRF_TAARUF_COUNT = 67;
-/** e.g. "1 Mukammal Matn · 1 Juzwi Matn · 98 Muntakhab Asbaaq · 67 Sirf Taaruf" */
+export const SIRF_TAARUF_COUNT = 68;
+/** e.g. "1 Mukammal Matn · 1 Juzwi Matn · 98 Muntakhab Asbaaq · 68 Sirf Taaruf" */
 export const LIBRARY_BADGE_BREAKDOWN_LABEL =
   `${MUKAMMAL_MATN_COUNT} Mukammal Matn · ${JUZWI_MATN_COUNT} Juzwi Matn · ${MUNTAKHAB_ASBAAQ_COUNT} Muntakhab Asbaaq · ${SIRF_TAARUF_COUNT} Sirf Taaruf`;
 export const SAHABIYYAT_ONLY_COUNT = 13;

@@ -209,10 +209,13 @@ export function LibraryReaderModal({
           color: readerTheme === 'DARK' ? '#F8FAFC' : '#1E293B',
           borderRadius: 20,
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.4)',
-          padding: '16px 28px 24px',
+          padding: '16px 28px 0',
           border: `1px solid ${readerTheme === 'DARK' ? '#334155' : '#E2E8F0'}`,
           maxHeight: '94vh',
-          overflowY: 'auto',
+          // Header + tabs stay fixed above the scroll area (see content
+          // wrapper below) so the Muntakhab Asbaaq tab can never scroll
+          // under a sticky header and become unclickable.
+          overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
           gap: 12,
@@ -427,7 +430,7 @@ export function LibraryReaderModal({
 
         {/* Full-text vs curated lessons tabs (only for Mukammal/Juzwi books) */}
         {fullTextBook && (
-          <div role="tablist" aria-label={t('Reader type', 'قاری کی قسم', 'نوع القارئ', 'Reader ki qism')} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <div role="tablist" aria-label={t('Reader type', 'قاری کی قسم', 'نوع القارئ', 'Reader ki qism')} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', position: 'relative', zIndex: 20, flexShrink: 0 }}>
             <button type="button" role="tab" aria-selected={readerTab === 'FULLTEXT'} onClick={() => setReaderTab('FULLTEXT')}
               style={{ padding: '8px 14px', borderRadius: 999, border: '1px solid #0F766E', cursor: 'pointer', fontWeight: 700, fontSize: 13,
                 backgroundColor: readerTab === 'FULLTEXT' ? '#0F766E' : '#FFFFFF', color: readerTab === 'FULLTEXT' ? '#FFFFFF' : '#0F766E' }}>
@@ -443,9 +446,26 @@ export function LibraryReaderModal({
           </div>
         )}
 
-        {/* Reader Content Body */}
+        {/* Reader Content Body — only this area scrolls; header and tabs
+            above stay visible and clickable at all times. */}
+        <div
+          style={{
+            overflowY: 'auto',
+            flex: 1,
+            minHeight: 0,
+            paddingBottom: 24,
+            paddingRight: 4,
+            position: 'relative',
+            zIndex: 1,
+          }}
+        >
         {fullTextBook && readerTab === 'FULLTEXT' ? (
-          <FullTextReader workId={selectedWork.work_id} title={selectedWork.title_transliterated} />
+          <FullTextReader
+            workId={selectedWork.work_id}
+            title={selectedWork.title_transliterated}
+            fontSize={fontSize}
+            setFontSize={setFontSize}
+          />
         ) : isQuran ? (
           <LibraryQuranReaderView
             readerTheme={readerTheme}
@@ -471,6 +491,7 @@ export function LibraryReaderModal({
             onSharePayload={onSharePayload}
           />
         )}
+        </div>
       </div>
     </div>
   );
