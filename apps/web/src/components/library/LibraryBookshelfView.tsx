@@ -6,6 +6,7 @@ import { useLanguage } from '../../context/LanguageContext';
 
 interface LibraryBookshelfViewProps {
   works: CanonicalEditionRecord[];
+  searchActive?: boolean;
   selectedWork: CanonicalEditionRecord | null;
   onSelectWork: (work: CanonicalEditionRecord) => void;
   onOpenReader: (work: CanonicalEditionRecord) => void;
@@ -108,6 +109,7 @@ const SHELVES: ShelfCategory[] = [
 
 export const LibraryBookshelfView: React.FC<LibraryBookshelfViewProps> = ({
   works,
+  searchActive,
   selectedWork,
   onSelectWork,
   onOpenReader,
@@ -124,10 +126,15 @@ export const LibraryBookshelfView: React.FC<LibraryBookshelfViewProps> = ({
     }));
   };
 
+  // While searching, each book appears once across all shelves (first
+  // shelf wins) — no Sirat-e-Khadijah x3 spam. Browsing keeps shelf overlap.
+  const renderedInSearch = new Set<string>();
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 36 }}>
       {SHELVES.map((shelf) => {
         const shelfWorks = works.filter((w) => {
+          if (searchActive && renderedInSearch.has(w.work_id)) return false;
           if (shelf.id === 'sisters') {
             return w.work_id.startsWith('CANON-NIS-') || w.work_id.includes('SAHABIYYAT');
           }
@@ -138,11 +145,12 @@ export const LibraryBookshelfView: React.FC<LibraryBookshelfViewProps> = ({
         });
 
         if (shelfWorks.length === 0) return null;
+        if (searchActive) shelfWorks.forEach((w) => renderedInSearch.add(w.work_id));
 
         const isExpanded = !!expandedShelves[shelf.id];
-        // Show 3 by default on initial view, show all if expanded
-        const displayedWorks = isExpanded ? shelfWorks : shelfWorks.slice(0, 3);
-        const hasMore = shelfWorks.length > 3;
+        // Show 3 by default on initial view, show all if expanded or searching
+        const displayedWorks = isExpanded || searchActive ? shelfWorks : shelfWorks.slice(0, 3);
+        const hasMore = !searchActive && shelfWorks.length > 3;
 
         return (
           <section

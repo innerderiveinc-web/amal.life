@@ -458,3 +458,12 @@ removed/unpublished, files remain on disk. No full text imported.
   `bash ~/Downloads/Amal/AMAL-Web-Restart.command`), then check
   localhost:3005 library/sisters/search. Scholar review still pending;
   external edition links and PDF rights need owner/scholar check.
+
+## Leftover fix (2026-12-29 late) — library search spam + Sahabiyyat Roman body
+
+Live check ke baad do cheezein baqi theen, dono code mein theek:
+
+1. **Library search "Bukhari" spam:** Wajah do theen — (a) chapter-content-only matches (score 100) ghair-mutaliqa kitabein la rahe thay jin ke chapter mein Bukhari ka hawala tha (Sirat-e-Khadijah, Tafsir al-Qurtubi waghera); (b) shelf view mein ek kitab kai shelves par dobara aa rahi thi. Fix: jab query title/author/publisher se match kare (score >= 300) to content-only matches drop; search mein dedupe sirf normalized title par (ek kitab, ek result); shelf view search ke dauran har kitab sirf pehli shelf par, saaray results visible (3-wali limit search mein nahi). Search placeholder imaandar aur har language mein: "Kitab ke naam ya musannif se talash karein" — verified/mustanad dawa nahi.
+2. **Sahabiyyat Roman body:** Asal wajah — Roman biography data mein tha hi nahi (sirf Urdu/English fields thay), modal Roman mode mein English par gir raha tha. Ab 15/15 profiles ke liye `biographyRomanUrdu`, `lineageAndBackgroundRomanUrdu`, `propheticPraiseHadithRomanUrdu`, `exhaustiveBiographyRomanUrdu` asal Roman Urdu tarjumay ke saath data mein hain (paragraph counts English se match, verify kiya), interface mein fields jode, modal Roman mode mein Roman, EN mein English, Urdu/Arabic mein Urdu dikhata hai.
+
+Files: `apps/web/src/pages/library.tsx`, `components/library/LibraryBookshelfView.tsx`, `components/sisters/SistersSahabiyyahDetailModal.tsx`, `data/women-sanctuary-data.ts`, `data/sahabiyyat-detailed-biographies.ts`. Bun transpile pass, Mac se read-back confirm. Live verify restart ke baad: Desktop `AMAL-Web-Restart.command`, phir library mein "Bukhari" search aur Roman mode mein koi Sahabiyyah profile.

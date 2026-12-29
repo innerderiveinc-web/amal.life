@@ -233,16 +233,29 @@ export default function LibraryPage() {
   };
 
   const filteredWorks = (() => {
-    const scored = ALL_CANONICAL_WORKS
+    const searching = !!search.trim();
+    let scored = ALL_CANONICAL_WORKS
       .filter(matchesDiscipline)
-      .map((item) => ({ item, score: search.trim() ? scoreWork(item) : 0 }))
-      .filter(({ score }) => !search.trim() || score >= 0)
+      .map((item) => ({ item, score: searching ? scoreWork(item) : 0 }))
+      .filter(({ score }) => !searching || score >= 0)
       .sort((a, b) => b.score - a.score);
+    // Relevance filter (2026-12-29 leftover fix): when the query matches a
+    // title/author/publisher (score >= 300), drop chapter-content-only
+    // matches (score 100) — e.g. "Bukhari" must not list Sirat-e-Khadijah
+    // or Tafsir al-Qurtubi merely because a chapter cites Bukhari.
+    // Content-only search still works when nothing matches title/author.
+    if (searching && scored.some(({ score }) => score >= 300)) {
+      scored = scored.filter(({ score }) => score >= 300);
+    }
     const seenIds = new Set<string>();
     const seenTitles = new Set<string>();
     const out: CanonicalEditionRecord[] = [];
     for (const { item } of scored) {
-      const titleKey = normalizeSearchText(item.title_transliterated) + '|' + normalizeSearchText(item.author_name);
+      // One result per book in search, regardless of shelves or author
+      // spelling variants: dedupe by normalized title alone while searching.
+      const titleKey = searching
+        ? normalizeSearchText(item.title_transliterated)
+        : normalizeSearchText(item.title_transliterated) + '|' + normalizeSearchText(item.author_name);
       if (seenIds.has(item.work_id) || seenTitles.has(titleKey)) continue;
       seenIds.add(item.work_id);
       seenTitles.add(titleKey);
@@ -688,7 +701,12 @@ export default function LibraryPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={`Search ${ALL_CANONICAL_WORKS.length} catalogue entries by title (Arabic/English), author, publisher, or muhaqqiq...`}
+                placeholder={t(
+                  `Search ${ALL_CANONICAL_WORKS.length} catalogue entries by book title or author...`,
+                  `کتاب کے نام یا مصنف سے تلاش کریں (${ALL_CANONICAL_WORKS.length} اندراجات)...`,
+                  `ابحث باسم الكتاب أو المؤلف (${ALL_CANONICAL_WORKS.length} مدخلاً)...`,
+                  `Kitab ke naam ya musannif se talash karein (${ALL_CANONICAL_WORKS.length} entries)...`
+                )}
                 style={{
                   width: '100%',
                   padding: '12px 16px',
@@ -818,6 +836,7 @@ export default function LibraryPage() {
         {viewMode === 'SHELVES' && (
           <LibraryBookshelfView
             works={filteredWorks}
+            searchActive={!!search.trim()}
             selectedWork={selectedWork}
             onSelectWork={handleSelectWorkFromCard}
             onOpenReader={handleOpenReaderForWork}

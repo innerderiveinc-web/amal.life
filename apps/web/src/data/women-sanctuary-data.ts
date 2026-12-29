@@ -77,6 +77,7 @@ export interface SahabiyyatProfile {
   era: string;
   biographyUrdu: string;
   biographyEnglish: string;
+  biographyRomanUrdu?: string;
   heroicAttributes: string[];
   heroicAttributesEnglish?: string[];
   dailySunnahLessons: {
@@ -87,12 +88,15 @@ export interface SahabiyyatProfile {
   // Rich Scholarly Dimensions for Revered Female Personalities
   lineageAndBackgroundUrdu?: string;
   lineageAndBackgroundEnglish?: string;
+  lineageAndBackgroundRomanUrdu?: string;
   propheticPraiseHadithArabic?: string;
   propheticPraiseHadithUrdu?: string;
   propheticPraiseHadithEnglish?: string;
+  propheticPraiseHadithRomanUrdu?: string;
   propheticPraiseSource?: string;
   exhaustiveBiographyUrdu?: string[];
   exhaustiveBiographyEnglish?: string[];
+  exhaustiveBiographyRomanUrdu?: string[];
   majorHistoricalMilestones?: SahabiyyatMilestone[];
   classicalScholarlyEndorsements?: ClassicalScholarEndorsement[];
 }

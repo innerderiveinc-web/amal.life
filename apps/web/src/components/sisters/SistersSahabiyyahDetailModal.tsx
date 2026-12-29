@@ -74,6 +74,12 @@ function SistersSahabiyyahDetailModalInner({
 
   const paragraphsUrdu = sah.exhaustiveBiographyUrdu || [sah.biographyUrdu];
   const paragraphsEnglish = sah.exhaustiveBiographyEnglish || [sah.biographyEnglish];
+  const paragraphsRoman = sah.exhaustiveBiographyRomanUrdu || (sah.biographyRomanUrdu ? [sah.biographyRomanUrdu] : paragraphsEnglish);
+  const bioParagraphs = (language === 'ur' || language === 'ar')
+    ? paragraphsUrdu
+    : language === 'roman'
+      ? paragraphsRoman
+      : paragraphsEnglish;
 
   return (
     <div
@@ -363,7 +369,7 @@ function SistersSahabiyyahDetailModalInner({
                       direction: isRtl ? 'rtl' : 'ltr',
                     }}
                   >
-                    {(language === 'ur' || language === 'ar') ? sah.lineageAndBackgroundUrdu : sah.lineageAndBackgroundEnglish}
+                    {(language === 'ur' || language === 'ar') ? sah.lineageAndBackgroundUrdu : language === 'roman' ? (sah.lineageAndBackgroundRomanUrdu || sah.lineageAndBackgroundEnglish) : sah.lineageAndBackgroundEnglish}
                   </p>
                 </div>
               )}
@@ -422,7 +428,7 @@ function SistersSahabiyyahDetailModalInner({
                     }}
                   >
                     <strong>{t('Translation:', 'اردو ترجمہ:', 'المعنى:', 'Tarjuma:')} </strong>
-                    {(language === 'ur' || language === 'ar') ? sah.propheticPraiseHadithUrdu : sah.propheticPraiseHadithEnglish}
+                    {(language === 'ur' || language === 'ar') ? sah.propheticPraiseHadithUrdu : language === 'roman' ? (sah.propheticPraiseHadithRomanUrdu || sah.propheticPraiseHadithEnglish) : sah.propheticPraiseHadithEnglish}
                   </div>
 
                   {sah.propheticPraiseSource && (
@@ -456,7 +462,7 @@ function SistersSahabiyyahDetailModalInner({
                 </h4>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  {((language === 'ur' || language === 'ar') ? paragraphsUrdu : paragraphsEnglish).map((paragraph, idx) => (
+                  {bioParagraphs.map((paragraph, idx) => (
                     <div
                       key={idx}
                       style={{
@@ -555,7 +561,7 @@ function SistersSahabiyyahDetailModalInner({
                   }}
                 >
                   <strong>{t('Translation:', 'اردو ترجمہ:', 'الترجمة والمعنى:', 'Tarjuma:')} </strong>
-                  {(language === 'ur' || language === 'ar') ? sah.propheticPraiseHadithUrdu : (sah.propheticPraiseHadithEnglish || sah.propheticPraiseHadithUrdu)}
+                  {(language === 'ur' || language === 'ar') ? sah.propheticPraiseHadithUrdu : language === 'roman' ? (sah.propheticPraiseHadithRomanUrdu || sah.propheticPraiseHadithEnglish || sah.propheticPraiseHadithUrdu) : (sah.propheticPraiseHadithEnglish || sah.propheticPraiseHadithUrdu)}
                 </div>
 
                 {isRtl && sah.propheticPraiseHadithEnglish && (
