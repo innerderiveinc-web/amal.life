@@ -283,13 +283,18 @@ export default function AskAmalPage() {
               }
               aria-describedby={!query.trim() && !loading ? 'ask-search-helper' : undefined}
               style={{
-                backgroundColor: AmalTheme.colors.primary,
-                color: '#FFFFFF',
+                // Same muted disabled treatment as the homepage Niyyah
+                // button: grey + not-allowed, never solid-green/enabled
+                // looking while disabled.
+                backgroundColor: loading || !query.trim() ? '#E2E8F0' : AmalTheme.colors.primary,
+                color: loading || !query.trim() ? '#64748B' : '#FFFFFF',
                 border: 'none',
                 borderRadius: 8,
                 padding: '0 24px',
                 fontWeight: 700,
-                cursor: 'pointer',
+                cursor: loading || !query.trim() ? 'not-allowed' : 'pointer',
+                opacity: loading || !query.trim() ? 0.75 : 1,
+                boxShadow: loading || !query.trim() ? 'none' : undefined,
               }}
             >
               {loading ? t('Searching...', 'تلاش جاری ہے...', 'جارٍ البحث...', 'Talash Jaari Hai...') : t('Explore Evidence', 'شواہد تلاش کریں', 'بحث الشواهد', 'Shawahid Talash Karein')}
@@ -413,6 +418,29 @@ export default function AskAmalPage() {
         <AskClassicalMutunMatchesSection matches={classicalMatches} isUrdu={isUrdu} />
 
         {/* MATCHED QURAN AYAH WISDOM CARDS */}
+        {matchedWisdomCards.length > 0 && (
+          <div
+            role="note"
+            style={{
+              backgroundColor: '#FFFBEB',
+              border: '1px solid #FDE68A',
+              borderRadius: 12,
+              padding: '12px 16px',
+              marginBottom: 16,
+              fontSize: 13.5,
+              lineHeight: 1.6,
+              color: '#92400E',
+              fontWeight: 600,
+            }}
+          >
+            {t(
+              'General Quranic Wisdom Cards — for reflection only. These are general cards, not evidence and not an answer to your question.',
+              'عمومی قرآنی حکمت کارڈز — صرف تدبر کے لیے۔ یہ عمومی کارڈز ہیں، نہ ثبوت ہیں اور نہ آپ کے سوال کا جواب۔',
+              'بطاقات حكمة قرآنية عامة — للتأمل فقط. هذه بطاقات عامة، وليست دليلاً ولا إجابة عن سؤالك.',
+              'Aam Quranic Wisdom Cards — sirf tadabbur ke liye. Yeh aam cards hain, na saboot (evidence) hain aur na aap ke sawal ka jawab.'
+            )}
+          </div>
+        )}
         <AskWisdomMatchesSection
           cards={matchedWisdomCards}
           activeAudioKey={activeAudioKey}

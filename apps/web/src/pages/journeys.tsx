@@ -5,6 +5,7 @@ import { AmalApiClient } from '../lib/api';
 import { AmalTheme } from '@amal/ui';
 import { useLanguage } from '../context/LanguageContext';
 import { getJourneyTemplateDetails, JOURNEY_TEMPLATES } from '../lib/journey-templates-data';
+import { JOURNEY_COUNT, JOURNEY_MIN_DAYS, JOURNEY_MAX_DAYS } from '../lib/content-counts';
 import { SanadVerificationReport } from '../lib/authenticity-pipeline';
 import { SanadVerificationModal } from '../components/authenticity/SanadVerificationModal';
 import { JourneysHeader } from '../components/journeys/JourneysHeader';
@@ -251,7 +252,7 @@ export default function JourneysPage() {
       }}
     >
       <Head>
-        <title>{t('AMAL OS — 14-Day Structured Journeys (Suluk)', 'عمل او ایس — ۱۴ روزہ دینی و روحانی اسفار', 'نظام أمل — الرحلات الإيمانية المنتظمة والسلوك', 'AMAL OS — 14-Day Structured Deeni Journeys')}</title>
+        <title>{t(`AMAL OS — ${JOURNEY_COUNT} Structured Journeys (Suluk, ${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} Days)`, `عمل او ایس — ${JOURNEY_COUNT} منظم دینی سفر (سلوک، ${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} روزہ)`, `نظام أمل — ${JOURNEY_COUNT} رحلات إيمانية منظمة (السلوك، ${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} يوماً)`, `AMAL OS — ${JOURNEY_COUNT} Deeni Journeys (${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} Din)`)}</title>
         <meta name="description" content="Structured Spiritual Journeys: Tahajjud, Quran Memorization, Tazkiyah, and Sunnah Habits." />
       </Head>
 

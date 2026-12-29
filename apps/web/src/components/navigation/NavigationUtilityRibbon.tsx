@@ -134,6 +134,7 @@ export const NavigationUtilityRibbon: React.FC<NavigationUtilityRibbonProps> = (
                       {nextPrayer.time}
                     </strong>{' '}
                     <span
+                      className="nav-prayer-countdown"
                       suppressHydrationWarning
                       style={{ fontSize: 11, fontWeight: 700, color: '#34D399' }}
                     >
@@ -159,6 +160,7 @@ export const NavigationUtilityRibbon: React.FC<NavigationUtilityRibbonProps> = (
             </Link>
 
             <span
+              className="nav-hanafi-badge"
               style={{
                 color: '#6EE7B7',
                 fontSize: 11,
@@ -234,7 +236,7 @@ export const NavigationUtilityRibbon: React.FC<NavigationUtilityRibbonProps> = (
                 }}
               >
                 <span>◉</span>
-                <span suppressHydrationWarning>
+                <span className="nav-profile-label" suppressHydrationWarning>
                   {isMounted && user && !user.isGuest
                     ? user.name
                     : currentLang === 'ur'

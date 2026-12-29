@@ -24,7 +24,7 @@ export const AboutSovereignPillars: React.FC = () => {
               'The principles behind every line of code we write',
               'ہمارے ۵ بنیادی اصول — جن پر اس پورے سسٹم کی بنیاد رکھی گئی ہے',
               'المبادئ الحاكمة لكل سطر برمجي نكتبه',
-              'Hamare 5 Buniyadi Usool — The principles behind every line of code'
+              'Hamare 5 Buniyadi Usool — jin par is poore system ki bunyad rakhi gayi hai'
             )}
           </p>
         </div>
@@ -39,7 +39,7 @@ export const AboutSovereignPillars: React.FC = () => {
           {[
             {
               icon: '🌿',
-              title: t('Sakinah Calm (No Points, No Leaderboards)', 'سکینہ و وقار (بغیر اسکور اور مقابلے کے)', 'السكينة والهدوء (دون نقاط أو منافسات)', 'Sakinah Calm (No Points, No Leaderboards)'),
+              title: t('Sakinah Calm (No Points, No Leaderboards)', 'سکینہ و وقار (بغیر اسکور اور مقابلے کے)', 'السكينة والهدوء (دون نقاط أو منافسات)', 'Sakinah wa Waqar (Baghair Score aur Muqable ke)'),
               desc: t(
                 'There are no Taqwa Points and no public leaderboards. A simple day counter (streak) is shown only as a private reminder of consistency — it is not a score, it is never ranked against other people, and missing a day carries no penalty or guilt message. Faith is for Allah (Ikhlas); AMAL OS aims at peaceful, steady habits rooted in Prophetic ease.',
                 'کوئی اسکور یا عوامی مقابلہ نہیں ہے۔ دنوں کی سادہ گنتی (streak) صرف آپ کی اپنی یاددہانی کے لیے ہے — یہ کوئی نمبر نہیں، دوسروں سے موازنہ نہیں ہوتا، اور دن چھوٹ جانے پر کوئی سزا یا شرمندگی کا پیغام نہیں آتا۔ عبادت صرف اللہ کی رضا (اخلاص) کے لیے ہے۔',
@@ -49,7 +49,7 @@ export const AboutSovereignPillars: React.FC = () => {
             },
             {
               icon: '🛡️',
-              title: t('No Ads, No Data Selling & Private Notes', 'اشتہارات اور ڈیٹا فروخت کے بغیر، نجی نوٹس', 'دون إعلانات أو بيع بيانات، وملاحظات خاصة', 'No Ads, No Data Selling & Private Notes'),
+              title: t('No Ads, No Data Selling & Private Notes', 'اشتہارات اور ڈیٹا فروخت کے بغیر، نجی نوٹس', 'دون إعلانات أو بيع بيانات، وملاحظات خاصة', 'Ishtiharat aur Data Farokht ke Baghair, Niji Notes'),
               desc: t(
                 'No commercial ads and no selling of your data to brokers. Most personal data (reflections, goals, settings) is stored in your browser on this device. A few features contact a server — for example live gold/silver rates for Zakat, downloading a Surah, and account/billing if you sign in. The Privacy Policy lists each case plainly.',
                 'کوئی تجارتی اشتہارات نہیں، نہ لوکیشن بروکرز کو بیچی جاتی ہے، اور نہ کوئی بیہیویرل ٹریکر موجود ہے۔ آپ کا شام کا نجی محاسبہ اور توبہ مکمل طور پر آپ کے اپنے فون میں محفوظ رہتی ہے۔',
@@ -59,7 +59,7 @@ export const AboutSovereignPillars: React.FC = () => {
             },
             {
               icon: '⚖️',
-              title: t('Fatwa Firewall & Scholar Oversight', 'اہلِ علم کی نگرانی اور فتویٰ فائر وال', 'ضوابط الإفتاء وإشراف العلماء', 'Fatwa Firewall & Scholar Oversight'),
+              title: t('Fatwa Firewall & Scholar Oversight', 'اہلِ علم کی نگرانی اور فتویٰ فائر وال', 'ضوابط الإفتاء وإشراف العلماء', 'Ahl-e-Ilm ki Nigrani aur Fatwa Firewall'),
               desc: t(
                 'Issuing legal verdicts (Fatwas) belongs exclusively to living, qualified Islamic jurists (Muftis). AMAL OS strictly prohibits machine-generated rulings; all fiqh discussions cite canonical classical texts, and complex inquiries are routed directly to living scholars.',
                 'شریعت کے حتمی فیصلے اور فتاویٰ صرف زندہ و مستند مفتیانِ کرام کا منصب ہیں۔ امل میں کسی خود ساختہ رائے کی قطعی ممانعت ہے؛ تمام فقہی مباحث صرف مستند کلاسیکی کتب سے پیش کیے جاتے ہیں اور پیچیدہ سوالات باقاعدہ اہل علم کے سپرد کیے جاتے ہیں۔',
@@ -69,7 +69,7 @@ export const AboutSovereignPillars: React.FC = () => {
             },
             {
               icon: '🕌',
-              title: t('Ahl al-Sunnah & Four-Madhhab Parity', 'اہل سنت و جماعت اور چاروں فقہی مذاہب کا احترام', 'أهل السنة والجماعة والمذاهب الأربعة', 'Ahl al-Sunnah & Four Madhhabs'),
+              title: t('Ahl al-Sunnah & Four-Madhhab Parity', 'اہل سنت و جماعت اور چاروں فقہی مذاہب کا احترام', 'أهل السنة والجماعة والمذاهب الأربعة', 'Ahl-e-Sunnat wa Jamaat aur Charon Fiqhi Mazahib ka Ehtiram'),
               desc: t(
                 "Universal fidelity to the Sawad al-A'zam. We honor Imam Abu Hanifa, Imam Malik, Imam al-Shafi'i, and Imam Ahmad ibn Hanbal equally, providing full Madhhab toggles for Asr times, Zakat, and comparative Fiqh.",
                 'سوادِ اعظم کے مسلکِ حق پر کامل استقامت۔ امام اعظم ابو حنیفہ، امام مالک، امام شافعی، اور امام احمد بن حنبل رحمہم اللہ کا یکساں احترام، اور عصر کے اوقات اور زکوٰۃ کے لیے مذاہب کے انتخاب کی مکمل سہولت۔',
@@ -79,7 +79,7 @@ export const AboutSovereignPillars: React.FC = () => {
             },
             {
               icon: '🧭',
-              title: t('On-Device Deterministic Math', 'ڈیوائس پر ریاضیاتی و فلکیاتی حساب', 'حسابات فلكية قطعية على الجهاز', 'On-Device Deterministic Math'),
+              title: t('On-Device Deterministic Math', 'ڈیوائس پر ریاضیاتی و فلکیاتی حساب', 'حسابات فلكية قطعية على الجهاز', 'Device par Riyaziati wa Falkiyati Hisab'),
               desc: t(
                 'Prayer times, Hijri dates and Qibla direction are calculated on your device, so those keep working without internet. Features that need fresh data — live gold/silver rates, downloading a Surah you have not opened before, sign-in and billing — do need a connection.',
                 'نماز کے اوقات، ہجری تاریخ، اور قبلہ کی سمت کا قطعی حساب مکمل طور پر آپ کی ڈیوائس پر ہوتا ہے۔ یہ ایپ انٹرنیٹ کے بغیر سو فیصد آف لائن کام کرتی ہے۔',
@@ -89,7 +89,7 @@ export const AboutSovereignPillars: React.FC = () => {
             },
             {
               icon: '📚',
-              title: t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Library (${LIBRARY_ENTRY_COUNT} Kitabein)`),
+              title: t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} Kitabein)`),
               desc: t(
                 'Library entries name their author and source edition (for example Al-Hidayah, Al-Umm, Al-Risalah, Al-Mughni, Bahar-e-Shariat, Riyadh al-Salihin) so you can check a reference yourself. A few works appear under more than one category, so the entry count is not a count of unique titles.',
                 'ہر حوالہ، حدیث کا درجہ اور فقہی مسئلہ براہ راست بنیادی کتب (الہدایہ، الام، الرسالہ، المغنی، بہارِ شریعت، ریاض الصالحین) سے ماخوذ و مصدقہ ہے۔',
@@ -149,7 +149,7 @@ export const AboutSovereignPillars: React.FC = () => {
                 letterSpacing: 0.8,
               }}
             >
-              <span>🛡️</span> ZERO FATWA FABRICATIONS · STRICT SCHOLARLY BOUNDARIES
+              <span>🛡️</span> {t('ZERO FATWA FABRICATIONS · STRICT SCHOLARLY BOUNDARIES', 'خود ساختہ فتویٰ بالکل نہیں · سخت علمی حدود', 'لا فتاوى مختلقة · حدود علمية صارمة', 'Khud-sakhta Fatwa Bilkul Nahi · Sakht Ilmi Hudood')}
             </div>
             <h2
               style={{
@@ -171,7 +171,7 @@ export const AboutSovereignPillars: React.FC = () => {
                 'Digital Research Serving Classical Scholarship (Clerical Assistant, Never a Mufti)',
                 'روایتی علومِ دینیہ کی خدمت میں ڈیجیٹل انڈیکس (صرف کاتب و خادم، کبھی مفتی نہیں)',
                 'البحث الرقمي في خدمة التراث الإسلامي (كاتب وخادم، وليس مفتياً)',
-                'Digital Research Serving Classical Scholarship (Sirf Kaatib, Mufti Nahi)'
+                'Digital Research Classical Uloom ki Khidmat mein (Sirf Kaatib, Mufti Nahi)'
               )}
             </p>
             <p style={{ fontSize: 13, color: '#D1D5DB', marginTop: 12, lineHeight: 1.6 }}>
@@ -240,7 +240,7 @@ export const AboutSovereignPillars: React.FC = () => {
                       )}
                     </span>
                     <h3 style={{ fontSize: 16, fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
-                      Semantic Evidence Retrieval
+                      {t('Semantic Evidence Retrieval', 'معنوی بنیاد پر دلائل کی تلاش', 'استرجاع الأدلة بالمعنى', 'Ma\'nawi Bunyad par Dalail ki Talash')}
                     </h3>
                   </div>
                 </div>
@@ -253,7 +253,7 @@ export const AboutSovereignPillars: React.FC = () => {
                   )}
                 </div>
                 <p style={{ fontSize: 13, color: '#E5E7EB', lineHeight: 1.6, margin: 0 }}>
-                  When a user writes: <em>&ldquo;I feel overwhelmed by workplace pressure and cannot focus during prayer,&rdquo;</em> the semantic search engine identifies the exact Ayahs on Sakinah (peace) and Sabr (patience) directly from the verified classical corpus—<strong>without altering a single word or letter of Islamic text</strong>.
+                  {t('When a user writes: “I feel overwhelmed by workplace pressure and cannot focus during prayer,” the semantic search engine identifies the exact Ayahs on Sakinah (peace) and Sabr (patience) directly from the verified classical corpus — without altering a single word or letter of Islamic text.', 'جب کوئی صارف لکھتا ہے: ”میں دفتر کے دباؤ سے پریشان ہوں اور نماز میں توجہ نہیں دے پاتا“ تو معنوی تلاش کا نظام سکینہ اور صبر پر متعلقہ آیات براہِ راست مستند کلاسیکی ذخیرے سے تلاش کرتا ہے — اسلامی متن کے کسی لفظ یا حرف کو بدلے بغیر۔', 'عندما يكتب المستخدم: «أشعر بضغط العمل ولا أستطيع التركيز في الصلاة»، يحدد محرك البحث الدلالي الآيات المتعلقة بالسكينة والصبر مباشرة من التراث الموثق — دون تغيير أي كلمة أو حرف من النص الإسلامي.', 'Jab koi user likhta hai: “Main daftar ke dabao se pareshan hun aur namaz mein tawajjoh nahi de pata” to ma\'nawi talash ka nizam Sakinah aur Sabr par mutalliqah Ayatein barah-e-rast mustanad classical zakheere se talash karta hai — Islami matan ke kisi lafz ya harf ko badle baghair.')}
                 </p>
               </div>
               <div
@@ -269,9 +269,9 @@ export const AboutSovereignPillars: React.FC = () => {
                   fontWeight: 500,
                 }}
               >
-                <span>Shar&apos;i Boundary: 100% Verbatim</span>
+                <span>{t("Shar'i Boundary: 100% Verbatim", 'شرعی حد: سو فیصد اصل متن', 'الحد الشرعي: النص الأصلي ١٠٠٪', "Shar'i Hadd: Sau Feesad Asal Matan")}</span>
                 <Link href="/ask" style={{ color: '#6EE7B7', textDecoration: 'none', fontWeight: 700 }}>
-                  Try Ask AMAL ➔
+                  {t('Try Ask AMAL ➔', 'Ask AMAL آزمائیں ←', 'جرّب اسأل عمل ←', 'Ask AMAL Aazmayein ➔')}
                 </Link>
               </div>
             </div>
@@ -323,7 +323,7 @@ export const AboutSovereignPillars: React.FC = () => {
                       )}
                     </span>
                     <h3 style={{ fontSize: 16, fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
-                      Intention-to-Action Translation
+                      {t('Intention-to-Action Translation', 'نیت کو عمل میں بدلنا', 'تحويل النية إلى عمل', 'Niyyah ko Amal mein Badalna')}
                     </h3>
                   </div>
                 </div>
@@ -336,7 +336,7 @@ export const AboutSovereignPillars: React.FC = () => {
                   )}
                 </div>
                 <p style={{ fontSize: 13, color: '#E5E7EB', lineHeight: 1.6, margin: 0 }}>
-                  Digital routines break down sweeping aspirations (such as <em>&ldquo;I want to establish Tahajjud&rdquo;</em>) into progressive, micro-habit roadmaps rooted in the Sunnah (e.g., praying 2 Rakahs Witr before sleep, sleeping on right side with Taharah, setting a gentle alarm).
+                  {t('Digital routines break down sweeping aspirations (such as “I want to establish Tahajjud”) into progressive, micro-habit roadmaps rooted in the Sunnah (e.g., praying 2 Rakahs Witr before sleep, sleeping on right side with Taharah, setting a gentle alarm).', 'ڈیجیٹل معمولات بڑی خواہشات (مثلاً ”میں تہجد قائم کرنا چاہتا ہوں“) کو سنت پر مبنی چھوٹی عادتوں کے تدریجی منصوبے میں بدل دیتے ہیں (مثلاً سونے سے پہلے ۲ رکعت وتر، طہارت کے ساتھ دائیں کروٹ سونا، نرم الارم لگانا)۔', 'تحوّل الروتينات الرقمية الطموحات الكبيرة (مثل «أريد قيام التهجد») إلى خطط تدريجية لعادات صغيرة مستندة إلى السنة (مثل ركعتي الوتر قبل النوم، والنوم على الجانب الأيمن بطهارة، وضبط منبه لطيف).', 'Digital mamoolat bari khwahishat (maslan “Main Tahajjud qaim karna chahta hun”) ko Sunnat par mabni chhoti aadaton ke tadreeji mansoobe mein badal dete hain (maslan sone se pehle 2 Raka\'at Witr, taharat ke saath daayein karwat sona, narm alarm lagana).')}
                 </p>
               </div>
               <div
@@ -352,9 +352,9 @@ export const AboutSovereignPillars: React.FC = () => {
                   fontWeight: 500,
                 }}
               >
-                <span>Shar&apos;i Boundary: Sunnah Habits Only</span>
+                <span>{t("Shar'i Boundary: Sunnah Habits Only", 'شرعی حد: صرف مسنون عادات', 'الحد الشرعي: عادات مسنونة فقط', "Shar'i Hadd: Sirf Masnoon Aadatein")}</span>
                 <Link href="/journeys" style={{ color: '#6EE7B7', textDecoration: 'none', fontWeight: 700 }}>
-                  View Journeys ➔
+                  {t('View Journeys ➔', 'سفرِ عمل دیکھیں ←', 'عرض الرحلات ←', 'Safar-e-Amal Dekhein ➔')}
                 </Link>
               </div>
             </div>
@@ -406,7 +406,7 @@ export const AboutSovereignPillars: React.FC = () => {
                       )}
                     </span>
                     <h3 style={{ fontSize: 16, fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
-                      Automatic Cross-Referencing
+                      {t('Automatic Cross-Referencing', 'خودکار باہمی حوالہ جات', 'الإحالة المرجعية التلقائية', 'Khudkar Bahami Hawala-jaat')}
                     </h3>
                   </div>
                 </div>
@@ -419,7 +419,7 @@ export const AboutSovereignPillars: React.FC = () => {
                   )}
                 </div>
                 <p style={{ fontSize: 13, color: '#E5E7EB', lineHeight: 1.6, margin: 0 }}>
-                  When reading a verse in the Holy Quran, the cross-referencing index automatically surfaces corresponding commentary from <em>Khaza'in-ul-Irfan</em>, legal applications from <em>Bahar-e-Shariat</em>, and relevant Hadith from <em>Riyadh al-Salihin</em>, providing complete context in seconds.
+                  {t('When reading a verse in the Holy Quran, the cross-referencing index automatically surfaces corresponding commentary from Khaza\'in-ul-Irfan, legal applications from Bahar-e-Shariat, and relevant Hadith from Riyadh al-Salihin, providing complete context in seconds.', 'قرآن کریم کی آیت پڑھتے وقت باہمی حوالہ جات کا اشاریہ خودکار طور پر خزائن العرفان کی تفسیر، بہارِ شریعت کے فقہی مسائل اور ریاض الصالحین کی متعلقہ حدیث سامنے لاتا ہے، یوں چند لمحوں میں مکمل پس منظر مل جاتا ہے۔', 'عند قراءة آية من القرآن الكريم، يعرض فهرس الإحالات تلقائياً التفسير من خزائن العرفان، والتطبيقات الفقهية من بهار شريعت، والحديث ذا الصلة من رياض الصالحين، فيوفر السياق الكامل في ثوانٍ.', 'Quran Kareem ki ayat parhte waqt bahami hawala-jaat ka ishariya khudkar tor par Khaza\'in-ul-Irfan ki tafseer, Bahar-e-Shariat ke fiqhi masail aur Riyadh al-Salihin ki mutalliqah Hadith samne lata hai, yun chand lamhon mein mukammal pas-manzar mil jata hai.')}
                 </p>
               </div>
               <div
@@ -435,9 +435,9 @@ export const AboutSovereignPillars: React.FC = () => {
                   fontWeight: 500,
                 }}
               >
-                <span>Shar&apos;i Boundary: Unaltered Primary Sources</span>
+                <span>{t("Shar'i Boundary: Unaltered Primary Sources", 'شرعی حد: غیر تبدیل شدہ اصل مآخذ', 'الحد الشرعي: مصادر أصلية دون تغيير', "Shar'i Hadd: Ghair Tabdeel-shuda Asal Maakhiz")}</span>
                 <Link href="/library" style={{ color: '#6EE7B7', textDecoration: 'none', fontWeight: 700 }}>
-                  Explore the Library ➔
+                  {t('Explore the Library ➔', 'کتب خانہ دیکھیں ←', 'استكشف المكتبة ←', 'Kutub Khana Dekhein ➔')}
                 </Link>
               </div>
             </div>
@@ -489,7 +489,7 @@ export const AboutSovereignPillars: React.FC = () => {
                       )}
                     </span>
                     <h3 style={{ fontSize: 16, fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
-                      Mufti Query Dossier Preparation
+                      {t('Mufti Query Dossier Preparation', 'مفتی صاحب کے لیے سوال کی فائل تیار کرنا', 'إعداد ملف الاستفتاء للمفتي', 'Mufti Sahib ke liye Sawal ki File Tayyar Karna')}
                     </h3>
                   </div>
                 </div>
@@ -502,7 +502,7 @@ export const AboutSovereignPillars: React.FC = () => {
                   )}
                 </div>
                 <p style={{ fontSize: 13, color: '#E5E7EB', lineHeight: 1.6, margin: 0 }}>
-                  When a user submits a complex question, the system structures the background details (context, timeline, parties involved) into an organized case brief for a qualified human Mufti to review, speeding up authentic scholarly response times without ever attempting to issue the verdict itself.
+                  {t('When a user submits a complex question, the system structures the background details (context, timeline, parties involved) into an organized case brief for a qualified human Mufti to review, speeding up authentic scholarly response times without ever attempting to issue the verdict itself.', 'جب کوئی صارف پیچیدہ سوال بھیجتا ہے تو نظام پس منظر کی تفصیلات (حالات، وقت، متعلقہ افراد) کو مستند مفتی صاحب کے جائزے کے لیے منظم فائل کی صورت دیتا ہے، یوں مستند علمی جواب میں تیزی آتی ہے، خود فیصلہ جاری کرنے کی کوشش کیے بغیر۔', 'عندما يرسل المستخدم سؤالاً معقداً، ينظم النظام تفاصيل الخلفية (السياق والجدول الزمني والأطراف) في ملف منظم ليراجعه مفتٍ مؤهل، مما يسرّع الرد العلمي الموثوق دون أن يحاول إصدار الحكم بنفسه.', 'Jab koi user pechida sawal bhejta hai to nizam pas-manzar ki tafseelat (halat, waqt, mutalliqah afraad) ko mustanad Mufti Sahib ke jaize ke liye munazzam file ki soorat deta hai, yun mustanad ilmi jawab mein tezi aati hai, khud faisla jari karne ki koshish kiye baghair.')}
                 </p>
               </div>
               <div
@@ -518,9 +518,9 @@ export const AboutSovereignPillars: React.FC = () => {
                   fontWeight: 500,
                 }}
               >
-                <span>Shar&apos;i Boundary: Strict Human Mufti Ifta</span>
+                <span>{t("Shar'i Boundary: Strict Human Mufti Ifta", 'شرعی حد: فتویٰ صرف مستند مفتی صاحب کا', 'الحد الشرعي: الإفتاء للمفتي المؤهل فقط', "Shar'i Hadd: Fatwa Sirf Mustanad Mufti Sahib ka")}</span>
                 <Link href="/decision-room" style={{ color: '#6EE7B7', textDecoration: 'none', fontWeight: 700 }}>
-                  Deen Decision Room ➔
+                  {t('Deen Decision Room ➔', 'دینی فیصلہ روم ←', 'غرفة القرار الديني ←', 'Deeni Faisla Room ➔')}
                 </Link>
               </div>
             </div>
@@ -558,7 +558,7 @@ export const AboutSovereignPillars: React.FC = () => {
                 'Ad-Free · References Named · Ahl al-Sunnah',
                 'اشتہارات سے پاک · حوالے درج · اہلِ سنت و جماعت',
                 'خالٍ من الإعلانات · مأمون من الهذيان · أهل السنة والجماعة',
-                'Ad-Free · References Named · Ahl al-Sunnah'
+                'Ishtiharat se Pak · Hawale Darj · Ahl-e-Sunnat wa Jamaat'
               )}
             </span>
           </div>

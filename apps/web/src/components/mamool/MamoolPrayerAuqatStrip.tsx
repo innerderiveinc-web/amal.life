@@ -70,12 +70,32 @@ export const MamoolPrayerAuqatStrip: React.FC<MamoolPrayerAuqatStripProps> = ({
     }
   };
 
+  // Engine data carries only English/Urdu slot names; localize the known
+  // slot titles here so Roman/Arabic do not fall back to English.
+  const SLOT_NAME_ROMAN: Record<string, string> = {
+    "Blessed Hours of Jumu'ah": "Juma-tul-Mubarak ke Mubarak Auqat",
+    'Blessed Dawn Hours (Fajr & Ishraq)': 'Subh ke Masnoon Auqat (Fajr wa Ishraq)',
+    'Mid-Morning Hours (Salat al-Duha / Chasht)': 'Chasht wa Ishraq ka Mubarak Waqt (Salat-ud-Duha)',
+    'Midday Hours (Dhuhr Prayer & Sunan)': 'Dhuhr ka Waqt (Namaz-e-Dhuhr aur Sunnat-e-Muakkada)',
+    'Asr to Sunset (Adhkar & Tasbih)': 'Asr ta Maghrib (Istighfar aur Tasbih ka Waqt)',
+    'Sunset Hours (Maghrib & Salat al-Awwabin)': 'Maghrib ka Waqt (Ghurub-e-Aftab wa Salat-ul-Awwabeen)',
+    'Night Hours (Isha, Witr, Surah al-Mulk & Rest)': 'Raat ke Auqat (Isha, Witr, Surah al-Mulk aur Aaram)',
+  };
+  const SLOT_NAME_ARABIC: Record<string, string> = {
+    "Blessed Hours of Jumu'ah": 'ساعات الجمعة المباركة',
+    'Blessed Dawn Hours (Fajr & Ishraq)': 'ساعات الفجر والإشراق المباركة',
+    'Mid-Morning Hours (Salat al-Duha / Chasht)': 'ساعات الضحى (صلاة الضحى)',
+    'Midday Hours (Dhuhr Prayer & Sunan)': 'ساعات الظهر (صلاة الظهر والسنن)',
+    'Asr to Sunset (Adhkar & Tasbih)': 'من العصر إلى الغروب (الأذكار والتسبيح)',
+    'Sunset Hours (Maghrib & Salat al-Awwabin)': 'ساعات الغروب (المغرب وصلاة الأوابين)',
+    'Night Hours (Isha, Witr, Surah al-Mulk & Rest)': 'ساعات الليل (العشاء والوتر وسورة الملك والراحة)',
+  };
   const currentSlotDisplay = isUrdu
     ? mamool.currentSlotNameUrdu
     : isArabic
-    ? (mamool.currentSlotNameUrdu || mamool.currentSlotNameEnglish)
+    ? (SLOT_NAME_ARABIC[mamool.currentSlotNameEnglish] || mamool.currentSlotNameUrdu || mamool.currentSlotNameEnglish)
     : isRomanUrdu
-    ? (mamool.currentSlotNameEnglish || mamool.currentSlotNameUrdu)
+    ? (SLOT_NAME_ROMAN[mamool.currentSlotNameEnglish] || mamool.currentSlotNameEnglish || mamool.currentSlotNameUrdu)
     : mamool.currentSlotNameEnglish;
 
   return (
@@ -306,7 +326,7 @@ export const MamoolPrayerAuqatStrip: React.FC<MamoolPrayerAuqatStripProps> = ({
               title={t('Morning & Evening Sunnah Adhkar', 'صبح و شام کے مسنون اذکار', 'أذكار الصباح والمساء المسنونة', 'Subh wa Sham ke Masnoon Adhkar')}
             >
               <span>🌅</span>
-              <span>{t('Daily Adhkar', 'مسنون اذکار', 'الأذكار اليومية', 'Daily Adhkar')}</span>
+              <span>{t('Daily Adhkar', 'مسنون اذکار', 'الأذكار اليومية', 'Masnoon Adhkar')}</span>
             </Link>
 
             <Link

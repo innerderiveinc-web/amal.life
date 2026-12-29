@@ -5696,6 +5696,17 @@ header nav.amal-main-nav { flex-wrap: wrap; row-gap: 6px; width: 100%; box-sizin
 @media (max-width: 900px) {
   .nav-ribbon-tools { flex-wrap: wrap; justify-content: flex-end; }
 }
+/* Top-bar crowding (round 2): secondary labels hide first on narrower
+   widths; every feature stays reachable (search button, profile menu,
+   prayer link). Brand badge already hides <=1400px and the search label
+   <=1240px above. */
+@media (max-width: 1100px) {
+  .nav-hanafi-badge, .nav-search-kbd { display: none !important; }
+  .nav-ribbon-tools button { padding-left: 6px !important; padding-right: 6px !important; }
+}
+@media (max-width: 900px) {
+  .nav-prayer-countdown, .nav-profile-label { display: none !important; }
+}
 
 /* Footer: equal columns, no empty right space, even stacking */
 .footer-nav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; align-items: stretch; }
@@ -5707,12 +5718,15 @@ header nav.amal-main-nav { flex-wrap: wrap; row-gap: 6px; width: 100%; box-sizin
   .footer-nav-grid { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
-/* Toasts: bottom-right corner, above mobile bottom nav, never wider than
-   viewport, and never blocking clicks/text underneath (pointer-events none). */
-.amal-toast-container { width: max-content; max-width: min(92vw, 420px); box-sizing: border-box; left: auto !important; right: 16px !important; transform: none !important; align-items: flex-end !important; pointer-events: none !important; }
-.amal-toast-item { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; pointer-events: none !important; }
-@media (max-width: 768px) {
-  .amal-toast-container { bottom: 92px !important; right: 12px !important; max-width: calc(100vw - 24px); }
+/* Toasts: bottom-LEFT corner (round 3) — clear of page headings/mode
+   buttons at the top and of the bottom-right Quran player / Tilawat
+   controls. Vertical offsets live in Toast.tsx (responsive, above the
+   player/bottom nav); never wider than viewport. Container ignores
+   clicks, but the toast item itself stays clickable so ✕ works. */
+.amal-toast-container { width: max-content; max-width: min(92vw, 420px); box-sizing: border-box; left: 16px !important; right: auto !important; transform: none !important; align-items: flex-start !important; pointer-events: none !important; }
+.amal-toast-item { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; pointer-events: auto !important; }
+@media (max-width: 640px) {
+  .amal-toast-container { left: 12px !important; right: 12px !important; width: auto !important; max-width: calc(100vw - 24px) !important; }
 }
 
 /* Saved-duas side tab / drawer trigger (wherever rendered): keep it

@@ -147,7 +147,7 @@ export default function Home() {
               {t('Read Quran', 'قرآن پڑھیں', 'اقرأ القرآن', 'Quran Parhein')}
             </Link>
             <Link href="/library" style={{ textDecoration: 'none', padding: '10px 18px', borderRadius: 10, backgroundColor: '#FFFFFF', color: '#065F46', border: '1px solid #065F46', fontWeight: 800, fontSize: 14 }}>
-              {t('Classical Library', 'کلاسیکی کتب خانہ', 'المكتبة التراثية', 'Classical Library')}
+              {t('Classical Library', 'کلاسیکی کتب خانہ', 'المكتبة التراثية', 'Classical Kutub Khana')}
             </Link>
           </div>
         </section>

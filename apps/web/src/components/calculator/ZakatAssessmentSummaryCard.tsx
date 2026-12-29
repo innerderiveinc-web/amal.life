@@ -15,6 +15,11 @@ export interface ZakatAssessmentSummaryCardProps {
   /** False until gold/silver rates have loaded; verdict, nisab figure
    *  and PDF stay hidden/disabled so a stale threshold is never shown. */
   ratesSettled?: boolean;
+  /** Current per-gram rates + standard, so the nisab footnote is always
+   *  derived from the rates actually in use (never a stale preset). */
+  goldPrice?: number;
+  silverPrice?: number;
+  nisabStandard?: 'SILVER' | 'GOLD';
   rateSource?: 'live' | 'preset' | 'manual';
   rateSourceLabel?: string | null;
   ratesUpdatedAt?: string | null;
@@ -26,11 +31,30 @@ export const ZakatAssessmentSummaryCard: React.FC<ZakatAssessmentSummaryCardProp
   madhhab,
   setZakatCert,
   ratesSettled = false,
+  goldPrice,
+  silverPrice,
+  nisabStandard = 'SILVER',
   rateSource,
   rateSourceLabel,
   ratesUpdatedAt,
 }) => {
   const { t } = useLanguage();
+  const nisabGrams = nisabStandard === 'GOLD' ? 87.48 : 612.36;
+  const nisabRatePerGram = nisabStandard === 'GOLD' ? goldPrice : silverPrice;
+  const derivedNisabFootnote =
+    ratesSettled && typeof nisabRatePerGram === 'number' && nisabRatePerGram > 0
+      ? t(
+          `${nisabStandard === 'GOLD' ? 'Gold' : 'Silver'} nisab: ${nisabGrams}g \u00d7 ${currency} ${nisabRatePerGram.toLocaleString(undefined, { maximumFractionDigits: 2 })}/g = ${currency} ${(nisabGrams * nisabRatePerGram).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`,
+          `${nisabStandard === 'GOLD' ? 'سونے' : 'چاندی'} کا نصاب: ${nisabGrams} گرام \u00d7 ${currency} ${nisabRatePerGram.toLocaleString(undefined, { maximumFractionDigits: 2 })}/گرام = ${currency} ${(nisabGrams * nisabRatePerGram).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}۔`,
+          `نصاب ${nisabStandard === 'GOLD' ? 'الذهب' : 'الفضة'}: ${nisabGrams} غرام \u00d7 ${currency} ${nisabRatePerGram.toLocaleString(undefined, { maximumFractionDigits: 2 })}/غرام = ${currency} ${(nisabGrams * nisabRatePerGram).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`,
+          `${nisabStandard === 'GOLD' ? 'Sone' : 'Chandi'} ka nisab: ${nisabGrams}g \u00d7 ${currency} ${nisabRatePerGram.toLocaleString(undefined, { maximumFractionDigits: 2 })}/g = ${currency} ${(nisabGrams * nisabRatePerGram).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`
+        )
+      : null;
+  // The engine's own nisab-basis note is replaced by the derived footnote
+  // above; before rates settle it would cite the initial preset rate.
+  const visibleMadhhabNotes = (zakatResult.madhhabNotes || []).filter(
+    (note) => !/^(Silver|Gold) standard used \(/.test(note)
+  );
   const hasInput = zakatResult.totalZakatableAssets > 0;
   const pdfDisabledReason = !ratesSettled
     ? t(
@@ -179,7 +203,7 @@ export const ZakatAssessmentSummaryCard: React.FC<ZakatAssessmentSummaryCardProp
         </div>
       </div>
 
-      {zakatResult.madhhabNotes && zakatResult.madhhabNotes.length > 0 && (
+      {(!ratesSettled || derivedNisabFootnote || visibleMadhhabNotes.length > 0) && (
         <div
           style={{
             marginTop: 20,
@@ -190,11 +214,28 @@ export const ZakatAssessmentSummaryCard: React.FC<ZakatAssessmentSummaryCardProp
             color: '#4B5563',
           }}
         >
-          {zakatResult.madhhabNotes.map((note, i) => (
-            <p key={i} style={{ margin: '4px 0' }}>
-              • {note}
+          {!ratesSettled ? (
+            <p style={{ margin: '4px 0' }}>
+              •{' '}
+              {t(
+                'Nisab basis: loading current gold & silver rates\u2026',
+                'حدِ نصاب: موجودہ سونے چاندی کے نرخ لوڈ ہو رہے ہیں\u2026',
+                'أساس النصاب: جارٍ تحميل أسعار الذهب والفضة الحالية\u2026',
+                'Nisab ki buniyad: maujooda sone chandi ke rate load ho rahe hain\u2026'
+              )}
             </p>
-          ))}
+          ) : (
+            <>
+              {derivedNisabFootnote ? (
+                <p style={{ margin: '4px 0' }}>• {derivedNisabFootnote}</p>
+              ) : null}
+              {visibleMadhhabNotes.map((note, i) => (
+                <p key={i} style={{ margin: '4px 0' }}>
+                  • {note}
+                </p>
+              ))}
+            </>
+          )}
         </div>
       )}
 

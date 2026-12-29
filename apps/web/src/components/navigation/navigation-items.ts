@@ -1,4 +1,4 @@
-import { WOMEN_BOOK_COUNT, SAHABIYYAT_COUNT } from '../../lib/content-counts';
+import { WOMEN_BOOK_COUNT, SAHABIYYAT_COUNT, JOURNEY_COUNT, JOURNEY_MIN_DAYS, JOURNEY_MAX_DAYS, LIBRARY_ENTRY_COUNT } from '../../lib/content-counts';
 
 export interface NavigationItem {
   title: string;
@@ -24,7 +24,7 @@ export const ilmItems: NavigationItem[] = [
   { title: 'Quran Audio Hub (4 Master Qurra)', titleUrdu: 'تلاوت قرآن (۴ قراء)', titleArabic: 'تلاوات القرآن (٤ قراء)', titleRoman: 'Quran Audio (4 Mashhoor Qurra)', href: '/quran?tab=audio', icon: '♪' },
   { title: 'Word-by-Word Tajweed & Makharij', titleUrdu: 'تجوید و مخارج آڈیو', titleArabic: 'أحكام التجويد والمخارج', titleRoman: 'Tajweed & Makharij Audio', href: '/quran?tab=tajweed', icon: '♫' },
   { title: 'Ayah Wisdom & Sunnah Cards Studio', titleUrdu: 'قرآنی حکمت و تدبر کارڈز', titleArabic: 'بطاقات الحكمة والتدبر', titleRoman: 'Quranic Wisdom Cards', href: '/wisdom', icon: '✦' },
-  { title: '106-Book Canonical Library', titleUrdu: 'کتب خانہ السواد الاعظم', titleArabic: 'المكتبة التراثية الجامعة', titleRoman: 'Classical Library (Asli Kitabein)', href: '/library', icon: '▦' },
+  { title: `${LIBRARY_ENTRY_COUNT}-Book Canonical Library`, titleUrdu: 'کتب خانہ السواد الاعظم', titleArabic: 'المكتبة التراثية الجامعة', titleRoman: `Classical Library (${LIBRARY_ENTRY_COUNT} Kitabein)`, href: '/library', icon: '▦' },
   { title: 'Living Sirah & Shama\'il Audiobooks', titleUrdu: 'سیرت النبی ﷺ و شمائل آڈیو بکس', titleArabic: 'السيرة العطرة والشمائل المحمدية', titleRoman: 'Sirat-un-Nabi ﷺ & Shamail Audiobooks', href: '/audio?tab=SIRAH', icon: '✿' },
   { title: 'Classical Dars & Knowledge Vault', titleUrdu: 'خطبات و درس کا خزانہ', titleArabic: 'خزانة الدروس والخطب', titleRoman: 'Dars & Bayan Vault', href: '/vault', icon: '⌂' },
 ];
@@ -46,7 +46,7 @@ export const ahkamItems: NavigationItem[] = [
   { title: 'Qadha-e-Umri & Contemporary Fiqh', titleUrdu: 'قضائے عمری و جدید فقہی مسائل', titleArabic: 'قضاء الفوائت والفقه المعاصر', titleRoman: 'Qadha-e-Umri & Naye Fiqhi Masail', href: '/calculator?tab=qadha', icon: '◐' },
   { title: 'Deen Decision Room (Mufti Packet)', titleUrdu: 'ڈیسیژن روم (مفتی پیکٹ)', titleArabic: 'غرفة القرارات الشرعية', titleRoman: 'Decision Room (Mufti Packet)', href: '/decision-room', icon: '⚖' },
   { title: 'Tazkiyah & Spiritual Clinic', titleUrdu: 'تزکیۂ نفس و باطنی شفا خانہ', titleArabic: 'تزكية النفس والعيادة الروحية', titleRoman: 'Tazkiyah & Spiritual Clinic', href: '/tazkiyah', icon: '❧' },
-  { title: '14-Day Structured Journeys (Suluk)', titleUrdu: 'منظم دینی سفر (سلوک)', titleArabic: 'الرحلات الإيمانية والسلوك', titleRoman: '14-Day Deeni Journeys', href: '/journeys', icon: '➔' },
+  { title: `${JOURNEY_COUNT} Structured Journeys (Suluk, ${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} Days)`, titleUrdu: `${JOURNEY_COUNT} منظم دینی سفر (سلوک، ${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} روزہ)`, titleArabic: `${JOURNEY_COUNT} رحلات إيمانية منظمة (السلوك، ${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} يوماً)`, titleRoman: `${JOURNEY_COUNT} Deeni Journeys (${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} Din)`, href: '/journeys', icon: '➔' },
   { title: 'Niyyah Goals & Spiritual Baselines', titleUrdu: 'دینی اہداف و نیت', titleArabic: 'الأهداف الإيمانية والنيات', titleRoman: 'Deeni Goals & Niyyah Tracker', href: '/goals', icon: '◎' },
   { title: 'Private Muhasabah Vault', titleUrdu: 'شام کا محاسبہ', titleArabic: 'المحاسبة المسائية الخاصة', titleRoman: 'Daily Reflection (Aaj ka Jaiza)', href: '/reflections', icon: '✎' },
   { title: 'Deen Replay Annual Review', titleUrdu: 'دین ری پلے (سالانہ جائزہ)', titleArabic: 'المراجعة السنوية للحياة الإيمانية', titleRoman: 'Deen Replay (Salana Review)', href: '/replay', icon: '↻' },

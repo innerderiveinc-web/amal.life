@@ -26,11 +26,11 @@ export const AboutStewardshipSection: React.FC = () => {
                 'Engineering & Stewardship by Qsura India Pvt Ltd',
                 'قصورہ انڈیا پرائیویٹ لمیٹڈ کی سرپرستی اور انجینئرنگ',
                 'التطوير الهندسي والأمانة المؤسسية لشركة قصورة',
-                'Engineering & Stewardship by Qsura India Pvt Ltd'
+                'Qsura India Pvt Ltd ki Sarparasti aur Engineering'
               )}
             </h2>
             <span style={{ fontSize: 12, color: '#059669', fontWeight: 700 }}>
-              {t('Public Benefit Islamic Technology', 'عوامی فلاح و شرعی امانت', 'تقنية إسلامية للنفع العام والأمانة الشرعية', 'Public Benefit Islamic Technology')}
+              {t('Public Benefit Islamic Technology', 'عوامی فلاح و شرعی امانت', 'تقنية إسلامية للنفع العام والأمانة الشرعية', 'Awami Falah wa Shar\'i Amanat')}
             </span>
           </div>
         </div>
@@ -44,7 +44,7 @@ export const AboutStewardshipSection: React.FC = () => {
         </p>
         <div style={{ backgroundColor: '#F8FAFC', borderRadius: 12, padding: '16px 20px', border: '1px solid #E2E8F0', marginBottom: 16 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#0F172A', marginBottom: 4 }}>
-            {t('Founder & Chief Architect: ', 'بانی و چیف آرکیٹیکٹ: ', 'المؤسس والمهندس الرئيسي: ', 'Founder & Chief Architect: ')}
+            {t('Founder & Chief Architect: ', 'بانی و چیف آرکیٹیکٹ: ', 'المؤسس والمهندس الرئيسي: ', 'Bani wa Chief Architect: ')}
             <span style={{ color: '#065F46' }}>{t('Dr. Irfan Ashraf', 'ڈاکٹر عرفان اشرف', 'د. عرفان أشرف', 'Dr. Irfan Ashraf')}</span>
           </div>
           <div style={{ fontSize: 12, color: '#64748B', lineHeight: 1.6 }}>
@@ -52,7 +52,7 @@ export const AboutStewardshipSection: React.FC = () => {
               'Steward Entity: Qsura India Pvt Ltd · Guiding the mission of delivering an ad-free, private, mathematically exact Islamic computing system free from sectarian deviation and commercial exploitation.',
               'نگران ادارہ: قصورہ انڈیا پرائیویٹ لمیٹڈ · اشتہارات سے پاک، پرائیویٹ، اور قطعی ریاضیاتی اسلامی کمپیوٹنگ سسٹم جو ہر قسم کے تجارتی استحصال سے پاک ہو۔',
               'الجهة الراعية: شركة قصورة إنديا · تحقيق رؤية منصة إسلامية خالية من الإعلانات والتتبع التجاري ومبنية على الحسابات الفلكية القطعية.',
-              'Steward Entity: Qsura India Pvt Ltd · Ad-free, private, mathematically exact computing system jo har tarah ke commercial ads se pak ho.'
+              'Nigran Idara: Qsura India Pvt Ltd · Ad-free, private, mathematically exact computing system jo har tarah ke commercial ads se pak ho.'
             )}
           </div>
         </div>
@@ -92,7 +92,7 @@ export const AboutStewardshipSection: React.FC = () => {
             'Scholarly Feedback & Community Contact',
             'علمی نظرثانی اور ادارہ جاتی رابطہ',
             'المراجعات العلمية والتواصل المؤسسي',
-            'Scholarly Feedback & Contact'
+            'Ilmi Nazar-sani aur Idara-jati Rabta'
           )}
         </h3>
         <p
@@ -124,7 +124,7 @@ export const AboutStewardshipSection: React.FC = () => {
               textDecoration: 'none',
             }}
           >
-            {t('Contact Scholarly Desk (scholars@amal.life)', 'علمی ڈیسک سے رابطہ (scholars@amal.life)', 'مراسلة المكتب العلمي (scholars@amal.life)', 'Contact Scholarly Desk (scholars@amal.life)')}
+            {t('Contact Scholarly Desk (scholars@amal.life)', 'علمی ڈیسک سے رابطہ (scholars@amal.life)', 'مراسلة المكتب العلمي (scholars@amal.life)', 'Ilmi Desk se Rabta (scholars@amal.life)')}
           </a>
           <Link
             href="/privacy"
@@ -139,7 +139,7 @@ export const AboutStewardshipSection: React.FC = () => {
               border: '1px solid #A7F3D0',
             }}
           >
-            {t('Read Privacy Pledge 🔒', 'رازداری اور امانت کا عہدنامہ 🔒', 'ميثاق الخصوصية والأمانة 🔒', 'Read Privacy Pledge 🔒')}
+            {t('Read Privacy Pledge 🔒', 'رازداری اور امانت کا عہدنامہ 🔒', 'ميثاق الخصوصية والأمانة 🔒', 'Razdaari aur Amanat ka Ahadnama 🔒')}
           </Link>
         </div>
       </section>

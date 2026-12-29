@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { NavAppItem } from './AppsLauncherPopover';
-import { WOMEN_BOOK_COUNT } from '../../lib/content-counts';
+import { WOMEN_BOOK_COUNT, JOURNEY_COUNT, JOURNEY_MIN_DAYS, JOURNEY_MAX_DAYS } from '../../lib/content-counts';
 
 export interface NavigationMobileMenuProps {
   isOpen: boolean;
@@ -189,18 +189,18 @@ export const NavigationMobileMenu: React.FC<NavigationMobileMenuProps> = ({
                 : currentLang === 'ar'
                 ? 'الرحلات الإيمانية والمسار اليومي'
                 : currentLang === 'roman'
-                ? '14-Day Deeni Journeys'
-                : 'Spiritual Journeys (8 Roadmaps)'}
+                ? `${JOURNEY_COUNT} Deeni Journeys (${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} Din)`
+                : `Spiritual Journeys (${JOURNEY_COUNT} Roadmaps, ${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} Days)`}
             </span>
           </div>
           <span style={{ fontSize: 10, backgroundColor: '#047857', color: '#FFFFFF', padding: '2px 6px', borderRadius: 4, fontWeight: 700 }}>
             {currentLang === 'ur'
-              ? '14 روزہ'
+              ? `${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} روزہ`
               : currentLang === 'ar'
-              ? '١٤ يوماً'
+              ? `${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} يوماً`
               : currentLang === 'roman'
-              ? '14-Day'
-              : '14-Day'}
+              ? `${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} Din`
+              : `${JOURNEY_MIN_DAYS}–${JOURNEY_MAX_DAYS} Days`}
           </span>
         </Link>
 

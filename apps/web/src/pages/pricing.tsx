@@ -185,6 +185,44 @@ export default function SaasPricingAndWorkspacesPage() {
     }
   };
 
+  // Plan descriptions arrive from the billing API in English only. For the
+  // known plan codes, show a faithful translation of that same text in the
+  // selected language; unknown plans keep the API text unchanged.
+  const localizePlanDescription = (plan: BillingPlan) => {
+    switch (plan.planCode) {
+      case 'FREE':
+        return t(
+          plan.description,
+          'بنیادی اسلامی لائف انٹیلی جنس، مکمل پرائیویسی کے ساتھ — قرآن، نماز اور بنیادی اسفار۔',
+          'ذكاء حياتي إسلامي أساسي مع خصوصية كاملة — القرآن والصلاة ورحلات أساسية.',
+          'Bunyadi Islami life intelligence, mukammal privacy ke saath — Quran, Namaz aur basic journeys.'
+        );
+      case 'PLUS_MONTHLY':
+        return t(
+          plan.description,
+          'زیادہ گہری پرسنلائزیشن، لامحدود اسفار، ایڈوانسڈ انسائٹس اور وائس کنٹینیوٹی۔',
+          'تخصيص أعمق، ورحلات غير محدودة، ورؤى متقدمة، واستمرارية صوتية.',
+          'Zyada gehri personalization, unlimited journeys, advanced insights aur voice continuity.'
+        );
+      case 'FAMILY_MONTHLY':
+        return t(
+          plan.description,
+          '5 خاندانی افراد تک کے لیے مکمل پلس فوائد، مشترکہ اسفار اور نجی غور و فکر کی الگ حفاظت کے ساتھ۔',
+          'مزايا بلس الكاملة لما يصل إلى 5 من أفراد العائلة، مع رحلات مشتركة وعزل خاص للتأملات.',
+          '5 family members tak ke liye mukammal Plus faide, shared journeys aur private reflection ki alag hifazat ke saath.'
+        );
+      case 'INSTITUTION_MOSQUE':
+        return t(
+          plan.description,
+          'پوری کمیونٹی کے لیے اسفار، مجموعی شرکت کے اینالیٹکس اور تصدیق شدہ علماء سے رابطہ کاری۔',
+          'رحلات على مستوى المجتمع، وتحليلات إجمالية للمشاركة، وتنسيق مع علماء موثوقين.',
+          'Poori community ke liye journeys, majmooi shirkat ke analytics aur verified scholar coordination.'
+        );
+      default:
+        return plan.description;
+    }
+  };
+
   const formatPrice = (cents: number, currency: string) => {
     if (cents === 0) return t('Free', 'مفت', 'مجاني', 'Free');
     const amount = (cents / 100).toLocaleString();
@@ -299,13 +337,18 @@ export default function SaasPricingAndWorkspacesPage() {
                       {formatPrice(plan.priceCents, plan.currency)}
                       {plan.priceCents > 0 && <span style={{ fontSize: 13, fontWeight: 600, color: '#6B7280' }}> / {plan.interval.toLowerCase()}</span>}
                     </div>
-                    <p style={{ fontSize: 13, color: '#4B5563', lineHeight: 1.5, margin: '8px 0 16px' }}>{plan.description}</p>
+                    <p style={{ fontSize: 13, color: '#4B5563', lineHeight: 1.5, margin: '8px 0 16px' }}>{localizePlanDescription(plan)}</p>
                   </div>
 
                   <button
                     type="button"
-                    disabled={isCurrent || actionBusy === plan.planCode}
+                    disabled={!isAuthenticated || isCurrent || actionBusy === plan.planCode}
                     onClick={() => handleSubscribe(plan.planCode)}
+                    title={
+                      !isAuthenticated
+                        ? t('Sign in first to activate a plan', 'پلان فعال کرنے کے لیے پہلے سائن ان کریں', 'سجل الدخول أولاً لتفعيل الباقة', 'Plan activate karne ke liye pehle sign in karein')
+                        : undefined
+                    }
                     style={{
                       width: '100%',
                       padding: '10px 14px',
@@ -313,17 +356,29 @@ export default function SaasPricingAndWorkspacesPage() {
                       border: 'none',
                       fontWeight: 700,
                       fontSize: 13.5,
-                      cursor: isCurrent ? 'default' : 'pointer',
-                      backgroundColor: isCurrent ? '#E5E7EB' : '#064E3B',
-                      color: isCurrent ? '#6B7280' : '#FEF08A',
+                      cursor: !isAuthenticated ? 'not-allowed' : isCurrent ? 'default' : 'pointer',
+                      backgroundColor: !isAuthenticated || isCurrent ? '#E5E7EB' : '#064E3B',
+                      color: !isAuthenticated || isCurrent ? '#6B7280' : '#FEF08A',
                     }}
                   >
-                    {isCurrent
+                    {!isAuthenticated
+                      ? t('Sign in first', 'پہلے سائن ان کریں', 'سجل الدخول أولاً', 'Pehle sign in karein')
+                      : isCurrent
                       ? t('Active Plan', 'فعال پلان', 'الباقة الحالية', 'Active Plan')
                       : actionBusy === plan.planCode
                       ? t('Activating...', 'فعال ہو رہا ہے...', 'جاري التفعيل...', 'Activating...')
                       : t('Activate Plan', 'یہ پلان منتخب کریں', 'تفعيل الباقة', 'Activate Plan')}
                   </button>
+                  {!isAuthenticated && (
+                    <p style={{ fontSize: 12, color: '#92400E', margin: '8px 0 0', textAlign: 'center' }}>
+                      {t(
+                        'Sign in to activate this plan.',
+                        'یہ پلان فعال کرنے کے لیے سائن ان کریں۔',
+                        'سجل الدخول لتفعيل هذه الباقة.',
+                        'Is plan ko activate karne ke liye pehle sign in karein.'
+                      )}
+                    </p>
+                  )}
                 </div>
               );
             })}

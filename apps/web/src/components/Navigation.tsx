@@ -209,7 +209,7 @@ export const Navigation: React.FC = () => {
           >
             <span>⌕</span>
             <span className="nav-search-label" style={{ fontSize: 12 }}>{currentLang === 'ur' ? 'تلاش' : currentLang === 'roman' ? 'Search' : 'Search'}</span>
-            <kbd style={{ fontSize: 11, backgroundColor: '#E2E8F0', color: '#334155', padding: '1px 5px', borderRadius: 4, fontWeight: 700 }}>⌘K</kbd>
+            <kbd className="nav-search-kbd" style={{ fontSize: 11, backgroundColor: '#E2E8F0', color: '#334155', padding: '1px 5px', borderRadius: 4, fontWeight: 700 }}>⌘K</kbd>
           </button>
 
           {/* Bookmarks & Support moved into the Profile & Settings menu (top ribbon) */}

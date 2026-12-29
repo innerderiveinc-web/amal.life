@@ -382,6 +382,9 @@ export function ZakatCalculatorTab({
           madhhab={madhhab}
           setZakatCert={setZakatCert}
           ratesSettled={ratesStatus.settled}
+          goldPrice={goldPrice}
+          silverPrice={silverPrice}
+          nisabStandard={nisabStandard}
           rateSource={ratesStatus.source}
           rateSourceLabel={ratesStatus.sourceLabel}
           ratesUpdatedAt={ratesStatus.updatedAt}

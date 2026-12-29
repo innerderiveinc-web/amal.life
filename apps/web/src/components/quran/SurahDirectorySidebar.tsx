@@ -1,5 +1,5 @@
 import React from 'react';
-import { QuranSurahMeta } from '../../lib/quran-114-directory';
+import { ALL_114_SURAHS, QuranSurahMeta } from '../../lib/quran-114-directory';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface SurahDirectorySidebarProps {
@@ -24,6 +24,14 @@ export const SurahDirectorySidebar: React.FC<SurahDirectorySidebarProps> = ({
   onSelectSurah,
 }) => {
   const { t } = useLanguage();
+
+  // Filter-chip counts are derived from the surah directory data itself so
+  // they always match the list classifications (e.g. Ar-Rahman = Meccan).
+  const totalSurahCount = ALL_114_SURAHS.length;
+  const meccanCount = ALL_114_SURAHS.filter((s) => s.revelationType === 'MECCAN').length;
+  const medinanCount = ALL_114_SURAHS.filter((s) => s.revelationType === 'MEDINAN').length;
+  const toUrduDigits = (n: number) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)] ?? d);
+  const toArabicDigits = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)] ?? d);
 
   return (
     <div
@@ -97,10 +105,25 @@ export const SurahDirectorySidebar: React.FC<SurahDirectorySidebarProps> = ({
             }}
           >
             {rf === 'ALL'
-              ? t('All (114)', 'سب سورتیں (۱۱۴)', 'الكل (١١٤)', 'Sab Surahs (114)')
+              ? t(
+                  `All (${totalSurahCount})`,
+                  `سب سورتیں (${toUrduDigits(totalSurahCount)})`,
+                  `الكل (${toArabicDigits(totalSurahCount)})`,
+                  `Sab Surahs (${totalSurahCount})`
+                )
               : rf === 'MECCAN'
-                ? t('Meccan (86)', 'مکی (۸۶)', 'مكية (٨٦)', 'Makki (86)')
-                : t('Medinan (28)', 'مدنی (۲۸)', 'مدنية (٢٨)', 'Madani (28)')}
+                ? t(
+                    `Meccan (${meccanCount})`,
+                    `مکی (${toUrduDigits(meccanCount)})`,
+                    `مكية (${toArabicDigits(meccanCount)})`,
+                    `Makki (${meccanCount})`
+                  )
+                : t(
+                    `Medinan (${medinanCount})`,
+                    `مدنی (${toUrduDigits(medinanCount)})`,
+                    `مدنية (${toArabicDigits(medinanCount)})`,
+                    `Madani (${medinanCount})`
+                  )}
           </button>
         ))}
       </div>

@@ -116,7 +116,7 @@ export const ZakatGoldSilverNisabCard: React.FC<ZakatGoldSilverNisabCardProps> =
       }
       setRateSource('preset');
       setRateSourceLabel(
-        'Indicative fallback rates built into AMAL OS — not live market rates. Please check today\'s local rate and edit if needed.'
+        'Indicative fallback rates built into AMAL OS (24K gold / fine silver, per gram) — not live market rates. Please check today\'s local rate and edit if needed.'
       );
       setRatesUpdatedAt(null);
       if (notify) {
@@ -147,8 +147,8 @@ export const ZakatGoldSilverNisabCard: React.FC<ZakatGoldSilverNisabCardProps> =
 
   return (
     <>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, padding: '6px 10px', borderRadius: 8, backgroundColor: rateSource === 'live' ? '#ECFDF5' : '#F8FAFC', border: `1px solid ${rateSource === 'live' && ratesSettled ? '#A7F3D0' : '#E2E8F0'}` }}>
-        <span style={{ fontSize: 11.5, fontWeight: 700, color: rateSource === 'live' ? '#065F46' : '#475569' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 10, padding: '6px 10px', borderRadius: 8, backgroundColor: rateSource === 'live' ? '#ECFDF5' : '#F8FAFC', border: `1px solid ${rateSource === 'live' && ratesSettled ? '#A7F3D0' : '#E2E8F0'}` }}>
+        <span style={{ fontSize: 11.5, fontWeight: 700, flex: '1 1 220px', minWidth: 0, overflowWrap: 'anywhere', color: rateSource === 'live' ? '#065F46' : '#475569' }}>
           {!ratesSettled
             ? t('Loading current gold & silver rates…', 'موجودہ سونے چاندی کے نرخ لوڈ ہو رہے ہیں…', 'جارٍ تحميل أسعار الذهب والفضة الحالية…', 'Maujooda sone chandi ke rate load ho rahe hain…')
             : rateSource === 'live'
@@ -177,6 +177,9 @@ export const ZakatGoldSilverNisabCard: React.FC<ZakatGoldSilverNisabCardProps> =
             color: '#065F46',
             fontSize: 11,
             fontWeight: 700,
+            flexShrink: 0,
+            whiteSpace: 'nowrap',
+            marginLeft: 'auto',
             cursor: isFetchingRates ? 'wait' : 'pointer',
           }}
         >
@@ -241,7 +244,7 @@ export const ZakatGoldSilverNisabCard: React.FC<ZakatGoldSilverNisabCardProps> =
       <div className="calc-grid-2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
         <div>
           <label style={{ fontSize: 12, fontWeight: 700, color: '#4B5563', display: 'block', marginBottom: 4 }}>
-            {t('Gold Price / g', 'قیمتِ سونا فی گرام', 'سعر الذهب لكل غرام', 'Qeemat-e-Sona fi Gram')}
+            {t('Gold Price / g (24K)', 'قیمتِ سونا فی گرام (۲۴ قیراط)', 'سعر الذهب لكل غرام (عيار ٢٤)', 'Qeemat-e-Sona fi Gram (24K)')}
           </label>
           <input
             type="number"
@@ -254,7 +257,7 @@ export const ZakatGoldSilverNisabCard: React.FC<ZakatGoldSilverNisabCardProps> =
         </div>
         <div>
           <label style={{ fontSize: 12, fontWeight: 700, color: '#4B5563', display: 'block', marginBottom: 4 }}>
-            {t('Silver Price / g', 'قیمتِ چاندی فی گرام', 'سعر الفضة لكل غرام', 'Qeemat-e-Chandi fi Gram')}
+            {t('Silver Price / g (fine silver)', 'قیمتِ چاندی فی گرام (خالص چاندی)', 'سعر الفضة لكل غرام (فضة خالصة)', 'Qeemat-e-Chandi fi Gram (khalis chandi)')}
           </label>
           <input
             type="number"

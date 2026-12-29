@@ -193,7 +193,7 @@ export default function CalculatorPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
             <span style={{ fontSize: 28 }}>⚖️</span>
             <h1 style={{ fontSize: 28, fontWeight: 800, color: '#1B4332', margin: 0 }}>
-              {t('Financial Fiqh: Zakat & Miras Engines', 'مالیاتی فقہ: زکوٰۃ و میراث کیلکولیٹر', 'الفقه المالي: حاسبة الزكاة والميراث', 'Financial Fiqh: Zakat & Miras Engines')}
+              {t('Financial Fiqh: Zakat & Miras Engines', 'مالیاتی فقہ: زکوٰۃ و میراث کیلکولیٹر', 'الفقه المالي: حاسبة الزكاة والميراث', 'Maaliyati Fiqh: Zakat o Miras Calculator')}
             </h1>
           </div>
           <p style={{ color: '#4B5563', margin: 0, fontSize: 14 }}>

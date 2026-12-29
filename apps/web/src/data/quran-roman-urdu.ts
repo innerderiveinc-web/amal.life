@@ -426,13 +426,21 @@ export const VERIFIED_ROMAN_QURAN: Record<string, RomanAyahData> = {
     transliteration: "Wa lasawfa yu'ṭīka Rabbuka fatarḍā",
     tarjumaRomanUrdu: "Aur beshak qareeb hai ke tumhara Rab tumhein itna dega ke tum raazi ho jao ge.",
   },
+
+  // =========================================================================
+  // SURAH 55: AR-RAHMAN
+  // =========================================================================
+  '55:1': {
+    transliteration: 'Ar-Raḥmānu',
+    tarjumaRomanUrdu: 'Rehman.',
+  },
 };
 
 /**
  * Phonetic mapper from Uthmanic Arabic letters to readable Latin Transliteration
  */
 const ARABIC_TO_ROMAN_MAP: Record<string, string> = {
-  'ا': 'a', 'أ': 'a', 'إ': 'i', 'آ': 'ā', 'ء': "'", 'ئ': "'", 'ؤ': "'",
+  'ا': 'a', 'ٱ': 'a', 'أ': 'a', 'إ': 'i', 'آ': 'ā', 'ء': "'", 'ئ': "'", 'ؤ': "'",
   'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'j', 'ح': 'ḥ', 'خ': 'kh',
   'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'sh',
   'ص': 'ṣ', 'ض': 'ḍ', 'ط': 'ṭ', 'ظ': 'ẓ', 'ع': "'", 'غ': 'gh',
@@ -470,6 +478,11 @@ export function transliterateArabicToRoman(text: string): string {
     }
     if (ch === 'ا' && out.endsWith('ū')) {
       continue; // silent alif after plural waw
+    }
+    if (ch === 'ٰ' && out.endsWith('a')) {
+      // Dagger alif lengthens the preceding fatha (e.g. مَٰ -> mā, not maā).
+      out = out.slice(0, -1) + 'ā';
+      continue;
     }
     if (ch === 'و' && out.endsWith('u')) {
       out = out.slice(0, -1) + 'ū';

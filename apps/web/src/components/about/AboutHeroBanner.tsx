@@ -34,7 +34,7 @@ export const AboutHeroBanner: React.FC = () => {
             letterSpacing: 1,
           }}
         >
-          <span>🕌</span> {t('About & Methodology', 'تعارف اور منہجِ تحقیق', 'عن المنظومة والمنهج العلمي', 'About & Methodology')}
+          <span>🕌</span> {t('About & Methodology', 'تعارف اور منہجِ تحقیق', 'عن المنظومة والمنهج العلمي', 'About aur Manhaj-e-Tehqeeq')}
         </div>
 
         <h1
@@ -86,7 +86,7 @@ export const AboutHeroBanner: React.FC = () => {
               textDecoration: 'none',
             }}
           >
-            {t('Explore Daily Suite →', 'روزمرہ معمولات دیکھیں →', 'استكشف المنظومة اليومية ←', 'Explore Daily Suite →')}
+            {t('Explore Daily Suite →', 'روزمرہ معمولات دیکھیں →', 'استكشف المنظومة اليومية ←', 'Rozmarrah Mamoolat Dekhein →')}
           </Link>
           <Link
             href="/library"
@@ -101,7 +101,7 @@ export const AboutHeroBanner: React.FC = () => {
               border: '1px solid rgba(255,255,255,0.2)',
             }}
           >
-            {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Library (${LIBRARY_ENTRY_COUNT} Kitabein)`)}
+            {t(`Classical Library (${LIBRARY_ENTRY_COUNT} entries)`, `کلاسیکی لائبریری (${LIBRARY_ENTRY_COUNT} کتب)`, `المكتبة التراثية (${LIBRARY_ENTRY_COUNT} كتاباً)`, `Classical Kutub Khana (${LIBRARY_ENTRY_COUNT} Kitabein)`)}
           </Link>
         </div>
       </div>

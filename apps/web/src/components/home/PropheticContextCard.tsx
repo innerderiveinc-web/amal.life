@@ -69,11 +69,12 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
             if (e.key === 'Enter') onSearchPropheticContext();
           }}
           placeholder={t(
-            'e.g. Unfair treatment at work or in family, grief, or feeling hopeless...',
-            'مثلاً: دفتر یا خاندان میں ناانصافی، غم و تکلیف، یا مایوسی کا احساس...',
-            'مثلاً: ظلم في العمل أو الأسرة، أو حزن، أو شعور باليأس...',
-            'Maslan: Daftar ya khandan mein na-insafi, gham, ya mayoosi ka ehsaas...'
+            'e.g. Unfair treatment at work...',
+            'مثلاً: دفتر میں ناانصافی...',
+            'مثلاً: ظلم في العمل...',
+            'Maslan: Daftar mein na-insafi...'
           )}
+          aria-describedby={!struggleQuery.trim() ? 'seerah-helper' : undefined}
           aria-label="Describe life challenge or struggle"
           style={{
             flex: '1 1 220px',
@@ -87,6 +88,7 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
             color: '#0F172A',
             backgroundColor: '#F8FAFC',
             transition: 'border-color 0.2s ease',
+            textOverflow: 'ellipsis',
           }}
         />
         <button
@@ -103,13 +105,14 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
             minHeight: 48,
             justifyContent: 'center',
             borderRadius: 10,
-            backgroundColor: '#064E3B',
-            color: '#FFFFFF',
+            backgroundColor: !struggleQuery.trim() ? '#E2E8F0' : '#064E3B',
+            color: !struggleQuery.trim() ? '#64748B' : '#FFFFFF',
             fontWeight: 800,
             fontSize: 13,
             border: 'none',
-            cursor: 'pointer',
-            boxShadow: '0 4px 10px rgba(6, 78, 59, 0.25)',
+            cursor: !struggleQuery.trim() ? 'not-allowed' : 'pointer',
+            opacity: !struggleQuery.trim() ? 0.75 : 1,
+            boxShadow: !struggleQuery.trim() ? 'none' : '0 4px 10px rgba(6, 78, 59, 0.25)',
             display: 'inline-flex',
             alignItems: 'center',
             gap: 6,
@@ -118,6 +121,12 @@ export const PropheticContextCard: React.FC<PropheticContextCardProps> = ({
           <span>{t('Find Seerah guidance ➔', 'سیرت سے مماثلت تلاش کریں ←', 'ابحث في السيرة ←', 'Seerat se mumasilat talash karein ➔')}</span>
         </button>
       </div>
+
+      {!struggleQuery.trim() && (
+        <p id="seerah-helper" style={{ fontSize: 12, color: '#64748B', margin: '-6px 0 12px' }}>
+          {t('Describe your difficulty first, then find Seerah guidance.', 'پہلے اپنی پریشانی لکھیں، پھر سیرت سے رہنمائی تلاش کریں۔', 'صف صعوبتك أولاً، ثم ابحث في السيرة.', 'Pehle apni pareshani likhein, phir Seerat se rahnumai talash karein.')}
+        </p>
+      )}
 
       {/* Suggestion Chips */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>

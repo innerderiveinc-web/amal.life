@@ -84,11 +84,12 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
             if (e.key === 'Enter') onCompileNiyyah();
           }}
           placeholder={t(
-            'e.g. Be gentler with my parents, control my anger, or read Quran daily...',
-            'مثلاً: والدین کے ساتھ نرم رویہ رکھنا، غصے پر قابو، یا روزانہ تلاوتِ قرآن...',
-            'مثلاً: الرفق بالوالدين، أو ضبط الغضب، أو قراءة القرآن يومياً...',
-            'Maslan: Walidain ke saath narm rawayya, ghusse par qabu, ya rozana tilawat-e-Quran...'
+            'e.g. Be gentler with my parents...',
+            'مثلاً: والدین سے نرم رویہ...',
+            'مثلاً: الرفق بالوالدين...',
+            'Maslan: Walidain se narm rawayya...'
           )}
+          aria-describedby={!niyyahInput.trim() ? 'niyyah-helper' : undefined}
           aria-label="Enter your spiritual intention"
           style={{
             flex: '1 1 220px',
@@ -102,6 +103,7 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
             color: '#0F172A',
             backgroundColor: '#F8FAFC',
             transition: 'border-color 0.2s ease',
+            textOverflow: 'ellipsis',
           }}
         />
         <button
@@ -118,13 +120,14 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
             minHeight: 48,
             justifyContent: 'center',
             borderRadius: 10,
-            backgroundColor: '#064E3B',
-            color: '#FFFFFF',
+            backgroundColor: !niyyahInput.trim() ? '#E2E8F0' : '#064E3B',
+            color: !niyyahInput.trim() ? '#64748B' : '#FFFFFF',
             fontWeight: 800,
             fontSize: 13,
             border: 'none',
-            cursor: 'pointer',
-            boxShadow: '0 4px 10px rgba(6, 78, 59, 0.25)',
+            cursor: !niyyahInput.trim() ? 'not-allowed' : 'pointer',
+            opacity: !niyyahInput.trim() ? 0.75 : 1,
+            boxShadow: !niyyahInput.trim() ? 'none' : '0 4px 10px rgba(6, 78, 59, 0.25)',
             display: 'inline-flex',
             alignItems: 'center',
             gap: 6,
@@ -133,6 +136,12 @@ export const NiyyahCompilerCard: React.FC<NiyyahCompilerCardProps> = ({
           <span>{t('Make my action plan ➔', 'عمل کا منصوبہ بنائیں ←', 'اصنع خطة عملي ←', 'Amal ka mansooba banayein ➔')}</span>
         </button>
       </div>
+
+      {!niyyahInput.trim() && (
+        <p id="niyyah-helper" style={{ fontSize: 12, color: '#64748B', margin: '-6px 0 12px' }}>
+          {t('Write your intention first, then make your action plan.', 'پہلے اپنی نیت لکھیں، پھر عمل کا منصوبہ بنائیں۔', 'اكتب نيتك أولاً، ثم اصنع خطة عملك.', 'Pehle apni niyyah likhein, phir amal ka mansooba banayein.')}
+        </p>
+      )}
 
       {/* Suggestion Chips */}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>

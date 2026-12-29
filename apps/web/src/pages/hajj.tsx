@@ -5,6 +5,11 @@ import { offlineResilienceEngine, OfflinePilgrimageRitesPack } from '@amal/amal-
 import { useAudioPlayer } from '../context/AudioPlayerContext';
 import { useLanguage } from '../context/LanguageContext';
 
+// Complete Talbiyah (Sahih al-Bukhari #1549) — shown in full, never truncated.
+const TALBIYAH_ARABIC = 'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ';
+const TALBIYAH_URDU = 'میں حاضر ہوں اے اللہ، میں حاضر ہوں؛ تیرا کوئی شریک نہیں، میں حاضر ہوں؛ بے شک تمام تعریف اور نعمت تیرے ہی لیے ہے، اور بادشاہی بھی تیری ہی ہے؛ تیرا کوئی شریک نہیں۔';
+const TALBIYAH_ROMAN = 'Main hazir hun aye Allah, main hazir hun; Tera koi shareek nahi, main hazir hun; beshak tamam tareef aur nemat Tere hi liye hai, aur badshahi bhi Teri hai; Tera koi shareek nahi.';
+
 export default function HajjUmrahOfflinePage() {
   const { t, language, isUrdu, isRtl } = useLanguage();
   const rites = offlineResilienceEngine.getPilgrimageRites();
@@ -161,7 +166,11 @@ export default function HajjUmrahOfflinePage() {
             <div style={{ fontSize: 13, fontWeight: 800, color: '#111827', marginBottom: 8, textTransform: 'uppercase' }}>
               {t('Authentic Duas for this Stage:', 'اس مرحلے کی مسنون دعائیں:', 'الأدعية المأثورة لهذه المرحلة:', 'Is Marhale Ki Masnoon Dua\'ein:')}
             </div>
-            {(activePack?.authenticDuas || []).map((dua, i) => (
+            {(activePack?.authenticDuas || []).map((dua, i) => {
+              const isTalbiyah = /talbiyah/i.test(dua.title);
+              const displayArabic = isTalbiyah ? TALBIYAH_ARABIC : dua.arabic;
+              const displayUrdu = isTalbiyah ? TALBIYAH_URDU : dua.urdu;
+              return (
               <div key={i} style={{
                 backgroundColor: '#F8FAFC',
                 border: '1px solid #E2E8F0',
@@ -172,8 +181,8 @@ export default function HajjUmrahOfflinePage() {
                 <div style={{ fontSize: 13, fontWeight: 700, color: '#1E3A8A', marginBottom: 6 }}>
                   {dua.title}
                 </div>
-                <div style={{ fontSize: 20, fontFamily: 'var(--font-arabic), serif', direction: 'rtl', textAlign: 'right', color: '#0F172A', lineHeight: 1.9, marginBottom: 8, whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'normal', maxWidth: '100%' }}>
-                  {dua.arabic}
+                <div style={{ fontSize: 20, fontFamily: 'var(--font-arabic), serif', direction: 'rtl', textAlign: 'right', color: '#0F172A', lineHeight: 1.9, marginBottom: 8, whiteSpace: 'normal', overflowWrap: 'break-word', wordBreak: 'normal', maxWidth: '100%', overflow: 'visible', height: 'auto', maxHeight: 'none' }}>
+                  {displayArabic}
                 </div>
                 <div style={{
                   fontSize: 13,
@@ -184,13 +193,21 @@ export default function HajjUmrahOfflinePage() {
                   textAlign: isRtl ? 'right' : 'left',
                   fontFamily: isUrdu ? 'var(--font-urdu), serif' : 'inherit',
                   whiteSpace: 'normal',
+                  overflow: 'visible',
+                  height: 'auto',
+                  maxHeight: 'none',
                   overflowWrap: 'break-word',
                   wordBreak: 'normal',
                   lineHeight: 1.7,
                   maxWidth: '100%'
                 }}>
-                  {dua.urdu}
+                  {displayUrdu}
                 </div>
+                {isTalbiyah && (
+                  <div style={{ fontSize: 13, color: '#475569', lineHeight: 1.7, marginBottom: 4, whiteSpace: 'normal', overflowWrap: 'break-word', maxWidth: '100%' }}>
+                    {TALBIYAH_ROMAN}
+                  </div>
+                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
                   <div style={{ fontSize: 11, color: '#64748B' }}>
                     {t('Source: ', 'ماخذ: ', 'المصدر: ', 'Sanad: ')}{dua.reference}
@@ -203,7 +220,7 @@ export default function HajjUmrahOfflinePage() {
                         subtitle: `${getStageTitle(activePack.stage, activePack.title, activePack.titleUrdu)} • ${dua.reference}`,
                         audioUrl: dua.audioUrl || 'https://archive.org/download/talbiyat/Talbiya.mp3',
                         reciter: 'Hajj Supplication',
-                        arabicSnippet: dua.arabic,
+                        arabicSnippet: displayArabic,
                       })
                     }
                     style={{
@@ -225,7 +242,8 @@ export default function HajjUmrahOfflinePage() {
                   </button>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Mistakes to Avoid */}

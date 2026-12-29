@@ -58,16 +58,44 @@ export const ToastContainer: React.FC = () => {
   if (toasts.length === 0) return null;
 
   return (
+    <>
+      {/* Toasts sit bottom-LEFT, clear of page headings/mode buttons at
+          the top and of the floating Quran player / "Tilawat Sunein"
+          button at bottom-right. The player wraps taller on narrow
+          screens, so the toast sits progressively higher there. */}
+      <style>{`
+        .amal-toast-container {
+          bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+          left: 16px !important;
+          right: auto !important;
+          transform: none !important;
+          align-items: flex-start !important;
+        }
+        @media (max-width: 1024px) {
+          .amal-toast-container { bottom: calc(168px + env(safe-area-inset-bottom, 0px)) !important; }
+        }
+        @media (max-width: 640px) {
+          .amal-toast-container {
+            bottom: calc(224px + env(safe-area-inset-bottom, 0px)) !important;
+            left: 12px !important;
+            right: 12px !important;
+            width: auto !important;
+            max-width: calc(100vw - 24px) !important;
+          }
+        }
+      `}</style>
     <div className="amal-toast-container" role="status" aria-live="polite" style={{
       position: 'fixed',
-      // Sit above the floating Quran audio controls / bottom bars so a
-      // toast never covers them.
-      bottom: 'calc(104px + env(safe-area-inset-bottom, 0px))',
-      left: '50%',
-      transform: 'translateX(-50%)',
+      // Bottom-left, above the bottom bars: never over page headings or
+      // mode buttons (top) and never over the bottom-right Quran player /
+      // "Tilawat Sunein" controls.
+      bottom: 'calc(112px + env(safe-area-inset-bottom, 0px))',
+      left: 16,
+      right: 'auto',
+      transform: 'none',
       display: 'flex',
       flexDirection: 'column',
-      alignItems: 'center',
+      alignItems: 'flex-start',
       gap: 8,
       zIndex: 10000,
       pointerEvents: 'none',
@@ -119,5 +147,6 @@ export const ToastContainer: React.FC = () => {
         );
       })}
     </div>
+    </>
   );
 };

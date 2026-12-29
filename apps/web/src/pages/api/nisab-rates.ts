@@ -61,6 +61,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const silverUsdPerGram = silverUsdPerOz / TROY_OUNCE_TO_GRAMS;
 
     const computedRates: Record<string, { gold: number; silver: number }> = {};
+    const fallbackCurrencies: string[] = [];
     for (const curr of SUPPORTED_CURRENCIES) {
       const fx = Number(fxRates[curr]);
       if (fx && fx > 0) {
@@ -72,6 +73,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         };
       } else {
         computedRates[curr] = FALLBACK_RATES[curr]!;
+        fallbackCurrencies.push(curr);
       }
     }
 
@@ -80,7 +82,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       updatedAt: xauData?.updatedAt || new Date().toISOString(),
       source: 'live',
       sourceLabel:
-        'Live spot prices from Gold-API (api.gold-api.com, XAU/XAG), converted with ExchangeRate-API (open.er-api.com)',
+        'International spot prices from Gold-API (api.gold-api.com, XAU/XAG \u2014 24K gold / fine silver, USD per troy ounce), converted to per-gram rates with ExchangeRate-API (open.er-api.com); excludes local taxes, duties and dealer premiums \u2014 check your local rate and edit if needed' +
+        (fallbackCurrencies.length
+          ? `; indicative fallback used for ${fallbackCurrencies.join(', ')} (no live FX rate)`
+          : ''),
       rates: computedRates,
       spotUsdPerOz: {
         gold: Number(goldUsdPerOz.toFixed(2)),
@@ -98,7 +103,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // market quote, so they must never be presented as "live".
       updatedAt: null,
       sourceLabel:
-        'Indicative fallback rates built into AMAL OS — not live market rates. Please check today\'s local rate and edit if needed.',
+        'Indicative fallback rates built into AMAL OS (24K gold / fine silver, per gram) — not live market rates. Please check today\'s local rate and edit if needed.',
       rates: FALLBACK_RATES,
       warning: err?.message || 'Live bullion feed unreachable, using regional baseline presets.',
     });
