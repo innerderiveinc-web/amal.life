@@ -12,6 +12,23 @@ interface LibraryWorkDetailProps {
   onOpenReader: () => void;
 }
 
+const TIER_LABELS: Record<string, string> = {
+  TIER_A_PRIMARY_REVELATION: 'TIER A — PRIMARY REVELATION (QURAN)',
+  TIER_A_PRIMARY_HADITH: 'TIER A — PRIMARY HADITH COLLECTION',
+  TIER_B_CLASSICAL_HADITH: 'TIER B — CLASSICAL HADITH COLLECTION',
+  TIER_B_EARLY_SIRAH: 'TIER B — EARLY SIRAH SOURCE',
+  TIER_B_EARLY_CLASSICAL: 'TIER B — EARLY CLASSICAL SOURCE',
+  TIER_C_LATER_CLASSICAL: 'TIER C — LATER CLASSICAL SOURCE',
+  TIER_D_MODERN_ACADEMIC: 'TIER D — MODERN ACADEMIC',
+  TIER_E_POPULAR_EDUCATIONAL: 'TIER E — POPULAR / EDUCATIONAL',
+};
+function tierLabel(level: string, discipline?: string): string {
+  // Never show a discipline-specific tier for a work of another discipline.
+  if (level === 'TIER_B_EARLY_SIRAH' && discipline !== 'SIRAH') return TIER_LABELS.TIER_B_EARLY_CLASSICAL!;
+  if (level === 'TIER_A_PRIMARY_REVELATION' && discipline !== 'QURAN') return TIER_LABELS.TIER_A_PRIMARY_HADITH!;
+  return TIER_LABELS[level] ?? level.replace(/_/g, ' ');
+}
+
 export function LibraryWorkDetail({
   selectedWork,
   onOpenReader,
@@ -291,7 +308,7 @@ export function LibraryWorkDetail({
           <span style={{ color: '#64748B', display: 'block', fontSize: 11 }}>
             {t('CATALOGUE TIER (NOT A HADITH GRADE)', 'کیٹلاگ درجہ (حدیث کا درجہ نہیں)', 'درجة الفهرس (ليست درجة حديث)', 'CATALOGUE TIER (NOT A HADITH GRADE)')}
           </span>
-          <span style={{ fontWeight: 600, color: '#059669' }}>{selectedWork.scholarly_authority_level.replace(/_/g, ' ')}</span>
+          <span style={{ fontWeight: 600, color: '#059669' }}>{tierLabel(selectedWork.scholarly_authority_level, (selectedWork as any).discipline)}</span>
         </div>
       </div>
 

@@ -264,7 +264,7 @@ export const WAVE_3_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Husayn Salim Asad al-Darani',
     volume_count: 4,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-009',
@@ -278,7 +278,7 @@ export const WAVE_3_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Muhammad Abd al-Qadir Ata',
     volume_count: 10,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-010',
@@ -292,7 +292,7 @@ export const WAVE_3_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Muhammad Mustafa al-A\'zami',
     volume_count: 4,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-011',
@@ -306,7 +306,7 @@ export const WAVE_3_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shu\'ayb al-Arna\'ut',
     volume_count: 18,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-012',
@@ -320,7 +320,7 @@ export const WAVE_3_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Mustafa Abd al-Qadir Ata',
     volume_count: 4,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
 
   // ==========================================

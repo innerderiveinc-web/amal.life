@@ -79,7 +79,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Muhammad Zuhayr b. Nasir al-Nasir',
     volume_count: 9,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-002',
@@ -93,7 +93,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Muhammad Fu\'ad Abd al-Baqi',
     volume_count: 5,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-003',
@@ -107,7 +107,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shu\'ayb al-Arna\'ut & Muhammad Kamil Qarah Belli',
     volume_count: 7,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-004',
@@ -121,7 +121,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Bashshar Awwad Ma\'ruf',
     volume_count: 6,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-005',
@@ -135,7 +135,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shaykh Abd al-Fattah Abu Ghuddah',
     volume_count: 9,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-006',
@@ -149,7 +149,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shu\'ayb al-Arna\'ut et al.',
     volume_count: 5,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-007',
@@ -163,7 +163,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Bashshar Awwad Ma\'ruf',
     volume_count: 2,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-HAD-008',
@@ -177,7 +177,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shu\'ayb al-Arna\'ut et al.',
     volume_count: 50,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
 
   // ==========================================
@@ -195,7 +195,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Abd Allah ibn Abd al-Muhsin al-Turki',
     volume_count: 26,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_B_EARLY_CLASSICAL',
   },
   {
     work_id: 'CANON-TAF-002',
@@ -301,7 +301,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Zakariyya Umayrat',
     volume_count: 4,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_B_EARLY_CLASSICAL',
   },
   {
     work_id: 'CANON-FIQ-MAL-002',
@@ -347,7 +347,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Rif\'at Fawzi Abd al-Muttalib',
     volume_count: 11,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_B_EARLY_CLASSICAL',
   },
   {
     work_id: 'CANON-FIQ-SHA-002',
@@ -425,7 +425,7 @@ export const WAVE_1_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shaykh Muhammad Awwamah',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_B_CLASSICAL_HADITH',
   },
   {
     work_id: 'CANON-SIR-002',

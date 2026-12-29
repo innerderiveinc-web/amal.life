@@ -584,3 +584,10 @@ wired into corpus index src+dist)
   (e.g. "Aulad", "Anwaarul", "Stories of Iman"), Sirf Taaruf badges.
   Scholar review still pending; author tasdeeq for unknown-author
   entries pending.
+
+## Tier label discipline fix (2026-12-29 late)
+- Audit of all 146 master catalogue entries: 30 discipline-mismatched tier labels found (Tafsir al-Tabari showed "TIER B — EARLY SIRAH"; hadith collections showed "TIER A PRIMARY REVELATION").
+- Data: no catalogue entry is a genuine early-sirah source, so all TIER_B_EARLY_SIRAH values remapped to neutral TIER_B_EARLY_CLASSICAL (author d. <=500 AH) or TIER_C_LATER_CLASSICAL; hadith collections remapped to TIER_A_PRIMARY_HADITH, Arba'in Nawawi/Shama'il/Sahihayn selection to TIER_B_CLASSICAL_HADITH. TIER_A_PRIMARY_REVELATION now only on Quran entries. New TIER_B_EARLY_CLASSICAL added to SirahSourceTier type. Src + dist corpus files updated.
+- Display: LibraryWorkDetail Sanad modal now maps tiers to neutral honest labels and guards against discipline-specific labels on other-discipline works.
+- Women's 21 tiers (CANONICAL/CLASSICAL_AUTHORITATIVE/AUTHENTIC_SUNNI) audited — neutral, unchanged.
+- Verification: recount 146 entries, 0 mismatches; bun transpile pass on edited files; Mac read-back confirmed Tabari = TIER_B_EARLY_CLASSICAL. Live check after restart pending.

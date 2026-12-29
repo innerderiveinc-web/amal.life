@@ -132,7 +132,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Muhammad Qasim al-Azhari',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_B_CLASSICAL_HADITH',
   },
 
   // =========================================================================
@@ -206,7 +206,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shaykh Sa\'id Bakdash',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
 
   // =========================================================================
@@ -384,7 +384,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shaykh Muhammad Alawi al-Maliki',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
     work_id: 'CANON-TAZ-016',
@@ -398,7 +398,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Ahmad Farid al-Mazidi',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
     work_id: 'CANON-TAZ-017',
@@ -458,7 +458,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Shaykh Abd al-Wahhab Abd al-Latif',
     volume_count: 2,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_A_PRIMARY_HADITH',
   },
   {
     work_id: 'CANON-SHR-005',
@@ -514,7 +514,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Muhammad Khalil Haras',
     volume_count: 2,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
     work_id: 'CANON-TAZ-010',
@@ -528,7 +528,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Mahmud Mustafa Halawi',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
     work_id: 'CANON-TAZ-011',
@@ -542,7 +542,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Tazkiyah Publishing Board',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
     work_id: 'CANON-TAZ-013',
@@ -556,7 +556,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Husayn Khadiv Jam',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
     {
     work_id: 'CANON-TAZ-014',
@@ -570,7 +570,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Valentin Zhukovsky / Allama Muhammad Aslam Razawi',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_B_EARLY_CLASSICAL',
   },
 {
     work_id: 'CANON-TAZ-015',
@@ -584,7 +584,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Yusuf Ali Badiwi',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_B_EARLY_CLASSICAL',
   },
   {
     work_id: 'CANON-AQD-006',
@@ -629,7 +629,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Salah al-Din al-Munjid',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_C_LATER_CLASSICAL',
   },
   {
     work_id: 'CANON-HADITH-JAME-ASHRAF',
@@ -657,7 +657,7 @@ export const TREASURES_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Not recorded in catalogue',
     volume_count: 1,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_A_PRIMARY_REVELATION',
+    scholarly_authority_level: 'TIER_B_CLASSICAL_HADITH',
   },
   {
     work_id: 'CANON-SIRAH-350-QA',

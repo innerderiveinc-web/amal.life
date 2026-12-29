@@ -69,7 +69,7 @@ export const WAVE_2_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Muhammad Zuhri al-Najjar',
     volume_count: 4,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_B_EARLY_CLASSICAL',
   },
 
   // ==========================================
@@ -249,7 +249,7 @@ export const WAVE_2_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Dr. Abd al-Mu\'ti Qal\'aji',
     volume_count: 7,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_B_EARLY_CLASSICAL',
   },
   {
     work_id: 'CANON-SIR-006',
@@ -323,7 +323,7 @@ export const WAVE_2_CANONICAL_CORPUS: CanonicalEditionRecord[] = [
     critical_editor_muhaqqiq: 'Mustafa Abd al-Qadir Ata',
     volume_count: 10,
     rights_status: 'PUBLIC_DOMAIN_CONFIRMED',
-    scholarly_authority_level: 'TIER_B_EARLY_SIRAH',
+    scholarly_authority_level: 'TIER_B_EARLY_CLASSICAL',
   },
   {
     work_id: 'CANON-TAZ-009',
